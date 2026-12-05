@@ -138,6 +138,50 @@
   details[open] summary::after{content:"\2212"}
   details p{color:var(--muted);padding:0 0 16px;font-size:.95rem}
 
+  /* demo */
+  .demo-stage{display:flex;justify-content:center;margin-top:30px}
+  .demo-phone{width:min(360px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:14px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
+  .demo-screen{background:var(--bg);border-radius:20px;border:1px solid var(--line);overflow:hidden;min-height:452px;display:flex;flex-direction:column}
+  .demo-top{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .demo-top .mark{width:24px;height:24px;flex:none}
+  .demo-top b{font-family:var(--display);font-size:1rem}
+  .demo-top .demo-tag{margin-left:auto;font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+  .demo-body{padding:18px 16px;flex:1;display:flex;flex-direction:column}
+  .demo-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+  .demo-sub{color:var(--muted);font-size:.92rem;max-width:26ch}
+  .demo-btn{appearance:none;border:none;cursor:pointer;background:var(--accent);color:var(--bg);font-family:var(--body);font-weight:600;font-size:1rem;border-radius:12px;padding:13px 22px;display:inline-flex;align-items:center;gap:9px}
+  .demo-btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .demo-btn:active{transform:translateY(1px)}
+  .demo-bar{width:100%;height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+  .demo-bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .3s linear}
+  .demo-scan-label{font-size:.92rem;color:var(--muted);min-height:1.2em}
+  .demo-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .pill{font-size:.72rem;font-weight:600;border-radius:999px;padding:5px 10px;border:1px solid var(--line)}
+  .pill.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+  .pill.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 12%,transparent)}
+  .demo-rowlabel{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .code-row{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:8px;font-family:var(--body)}
+  .code-row:hover{border-color:var(--accent)}
+  .code-row .cdot{width:9px;height:9px;border-radius:50%;flex:none}
+  .code-row .cmono{font-family:var(--mono);font-weight:700;font-size:.98rem;display:block}
+  .code-row .cdesc{color:var(--muted);font-size:.8rem;margin-top:1px;display:block}
+  .code-row .chev{margin-left:auto;color:var(--muted);flex:none;font-size:1.2rem}
+  .sev-high{background:var(--danger)}
+  .sev-mid{background:var(--warn)}
+  .sev-low{background:var(--good)}
+  .demo-detail .back{background:none;border:none;color:var(--accent);font-family:var(--body);font-size:.9rem;cursor:pointer;padding:0;margin-bottom:14px}
+  .demo-detail .dmono{font-family:var(--mono);font-weight:700;font-size:1.4rem}
+  .demo-detail h4{font-family:var(--display);font-size:1.05rem;margin:4px 0 0}
+  .demo-detail .meaning{color:var(--muted);font-size:.9rem;margin-top:12px}
+  .demo-meta{display:flex;justify-content:space-between;font-size:.84rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .demo-meta b{font-variant-numeric:tabular-nums}
+  .fix-lock{margin-top:16px;border:1px solid var(--accent);border-radius:12px;padding:14px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+  .fix-lock .fl-top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem}
+  .fix-lock .fl-teaser{color:var(--muted);font-size:.85rem;margin-top:9px;filter:blur(3.5px);user-select:none;pointer-events:none}
+  .fix-lock .fl-note{font-size:.82rem;color:var(--accent-ink);margin-top:12px;font-weight:600}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fix-lock .fl-note{color:var(--accent)}}
+  :root[data-theme="dark"] .fix-lock .fl-note{color:var(--accent)}
+
   /* beta */
   .beta-goal{margin-top:20px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;font-size:1rem}
   .beta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
@@ -173,6 +217,7 @@
       Bell's OBD
     </span>
     <nav>
+      <a href="#demo">Demo</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#adapter">Adapter</a>
@@ -207,6 +252,28 @@
         <div class="cost"><span>Typical repair</span><b>$250 – $2,000</b></div>
       </div>
       <p class="example-tag">EXAMPLE RESULT</p>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:50ch">
+      <span class="eyebrow">See it in action</span>
+      <h2>Try the scanner, right here.</h2>
+      <p>Tap through a scan the way the app runs it on a real car — no adapter needed. These are simulated results, just like the app's built-in Demo Mode.</p>
+    </div>
+    <div class="demo-stage">
+      <div class="demo-phone">
+        <div class="demo-screen">
+          <div class="demo-top">
+            <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/></svg>
+            <b>Bell's OBD</b>
+            <span class="demo-tag">Demo</span>
+          </div>
+          <div class="demo-body" id="demoBody"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -373,6 +440,55 @@
     <p class="built">© 2026 Christopher A Bell. Designed, directed and tested by Christopher A Bell, and built with the help of Claude (Anthropic), an AI coding assistant. Not affiliated with Apple or NHTSA.</p>
   </div>
 </footer>
+
+<script>
+(function(){
+  var body=document.getElementById('demoBody');
+  if(!body)return;
+  var codes=[
+    {code:'P0420',title:'Catalytic converter efficiency below threshold',sev:'mid',word:'Needs attention',cost:'$250 – $2,000',
+      meaning:"Your catalytic converter isn't cleaning the exhaust as well as it should. Often an aging converter or a worn oxygen sensor — not usually something that strands you, but it will fail an emissions test.",
+      fix:"Before replacing the converter, check for exhaust leaks and test the upstream and downstream oxygen sensors — a lazy sensor is a common, far cheaper cause."},
+    {code:'P0171',title:'System too lean (Bank 1)',sev:'mid',word:'Needs attention',cost:'$100 – $600',
+      meaning:"The engine is running with too much air for the fuel it is getting. Common causes are a vacuum leak, a dirty mass-airflow sensor, or weak fuel delivery.",
+      fix:"Start by cleaning the mass-airflow sensor and checking for vacuum and intake leaks before looking at the fuel pump or injectors."},
+    {code:'P0300',title:'Random / multiple cylinder misfire',sev:'high',word:'Service soon',cost:'$100 – $1,200',
+      meaning:"One or more cylinders are misfiring at random. It can cause rough running and, if ignored, can damage the catalytic converter.",
+      fix:"Worn spark plugs or ignition coils are the usual suspects, and swapping them often fixes it. Fuel and compression checks come next."}
+  ];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;';});}
+  function home(){
+    body.innerHTML='<div class="demo-center"><div class="demo-sub">Plug in and scan every computer in your car for trouble codes.</div><button class="demo-btn" id="dScan">Scan my car</button><div class="demo-sub" style="font-size:.76rem">Simulated — takes a few seconds</div></div>';
+    document.getElementById('dScan').onclick=scanning;
+  }
+  function scanning(){
+    var mods=['Engine','Transmission','ABS','Airbags (SRS)','Body'];
+    body.innerHTML='<div class="demo-center"><div class="demo-scan-label" id="dMod">Starting scan…</div><div class="demo-bar"><i id="dFill"></i></div></div>';
+    var fill=document.getElementById('dFill'),lab=document.getElementById('dMod'),i=0;
+    (function step(){
+      i++;
+      if(fill)fill.style.width=Math.min(100,i*20)+'%';
+      if(lab&&mods[i-1])lab.textContent='Scanning '+mods[i-1]+'…';
+      if(i>=5){setTimeout(results,500);}else{setTimeout(step,520);}
+    })();
+  }
+  function results(){
+    var rows=codes.map(function(c,idx){
+      return '<button class="code-row" data-i="'+idx+'"><span class="cdot sev-'+c.sev+'"></span><span><span class="cmono">'+esc(c.code)+'</span><span class="cdesc">'+esc(c.title)+'</span></span><span class="chev">›</span></button>';
+    }).join('');
+    body.innerHTML='<div class="demo-summary"><span class="pill warn">3 codes found</span><span class="pill good">Battery 12.5 V</span><span class="pill warn">Smog: 1 not ready</span></div><div class="demo-rowlabel">Trouble codes — tap one</div>'+rows+'<button class="demo-btn ghost" id="dAgain" style="margin-top:12px;align-self:flex-start">Scan again</button>';
+    var r=body.querySelectorAll('.code-row'),k;
+    for(k=0;k<r.length;k++){r[k].onclick=function(){detail(+this.getAttribute('data-i'));};}
+    document.getElementById('dAgain').onclick=home;
+  }
+  function detail(i){
+    var c=codes[i],cls=c.sev==='low'?'good':'warn';
+    body.innerHTML='<div class="demo-detail"><button class="back" id="dBack">‹ Back to results</button><div class="dmono">'+esc(c.code)+'</div><h4>'+esc(c.title)+'</h4><div style="margin-top:10px"><span class="pill '+cls+'">'+esc(c.word)+'</span></div><p class="meaning">'+esc(c.meaning)+'</p><div class="demo-meta"><span>Typical repair</span><b>'+esc(c.cost)+'</b></div><div class="fix-lock"><div class="fl-top">🔧 How to fix it</div><div class="fl-teaser">'+esc(c.fix)+'</div><div class="fl-note">🔒 Free to try for your first few checks, then Pro</div></div></div>';
+    document.getElementById('dBack').onclick=results;
+  }
+  home();
+})();
+</script>
 
 </body>
 </html>
