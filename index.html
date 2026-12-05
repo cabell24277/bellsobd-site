@@ -137,6 +137,16 @@
   details[open] summary::after{content:"\2212"}
   details p{color:var(--muted);padding:0 0 16px;font-size:.95rem}
 
+  /* beta */
+  .beta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  @media (max-width:720px){.beta-grid{grid-template-columns:1fr}}
+  .beta-col{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+  .beta-col h3{font-size:1.1rem}
+  .beta-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+  .btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;border-radius:12px;padding:13px 22px;font-size:1rem}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .beta-note{color:var(--muted);font-size:.85rem;max-width:36ch}
+
   /* footer */
   footer{border-top:1px solid var(--line);background:var(--surface-2)}
   footer .wrap{padding-block:34px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-start}
@@ -164,6 +174,7 @@
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#adapter">Adapter</a>
+      <a href="#beta">Beta</a>
       <a href="#faq">FAQ</a>
     </nav>
   </div>
@@ -293,6 +304,38 @@
     <div class="callout">
       <strong>Which one should I buy?</strong>
       <p style="color:var(--muted);margin-top:8px;font-size:.92rem">A buying guide with a tested, inexpensive pick goes here once the site is live — so you're not guessing in an aisle of look-alikes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="beta" class="alt">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:54ch">
+      <span class="eyebrow">Help wanted · Early access</span>
+      <h2>Wanted: beta testers.</h2>
+      <p>Bell's OBD is brand new, and so far it's been tested on only a handful of vehicles. Every make, model and year talks to the OBD-II port a little differently — so the surest way to make it rock-solid is to try it on real cars out in the world. That's where you come in.</p>
+    </div>
+    <div class="beta-grid">
+      <div class="beta-col">
+        <h3>What you get</h3>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Free early access before it hits the App Store</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Pro features unlocked free for the whole beta</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> A direct line to the developer — your feedback shapes the app</li>
+        </ul>
+      </div>
+      <div class="beta-col">
+        <h3>What we're asking</h3>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> An iPhone and any ELM327 Wi-Fi or Bluetooth LE adapter</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Scan your own car(s) and tell us what worked and what didn't</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> A quick note on your vehicle (year, make, model) and adapter</li>
+        </ul>
+      </div>
+    </div>
+    <div class="beta-cta">
+      <a class="btn-primary" href="mailto:support@bellsobd.com?subject=Beta%20tester%20sign-up&amp;body=I%27d%20like%20to%20help%20test%20Bell%27s%20OBD.%0D%0A%0D%0AVehicle(s)%20(year%2C%20make%2C%20model)%3A%0D%0AAdapter%20(brand%2Fmodel%2C%20Wi-Fi%20or%20Bluetooth)%3A%0D%0AiPhone%20model%20%26%20iOS%20version%3A%0D%0A%0D%0AThanks!">Email to join the beta</a>
+      <span class="beta-note">The beta runs on Apple TestFlight (free). Send a note and we'll email you an invite link.</span>
     </div>
   </div>
 </section>
