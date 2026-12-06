@@ -128,6 +128,23 @@
   .adapter .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
   @media (max-width:800px){.adapter .wrap{grid-template-columns:1fr;gap:24px}}
   .callout{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px;font-size:.96rem}
+  .buyguide{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+  .buyguide h3{font-family:var(--display);font-size:1.08rem;margin:0 0 3px}
+  .buyguide .bgsub{color:var(--muted);font-size:.85rem;margin:0 0 14px;line-height:1.45}
+  .adlist{display:flex;flex-direction:column}
+  .aditem{border-top:1px solid var(--line);padding:13px 0}
+  .aditem:first-child{border-top:none;padding-top:2px}
+  .adtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .adname{font-weight:700;font-size:.98rem}
+  .adbadge{font-size:.6rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:999px;padding:2px 7px}
+  .admeta{display:flex;align-items:center;gap:12px;margin-top:5px;font-size:.92rem;flex-wrap:wrap}
+  .adprice{font-weight:700;font-variant-numeric:tabular-nums}
+  .adstars{color:var(--muted);font-variant-numeric:tabular-nums}
+  .adstars b{color:var(--fg)}
+  .adnote{color:var(--muted);font-size:.85rem;margin-top:5px;line-height:1.4}
+  .adlink{display:inline-block;margin-top:7px;font-size:.84rem;font-weight:600;color:var(--accent-ink);text-decoration:none}
+  .adlink:hover{text-decoration:underline}
+  .buyguide .fine{color:var(--muted);font-size:.74rem;margin-top:14px;line-height:1.45;border-top:1px solid var(--line);padding-top:12px}
 
   /* faq */
   .faq{margin-top:26px;display:flex;flex-direction:column;gap:10px}
@@ -265,7 +282,8 @@
   footer .brand{font-size:1.05rem;margin-bottom:8px}
   footer .legal{color:var(--muted);font-size:.85rem;max-width:40ch}
   footer nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;margin-left:auto}
-  footer nav span{color:var(--muted)}
+  footer nav a{color:var(--muted);text-decoration:none}
+  footer nav a:hover{color:var(--fg);text-decoration:underline}
   .built{color:var(--muted);font-size:.82rem;margin-top:16px;width:100%;border-top:1px solid var(--line);padding-top:16px}
 </style>
 </head>
@@ -426,11 +444,38 @@
       <span class="eyebrow">Read this first</span>
       <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;margin-top:10px">You'll need an adapter.</h2>
       <p style="color:var(--muted);margin-top:12px;max-width:46ch">The app talks to your car through a small plug that goes in the OBD-II port under the dashboard. It can't read your car without one, and the adapter isn't sold with the app.</p>
-      <p style="color:var(--muted);margin-top:12px;max-width:46ch">The good news: almost any standard ELM327 Wi-Fi or Bluetooth adapter works, including the $15–$25 ones. The app even tests your adapter and tells you what it can and can't do before it scans.</p>
+      <p style="color:var(--muted);margin-top:12px;max-width:46ch">The good news: almost any standard ELM327 Wi-Fi or Bluetooth&nbsp;LE adapter works, and they start around $30. The app even tests your adapter and tells you what it can and can't do before it scans. A few well-reviewed picks are on the right.</p>
     </div>
-    <div class="callout">
-      <strong>Which one should I buy?</strong>
-      <p style="color:var(--muted);margin-top:8px;font-size:.92rem">A buying guide with a tested, inexpensive pick goes here once the site is live — so you're not guessing in an aisle of look-alikes.</p>
+    <div class="buyguide">
+      <h3>Which one should I buy?</h3>
+      <p class="bgsub">For iPhone, pick a <strong>Wi-Fi</strong> or <strong>Bluetooth&nbsp;LE</strong> adapter — the cheap "classic Bluetooth" ELM327s only pair with Android. These are popular, well-reviewed picks, lowest price first.</p>
+      <div class="adlist">
+        <div class="aditem">
+          <div class="adtop"><span class="adname">Veepeak OBDCheck BLE</span><span class="adbadge">Bluetooth LE</span></div>
+          <div class="admeta"><span class="adprice">~$30</span><span class="adstars">★ <b>4.5</b> · ~24,000 ratings</span></div>
+          <div class="adnote">The budget favorite for iPhone. Reads codes and live data; standard diagnostics.</div>
+          <a class="adlink" href="https://www.amazon.com/s?k=Veepeak+OBDCheck+BLE" target="_blank" rel="noopener">View on Amazon →</a>
+        </div>
+        <div class="aditem">
+          <div class="adtop"><span class="adname">Vgate iCar Pro BLE 4.0</span><span class="adbadge">Bluetooth LE</span></div>
+          <div class="admeta"><span class="adprice">~$33</span><span class="adstars">★ <b>4.4</b></span></div>
+          <div class="adnote">Low-power with auto-sleep, so it won't drain the battery if you leave it plugged in.</div>
+          <a class="adlink" href="https://www.amazon.com/s?k=Vgate+iCar+Pro+BLE" target="_blank" rel="noopener">View on Amazon →</a>
+        </div>
+        <div class="aditem">
+          <div class="adtop"><span class="adname">OBDLink LX</span><span class="adbadge">Bluetooth LE</span></div>
+          <div class="admeta"><span class="adprice">~$50</span><span class="adstars">★ <b>4.5</b></span></div>
+          <div class="adnote">Faster and more reliable — a solid step up if you'll use it often.</div>
+          <a class="adlink" href="https://www.amazon.com/s?k=OBDLink+LX" target="_blank" rel="noopener">View on Amazon →</a>
+        </div>
+        <div class="aditem">
+          <div class="adtop"><span class="adname">OBDLink MX+</span><span class="adbadge">Bluetooth LE</span><span class="adbadge">Top pick</span></div>
+          <div class="admeta"><span class="adprice">~$100</span><span class="adstars">★ <b>4.6</b></span></div>
+          <div class="adnote">The most capable consumer adapter — reaches more systems and supports advanced functions.</div>
+          <a class="adlink" href="https://www.amazon.com/s?k=OBDLink+MX%2B" target="_blank" rel="noopener">View on Amazon →</a>
+        </div>
+      </div>
+      <p class="fine">Prices and ratings are approximate and change often — check the current Amazon listing. Links open an Amazon search; we're not affiliated with these brands.</p>
     </div>
   </div>
 </section>
@@ -442,7 +487,7 @@
       <h2>Wanted: beta testers.</h2>
       <p>Bell's OBD is brand new, and so far it's been tested on only a handful of vehicles. Every make, model and year talks to the OBD-II port a little differently — so the surest way to make it rock-solid is to try it on real cars out in the world. That's where you come in.</p>
     </div>
-    <p class="beta-goal">Ideally, we want testers who drive <strong>everything there is on the road</strong>. At a minimum, we're after at least one tester for every common American car you'd pass on the roadway — the more makes, models and model years we cover, the better the app works for everybody.</p>
+    <p class="beta-goal">Ideally, we want testers who drive <strong>everything there is on the road</strong>. At a minimum, we're after at least one tester for every kind of car on the road — domestic or import, the more makes, models and model years we cover, the better the app works for everybody.</p>
     <div class="beta-grid">
       <div class="beta-col">
         <h3>What you get</h3>
@@ -491,9 +536,9 @@
       <p class="legal">The honest, plain-English OBD-II scanner. An OBD-II adapter is required and sold separately.</p>
     </div>
     <nav>
-      <span>Privacy Policy</span>
-      <span>Terms of Use</span>
-      <span>Support</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:support@bellsobd.com">Support</a>
     </nav>
     <p class="built">© 2026 Christopher A Bell. Designed, directed and tested by Christopher A Bell, and built with the help of Claude (Anthropic), an AI coding assistant. Not affiliated with Apple or NHTSA.</p>
   </div>
