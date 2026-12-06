@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Bell's OBD works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+  /* Embedded player — standalone page shown in an <iframe> on the site. */
+  :root{
+    --bg:#e9ebf0; --panel:#f7f8fb; --fg:#12131a; --mut:#6b6c76; --line:#dcdee6;
+    --accent:#cf7718; --track:#cfd2dc; --bezel:#0b0c0f;
+    /* app screen tokens (match the real iOS app) */
+    --ia:#165cbe; --ibg:#f1f1f6; --icard:#fff; --ifg:#11131a; --imut:#70707a; --iln:#e3e3ea;
+    --ired:#e5402f; --igrn:#28a745; --iorg:#f08a16;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0a0b0d; --panel:#16171b; --fg:#f2f2f6; --mut:#9a9aa2; --line:#282a30;
+    --accent:#eea648; --track:#2c2e36; --bezel:#000;
+    --ia:#5a97ff; --ibg:#000; --icard:#1c1c1e; --ifg:#f2f2f6; --imut:#9999a1; --iln:#2c2c2e;
+    --ired:#ff6a5a; --igrn:#43cf82; --iorg:#ffb340; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0a0b0d; --panel:#16171b; --fg:#f2f2f6; --mut:#9a9aa2; --line:#282a30;
+    --accent:#eea648; --track:#2c2e36; --bezel:#000;
+    --ia:#5a97ff; --ibg:#000; --icard:#1c1c1e; --ifg:#f2f2f6; --imut:#9999a1; --iln:#2c2c2e;
+    --ired:#ff6a5a; --igrn:#43cf82; --iorg:#ffb340; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:transparent;color:var(--fg);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+    padding-block:26px 34px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100%}
+  .head{text-align:center;max-width:34ch}
+  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .head h1{font-family:"Space Grotesk","Inter",sans-serif;font-size:1.5rem;margin:.3rem 0 .15rem;letter-spacing:-.01em;text-wrap:balance}
+  .head p{margin:0;color:var(--mut);font-size:.9rem}
+
+  .player{width:min(336px,94vw);display:flex;flex-direction:column;gap:0}
+  .phone{background:var(--bezel);border:10px solid var(--bezel);border-radius:46px;overflow:hidden;box-shadow:0 30px 70px -32px rgba(0,0,0,.6)}
+  .appscreen{background:var(--ibg);color:var(--ifg);height:566px;overflow:hidden;position:relative;
+    font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;text-align:left;display:flex;flex-direction:column}
+  @keyframes sIn{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .appscreen.anim{animation:sIn .42s ease}
+
+  /* chapter + caption */
+  .chap{width:min(336px,94vw);display:flex;align-items:center;gap:9px;margin-top:16px}
+  .chap .n{font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:7px;padding:3px 7px}
+  .chap .t{font-weight:700;font-size:1.02rem}
+  .cap{width:min(336px,94vw);min-height:4.4em;margin-top:8px;color:var(--fg);font-size:.98rem;line-height:1.45}
+
+  /* scrubber + controls */
+  .bar{width:min(336px,94vw);display:flex;gap:4px;margin-top:14px}
+  .seg{flex:1;height:5px;border-radius:3px;background:var(--track);overflow:hidden;cursor:pointer;border:none;padding:0}
+  .seg > i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
+  .ctrls{width:min(336px,94vw);display:flex;align-items:center;gap:10px;margin-top:14px}
+  .btn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:12px;cursor:pointer;
+    font-family:inherit;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;padding:10px 15px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;flex:1;justify-content:center}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn svg{width:17px;height:17px}
+  .tiny{color:var(--mut);font-size:.78rem;text-align:center;max-width:40ch;margin-top:2px}
+  .tiny a{color:var(--accent)}
+
+  /* ---- app component styles (ported from the live demo) ---- */
+  .ic{display:inline-flex;flex:none;line-height:0}
+  .ic svg{width:100%;height:100%;display:block}
+  .dnav{display:flex;align-items:center;gap:6px;padding:16px 16px 4px;min-height:30px}
+  .dttl{font-weight:700;font-size:1rem;flex:1;text-align:center}
+  .dttl.lg{font-size:1.55rem;text-align:left;letter-spacing:-.01em;padding-top:2px}
+  .dwrap{flex:1;padding:8px 15px 16px;display:flex;flex-direction:column;gap:12px}
+  .dcard{background:var(--icard);border-radius:16px;padding:15px}
+  .drowh{display:flex;align-items:center;gap:13px}
+  .dtile{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
+  .dsub{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--imut);margin-top:4px}
+  .ddot{width:8px;height:8px;border-radius:50%;flex:none}
+  .dstitle{font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
+  .dssub{font-size:.8rem;color:var(--imut);margin-top:3px;line-height:1.35}
+  .dvin{font-family:var(--mono);font-size:.68rem;color:var(--imut);margin-top:3px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dseclbl{font-size:1.1rem;font-weight:700;margin:2px 2px -2px}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .dsq{background:var(--icard);border-radius:16px;padding:13px;min-height:100px;display:flex;flex-direction:column;gap:8px}
+  .dsq .sr{display:flex;align-items:center;justify-content:space-between}
+  .dsq .stile{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+  .dsq .snm{font-weight:600;font-size:.95rem}
+  .dsq .sst{font-size:.82rem;color:var(--imut)}
+  .dsq .sst.bad{color:var(--ired);font-weight:600}
+  .dbig{font-family:var(--mono);font-weight:700;font-size:1.85rem;letter-spacing:-.01em}
+  .dhl{font-size:1.04rem;font-weight:600;margin-top:5px;line-height:1.3}
+  .dcap2{display:inline-block;color:#fff;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-top:12px}
+  .dslbl{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--imut);margin:0 0 9px}
+  .dln{display:flex;gap:9px;align-items:flex-start;font-size:.88rem;margin-bottom:9px;line-height:1.35}
+  .dln:last-child{margin-bottom:0}
+  .dln .ic{width:17px;height:17px;color:var(--ia);margin-top:2px}
+  .dtxt{font-size:.88rem;line-height:1.45}
+  .dctr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:30px 6px}
+  .dring{width:120px;height:120px;position:relative}
+  .dring .pc{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}
+  .dscan{font-size:.9rem;color:var(--imut);min-height:1.2em}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;border-radius:999px;padding:4px 10px}
+  /* fuel */
+  .dfnum{font-family:var(--mono);font-weight:700;font-size:2.5rem;letter-spacing:-.02em;line-height:1}
+  .dfu{font-size:1rem;color:var(--imut);font-weight:600}
+  .dflbl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem}
+  .dflbl .ic{width:19px;height:19px;color:var(--ia)}
+  .dfrt{margin-left:auto;font-size:.76rem;color:var(--imut);font-weight:600}
+  .ddiv{height:1px;background:var(--iln);margin:12px 0}
+  .dsrow{display:flex;justify-content:space-between;gap:6px}
+  .dst .k{font-size:.63rem;color:var(--imut)}
+  .dst .v{font-size:.9rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+  .dbar{height:8px;border-radius:5px;background:var(--iln);overflow:hidden;margin:6px 0}
+  .dbar > i{display:block;height:100%;border-radius:5px}
+  .def{display:flex;justify-content:space-between;font-size:.72rem;color:var(--imut);font-weight:600}
+  .dnote{font-size:.76rem;color:var(--imut);line-height:1.4;margin-top:6px}
+  /* tools */
+  .dtool{display:flex;gap:13px;align-items:center;background:var(--icard);border-radius:15px;padding:12px 13px}
+  .dtool .tt{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
+  .dtool .tt .ic{width:21px;height:21px}
+  .dtool .tn{font-weight:700;font-size:.95rem}
+  .dtool .ts{font-size:.76rem;color:var(--imut);margin-top:2px;line-height:1.3}
+  .dtool .tc{margin-left:auto;color:var(--imut);font-size:1.3rem;flex:none}
+  /* splash */
+  .splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:28px}
+  .splash .logo{width:84px;height:84px}
+  .splash .btitle{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+  .splash .btag{color:var(--imut);font-size:1rem;max-width:22ch;line-height:1.4}
+  .splash .burl{font-family:var(--mono);font-size:1.15rem;font-weight:700;color:var(--ia);margin-top:2px}
+  .splash .bfoot{color:var(--imut);font-size:.82rem;margin-top:8px}
+  /* "what you need" */
+  .need .dtile{width:50px;height:50px;border-radius:14px}
+  .need .nn{font-weight:700;font-size:1rem}
+  .need .nd{font-size:.82rem;color:var(--imut);margin-top:2px;line-height:1.35}
+</style>
+</head>
+<body>
+
+<div class="player">
+  <div class="phone"><div class="appscreen" id="screen"></div></div>
+</div>
+
+<div class="chap"><span class="n" id="chapNum">1</span><span class="t" id="chapTitle"></span></div>
+<div class="cap" id="caption"></div>
+
+<div class="bar" id="bar"></div>
+<div class="ctrls">
+  <button class="btn primary" id="play" aria-label="Play or pause"></button>
+  <button class="btn" id="replay" aria-label="Replay from the start">Replay</button>
+</div>
+<p class="tiny">This is a visual walkthrough of the app. Try the live, tappable demo at <a href="https://bellsobd.com#demo" target="_blank" rel="noopener">bellsobd.com</a>.</p>
+
+<script>
+(function(){
+  var screen=document.getElementById('screen');
+  var SVG={
+    logo:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--ia)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--ibg)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--ibg)"/></svg>',
+    car:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.4-4.2A2 2 0 0 1 8.3 5.4h7.4a2 2 0 0 1 1.9 1.4L19 11h.4a1.6 1.6 0 0 1 1.6 1.6V17a1 1 0 0 1-1 1h-1.1v.9a1.05 1.05 0 0 1-2.1 0V18H7.3v.9a1.05 1.05 0 0 1-2.1 0V18H4a1 1 0 0 1-1-1v-4.4A1.6 1.6 0 0 1 4.6 11H5zm2.4-.5h9.2l-1-3H8.4l-1 3zM7 15.6a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm10 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/></svg>',
+    steth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a5 5 0 0 0 10 0V3"/><path d="M11 13.3a5.5 5.5 0 0 0 5.5 5.5"/><circle cx="18.9" cy="16.3" r="2.3"/><circle cx="6" cy="3" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="3" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    tri:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l9 15.6a1 1 0 0 1-.87 1.5H3.87a1 1 0 0 1-.87-1.5z"/><path d="M12 9.5v4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r=".95" fill="#fff"/></svg>',
+    ok:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M7.3 12.3l3 3 6.3-6.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    engine:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h3l1.5-2H13v2h3l2 2v4H8v-2H4z"/><path d="M18 12h2v4h-1.5"/><path d="M10 6h4"/></svg>',
+    gears:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="9.5" cy="9.5" r="2.7"/><path d="M9.5 3.7v1.6M9.5 13.7v1.6M3.7 9.5h1.6M13.7 9.5h1.6M5.4 5.4l1.1 1.1M12.5 12.5l1.1 1.1M13.6 5.4l-1.1 1.1M6.5 12.5l-1.1 1.1"/><circle cx="16" cy="15.6" r="1.9"/><path d="M16 11.6v1M16 18.6v1M11.9 15.6h1M19.1 15.6h1"/></svg>',
+    brake:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 9.2v3"/><path d="M4.6 7a9 9 0 0 0 0 10M19.4 7a9 9 0 0 1 0 10"/><circle cx="12" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg>',
+    airbag:'<svg viewBox="0 0 24 24"><path d="M12 3L5 5.5v5c0 4.2 2.9 7.7 7 9V3z" fill="currentColor"/><path d="M12 3l7 2.5v5c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9v-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    carside:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l1.4-4.3A2 2 0 0 1 6.3 8.4h8.1a2 2 0 0 1 1.5.7L19 12l1.7.6a2 2 0 0 1 1.3 1.9V16a1 1 0 0 1-1 1h-1.2"/><path d="M8.8 17H15"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.3-4.3"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 8l4 4-4 4"/></svg>',
+    wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 4.3a3.9 3.9 0 0 0-5.1 4.9l-6.1 6.1 2.7 2.7 6.1-6.1a3.9 3.9 0 0 0 4.9-5.1l-2.6 2.6-1.9-.5-.5-1.9z"/></svg>',
+    fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5.6A1.6 1.6 0 0 1 6.6 4h4.8A1.6 1.6 0 0 1 13 5.6V20"/><path d="M3.6 20h10.8"/><path d="M6.5 11h5"/><path d="M13 8.5l2.6 2.6a1.6 1.6 0 0 1 .5 1.2V16a1.45 1.45 0 0 0 2.9 0V8.4L16.6 6"/></svg>',
+    road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4.5 20M17 4l2.5 16M12 5v2.5M12 11v2.5M12 16.5V19"/></svg>',
+    leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 14"/><path d="M5 19c0-4 2.8-7.4 7-9"/></svg>',
+    bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
+    shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 8.2-7 9.5-4-1.3-7-5.2-7-9.5v-5z"/><path d="M12 8v4" stroke-linecap="round"/><circle cx="12" cy="15.2" r=".9" fill="currentColor" stroke="none"/></svg>',
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M6 12v6a1.6 1.6 0 0 0 1.6 1.6h8.8A1.6 1.6 0 0 0 18 18v-6"/></svg>',
+    oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>',
+    phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg>',
+    plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="13" height="8" rx="2"/><path d="M17 10.5h3v3h-3"/><path d="M7.5 8V6M11 8V6"/><path d="M8 19.5h5"/><path d="M10.5 16v3.5"/></svg>'
+  };
+  function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
+  function stat(k,v){return '<div class="dst"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
+  function need(icon,nn,nd){
+    return '<div class="dcard need"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic(icon,26)+'</div>'+
+      '<div><div class="nn">'+nn+'</div><div class="nd">'+nd+'</div></div></div></div>';
+  }
+
+  // Each scene: a chapter name, the narration caption, how long it holds, and the phone screen.
+  var SC=[
+    {chapter:"Bell's OBD",dur:3.4,caption:"Meet Bell's OBD — a pocket mechanic that turns your car's warning lights into plain English.",
+     html:'<div class="splash"><div class="logo">'+SVG.logo+'</div><div class="btitle">Bell’s OBD</div><div class="btag">Dealer-level answers in plain English.</div></div>'},
+    {chapter:"What it's for",dur:5,caption:"That check-engine light means something. The app reads the codes behind it and tells you what's actually wrong — no jargon, no guessing.",
+     html:'<div class="dwrap" style="justify-content:center">'+
+        '<div class="dcard"><div class="dbig">P0420</div>'+
+        '<div class="dhl">The catalytic converter isn’t cleaning the exhaust as well as it should.</div>'+
+        '<div class="dtxt" style="color:var(--imut);margin-top:10px">Often an aging converter or a worn oxygen sensor. Not usually something that will strand you — but it will fail an emissions test.</div>'+
+        '<div class="ddiv"></div><div class="def" style="font-size:.86rem"><span>Typical repair</span><b style="color:var(--ifg)">$250 – $2,000</b></div></div>'+
+      '</div>'},
+    {chapter:"What you need",dur:5.4,caption:"All you need is an iPhone, any inexpensive OBD-II adapter (about $20), and your car.",
+     html:'<div class="dnav"><div class="dttl lg">What you need</div></div><div class="dwrap">'+
+        need('phone','iPhone','Any recent iPhone — connects over Bluetooth')+
+        need('plug','An OBD-II adapter','Any cheap ELM327-style plug, about $20')+
+        need('car','Your car','Almost anything built since 1996')+
+      '</div>'},
+    {chapter:"Get connected",dur:4.6,caption:"Plug the adapter into the port under the dash, turn the key, and connect. The app reads your exact vehicle.",
+     html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap">'+
+        '<div style="margin:0 2px"><span class="pill" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)"><span class="ddot" style="background:var(--igrn)"></span>Connected over Bluetooth</span></div>'+
+        '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
+          '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">Ford / Lincoln / Mercury</div>'+
+          '<div class="dvin">VIN 1FMCU9J90GUA12345</div>'+
+          '<div class="dsub"><span class="ddot" style="background:var(--igrn)"></span>Ready · 14.1 V</div></div></div></div>'+
+        '<div class="dcard"><div class="drowh"><div style="color:var(--ia)">'+ic('steth',38)+'</div>'+
+          '<div><div class="dstitle">Ready to scan</div><div class="dssub">Checks the engine, transmission, ABS, airbags and more. Takes about 30 seconds.</div></div></div></div>'+
+      '</div>'},
+    {chapter:"One-tap scan",dur:4.4,caption:"Tap Scan My Car. In about 30 seconds it checks every computer — engine, transmission, ABS, airbags and more.",
+     html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap"><div class="dctr">'+
+        '<div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="pc">0%</div></div>'+
+        '<div class="dscan" id="sc">Starting scan…</div></div></div>',
+     update:function(p,el){
+        var arc=el.querySelector('#arc'),pc=el.querySelector('#pc'),sc=el.querySelector('#sc');
+        if(arc)arc.style.strokeDashoffset=(326.7*(1-p)).toFixed(1);
+        if(pc)pc.textContent=Math.round(p*100)+'%';
+        var steps=['Reading the engine computer…','Checking the transmission…','Checking ABS & brakes…','Checking the airbags…','Reading trouble codes…'];
+        if(sc)sc.textContent=steps[Math.min(steps.length-1,Math.floor(p*steps.length))];
+     }},
+    {chapter:"Clear results",dur:4.4,caption:"You get a simple summary grouped by system — a red flag where there's a problem, a green check where everything's fine.",
+     html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap">'+
+        '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',40)+'</div>'+
+          '<div><div class="dstitle">7 problems found</div><div class="dssub">Scanned just now · 11 modules checked</div></div></div></div>'+
+        '<div class="dseclbl">Systems</div><div class="dgrid">'+
+          sysTile('engine','Engine','3 codes',true)+sysTile('gears','Transmission','1 code',true)+
+          sysTile('brake','Brakes / ABS','2 codes',true)+sysTile('airbag','Airbags','OK',false)+
+        '</div></div>'},
+    {chapter:"Plain English",dur:5.2,caption:"Open any code for what it affects, whether it's safe to keep driving, and the common fixes — with typical repair costs.",
+     html:'<div class="dnav"><div class="dttl">P0300</div></div><div class="dwrap">'+
+        '<div class="dcard"><div class="dbig">P0300</div><div class="dhl">The engine is misfiring: fuel isn’t burning properly, so it shakes or loses power.</div>'+
+          '<div class="dcap2" style="background:var(--ired)">Get it checked right away</div></div>'+
+        '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">Drive gently to a shop. If the check-engine light is flashing, stop — the catalytic converter can overheat.</div></div>'+
+        '<div class="dcard"><div class="dslbl">Common fixes (most likely first)</div>'+
+          fixLine('Spark plug')+fixLine('Ignition coil')+fixLine('Fuel injector')+'</div>'+
+      '</div>'},
+    {chapter:"Fuel & Health",dur:5.4,caption:"The Fuel & Health tab tracks real gas mileage and Miles to Empty — tuned to match your dashboard — plus how well the engine's running.",
+     html:'<div class="dnav"><div class="dttl lg">Fuel & Health</div></div><div class="dwrap">'+
+        '<div class="dcard"><div class="dflbl">'+ic('fuel',19)+'Gas Mileage</div>'+
+          '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">28.6</span><span class="dfu">mpg</span></div>'+
+          '<div class="ddiv"></div><div class="dsrow">'+stat('Trip average','24.9 mpg')+stat('Distance','12.4 mi')+stat('Fuel used','0.50 gal')+'</div></div>'+
+        '<div class="dcard"><div class="dflbl">'+ic('road',19)+'Miles to Empty<span class="dfrt">2016 Ford Escape</span></div>'+
+          '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">216</span><span class="dfu">mi</span></div>'+
+          '<div class="dbar"><i style="width:62%;background:var(--igrn)"></i></div>'+
+          '<div class="def"><span>E</span><span>62% · 9.6 gal left</span><span>F</span></div>'+
+          '<div class="dnote">Counts down to a low-fuel reserve, so it reads like your car’s own warning.</div></div>'+
+      '</div>'},
+    {chapter:"A full toolbox",dur:4.6,caption:"There's more: smog-check readiness, battery tests, service-light resets, and a report you can hand your mechanic.",
+     html:'<div class="dnav"><div class="dttl lg">Tools</div></div><div class="dwrap">'+
+        toolRow('steth','var(--ired)','Full Health Report','Every system, codes, parts, readiness')+
+        toolRow('leaf','var(--igrn)','Smog Check Readiness','Will it pass an emissions test?')+
+        toolRow('bolt','#d9a400','Battery & Charging Test','Battery, cranking and alternator')+
+        toolRow('oil','var(--iorg)','Service Light Reset','Step-by-step for your car')+
+        toolRow('share','#1aa7a0','Share or Print Report','PDF or print for your mechanic')+
+      '</div>'},
+    {chapter:"Try it free",dur:5,caption:"Reading your car is always free. Try the live demo and join the beta at bellsobd.com.",
+     html:'<div class="splash"><div class="logo">'+SVG.logo+'</div><div class="btitle">Bell’s OBD</div>'+
+        '<div class="burl">bellsobd.com</div><div class="bfoot">Reading your car is free · Pro unlocks resets &amp; tests</div></div>'}
+  ];
+  function sysTile(icon,name,st,bad){
+    var col=bad?'var(--ired)':'var(--ia)';
+    var badge=bad?'<span style="color:var(--ired)">'+ic('tri',21)+'</span>':'<span style="color:var(--igrn)">'+ic('ok',21)+'</span>';
+    return '<div class="dsq"><div class="sr"><div class="stile" style="background:color-mix(in srgb,'+col+' 14%,transparent);color:'+col+'">'+ic(icon,19)+'</div>'+badge+'</div>'+
+      '<div class="snm">'+name+'</div><div class="sst'+(bad?' bad':'')+'">'+st+'</div></div>';
+  }
+  function fixLine(t){return '<div class="dln">'+ic('wrench',17)+'<div>'+t+'</div></div>';}
+  function toolRow(icon,c,n,s){
+    return '<div class="dtool"><span class="tt" style="background:color-mix(in srgb,'+c+' 15%,transparent);color:'+c+'">'+ic(icon,21)+'</span>'+
+      '<div style="min-width:0"><div class="tn">'+n+'</div><div class="ts">'+s+'</div></div><span class="tc">›</span></div>';
+  }
+
+  // ---- player ----
+  var total=SC.reduce(function(a,s){return a+s.dur;},0);
+  var elapsed=0,cur=-1,playing=false,last=null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chapNum=document.getElementById('chapNum'),chapTitle=document.getElementById('chapTitle'),
+      capEl=document.getElementById('caption'),bar=document.getElementById('bar'),
+      playBtn=document.getElementById('play'),replayBtn=document.getElementById('replay');
+  var segFill=[];
+  SC.forEach(function(s,i){
+    var b=document.createElement('button');b.className='seg';b.setAttribute('aria-label','Chapter '+(i+1)+': '+s.chapter);
+    var fill=document.createElement('i');b.appendChild(fill);segFill.push(fill);
+    b.onclick=function(){var acc=0;for(var k=0;k<i;k++)acc+=SC[k].dur;elapsed=acc+0.001;paint(true);};
+    bar.appendChild(b);
+  });
+  var ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>Play';
+  var ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Pause';
+  function setBtn(){playBtn.innerHTML=playing?ICON_PAUSE:ICON_PLAY;}
+
+  function renderScene(i){
+    screen.innerHTML=SC[i].html;
+    if(!reduce){screen.classList.remove('anim');void screen.offsetWidth;screen.classList.add('anim');}
+  }
+  function paint(force){
+    var acc=0,idx=0,local=0;
+    for(var i=0;i<SC.length;i++){var d=SC[i].dur;if(elapsed<acc+d||i===SC.length-1){idx=i;local=(elapsed-acc)/d;break;}acc+=d;}
+    if(local<0)local=0;if(local>1)local=1;
+    if(idx!==cur||force){cur=idx;renderScene(idx);}
+    if(SC[cur].update)SC[cur].update(local,screen);
+    for(var j=0;j<segFill.length;j++)segFill[j].style.width=(j<cur?100:(j===cur?local*100:0))+'%';
+    chapNum.textContent=(cur+1);chapTitle.textContent=SC[cur].chapter;capEl.textContent=SC[cur].caption;
+  }
+  function loop(ts){
+    if(last==null)last=ts;
+    var dt=(ts-last)/1000;last=ts;
+    if(playing){
+      elapsed+=dt;
+      if(elapsed>=total){elapsed=total;playing=false;setBtn();}
+      paint(false);
+    }
+    requestAnimationFrame(loop);
+  }
+  playBtn.onclick=function(){
+    if(!playing&&elapsed>=total)elapsed=0;
+    playing=!playing;last=null;setBtn();if(!playing)paint(true);
+  };
+  replayBtn.onclick=function(){elapsed=0;playing=true;last=null;setBtn();paint(true);};
+
+  paint(true);
+  playing=false;setBtn();
+  requestAnimationFrame(loop);
+
+  // --- embed integration: the parent page plays/pauses us as we scroll in and out of view ---
+  var userPaused=false;
+  playBtn.addEventListener('click',function(){ userPaused=!playing; });
+  replayBtn.addEventListener('click',function(){ userPaused=false; });
+  function extPlay(){ if(elapsed>=total||userPaused||playing)return; playing=true;last=null;setBtn(); }
+  function extPause(){ if(playing){playing=false;last=null;setBtn();paint(true);} }
+  window.addEventListener('message',function(e){ var d=e&&e.data; if(d&&d.__bellsTourCmd){ if(d.t==='play')extPlay(); else if(d.t==='pause')extPause(); } });
+
+  // report our height so the parent can size the iframe with no inner scrollbar
+  function postH(){ try{ parent.postMessage({__bellsTour:true,t:'h',h:document.documentElement.scrollHeight},'*'); }catch(_){} }
+  window.addEventListener('load',postH); window.addEventListener('resize',postH);
+  setTimeout(postH,200); setTimeout(postH,1000);
+})();
+</script>
+</body>
+</html>

@@ -151,6 +151,8 @@
   .why .story .lead{font-weight:600}
   .why .sig{margin-top:24px;font-weight:700;color:var(--accent-ink)}
   .why .sig span{display:block;color:var(--muted);font-weight:400;font-size:.9rem;margin-top:3px}
+  #tour .tourwrap{margin-top:26px;display:flex;justify-content:center}
+  .tourframe{width:100%;max-width:384px;border:none;background:transparent;display:block;color-scheme:normal}
 
   /* faq */
   .faq{margin-top:26px;display:flex;flex-direction:column;gap:10px}
@@ -360,6 +362,33 @@
     <p class="sig">— Christopher A Bell<span>Founder &amp; developer, Bell's OBD</span></p>
   </div>
 </section>
+
+<section id="tour">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:52ch">
+      <span class="eyebrow">Watch how it works</span>
+      <h2>A 45-second tour.</h2>
+      <p>See what Bell's OBD does, how it works, and exactly what you need to get started — then try the live demo just below.</p>
+    </div>
+    <div class="tourwrap">
+      <iframe id="tourFrame" class="tourframe" src="tour.html" title="How Bell's OBD works — animated walkthrough" loading="lazy" scrolling="no" style="height:1120px"></iframe>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('tourFrame');
+  if(!f)return;
+  window.addEventListener('message',function(e){
+    var d=e&&e.data;
+    if(d&&d.__bellsTour&&d.t==='h'&&typeof d.h==='number'&&d.h>200){ f.style.height=Math.ceil(d.h)+'px'; }
+  });
+  function cmd(t){ try{ f.contentWindow.postMessage({__bellsTourCmd:true,t:t},'*'); }catch(_){} }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(en){ cmd(en.isIntersecting?'play':'pause'); }); },{threshold:0.35}).observe(f);
+  } else { cmd('play'); }
+})();
+</script>
 
 <section id="demo">
   <div class="wrap">
