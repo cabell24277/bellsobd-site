@@ -197,6 +197,14 @@
   .dring{width:120px;height:120px;position:relative}
   .dring .pc{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}
   .dscan{font-size:.9rem;color:var(--imut);min-height:1.2em}
+  .dvin{font-family:var(--mono);font-size:.68rem;color:var(--imut);margin-top:3px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dacts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .dact{min-height:96px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:.92rem;line-height:1.2;text-align:center;cursor:pointer;border:none;font-family:inherit;padding:10px 8px}
+  .dact .ic{width:25px;height:25px}
+  .dact.fill{background:var(--ia);color:#fff}
+  .dact.ghost{background:color-mix(in srgb,var(--ia) 12%,transparent);color:var(--ia)}
+  .dact:active{opacity:.82}
+  .dacthint{font-size:.74rem;color:var(--imut);line-height:1.35}
 
   /* beta */
   .beta-goal{margin-top:20px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;font-size:1rem}
@@ -277,7 +285,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
-      <p>This is the app's built-in Demo Mode, running right in your browser. Tap through a real scan — find the trouble codes, open a result, see what it means. No adapter needed.</p>
+      <p>This is the app's built-in Demo Mode — the same simulated 2016 Ford Escape the app ships with — running right in your browser. Tap Scan My Car, open a system, and dig into a code. No adapter needed.</p>
     </div>
     <div class="demo-stage">
       <div class="demo-phone">
@@ -456,43 +464,48 @@
   if(!screen)return;
   var SVG={
     car:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.4-4.2A2 2 0 0 1 8.3 5.4h7.4a2 2 0 0 1 1.9 1.4L19 11h.4a1.6 1.6 0 0 1 1.6 1.6V17a1 1 0 0 1-1 1h-1.1v.9a1.05 1.05 0 0 1-2.1 0V18H7.3v.9a1.05 1.05 0 0 1-2.1 0V18H4a1 1 0 0 1-1-1v-4.4A1.6 1.6 0 0 1 4.6 11H5zm2.4-.5h9.2l-1-3H8.4l-1 3zM7 15.6a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm10 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/></svg>',
-    pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.6 7 4.2-14 2.6 7H22"/></svg>',
-    warn:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.3l9.3 16.2a1 1 0 0 1-.87 1.5H3.57a1 1 0 0 1-.87-1.5z"/><path d="M12 9.3v4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.05" fill="#fff"/></svg>',
-    grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.7"/></svg>',
-    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.3-4.3"/></svg>',
-    ok:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M7.3 12.3l3 3 6.3-6.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    steth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a5 5 0 0 0 10 0V3"/><path d="M11 13.3a5.5 5.5 0 0 0 5.5 5.5"/><circle cx="18.9" cy="16.3" r="2.3"/><circle cx="6" cy="3" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="3" r="1.1" fill="currentColor" stroke="none"/></svg>',
     tri:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l9 15.6a1 1 0 0 1-.87 1.5H3.87a1 1 0 0 1-.87-1.5z"/><path d="M12 9.5v4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r=".95" fill="#fff"/></svg>',
+    ok:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M7.3 12.3l3 3 6.3-6.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    engine:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h3l1.5-2H13v2h3l2 2v4H8v-2H4z"/><path d="M18 12h2v4h-1.5"/><path d="M10 6h4"/></svg>',
+    gears:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="9.5" cy="9.5" r="2.7"/><path d="M9.5 3.7v1.6M9.5 13.7v1.6M3.7 9.5h1.6M13.7 9.5h1.6M5.4 5.4l1.1 1.1M12.5 12.5l1.1 1.1M13.6 5.4l-1.1 1.1M6.5 12.5l-1.1 1.1"/><circle cx="16" cy="15.6" r="1.9"/><path d="M16 11.6v1M16 18.6v1M11.9 15.6h1M19.1 15.6h1"/></svg>',
+    brake:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 9.2v3"/><path d="M4.6 7a9 9 0 0 0 0 10M19.4 7a9 9 0 0 1 0 10"/><circle cx="12" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg>',
+    airbag:'<svg viewBox="0 0 24 24"><path d="M12 3L5 5.5v5c0 4.2 2.9 7.7 7 9V3z" fill="currentColor"/><path d="M12 3l7 2.5v5c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9v-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    carside:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l1.4-4.3A2 2 0 0 1 6.3 8.4h8.1a2 2 0 0 1 1.5.7L19 12l1.7.6a2 2 0 0 1 1.3 1.9V16a1 1 0 0 1-1 1h-1.2"/><path d="M8.8 17H15"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.3-4.3"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg>',
     arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 8l4 4-4 4"/></svg>',
-    wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 4.3a3.9 3.9 0 0 0-5.1 4.9l-6.1 6.1 2.7 2.7 6.1-6.1a3.9 3.9 0 0 0 4.9-5.1l-2.6 2.6-1.9-.5-.5-1.9z"/></svg>'
+    wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 4.3a3.9 3.9 0 0 0-5.1 4.9l-6.1 6.1 2.7 2.7 6.1-6.1a3.9 3.9 0 0 0 4.9-5.1l-2.6 2.6-1.9-.5-.5-1.9z"/></svg>',
+    info:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.15" fill="#fff"/><path d="M12 11.3v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+    circ:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.3" r="1.1" fill="#fff"/></svg>'
   };
   function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;';});}
-  var codes=[
-    {code:'P0420',sev:'mid',word:'Needs attention',cost:'$250 – $2,000',
-      plain:'Catalytic converter efficiency below threshold',
-      affects:['Emissions / smog test','Fuel economy (slightly)'],
-      drive:'Usually yes — it will not strand you, but it will fail an emissions test and should not be ignored long-term.',
-      fixes:['Check for exhaust leaks near the oxygen sensors','Test the upstream and downstream O2 sensors','Replace the catalytic converter if the sensors check out']},
-    {code:'P0171',sev:'mid',word:'Needs attention',cost:'$100 – $600',
-      plain:'System too lean (Bank 1)',
-      affects:['How smoothly the engine runs','Fuel economy'],
-      drive:'Usually OK for short trips, but a lean mixture can cause rough running and should be fixed soon.',
-      fixes:['Clean the mass-airflow (MAF) sensor','Check for vacuum and intake leaks','Inspect fuel delivery — pump, filter, injectors']},
-    {code:'P0300',sev:'high',word:'Service soon',cost:'$100 – $1,200',
-      plain:'Random / multiple cylinder misfire',
-      affects:['Engine smoothness and power','The catalytic converter, if ignored'],
-      drive:'Go easy — a steady misfire can overheat and damage the catalytic converter. Have it looked at soon.',
-      fixes:['Replace worn spark plugs','Check or replace the ignition coils','Inspect fuel injectors and compression']}
+
+  // The app's built-in Demo Mode: a simulated 2016 Ford Escape — same vehicle, codes and
+  // plain-language text the app ships with.
+  var V={make:'Ford / Lincoln / Mercury',vin:'1FMCU9J90GUA12345',volts:'14.1 V'};
+  var uLabel={low:'Fix when convenient',medium:'Get it checked soon',high:'Get it checked right away',stop:'Stop driving'};
+  var uColor={low:'var(--ia)',medium:'var(--iorg)',high:'var(--ired)',stop:'var(--ired)'};
+  var uIcon={low:'info',medium:'circ',high:'tri',stop:'tri'};
+  var C={
+    'P0420':{kind:'Stored',u:'low',h:"The catalytic converter isn't cleaning the exhaust as well as it should.",a:["Emissions test: the car will fail","Sometimes a rotten-egg smell"],d:"Safe to drive. Fix before your next emissions test.",f:["Check for exhaust leaks and oxygen sensor problems first","Fix any misfires (they cause this)","Replace the catalytic converter"]},
+    'P0171':{kind:'Stored',u:'medium',h:"The engine is getting too much air or too little fuel (running lean).",a:["Gas mileage","Power and smooth running","Can lead to misfires"],d:"Safe to drive for now. Get it checked soon.",f:["Vacuum leak (cracked hose or intake gasket)","Dirty mass air flow sensor (cleaning is cheap)","Weak fuel pump or clogged fuel filter"]},
+    'P0300':{kind:'Pending',u:'high',h:"The engine is misfiring: fuel isn't burning properly, so it shakes or loses power.",a:["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],d:"Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",f:["Spark plug","Ignition coil","Fuel injector","Vacuum leak"],note:"Pending: seen once but not confirmed. If it happens again, the warning light will come on."},
+    'P0715':{kind:'Stored',u:'high',h:"The automatic transmission has a problem.",a:["Shifting: it may be harsh, late or stuck in one gear (limp mode)","Can damage the transmission if ignored"],d:"Drive gently and only as far as needed. Get it checked right away.",f:["Check transmission fluid level and condition first","Shift solenoid","Speed sensor","Transmission control module"]},
+    'C0035':{kind:'Stored',u:'medium',h:"The ABS / traction control system has a problem.",a:["Anti-lock brakes (switched off)","Traction and stability control (switched off)","Sometimes the speedometer and cruise control"],d:"Your normal brakes still work. Leave extra stopping distance, especially in rain or snow.",f:["Wheel speed sensor or its wiring (most common)","Dirty or cracked tone ring","ABS module"]},
+    'U0121':{kind:'Stored',u:'medium',h:"Two of the car's computers can't talk to each other.",a:["Features run by the ABS control module may not work."],d:"Usually safe to drive. Check the other codes: they often point to the real cause.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","The module that stopped responding"]},
+    'B1086':{kind:'Stored',u:'low',h:"Something in the body electronics needs a look (lights, locks, windows, climate, airbags…).",a:["Comfort, convenience or safety features"],d:"Usually safe to drive. If an airbag light is on, get it checked right away.",f:["Look the code up online for your exact car"]}
+  };
+  var SYS=[
+    {name:'Engine',icon:'engine',codes:['P0420','P0171','P0300']},
+    {name:'Transmission',icon:'gears',codes:['P0715']},
+    {name:'Brakes / ABS',icon:'brake',codes:['C0035','U0121']},
+    {name:'Airbags',icon:'airbag',codes:[]},
+    {name:'Body & Electrical',icon:'carside',codes:['B1086']}
   ];
-  var systems=[
-    {nm:'Engine',ok:false,st:'3 codes'},
-    {nm:'Transmission',ok:true,st:'OK'},
-    {nm:'ABS (Brakes)',ok:true,st:'OK'},
-    {nm:'Airbags (SRS)',ok:true,st:'OK'},
-    {nm:'Charging',ok:true,st:'12.5 V'},
-    {nm:'Body',ok:true,st:'OK'}
-  ];
-  var sevCol={mid:'var(--iorg)',high:'var(--ired)'};
+  var totalFaults=SYS.reduce(function(n,s){return n+s.codes.length;},0);
+
   function render(o){
     var h='<div class="dnav">'+
       (o.back?'<button class="dback" id="dBack">‹ '+esc(o.back)+'</button>':'')+
@@ -506,16 +519,22 @@
     render({title:'My Car',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
         '<div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
-        '<div><div style="font-weight:600;font-size:1rem">Demo Vehicle</div>'+
-        '<div class="dsub"><span class="ddot" style="background:var(--iorg)"></span>Demo car (simulated) · 12.5 V</div></div>'+
+        '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">'+esc(V.make)+'</div>'+
+          '<div class="dvin">VIN '+esc(V.vin)+'</div>'+
+          '<div class="dsub"><span class="ddot" style="background:var(--iorg)"></span>Demo car (simulated) · '+esc(V.volts)+'</div></div>'+
       '</div></div>'+
       '<div class="dcard"><div class="drowh">'+
-        '<div style="color:var(--ia)">'+ic('pulse',40)+'</div>'+
+        '<div style="color:var(--ia)">'+ic('steth',38)+'</div>'+
         '<div><div class="dstitle">Ready to scan</div><div class="dssub">Checks the engine, transmission, ABS, airbags and more. Takes about 30 seconds.</div></div>'+
       '</div></div>'+
-      '<button class="dbtn" id="dScan">'+ic('search',19)+' Scan My Car</button>'
+      '<div class="dacts">'+
+        '<button class="dact fill" id="dScan">'+ic('search',25)+'Scan My Car</button>'+
+        '<button class="dact ghost" id="dErase">'+ic('eye',25)+'Check for Erased Codes</button>'+
+      '</div>'+
+      '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'
     });
     document.getElementById('dScan').onclick=scanning;
+    document.getElementById('dErase').onclick=scanning;
   }
   function scanning(){
     render({title:'My Car',lg:true,body:
@@ -524,78 +543,83 @@
         '<div class="dscan" id="dSc">Starting scan…</div>'+
       '</div>'
     });
-    var steps=['engine','transmission','ABS','airbags','charging system','body modules'];
+    var steps=['Reading the engine computer…','Checking the transmission…','Checking ABS / brakes…','Checking the airbags…','Checking body modules…','Reading trouble codes…'];
     var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc'),i=0,n=steps.length;
     (function go(){
       i++;
       var p=i/n;
       if(arc)arc.style.strokeDashoffset=(326.7*(1-p)).toFixed(1);
       if(pc)pc.textContent=Math.round(p*100)+'%';
-      if(sc&&steps[i-1])sc.textContent='Scanning the '+steps[i-1]+'…';
+      if(sc&&steps[i-1])sc.textContent=steps[i-1];
       if(i>=n){setTimeout(results,520);}else{setTimeout(go,520);}
     })();
   }
   function results(){
-    var tiles=systems.map(function(s,idx){
-      var col=s.ok?'var(--ia)':'var(--ired)';
-      var badge=s.ok?'<span style="color:var(--igrn)">'+ic('ok',21)+'</span>':'<span style="color:var(--ired)">'+ic('tri',21)+'</span>';
-      return '<button class="dsq" data-s="'+idx+'"><div class="sr"><div class="stile" style="background:color-mix(in srgb,'+col+' 14%,transparent);color:'+col+'">'+ic('grid',19)+'</div>'+badge+'</div>'+
-        '<div class="snm">'+esc(s.nm)+'</div><div class="sst'+(s.ok?'':' bad')+'">'+esc(s.st)+'</div></button>';
+    var tiles=SYS.map(function(s,idx){
+      var faults=s.codes.length>0, col=faults?'var(--ired)':'var(--ia)';
+      var badge=faults?'<span style="color:var(--ired)">'+ic('tri',21)+'</span>':'<span style="color:var(--igrn)">'+ic('ok',21)+'</span>';
+      var st=faults?(s.codes.length+' code'+(s.codes.length===1?'':'s')):'OK';
+      return '<button class="dsq" data-i="'+idx+'"><div class="sr"><div class="stile" style="background:color-mix(in srgb,'+col+' 14%,transparent);color:'+col+'">'+ic(s.icon,19)+'</div>'+badge+'</div>'+
+        '<div class="snm">'+esc(s.name)+'</div><div class="sst'+(faults?' bad':'')+'">'+st+'</div></button>';
     }).join('');
     render({title:'My Car',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
-        '<div style="color:var(--ired)">'+ic('warn',40)+'</div>'+
-        '<div><div class="dstitle">3 problems found</div><div class="dssub">Scanned just now · 6 modules checked</div></div>'+
+        '<div style="color:var(--ired)">'+ic('tri',40)+'</div>'+
+        '<div><div class="dstitle">'+totalFaults+' problems found</div><div class="dssub">Scanned just now · 11 modules checked</div></div>'+
       '</div></div>'+
       '<div class="dseclbl">Systems</div>'+
       '<div class="dgrid">'+tiles+'</div>'+
-      '<button class="dbtn soft" id="dAgain">Scan again</button>',
+      '<button class="dbtn soft" id="dAgain">Scan Again</button>',
       after:function(){
         var q=screen.querySelectorAll('.dsq'),k;
-        for(k=0;k<q.length;k++){q[k].onclick=function(){openSystem(+this.getAttribute('data-s'));};}
+        for(k=0;k<q.length;k++){q[k].onclick=function(){openSystem(+this.getAttribute('data-i'));};}
         var a=document.getElementById('dAgain');if(a)a.onclick=home;
       }
     });
   }
   function openSystem(idx){
-    var s=systems[idx];
-    if(s.ok){
-      render({title:s.nm,back:'My Car',onBack:results,body:
+    var s=SYS[idx];
+    if(s.codes.length===0){
+      render({title:s.name,back:'My Car',onBack:results,body:
         '<div class="dcard"><div class="drowh">'+
           '<div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">No problems</div><div class="dssub">All modules reported no stored faults.</div></div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">No problems</div><div class="dssub">All modules in this system reported no stored faults.</div></div>'+
         '</div></div>'
       });
       return;
     }
-    var rows=codes.map(function(c,ci){
-      return '<button class="dcc" data-c="'+ci+'"><div style="flex:1;min-width:0">'+
-        '<div><span class="ccode">'+esc(c.code)+'</span><span class="dpill" style="background:color-mix(in srgb,var(--ired) 16%,transparent);color:var(--ired)">STORED</span></div>'+
-        '<div class="cpl">'+esc(c.plain)+'</div>'+
-        '<div class="curg" style="color:'+sevCol[c.sev]+'">'+ic(c.sev==='high'?'tri':'warn',14)+' '+esc(c.word)+'</div></div>'+
+    var rows=s.codes.map(function(code){
+      var c=C[code], pend=c.kind==='Pending';
+      var bg=pend?'color-mix(in srgb,var(--iorg) 16%,transparent)':'color-mix(in srgb,var(--ired) 16%,transparent)';
+      var fg=pend?'var(--iorg)':'var(--ired)';
+      return '<button class="dcc" data-code="'+code+'"><div style="flex:1;min-width:0">'+
+        '<div><span class="ccode">'+esc(code)+'</span><span class="dpill" style="background:'+bg+';color:'+fg+'">'+c.kind.toUpperCase()+'</span></div>'+
+        '<div class="cpl">'+esc(c.h)+'</div>'+
+        '<div class="curg" style="color:'+uColor[c.u]+'">'+ic(uIcon[c.u],14)+' '+esc(uLabel[c.u])+'</div></div>'+
         '<span class="dchev">›</span></button>';
     }).join('');
-    render({title:'Engine',back:'My Car',onBack:results,body:
+    render({title:s.name,back:'My Car',onBack:results,body:
       '<div class="dslbl" style="margin-bottom:2px">Codes</div>'+rows,
       after:function(){
         var q=screen.querySelectorAll('.dcc'),k;
-        for(k=0;k<q.length;k++){q[k].onclick=function(){openCode(+this.getAttribute('data-c'));};}
+        for(k=0;k<q.length;k++){q[k].onclick=function(){openCode(this.getAttribute('data-code'),idx);};}
       }
     });
   }
-  function openCode(ci){
-    var c=codes[ci],col=sevCol[c.sev];
-    var affects=c.affects.map(function(a){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(a)+'</div></div>';}).join('');
-    var fixes=c.fixes.map(function(f){return '<div class="dln">'+ic('wrench',17)+'<div>'+esc(f)+'</div></div>';}).join('');
-    render({title:c.code,back:'Engine',onBack:function(){openSystem(0);},body:
+  function openCode(code,sysI){
+    var c=C[code];
+    var affects=c.a.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('');
+    var fixes=c.f.map(function(x){return '<div class="dln">'+ic('wrench',17)+'<div>'+esc(x)+'</div></div>';}).join('');
+    var good=c.note?('<div class="dcard"><div class="dslbl">Good to know</div><div class="dtxt">'+esc(c.note)+'</div></div>'):'';
+    render({title:code,back:SYS[sysI].name,onBack:function(){openSystem(sysI);},body:
       '<div class="dcard">'+
-        '<div class="dbig">'+esc(c.code)+'</div>'+
-        '<div class="dhl">'+esc(c.plain)+'</div>'+
-        '<div class="dcap" style="background:'+col+'">'+esc(c.word)+'</div>'+
+        '<div class="dbig">'+esc(code)+'</div>'+
+        '<div class="dhl">'+esc(c.h)+'</div>'+
+        '<div class="dcap" style="background:'+uColor[c.u]+'">'+esc(uLabel[c.u])+'</div>'+
       '</div>'+
       '<div class="dcard"><div class="dslbl">What it affects</div>'+affects+'</div>'+
-      '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">'+esc(c.drive)+'</div></div>'+
-      '<div class="dcard"><div class="dmeta"><span class="dslbl" style="margin:0">Typical repair</span><b>'+esc(c.cost)+'</b></div></div>'+
+      '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">'+esc(c.d)+'</div></div>'+
+      good+
       '<div class="dlock"><div class="lkt">'+ic('wrench',18)+'Common fixes (most likely first)</div>'+
         '<div class="lkz">'+fixes+'</div>'+
         '<div class="lkn">🔒 Free to try for your first few checks, then Pro</div></div>'
