@@ -152,7 +152,7 @@
   .dnav .dttl{font-weight:700;font-size:1rem;flex:1;text-align:center}
   .dnav .dttl.lg{font-size:1.6rem;text-align:left;letter-spacing:-.01em;padding-top:2px}
   .dnav .dsp{width:52px;flex:none}
-  .dwrap{flex:1;padding:8px 15px 20px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+  .dwrap{flex:1;padding:8px 15px 16px;display:flex;flex-direction:column;gap:12px}
   .dcard{background:var(--icard);border-radius:16px;padding:15px}
   .drowh{display:flex;align-items:center;gap:13px}
   .dtile{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
@@ -205,6 +205,47 @@
   .dact.ghost{background:color-mix(in srgb,var(--ia) 12%,transparent);color:var(--ia)}
   .dact:active{opacity:.82}
   .dacthint{font-size:.74rem;color:var(--imut);line-height:1.35}
+  /* bottom tab bar — the app's 4 tabs */
+  .dtabs{display:flex;background:var(--icard);border-top:1px solid var(--iln);padding:7px 2px 10px}
+  .dtabb{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--imut);padding:2px 0}
+  .dtabb .ic{width:23px;height:23px}
+  .dtabb .tl{font-size:.6rem;font-weight:600;letter-spacing:.01em}
+  .dtabb.on{color:var(--ia)}
+  /* fuel & health + live data */
+  .dfnum{font-family:var(--mono);font-weight:700;font-size:2.7rem;letter-spacing:-.02em;line-height:1}
+  .dfu{font-size:1rem;color:var(--imut);font-weight:600}
+  .dflbl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem}
+  .dflbl .ic{width:19px;height:19px;color:var(--ia)}
+  .dfrt{margin-left:auto;font-size:.76rem;color:var(--imut);font-weight:600}
+  .ddiv{height:1px;background:var(--iln);margin:12px 0}
+  .dsrow{display:flex;justify-content:space-between;gap:6px}
+  .dst .k{font-size:.63rem;color:var(--imut)}
+  .dst .v{font-size:.9rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+  .dbar{height:8px;border-radius:5px;background:var(--iln);overflow:hidden;margin:6px 0 6px}
+  .dbar > i{display:block;height:100%;border-radius:5px}
+  .def{display:flex;justify-content:space-between;font-size:.72rem;color:var(--imut);font-weight:600}
+  .dnote{font-size:.76rem;color:var(--imut);line-height:1.4;margin-top:6px}
+  .dring2{width:66px;height:66px;position:relative;flex:none}
+  .dring2 .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;line-height:1}
+  .dring2 .pc small{font-size:.52rem;color:var(--imut);font-weight:600;margin-top:1px}
+  .dchk{display:flex;gap:11px;align-items:flex-start;padding:11px 0}
+  .dchk .ic{width:21px;height:21px;margin-top:1px;flex:none}
+  .dchk .ct{font-size:.9rem;font-weight:600}
+  .dchk .cd{font-size:.76rem;color:var(--imut);line-height:1.35;margin-top:2px}
+  .dchk .cv{margin-left:auto;font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums;flex:none;color:var(--igrn)}
+  .dgg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dgc{background:var(--icard);border-radius:14px;padding:12px}
+  .dgc .gn{font-size:.72rem;color:var(--imut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dgc .gv{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:3px}
+  .dgc svg{display:block;margin-top:7px;width:100%;height:28px}
+  .dlive{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--igrn)}
+  .dlive .ld{width:8px;height:8px;border-radius:50%;background:var(--igrn);flex:none}
+  .dtool{display:flex;gap:13px;align-items:center;background:var(--icard);border-radius:15px;padding:12px 13px}
+  .dtool .tt{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
+  .dtool .tt .ic{width:21px;height:21px}
+  .dtool .tn{font-weight:700;font-size:.95rem}
+  .dtool .ts{font-size:.76rem;color:var(--imut);margin-top:2px;line-height:1.3}
+  .dtool .tc{margin-left:auto;color:var(--imut);font-size:1.3rem;flex:none}
 
   /* beta */
   .beta-goal{margin-top:20px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;font-size:1rem}
@@ -285,7 +326,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
-      <p>This is the app's built-in Demo Mode — the same simulated 2016 Ford Escape the app ships with — running right in your browser. Tap Scan My Car, open a system, and dig into a code. No adapter needed.</p>
+      <p>This is the app's built-in Demo Mode — the same simulated 2016 Ford Escape the app ships with — running right in your browser. Scan the car and dig into a code, then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed.</p>
     </div>
     <div class="demo-stage">
       <div class="demo-phone">
@@ -477,7 +518,16 @@
     arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 8l4 4-4 4"/></svg>',
     wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 4.3a3.9 3.9 0 0 0-5.1 4.9l-6.1 6.1 2.7 2.7 6.1-6.1a3.9 3.9 0 0 0 4.9-5.1l-2.6 2.6-1.9-.5-.5-1.9z"/></svg>',
     info:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.15" fill="#fff"/><path d="M12 11.3v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
-    circ:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.3" r="1.1" fill="#fff"/></svg>'
+    circ:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.3" r="1.1" fill="#fff"/></svg>',
+    gauge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 14l4-3.4"/><circle cx="12" cy="14" r="1.3" fill="currentColor" stroke="none"/></svg>',
+    fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5.6A1.6 1.6 0 0 1 6.6 4h4.8A1.6 1.6 0 0 1 13 5.6V20"/><path d="M3.6 20h10.8"/><path d="M6.5 11h5"/><path d="M13 8.5l2.6 2.6a1.6 1.6 0 0 1 .5 1.2V16a1.45 1.45 0 0 0 2.9 0V8.4L16.6 6"/></svg>',
+    leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 14"/><path d="M5 19c0-4 2.8-7.4 7-9"/></svg>',
+    road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4.5 20M17 4l2.5 16M12 5v2.5M12 11v2.5M12 16.5V19"/></svg>',
+    bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
+    therm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z"/><circle cx="12" cy="17" r="1.4" fill="currentColor" stroke="none"/></svg>',
+    shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 8.2-7 9.5-4-1.3-7-5.2-7-9.5v-5z"/><path d="M12 8v4" stroke-linecap="round"/><circle cx="12" cy="15.2" r=".9" fill="currentColor" stroke="none"/></svg>',
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M6 12v6a1.6 1.6 0 0 0 1.6 1.6h8.8A1.6 1.6 0 0 0 18 18v-6"/></svg>',
+    oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>'
   };
   function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;';});}
@@ -506,13 +556,26 @@
   ];
   var totalFaults=SYS.reduce(function(n,s){return n+s.codes.length;},0);
 
+  // The app's four tabs, mirrored at the bottom of the screen.
+  var tab='car';
+  var TABS=[{id:'car',label:'My Car',icon:'car',go:home},
+            {id:'live',label:'Live Data',icon:'gauge',go:liveData},
+            {id:'fuel',label:'Fuel',icon:'fuel',go:fuel},
+            {id:'tools',label:'Tools',icon:'wrench',go:tools}];
+  function tabbar(){
+    return '<div class="dtabs">'+TABS.map(function(t){
+      return '<button class="dtabb'+(t.id===tab?' on':'')+'" data-tab="'+t.id+'">'+ic(t.icon,23)+'<span class="tl">'+esc(t.label)+'</span></button>';
+    }).join('')+'</div>';
+  }
   function render(o){
     var h='<div class="dnav">'+
       (o.back?'<button class="dback" id="dBack">‹ '+esc(o.back)+'</button>':'')+
       '<div class="dttl'+(o.lg?' lg':'')+'">'+esc(o.title)+'</div>'+
       (o.back?'<div class="dsp"></div>':'')+'</div>';
-    screen.innerHTML=h+'<div class="dwrap">'+o.body+'</div>';
+    screen.innerHTML=h+'<div class="dwrap">'+o.body+'</div>'+tabbar();
     if(o.back){var b=document.getElementById('dBack');if(b)b.onclick=o.onBack;}
+    var tb=screen.querySelectorAll('.dtabb'),k;
+    for(k=0;k<tb.length;k++){tb[k].onclick=function(){var id=this.getAttribute('data-tab');if(id===tab)return;tab=id;for(var j=0;j<TABS.length;j++){if(TABS[j].id===id){TABS[j].go();break;}}};}
     if(o.after)o.after();
   }
   function home(){
@@ -623,6 +686,99 @@
       '<div class="dlock"><div class="lkt">'+ic('wrench',18)+'Common fixes (most likely first)</div>'+
         '<div class="lkz">'+fixes+'</div>'+
         '<div class="lkn">🔒 Free to try for your first few checks, then Pro</div></div>'
+    });
+  }
+  // ---- Fuel & Health tab (the newest feature: live mpg + Miles to Empty) ----
+  function stat(k,v){return '<div class="dst"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>';}
+  var HEALTH=[
+    {icon:'therm',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F'},
+    {icon:'fuel',t:'Fuel mixture',d:"The engine's getting the right amount of fuel — not running rich or lean.",v:'+2%'},
+    {icon:'gauge',t:'Idle speed',d:'Smooth and steady while stopped.',v:'812 rpm'},
+    {icon:'bolt',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V'},
+    {icon:'ok',t:'Oxygen sensor',d:'Switching normally — reading the exhaust as it should.',v:'OK'}
+  ];
+  function fuel(){
+    var checks=HEALTH.map(function(c){
+      return '<div class="dchk"><span class="ic" style="color:var(--igrn)">'+SVG[c.icon]+'</span>'+
+        '<div style="min-width:0"><div class="ct">'+esc(c.t)+'</div><div class="cd">'+esc(c.d)+'</div></div>'+
+        '<span class="cv">'+esc(c.v)+'</span></div>';
+    }).join('<div class="ddiv" style="margin:0"></div>');
+    render({title:'Fuel & Health',lg:true,body:
+      '<div class="dlive" style="margin:0 2px -2px">'+'<span class="ld"></span>Monitoring · demo car</div>'+
+      // Gas mileage
+      '<div class="dcard">'+
+        '<div class="dflbl">'+ic('fuel',19)+'Gas Mileage</div>'+
+        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">28.6</span><span class="dfu">mpg</span></div>'+
+        '<div class="ddiv"></div>'+
+        '<div class="dsrow">'+stat('Trip average','24.9 mpg')+stat('Distance','12.4 mi')+stat('Fuel used','0.50 gal')+'</div>'+
+      '</div>'+
+      // Miles to empty
+      '<div class="dcard">'+
+        '<div class="dflbl">'+ic('road',19)+'Miles to Empty<span class="dfrt">2016 Ford Escape</span></div>'+
+        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">216</span><span class="dfu">mi</span></div>'+
+        '<div class="dbar"><i style="width:62%;background:var(--igrn)"></i></div>'+
+        '<div class="def"><span>E</span><span>62% · 9.6 gal left</span><span>F</span></div>'+
+        '<div class="dnote">Using 24.9 mpg from your trip average, and counting down to a 0.9 gal reserve so it reads like your car’s low-fuel warning.</div>'+
+      '</div>'+
+      // Coach
+      '<div class="dcard">'+
+        '<div class="dflbl">'+ic('leaf',19)+'Fuel Economy Coach</div>'+
+        '<div style="display:flex;align-items:center;gap:15px;margin-top:12px">'+
+          '<div class="dring2"><svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" fill="none" stroke="color-mix(in srgb,var(--igrn) 18%,transparent)" stroke-width="7"/><circle cx="33" cy="33" r="28" fill="none" stroke="var(--igrn)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="24.6" transform="rotate(-90 33 33)"/></svg><div class="pc">86<small>eco</small></div></div>'+
+          '<div style="min-width:0"><div style="font-weight:600;font-size:.92rem;color:var(--igrn);display:flex;gap:7px;align-items:center">'+ic('leaf',16)+'Nice and steady — easy on fuel.</div>'+
+          '<div class="cd" style="margin-top:5px">Smooth starts and stops. Keep it up and you’ll beat the EPA rating.</div></div>'+
+        '</div>'+
+        '<div class="ddiv"></div>'+
+        '<div class="dsrow">'+stat('Idle','9%')+stat('Hard starts','1')+stat('Hard stops','0')+stat('Over 70 mph','2 min')+'</div>'+
+      '</div>'+
+      // Running condition
+      '<div class="dcard">'+
+        '<div class="dflbl">'+ic('steth',19)+'Running Condition<span class="dfrt" style="color:var(--igrn)">94/100</span></div>'+
+        '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:var(--igrn)">'+ic('ok',26)+'</span><div><div style="font-weight:700;font-size:1.05rem">Running well</div><div class="cd">5 checks passed</div></div></div>'+
+        '<div class="ddiv"></div>'+checks+
+      '</div>'+
+      '<div class="dacthint" style="margin-top:2px">Mileage and range are estimated from the engine’s own sensors. Calibrate after a fill-up, or tap Match My Dashboard, to line them up with your car exactly.</div>'
+    });
+  }
+  // ---- Live Data tab ----
+  var GG=[
+    {n:'Engine RPM',v:'812',p:'0,20 14,16 28,22 42,15 56,19 70,14 84,20 100,17'},
+    {n:'Vehicle speed',v:'0 mph',p:'0,24 20,24 40,24 60,24 80,24 100,24'},
+    {n:'Coolant temp',v:'197°F',p:'0,26 20,20 40,14 60,10 80,9 100,9'},
+    {n:'Engine load',v:'24%',p:'0,18 16,22 32,15 48,20 64,16 80,21 100,17'},
+    {n:'Throttle position',v:'14%',p:'0,22 16,20 32,23 48,19 64,22 80,20 100,22'},
+    {n:'Module voltage',v:'14.1 V',p:'0,13 20,12 40,13 60,12 80,13 100,12'}
+  ];
+  function liveData(){
+    var cards=GG.map(function(g){
+      return '<div class="dgc"><div class="gn">'+esc(g.n)+'</div><div class="gv">'+esc(g.v)+'</div>'+
+        '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="'+g.p+'" fill="none" stroke="var(--ia)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>';
+    }).join('');
+    render({title:'Live Data',lg:true,body:
+      '<div class="dlive" style="margin:0 2px 2px"><span class="ld"></span>Live · about 4&times;/sec · demo car</div>'+
+      '<div class="dgg">'+cards+'</div>'+
+      '<button class="dbtn soft">Choose Sensors</button>'+
+      '<div class="dacthint">Pick from dozens of sensors and tap any one for a full-screen graph. Record a drive to a file you can open in a spreadsheet.</div>'
+    });
+  }
+  // ---- Tools tab ----
+  var TOOLS=[
+    {icon:'steth',c:'var(--ired)',n:'Full Health Report',s:'One tap: every system, codes, parts, readiness'},
+    {icon:'oil',c:'var(--iorg)',n:'Oil / Service Light Reset',s:'Step-by-step for your car'},
+    {icon:'leaf',c:'var(--igrn)',n:'Smog Check Readiness',s:'Will it pass an emissions test?'},
+    {icon:'eye',c:'#8e5cff',n:'Freeze Frame',s:'Sensor snapshot from when a code was set'},
+    {icon:'bolt',c:'#d9a400',n:'Battery & Charging Test',s:'Battery, cranking and alternator'},
+    {icon:'shield',c:'var(--ired)',n:'Safety Recalls',s:'Free government recall check for this car'},
+    {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'PDF, text or print for your mechanic'},
+    {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield'}
+  ];
+  function tools(){
+    var rows=TOOLS.map(function(t){
+      return '<div class="dtool"><span class="tt" style="background:color-mix(in srgb,'+t.c+' 15%,transparent);color:'+t.c+'">'+ic(t.icon,21)+'</span>'+
+        '<div style="min-width:0"><div class="tn">'+esc(t.n)+'</div><div class="ts">'+esc(t.s)+'</div></div><span class="tc">›</span></div>';
+    }).join('');
+    render({title:'Tools',lg:true,body:
+      rows+'<div class="dacthint">Reading your car is free. Clearing codes, running on-board tests and service resets are part of Pro.</div>'
     });
   }
   home();
