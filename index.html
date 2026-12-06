@@ -71,6 +71,12 @@
   .soon{font-size:.8rem;font-weight:600;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:5px 11px}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .soon{color:var(--accent)}}
   :root[data-theme="dark"] .soon{color:var(--accent)}
+  .platforms-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
+  .platforms-note strong{color:var(--fg);font-weight:600}
+  .plat-tag{display:inline-block;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plat-tag{color:var(--accent)}}
+  :root[data-theme="dark"] .plat-tag{color:var(--accent)}
+  .plat-tag.live{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
 
   /* phone demo */
   .phone{justify-self:center;width:min(290px,80vw);background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:16px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
@@ -331,8 +337,17 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 12.7c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.6.6 1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3 0 0-1.9-.8-2-2.8ZM14.4 6.3c.5-.7.9-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-1 1.6-.8 2.5.9.1 1.8-.4 2.4-1.1Z"/></svg>
           <span><span class="l1">Coming soon to the</span><span class="l2">App Store</span></span>
         </a>
+        <a class="store-badge" href="#platforms" aria-label="Android version coming soon to Google Play">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5V3.5c0-.6.6-1 1.1-.7l14.8 8.5c.5.3.5 1 0 1.3L4.1 21.2c-.5.3-1.1-.1-1.1-.7Z"/></svg>
+          <span><span class="l1">Coming soon to</span><span class="l2">Google Play</span></span>
+        </a>
+        <a class="store-badge" href="#platforms" aria-label="Windows PC version coming soon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l8-1.1v7.1H3V5Zm9-1.2L21 3v8H12V3.8ZM3 12h8v7.1L3 18v-6Zm9 0h9v8l-9-1.2V12Z"/></svg>
+          <span><span class="l1">Coming soon for</span><span class="l2">Windows PC</span></span>
+        </a>
         <a class="soon" href="#beta" style="text-decoration:none">Launching soon →</a>
       </div>
+      <p class="platforms-note">iPhone first — <strong>Android and Windows versions are on the way.</strong></p>
     </div>
 
     <div class="phone" aria-hidden="false">
@@ -531,6 +546,34 @@
   </div>
 </section>
 
+<section id="platforms">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:54ch">
+      <span class="eyebrow">One app, every device</span>
+      <h2>Coming to Android and Windows.</h2>
+      <p>Bell's OBD launches on iPhone first. The same plain-English scanner — built on one shared engine — is now in the works for Android phones and Windows PCs, so you get the same honest answers whatever you reach for.</p>
+    </div>
+    <div class="grid">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M16.3 12.7c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.6.6 1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3 0 0-1.9-.8-2-2.8ZM14.4 6.3c.5-.7.9-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-1 1.6-.8 2.5.9.1 1.8-.4 2.4-1.1Z"/></svg></div>
+        <h3>iPhone <span class="plat-tag live">In beta</span></h3>
+        <p>In private beta now. <a href="#beta">Join the testers</a> for free early access before the App Store launch.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M3 20.5V3.5c0-.6.6-1 1.1-.7l14.8 8.5c.5.3.5 1 0 1.3L4.1 21.2c-.5.3-1.1-.1-1.1-.7Z"/></svg></div>
+        <h3>Android <span class="plat-tag">Coming soon</span></h3>
+        <p>In active development. It even works with the cheap classic-Bluetooth adapters an iPhone can't use — plus Wi-Fi and USB.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M3 5l8-1.1v7.1H3V5Zm9-1.2L21 3v8H12V3.8ZM3 12h8v7.1L3 18v-6Zm9 0h9v8l-9-1.2V12Z"/></svg></div>
+        <h3>Windows PC <span class="plat-tag">Coming soon</span></h3>
+        <p>A desktop version for home mechanics — connect over Wi-Fi or a USB adapter and read the whole car on the big screen.</p>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:20px">Want to help test the Android or Windows version early? <a href="#beta">Sign up below</a> and tell us which one.</p>
+  </div>
+</section>
+
 <section id="beta" class="alt">
   <div class="wrap">
     <div class="sec-head" style="max-width:54ch">
@@ -551,7 +594,7 @@
       <div class="beta-col">
         <h3>What we're asking</h3>
         <ul class="ticks">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> An iPhone and any ELM327 Wi-Fi or Bluetooth LE adapter</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> An iPhone and any ELM327 Wi-Fi or Bluetooth LE adapter — Android &amp; Windows testers welcome on the early list too</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Scan your own car(s) and tell us what worked and what didn't</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> A quick note on your vehicle (year, make, model) and adapter</li>
         </ul>
@@ -574,6 +617,7 @@
       <details open><summary>What's free, and what's Pro?</summary><p>Scanning your car and reading every result — all modules, OEM and generic codes, readiness and the health summary — is free forever, with no account and no ads. The repair guides (what's wrong and how to fix it), live monitoring and exporting are free to try for your first several checks; after that they're part of Pro, along with anything that writes to the car: clearing codes, service resets and on-board tests.</p></details>
       <details><summary>Will it work on my car?</summary><p>It works with standard OBD-II, which covers virtually every car sold in the US from 1996 on. How deep it can go into things like ABS and airbags depends on your car and your adapter — and the app is upfront about what it can and can't reach instead of pretending.</p></details>
       <details><summary>Do I need to buy anything else?</summary><p>Yes — an OBD-II adapter, a small plug for the port under your dashboard. Any standard ELM327 Wi-Fi or Bluetooth LE adapter works, including cheap ones. It's not included with the app.</p></details>
+      <details><summary>Is there an Android or PC version?</summary><p>They're coming. Bell's OBD is launching on iPhone first, and Android and Windows versions are already in development on the same shared engine, so they'll give the same plain-English answers. Want in early? Join the beta and tell us which platform you're on.</p></details>
       <details><summary>Is my data private?</summary><p>Yes. There are no accounts, no ads and no tracking, and nothing about your car is sent to the developer. The recall check opens NHTSA's official site in your browser; the app itself sends nothing.</p></details>
       <details><summary>Can it really spot a shady used-car deal?</summary><p>It can flag a check engine light that looks like it was cleared recently — a common trick to hide a problem long enough to make a sale. Plug in at the lot and you'll know before you sign.</p></details>
     </div>
