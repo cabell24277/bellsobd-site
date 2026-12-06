@@ -15,6 +15,10 @@
     /* app screen tokens (match the real iOS app) */
     --ia:#165cbe; --ibg:#f1f1f6; --icard:#fff; --ifg:#11131a; --imut:#70707a; --iln:#e3e3ea;
     --ired:#e5402f; --igrn:#28a745; --iorg:#f08a16;
+    /* illustration tokens (theme-aware so the car scene reads in dark mode too) */
+    --sky:#eef1f7; --floor:#dfe3ec; --dash:#c4c9d4; --dash2:#aeb4c2; --trim:#9aa0b0;
+    --skin:#e4ad83; --skin2:#d49b70; --shirt:#2f6fd0; --shirt2:#285fb4; --hair:#3a3027;
+    --adpt:#2b2e36; --adpt2:#3c404a; --adptnose:#575b66; --port:#30333b; --portlip:#4a4e58;
     --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -22,27 +26,32 @@
     --accent:#eea648; --track:#2c2e36; --bezel:#000;
     --ia:#5a97ff; --ibg:#000; --icard:#1c1c1e; --ifg:#f2f2f6; --imut:#9999a1; --iln:#2c2c2e;
     --ired:#ff6a5a; --igrn:#43cf82; --iorg:#ffb340; color-scheme:dark;
+    --sky:#212430; --floor:#181a22; --dash:#343a46; --dash2:#282d38; --trim:#4a4f5e;
+    --skin:#d99f74; --skin2:#c88c62; --shirt:#4f8bf0; --shirt2:#3f74d6; --hair:#120f0c;
+    --adpt:#171a20; --adpt2:#2b2f38; --adptnose:#434854; --port:#0c0e12; --portlip:#343a46;
   }}
   :root[data-theme="dark"]{
     --bg:#0a0b0d; --panel:#16171b; --fg:#f2f2f6; --mut:#9a9aa2; --line:#282a30;
     --accent:#eea648; --track:#2c2e36; --bezel:#000;
     --ia:#5a97ff; --ibg:#000; --icard:#1c1c1e; --ifg:#f2f2f6; --imut:#9999a1; --iln:#2c2c2e;
     --ired:#ff6a5a; --igrn:#43cf82; --iorg:#ffb340; color-scheme:dark;
+    --sky:#212430; --floor:#181a22; --dash:#343a46; --dash2:#282d38; --trim:#4a4f5e;
+    --skin:#d99f74; --skin2:#c88c62; --shirt:#4f8bf0; --shirt2:#3f74d6; --hair:#120f0c;
+    --adpt:#171a20; --adpt2:#2b2f38; --adptnose:#434854; --port:#0c0e12; --portlip:#343a46;
   }
   *{box-sizing:border-box}
   body{margin:0;background:transparent;color:var(--fg);
     font-family:"Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
     padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
     padding-block:26px 34px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100%}
-  .head{text-align:center;max-width:34ch}
-  .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-  .head h1{font-family:"Space Grotesk","Inter",sans-serif;font-size:1.5rem;margin:.3rem 0 .15rem;letter-spacing:-.01em;text-wrap:balance}
-  .head p{margin:0;color:var(--mut);font-size:.9rem}
 
   .player{width:min(336px,94vw);display:flex;flex-direction:column;gap:0}
-  .phone{background:var(--bezel);border:10px solid var(--bezel);border-radius:46px;overflow:hidden;box-shadow:0 30px 70px -32px rgba(0,0,0,.6)}
+  .phone{background:var(--bezel);border:10px solid var(--bezel);border-radius:46px;overflow:hidden;box-shadow:0 30px 70px -32px rgba(0,0,0,.6);transition:border-color .35s ease,border-radius .35s ease,background .35s ease}
+  /* "bare" = an illustration scene (the real world), not an app screen: drop the phone bezel */
+  .phone.bare{background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:0 22px 54px -36px rgba(0,0,0,.5)}
   .appscreen{background:var(--ibg);color:var(--ifg);height:566px;overflow:hidden;position:relative;
     font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;text-align:left;display:flex;flex-direction:column}
+  .phone.bare .appscreen{background:transparent}
   @keyframes sIn{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
   .appscreen.anim{animation:sIn .42s ease}
 
@@ -64,6 +73,10 @@
   .btn svg{width:17px;height:17px}
   .tiny{color:var(--mut);font-size:.78rem;text-align:center;max-width:40ch;margin-top:2px}
   .tiny a{color:var(--accent)}
+
+  /* ---- illustration scenes ---- */
+  .illus{flex:1;position:relative}
+  .illus svg{width:100%;height:100%;display:block}
 
   /* ---- app component styles (ported from the live demo) ---- */
   .ic{display:inline-flex;flex:none;line-height:0}
@@ -129,16 +142,12 @@
   .splash .btag{color:var(--imut);font-size:1rem;max-width:22ch;line-height:1.4}
   .splash .burl{font-family:var(--mono);font-size:1.15rem;font-weight:700;color:var(--ia);margin-top:2px}
   .splash .bfoot{color:var(--imut);font-size:.82rem;margin-top:8px}
-  /* "what you need" */
-  .need .dtile{width:50px;height:50px;border-radius:14px}
-  .need .nn{font-weight:700;font-size:1rem}
-  .need .nd{font-size:.82rem;color:var(--imut);margin-top:2px;line-height:1.35}
 </style>
 </head>
 <body>
 
 <div class="player">
-  <div class="phone"><div class="appscreen" id="screen"></div></div>
+  <div class="phone" id="phone"><div class="appscreen" id="screen"></div></div>
 </div>
 
 <div class="chap"><span class="n" id="chapNum">1</span><span class="t" id="chapTitle"></span></div>
@@ -149,11 +158,12 @@
   <button class="btn primary" id="play" aria-label="Play or pause"></button>
   <button class="btn" id="replay" aria-label="Replay from the start">Replay</button>
 </div>
-<p class="tiny">This is a visual walkthrough of the app. Try the live, tappable demo at <a href="https://bellsobd.com#demo" target="_blank" rel="noopener">bellsobd.com</a>.</p>
+<p class="tiny">A visual walkthrough of the app. Try the live, tappable demo at <a href="https://bellsobd.com#demo" target="_blank" rel="noopener">bellsobd.com</a>.</p>
 
 <script>
 (function(){
   var screen=document.getElementById('screen');
+  var phone=document.getElementById('phone');
   var SVG={
     logo:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--ia)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--ibg)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--ibg)"/></svg>',
     car:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.4-4.2A2 2 0 0 1 8.3 5.4h7.4a2 2 0 0 1 1.9 1.4L19 11h.4a1.6 1.6 0 0 1 1.6 1.6V17a1 1 0 0 1-1 1h-1.1v.9a1.05 1.05 0 0 1-2.1 0V18H7.3v.9a1.05 1.05 0 0 1-2.1 0V18H4a1 1 0 0 1-1-1v-4.4A1.6 1.6 0 0 1 4.6 11H5zm2.4-.5h9.2l-1-3H8.4l-1 3zM7 15.6a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm10 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/></svg>',
@@ -164,54 +174,163 @@
     gears:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="9.5" cy="9.5" r="2.7"/><path d="M9.5 3.7v1.6M9.5 13.7v1.6M3.7 9.5h1.6M13.7 9.5h1.6M5.4 5.4l1.1 1.1M12.5 12.5l1.1 1.1M13.6 5.4l-1.1 1.1M6.5 12.5l-1.1 1.1"/><circle cx="16" cy="15.6" r="1.9"/><path d="M16 11.6v1M16 18.6v1M11.9 15.6h1M19.1 15.6h1"/></svg>',
     brake:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 9.2v3"/><path d="M4.6 7a9 9 0 0 0 0 10M19.4 7a9 9 0 0 1 0 10"/><circle cx="12" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg>',
     airbag:'<svg viewBox="0 0 24 24"><path d="M12 3L5 5.5v5c0 4.2 2.9 7.7 7 9V3z" fill="currentColor"/><path d="M12 3l7 2.5v5c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9v-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
-    carside:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l1.4-4.3A2 2 0 0 1 6.3 8.4h8.1a2 2 0 0 1 1.5.7L19 12l1.7.6a2 2 0 0 1 1.3 1.9V16a1 1 0 0 1-1 1h-1.2"/><path d="M8.8 17H15"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg>',
     search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.3-4.3"/></svg>',
-    arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 8l4 4-4 4"/></svg>',
     wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 4.3a3.9 3.9 0 0 0-5.1 4.9l-6.1 6.1 2.7 2.7 6.1-6.1a3.9 3.9 0 0 0 4.9-5.1l-2.6 2.6-1.9-.5-.5-1.9z"/></svg>',
     fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5.6A1.6 1.6 0 0 1 6.6 4h4.8A1.6 1.6 0 0 1 13 5.6V20"/><path d="M3.6 20h10.8"/><path d="M6.5 11h5"/><path d="M13 8.5l2.6 2.6a1.6 1.6 0 0 1 .5 1.2V16a1.45 1.45 0 0 0 2.9 0V8.4L16.6 6"/></svg>',
     road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4.5 20M17 4l2.5 16M12 5v2.5M12 11v2.5M12 16.5V19"/></svg>',
     leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 14"/><path d="M5 19c0-4 2.8-7.4 7-9"/></svg>',
     bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
-    shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 8.2-7 9.5-4-1.3-7-5.2-7-9.5v-5z"/><path d="M12 8v4" stroke-linecap="round"/><circle cx="12" cy="15.2" r=".9" fill="currentColor" stroke="none"/></svg>',
     share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M6 12v6a1.6 1.6 0 0 0 1.6 1.6h8.8A1.6 1.6 0 0 0 18 18v-6"/></svg>',
-    oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>',
-    phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg>',
-    plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="13" height="8" rx="2"/><path d="M17 10.5h3v3h-3"/><path d="M7.5 8V6M11 8V6"/><path d="M8 19.5h5"/><path d="M10.5 16v3.5"/></svg>'
+    oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>'
   };
   function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
   function stat(k,v){return '<div class="dst"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
-  function need(icon,nn,nd){
-    return '<div class="dcard need"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic(icon,26)+'</div>'+
-      '<div><div class="nn">'+nn+'</div><div class="nd">'+nd+'</div></div></div></div>';
+
+  // ---------- animated illustration scenes (rendered without the phone bezel) ----------
+
+  // Scene: a person plugging the OBD-II adapter into the port under the dash.
+  function plugScene(){
+    return '<div class="illus"><svg viewBox="0 0 300 470" preserveAspectRatio="xMidYMid meet" aria-label="Plugging the adapter into the port under the dashboard">'+
+      '<rect x="0" y="0" width="300" height="470" fill="var(--sky)"/>'+
+      '<rect x="0" y="360" width="300" height="110" fill="var(--floor)"/>'+
+      // dashboard across the top, dipping down on the left over the steering column
+      '<path d="M0 150 Q0 96 54 96 L300 96 L300 196 Q210 176 150 178 Q150 150 120 150 Q70 150 54 196 L0 196 Z" fill="var(--dash)"/>'+
+      '<path d="M0 150 Q0 96 54 96 L300 96 L300 110 L0 110 Z" fill="var(--dash2)"/>'+
+      // steering wheel peeking under the dash
+      '<g opacity=".9"><circle cx="86" cy="196" r="40" fill="none" stroke="var(--trim)" stroke-width="9"/><circle cx="86" cy="196" r="9" fill="var(--trim)"/><path d="M86 196 L58 196 M86 196 L104 222" stroke="var(--trim)" stroke-width="7" stroke-linecap="round"/></g>'+
+      // OBD-II port under the dash (trapezoid socket with 16 pins)
+      '<g>'+
+        '<rect id="portGlow" x="120" y="196" width="66" height="52" rx="12" fill="var(--igrn)" opacity="0"/>'+
+        '<path d="M130 232 L176 232 L182 206 L124 206 Z" fill="var(--port)" stroke="var(--portlip)" stroke-width="3" stroke-linejoin="round"/>'+
+        '<g fill="var(--portlip)">'+
+          '<rect x="131" y="211" width="6" height="4" rx="1"/><rect x="140" y="211" width="6" height="4" rx="1"/><rect x="149" y="211" width="6" height="4" rx="1"/><rect x="158" y="211" width="6" height="4" rx="1"/><rect x="167" y="211" width="6" height="4" rx="1"/>'+
+          '<rect x="133" y="222" width="6" height="4" rx="1"/><rect x="142" y="222" width="6" height="4" rx="1"/><rect x="151" y="222" width="6" height="4" rx="1"/><rect x="160" y="222" width="6" height="4" rx="1"/>'+
+        '</g>'+
+      '</g>'+
+      // person: seat + torso + head on the right, leaning in
+      '<path d="M300 150 Q252 150 250 206 L250 360 L300 360 Z" fill="var(--trim)" opacity=".55"/>'+
+      '<path d="M300 250 Q244 252 236 300 L232 360 L300 360 Z" fill="var(--shirt2)"/>'+
+      '<path d="M300 232 Q238 236 232 286 L238 300 Q252 262 300 260 Z" fill="var(--shirt)"/>'+
+      '<path d="M266 212 q0 -30 24 -34" fill="none" stroke="var(--hair)" stroke-width="12" stroke-linecap="round"/>'+
+      '<circle cx="276" cy="214" r="21" fill="var(--skin)"/>'+
+      '<path d="M258 210 q-6 -26 20 -31 q24 2 20 24 q-10 -12 -26 -6 q-10 3 -14 13 Z" fill="var(--hair)"/>'+
+      // arm + adapter (rotates down into the port); pivot at the shoulder (250,250)
+      '<g id="arm">'+
+        '<path d="M250 250 Q214 250 196 244" fill="none" stroke="var(--shirt)" stroke-width="26" stroke-linecap="round"/>'+
+        '<path d="M205 245 L176 236" fill="none" stroke="var(--skin)" stroke-width="20" stroke-linecap="round"/>'+
+        // hand
+        '<circle cx="172" cy="235" r="13" fill="var(--skin2)"/>'+
+        // adapter body held by the hand, nose pointing down-left toward the port
+        '<g>'+
+          '<rect x="150" y="214" width="40" height="30" rx="7" fill="var(--adpt2)"/>'+
+          '<rect x="150" y="214" width="40" height="11" rx="7" fill="var(--adpt)"/>'+
+          '<path d="M153 243 L171 243 L166 254 L148 254 Z" fill="var(--adptnose)"/>'+
+          '<circle id="led" cx="170" cy="222" r="4.4" fill="#6b6f78"/>'+
+          '<circle id="ledglow" cx="170" cy="222" r="9" fill="var(--igrn)" opacity="0"/>'+
+        '</g>'+
+      '</g>'+
+      // connection spark at the port mouth
+      '<g id="spark" opacity="0" stroke="var(--igrn)" stroke-width="2.4" stroke-linecap="round">'+
+        '<path d="M150 192 l0 -9"/><path d="M130 198 l-6 -6"/><path d="M170 198 l6 -6"/>'+
+      '</g>'+
+    '</svg></div>';
+  }
+  function plugUpdate(p,el){
+    var arm=el.querySelector('#arm'),led=el.querySelector('#led'),glow=el.querySelector('#ledglow'),
+        spark=el.querySelector('#spark'),pg=el.querySelector('#portGlow');
+    if(!arm)return;
+    var r=Math.min(1,p/0.58);                     // reach phase
+    var e=r<0.5?2*r*r:1-Math.pow(-2*r+2,2)/2;      // easeInOut
+    var ang=-26*(1-e);                             // -26deg (hand up) -> 0 (seated)
+    arm.setAttribute('transform','rotate('+ang.toFixed(2)+' 250 250)');
+    var on=Math.max(0,(p-0.58)/0.14); on=Math.min(1,on); // LED powers up after seating
+    if(led)led.setAttribute('fill', on>0.05?'var(--igrn)':'#6b6f78');
+    if(glow)glow.setAttribute('opacity',(on*(0.45+0.25*Math.sin(p*34))).toFixed(3));
+    if(pg)pg.setAttribute('opacity',(on*0.16).toFixed(3));
+    if(spark)spark.setAttribute('opacity', (p>0.58&&p<0.8)?(1-Math.abs(p-0.69)/0.11).toFixed(3):'0');
   }
 
-  // Each scene: a chapter name, the narration caption, how long it holds, and the phone screen.
+  // Scene: the phone connecting to the plugged-in adapter over Bluetooth.
+  function connectScene(){
+    return '<div class="illus"><svg viewBox="0 0 300 470" preserveAspectRatio="xMidYMid meet" aria-label="The phone connecting to the adapter over Bluetooth">'+
+      '<rect x="0" y="0" width="300" height="470" fill="var(--sky)"/>'+
+      '<rect x="0" y="372" width="300" height="98" fill="var(--floor)"/>'+
+      // plugged-in adapter on the left, LED lit
+      '<g>'+
+        '<path d="M44 300 L92 300 L92 262 Q92 252 82 252 L54 252 Q44 252 44 262 Z" fill="var(--adpt2)"/>'+
+        '<rect x="44" y="252" width="48" height="13" rx="6" fill="var(--adpt)"/>'+
+        '<rect x="56" y="300" width="24" height="12" rx="3" fill="var(--adptnose)"/>'+
+        '<circle cx="68" cy="280" r="5" fill="var(--igrn)"/>'+
+        '<circle cx="68" cy="280" r="10" fill="var(--igrn)" opacity=".28"/>'+
+        // bluetooth rune
+        '<path d="M68 258 l0 16 l6 -5 l-12 -10 l12 -10 l-6 -5 l0 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>'+
+      '</g>'+
+      // bluetooth waves travelling toward the phone
+      '<g id="waves" fill="none" stroke="var(--ia)" stroke-width="4" stroke-linecap="round">'+
+        '<path id="w0" d="M104 258 A34 34 0 0 1 104 302"/>'+
+        '<path id="w1" d="M120 250 A46 46 0 0 1 120 310"/>'+
+        '<path id="w2" d="M136 243 A58 58 0 0 1 136 317"/>'+
+      '</g>'+
+      // phone on the right (held, slight tilt)
+      '<g transform="rotate(7 214 250)">'+
+        '<rect x="168" y="150" width="92" height="196" rx="20" fill="var(--bezel)"/>'+
+        '<rect x="175" y="158" width="78" height="180" rx="13" fill="var(--ibg)"/>'+
+        // app header
+        '<rect x="175" y="158" width="78" height="40" rx="13" fill="var(--ia)"/>'+
+        '<rect x="175" y="186" width="78" height="12" fill="var(--ia)"/>'+
+        '<text x="214" y="183" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#fff">My Car</text>'+
+        // connecting state
+        '<g id="connecting">'+
+          '<circle id="spin" cx="214" cy="250" r="16" fill="none" stroke="var(--iln)" stroke-width="4"/>'+
+          '<path id="spinarc" d="M214 234 A16 16 0 0 1 230 250" fill="none" stroke="var(--ia)" stroke-width="4" stroke-linecap="round"/>'+
+          '<text x="214" y="294" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="var(--imut)">Connecting…</text>'+
+        '</g>'+
+        // connected state
+        '<g id="connected" opacity="0">'+
+          '<circle cx="214" cy="248" r="18" fill="var(--igrn)"/>'+
+          '<path d="M206 248 l5 5 l11 -12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'+
+          '<text x="214" y="294" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--igrn)">Connected</text>'+
+          '<text x="214" y="310" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" fill="var(--imut)">over Bluetooth</text>'+
+        '</g>'+
+      '</g>'+
+    '</svg></div>';
+  }
+  function connectUpdate(p,el){
+    var ws=[el.querySelector('#w0'),el.querySelector('#w1'),el.querySelector('#w2')];
+    var done=p>0.72;
+    for(var i=0;i<ws.length;i++){ if(!ws[i])continue;
+      var ph=(p*2.2 - i*0.26); var f=ph-Math.floor(ph);   // 0..1 travelling pulse
+      ws[i].setAttribute('opacity', done?'0':(0.15+0.7*(1-f)).toFixed(3));
+    }
+    var arc=el.querySelector('#spinarc');
+    if(arc)arc.setAttribute('transform','rotate('+(p*900).toFixed(0)+' 214 250)');
+    var cg=el.querySelector('#connecting'),cd=el.querySelector('#connected');
+    if(cg)cg.setAttribute('opacity',done?'0':'1');
+    if(cd)cd.setAttribute('opacity',done?'1':'0');
+  }
+
+  // ---------- scene list ----------
   var SC=[
-    {chapter:"Bell's OBD",dur:3.4,caption:"Meet Bell's OBD — a pocket mechanic that turns your car's warning lights into plain English.",
+    {chapter:"Bell's OBD",dur:3.2,caption:"Meet Bell's OBD — a pocket mechanic that turns your car's warning lights into plain English. Here's how it works.",
      html:'<div class="splash"><div class="logo">'+SVG.logo+'</div><div class="btitle">Bell’s OBD</div><div class="btag">Dealer-level answers in plain English.</div></div>'},
-    {chapter:"What it's for",dur:5,caption:"That check-engine light means something. The app reads the codes behind it and tells you what's actually wrong — no jargon, no guessing.",
-     html:'<div class="dwrap" style="justify-content:center">'+
-        '<div class="dcard"><div class="dbig">P0420</div>'+
-        '<div class="dhl">The catalytic converter isn’t cleaning the exhaust as well as it should.</div>'+
-        '<div class="dtxt" style="color:var(--imut);margin-top:10px">Often an aging converter or a worn oxygen sensor. Not usually something that will strand you — but it will fail an emissions test.</div>'+
-        '<div class="ddiv"></div><div class="def" style="font-size:.86rem"><span>Typical repair</span><b style="color:var(--ifg)">$250 – $2,000</b></div></div>'+
-      '</div>'},
-    {chapter:"What you need",dur:5.4,caption:"All you need is an iPhone, any inexpensive OBD-II adapter (about $20), and your car.",
-     html:'<div class="dnav"><div class="dttl lg">What you need</div></div><div class="dwrap">'+
-        need('phone','iPhone','Any recent iPhone — connects over Bluetooth')+
-        need('plug','An OBD-II adapter','Any cheap ELM327-style plug, about $20')+
-        need('car','Your car','Almost anything built since 1996')+
-      '</div>'},
-    {chapter:"Get connected",dur:4.6,caption:"Plug the adapter into the port under the dash, turn the key, and connect. The app reads your exact vehicle.",
+
+    {chapter:"Plug it in",dur:6.4,kind:'illus',caption:"First, plug any inexpensive OBD-II adapter (about $20) into the port under your dash — driver's side, no tools needed. The light turns on when it has power.",
+     html:plugScene(),update:plugUpdate},
+
+    {chapter:"Connect your phone",dur:6,kind:'illus',caption:"Turn the key, open the app, and it connects to the adapter over Bluetooth or Wi-Fi — no accounts, no setup.",
+     html:connectScene(),update:connectUpdate},
+
+    {chapter:"Your exact car",dur:4.4,caption:"The app reads your vehicle automatically — year, make, model and VIN — so everything it shows is for your car, not a generic guess.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap">'+
         '<div style="margin:0 2px"><span class="pill" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)"><span class="ddot" style="background:var(--igrn)"></span>Connected over Bluetooth</span></div>'+
         '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
           '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">Ford / Lincoln / Mercury</div>'+
           '<div class="dvin">VIN 1FMCU9J90GUA12345</div>'+
-          '<div class="dsub"><span class="ddot" style="background:var(--igrn)"></span>Ready · 14.1 V</div></div></div></div>'+
+          '<div class="dsub"><span class="ddot" style="background:var(--igrn)"></span>2016 Ford Escape · 14.1 V</div></div></div></div>'+
         '<div class="dcard"><div class="drowh"><div style="color:var(--ia)">'+ic('steth',38)+'</div>'+
           '<div><div class="dstitle">Ready to scan</div><div class="dssub">Checks the engine, transmission, ABS, airbags and more. Takes about 30 seconds.</div></div></div></div>'+
       '</div>'},
+
     {chapter:"One-tap scan",dur:4.4,caption:"Tap Scan My Car. In about 30 seconds it checks every computer — engine, transmission, ABS, airbags and more.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap"><div class="dctr">'+
         '<div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="pc">0%</div></div>'+
@@ -223,6 +342,7 @@
         var steps=['Reading the engine computer…','Checking the transmission…','Checking ABS & brakes…','Checking the airbags…','Reading trouble codes…'];
         if(sc)sc.textContent=steps[Math.min(steps.length-1,Math.floor(p*steps.length))];
      }},
+
     {chapter:"Clear results",dur:4.4,caption:"You get a simple summary grouped by system — a red flag where there's a problem, a green check where everything's fine.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap">'+
         '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',40)+'</div>'+
@@ -231,7 +351,8 @@
           sysTile('engine','Engine','3 codes',true)+sysTile('gears','Transmission','1 code',true)+
           sysTile('brake','Brakes / ABS','2 codes',true)+sysTile('airbag','Airbags','OK',false)+
         '</div></div>'},
-    {chapter:"Plain English",dur:5.2,caption:"Open any code for what it affects, whether it's safe to keep driving, and the common fixes — with typical repair costs.",
+
+    {chapter:"Plain English",dur:5.4,caption:"Open any problem for what it means, whether it's safe to keep driving, and the common fixes — with typical repair costs. No jargon.",
      html:'<div class="dnav"><div class="dttl">P0300</div></div><div class="dwrap">'+
         '<div class="dcard"><div class="dbig">P0300</div><div class="dhl">The engine is misfiring: fuel isn’t burning properly, so it shakes or loses power.</div>'+
           '<div class="dcap2" style="background:var(--ired)">Get it checked right away</div></div>'+
@@ -239,7 +360,8 @@
         '<div class="dcard"><div class="dslbl">Common fixes (most likely first)</div>'+
           fixLine('Spark plug')+fixLine('Ignition coil')+fixLine('Fuel injector')+'</div>'+
       '</div>'},
-    {chapter:"Fuel & Health",dur:5.4,caption:"The Fuel & Health tab tracks real gas mileage and Miles to Empty — tuned to match your dashboard — plus how well the engine's running.",
+
+    {chapter:"Fuel & Health",dur:5.2,caption:"The Fuel & Health tab tracks real gas mileage and Miles to Empty — tuned to match your dashboard — plus how well the engine's running.",
      html:'<div class="dnav"><div class="dttl lg">Fuel & Health</div></div><div class="dwrap">'+
         '<div class="dcard"><div class="dflbl">'+ic('fuel',19)+'Gas Mileage</div>'+
           '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">28.6</span><span class="dfu">mpg</span></div>'+
@@ -250,6 +372,7 @@
           '<div class="def"><span>E</span><span>62% · 9.6 gal left</span><span>F</span></div>'+
           '<div class="dnote">Counts down to a low-fuel reserve, so it reads like your car’s own warning.</div></div>'+
       '</div>'},
+
     {chapter:"A full toolbox",dur:4.6,caption:"There's more: smog-check readiness, battery tests, service-light resets, and a report you can hand your mechanic.",
      html:'<div class="dnav"><div class="dttl lg">Tools</div></div><div class="dwrap">'+
         toolRow('steth','var(--ired)','Full Health Report','Every system, codes, parts, readiness')+
@@ -258,7 +381,8 @@
         toolRow('oil','var(--iorg)','Service Light Reset','Step-by-step for your car')+
         toolRow('share','#1aa7a0','Share or Print Report','PDF or print for your mechanic')+
       '</div>'},
-    {chapter:"Try it free",dur:5,caption:"Reading your car is always free. Try the live demo and join the beta at bellsobd.com.",
+
+    {chapter:"Try it free",dur:4.6,caption:"Reading your car is always free. Try the live demo and join the beta at bellsobd.com.",
      html:'<div class="splash"><div class="logo">'+SVG.logo+'</div><div class="btitle">Bell’s OBD</div>'+
         '<div class="burl">bellsobd.com</div><div class="bfoot">Reading your car is free · Pro unlocks resets &amp; tests</div></div>'}
   ];
@@ -293,6 +417,7 @@
   function setBtn(){playBtn.innerHTML=playing?ICON_PAUSE:ICON_PLAY;}
 
   function renderScene(i){
+    phone.classList.toggle('bare',SC[i].kind==='illus');
     screen.innerHTML=SC[i].html;
     if(!reduce){screen.classList.remove('anim');void screen.offsetWidth;screen.classList.add('anim');}
   }
@@ -301,7 +426,7 @@
     for(var i=0;i<SC.length;i++){var d=SC[i].dur;if(elapsed<acc+d||i===SC.length-1){idx=i;local=(elapsed-acc)/d;break;}acc+=d;}
     if(local<0)local=0;if(local>1)local=1;
     if(idx!==cur||force){cur=idx;renderScene(idx);}
-    if(SC[cur].update)SC[cur].update(local,screen);
+    if(SC[cur].update)SC[cur].update(reduce?1:local,screen);
     for(var j=0;j<segFill.length;j++)segFill[j].style.width=(j<cur?100:(j===cur?local*100:0))+'%';
     chapNum.textContent=(cur+1);chapTitle.textContent=SC[cur].chapter;capEl.textContent=SC[cur].caption;
   }
