@@ -146,7 +146,7 @@
     ['toyota','Toyota / Lexus / Scion','Toyota/Lexus'],['honda','Honda / Acura','Honda/Acura'],['nissan','Nissan / Infiniti','Nissan'],
     ['hyundaiKia','Hyundai / Kia / Genesis','Hyundai/Kia'],['subaru','Subaru','Subaru'],['mazda','Mazda','Mazda'],['vw','Volkswagen / Audi / Porsche','VW/Audi'],
     ['bmw','BMW / MINI','BMW/MINI'],['mercedes','Mercedes-Benz','Mercedes'],['mitsubishi','Mitsubishi','Mitsubishi'],['volvo','Volvo','Volvo'],
-    ['jaguarLandRover','Jaguar / Land Rover','Jaguar/Land Rover'],['suzuki','Suzuki','Suzuki'],['other','Something else','your car']];
+    ['jaguarLandRover','Jaguar / Land Rover','Jaguar/Land Rover'],['suzuki','Suzuki','Suzuki'],['tesla','Tesla','Tesla'],['other','Something else','your car']];
   function gear(id){for(var i=0;i<GEAR.length;i++)if(GEAR[i].id===id)return GEAR[i];return null;}
   function makeRow(k){for(var i=0;i<MAKES.length;i++)if(MAKES[i][0]===k)return MAKES[i];return null;}
   function advice(k){
@@ -169,12 +169,20 @@
   var sel=document.getElementById('make');
   sel.innerHTML=(car?'':'<option value="" selected>Choose your make…</option>')+MAKES.map(function(m){return '<option value="'+m[0]+'"'+(m[0]===car?' selected':'')+'>'+esc(m[1])+'</option>';}).join('');
   if(fromApp){
-    document.getElementById('title').textContent='Get the best adapter for '+(car&&car!=='other'?'your '+makeRow(car)[2]:'your car');
+    document.getElementById('title').textContent=car==='tesla'?'Teslas aren’t supported':'Get the best adapter for '+(car&&car!=='other'?'your '+makeRow(car)[2]:'your car');
     document.getElementById('lead').textContent='Your adapter can’t reach everything on your car, so some features in Bell’s OBD are limited. Here’s the one we recommend, and why.';
   }
 
+  var TESLA='Teslas don’t use standard OBD-II, so Bell’s OBD can’t read them. Electric cars are exempt from the emissions rules that require it, and Tesla’s diagnostics only work with Tesla’s own tools. There’s no adapter we can recommend for a Tesla, so please don’t buy one for this app.';
   function render(){
     var k=sel.value, a=advice(k||'other');
+    if(k==='tesla'){
+      document.getElementById('rec').innerHTML='<div class="rec-for">Tesla</div><div class="gear-name">Teslas aren’t supported</div><p class="why" style="margin-top:10px">'+esc(TESLA)+'</p><p class="detail">Hybrids and plug-in hybrids from other makers have a gas engine and a standard OBD-II port, so they work.</p>';
+      document.getElementById('all').innerHTML=GEAR.map(function(x){
+        return '<div class="gear"><div class="gear-name">'+esc(x.n)+'</div>'+tags(x,true)+'<p class="detail">'+esc(x.d)+' Works on '+esc(x.on)+'.</p><a class="buy soft" href="'+amazon(x.q)+'" target="_blank" rel="sponsored noopener">View on Amazon →</a></div>';
+      }).join('');
+      return;
+    }
     // The app's own pick wins for the make it was opened for (it knows the connected adapter).
     var g=(forced&&k===car)?forced:gear(a[0]);
     var why=(g.id===a[0])?a[1]:g.d;
