@@ -20,10 +20,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0",
+      "latest": "1.0.0+3",
       "minSupported": "1.0.0",
-      "url": "https://bellsobd.com/",
-      "notes": ""
+      "url": "https://github.com/cabell24277/bellsobd-app/releases/download/beta-3/BellsOBD-Beta-Setup.exe",
+      "sha256": "55194030fcd1acecf5c3f84c3026e71088709a0c5ef3cca330b841eaaf0e5396",
+      "notes": "First Windows beta: all four tabs (My Car, Live Data, Fuel, Tools)."
     },
     "ios": {
       "latest": "1.0.0",
