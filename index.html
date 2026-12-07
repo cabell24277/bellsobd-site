@@ -74,6 +74,11 @@
   .soon{font-size:.8rem;font-weight:600;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:5px 11px}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .soon{color:var(--accent)}}
   :root[data-theme="dark"] .soon{color:var(--accent)}
+  .prereq{display:flex;gap:12px;align-items:flex-start;margin-top:22px;max-width:56ch;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;color:var(--fg)}
+  .prereq svg{width:24px;height:24px;flex:none;color:var(--accent-ink);margin-top:1px}
+  .prereq p{margin:0;font-size:.95rem;line-height:1.5}
+  .prereq a{color:var(--accent-ink);font-weight:600;white-space:nowrap}
+  .prereq-sm{max-width:none;margin:0 0 16px;font-size:.92rem;line-height:1.5}
   .platforms-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
   .platforms-note strong{color:var(--fg);font-weight:600}
   .plat-tag{display:inline-block;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink)}
@@ -380,11 +385,11 @@
       Bell's OBD
     </span>
     <nav>
+      <a href="#adapter">Adapter</a>
       <a href="#why">Story</a>
       <a href="#demo">Demo</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
-      <a href="#adapter">Adapter</a>
       <a href="#beta">Beta</a>
       <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
@@ -399,6 +404,10 @@
       <h1>Dealer-level answers in plain English.</h1>
       <p class="lede">For the price of a cheap adapter, find out what your car is really telling you — no jargon, no guesswork.</p>
       <p class="sub">Shopping for a used car? Plug in at the lot and see in minutes whether the dealer cleared the check engine light before the sale. Worried about your own car? It tells you what's actually wrong and what it usually takes to fix.</p>
+      <div class="prereq" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7zM12 16v5"/></svg>
+        <p><strong>You'll need an adapter.</strong> The app reads your car through a small plug for the OBD-II port under the dashboard. It isn't included, so get one before you download. <a href="#adapter">Which one to buy →</a></p>
+      </div>
       <div class="cta-row">
         <a class="store-badge" href="#beta" aria-label="Coming soon to the App Store — join the beta program">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 12.7c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.6.6 1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3 0 0-1.9-.8-2-2.8ZM14.4 6.3c.5-.7.9-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-1 1.6-.8 2.5.9.1 1.8-.4 2.4-1.1Z"/></svg>
@@ -426,6 +435,48 @@
         <div class="cost"><span>Typical repair</span><b>$250 – $2,000</b></div>
       </div>
       <p class="example-tag">EXAMPLE RESULT</p>
+    </div>
+  </div>
+</section>
+
+<section id="adapter" class="adapter">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Read this first</span>
+      <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;margin-top:10px">You'll need an adapter.</h2>
+      <p style="color:var(--muted);margin-top:12px;max-width:46ch">It's a small plug for the OBD-II port under your dashboard. The app can't read your car without one, and it isn't included. Most Wi-Fi or Bluetooth&nbsp;LE adapters work, and they're inexpensive.</p>
+    </div>
+    <div class="buyguide">
+      <h3>Which one should I buy?</h3>
+      <p class="bgsub">Get <strong>Wi-Fi</strong> or <strong>Bluetooth&nbsp;LE</strong>: they work on iPhone, Android and PC. "Classic Bluetooth" ones work on Android only.</p>
+      <div class="picklist">
+        <div class="pick">
+          <div class="pick-top"><span class="pick-name">Veepeak OBDCheck BLE</span><span class="pick-tag">Bluetooth LE</span></div>
+          <div class="pick-meta"><span class="pick-tier">Budget</span></div>
+          <div class="pick-note">The budget favorite for iPhone. Reads codes and live data; standard diagnostics.</div>
+          <a class="pick-link" href="https://www.amazon.com/s?k=Veepeak+OBDCheck+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
+        </div>
+        <div class="pick">
+          <div class="pick-top"><span class="pick-name">Vgate iCar Pro BLE 4.0</span><span class="pick-tag">Bluetooth LE</span></div>
+          <div class="pick-meta"><span class="pick-tier">Budget</span></div>
+          <div class="pick-note">Low-power with auto-sleep, so it won't drain the battery if you leave it plugged in.</div>
+          <a class="pick-link" href="https://www.amazon.com/s?k=Vgate+iCar+Pro+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
+        </div>
+        <div class="pick">
+          <div class="pick-top"><span class="pick-name">OBDLink CX</span><span class="pick-tag">Bluetooth LE</span></div>
+          <div class="pick-meta"><span class="pick-tier">Mid-range</span></div>
+          <div class="pick-note">Faster and more reliable than the budget picks, on iPhone and Android. Reads Ford's main bus only, not the MS-CAN body modules.</div>
+          <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+CX&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
+        </div>
+        <div class="pick">
+          <div class="pick-top"><span class="pick-name">OBDLink MX Wi-Fi</span><span class="pick-tag">Wi-Fi</span><span class="pick-tag">Top pick</span></div>
+          <div class="pick-meta"><span class="pick-tier">Premium</span></div>
+          <div class="pick-note">The one plugged into the demo below. Works with every version of the app (iPhone, Android and PC) and reaches ABS, airbag, transmission and body modules, including Ford's MS-CAN, so it unlocks every feature.</div>
+          <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+MX+WiFi&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
+        </div>
+      </div>
+      <p style="margin-top:16px;font-weight:600"><a href="adapter.html">Not sure which? See the best adapter for your make →</a></p>
+      <p class="fine">Check the current Amazon listing for price and details. Links open an Amazon search; we're not affiliated with these brands. As an Amazon Associate, Bell's OBD earns from qualifying purchases, at no extra cost to you.</p>
     </div>
   </div>
 </section>
@@ -584,49 +635,6 @@
   </div>
 </section>
 
-<section id="adapter" class="adapter">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Read this first</span>
-      <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;margin-top:10px">You'll need an adapter.</h2>
-      <p style="color:var(--muted);margin-top:12px;max-width:46ch">The app talks to your car through a small plug that goes in the OBD-II port under the dashboard. It can't read your car without one, and the adapter isn't sold with the app.</p>
-      <p style="color:var(--muted);margin-top:12px;max-width:46ch">The good news: almost any standard ELM327 Wi-Fi or Bluetooth&nbsp;LE adapter works, and they're inexpensive. The app even tests your adapter and tells you what it can and can't do before it scans. Here are a few popular picks.</p>
-    </div>
-    <div class="buyguide">
-      <h3>Which one should I buy?</h3>
-      <p class="bgsub"><strong>Wi-Fi</strong> and <strong>Bluetooth&nbsp;LE</strong> adapters work on every version — iPhone, Android and PC — so they're the safest pick. The cheap "classic Bluetooth" ELM327s are an Android-only bonus (iPhone can't pair with them). These are popular picks, budget options first.</p>
-      <div class="picklist">
-        <div class="pick">
-          <div class="pick-top"><span class="pick-name">Veepeak OBDCheck BLE</span><span class="pick-tag">Bluetooth LE</span></div>
-          <div class="pick-meta"><span class="pick-tier">Budget</span></div>
-          <div class="pick-note">The budget favorite for iPhone. Reads codes and live data; standard diagnostics.</div>
-          <a class="pick-link" href="https://www.amazon.com/s?k=Veepeak+OBDCheck+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
-        </div>
-        <div class="pick">
-          <div class="pick-top"><span class="pick-name">Vgate iCar Pro BLE 4.0</span><span class="pick-tag">Bluetooth LE</span></div>
-          <div class="pick-meta"><span class="pick-tier">Budget</span></div>
-          <div class="pick-note">Low-power with auto-sleep, so it won't drain the battery if you leave it plugged in.</div>
-          <a class="pick-link" href="https://www.amazon.com/s?k=Vgate+iCar+Pro+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
-        </div>
-        <div class="pick">
-          <div class="pick-top"><span class="pick-name">OBDLink CX</span><span class="pick-tag">Bluetooth LE</span></div>
-          <div class="pick-meta"><span class="pick-tier">Mid-range</span></div>
-          <div class="pick-note">Faster and more reliable than the budget picks, on iPhone and Android. Reads Ford's main bus only, not the MS-CAN body modules.</div>
-          <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+CX&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
-        </div>
-        <div class="pick">
-          <div class="pick-top"><span class="pick-name">OBDLink MX Wi-Fi</span><span class="pick-tag">Wi-Fi</span><span class="pick-tag">Top pick</span></div>
-          <div class="pick-meta"><span class="pick-tier">Premium</span></div>
-          <div class="pick-note">The one plugged into the demo above. Works with every version of the app (iPhone, Android and PC) and reaches ABS, airbag, transmission and body modules, including Ford's MS-CAN, so it unlocks every feature.</div>
-          <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+MX+WiFi&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
-        </div>
-      </div>
-      <p style="margin-top:16px;font-weight:600"><a href="adapter.html">Not sure which? See the best adapter for your make →</a></p>
-      <p class="fine">Check the current Amazon listing for price and details. Links open an Amazon search; we're not affiliated with these brands. As an Amazon Associate, Bell's OBD earns from qualifying purchases, at no extra cost to you.</p>
-    </div>
-  </div>
-</section>
-
 <section id="platforms">
   <div class="wrap">
     <div class="sec-head" style="max-width:54ch">
@@ -686,7 +694,8 @@
         </ul>
       </div>
     </div>
-    <div class="beta-dl" id="download">
+    <p class="prereq prereq-sm" id="download" role="note"><span><strong>Have your adapter ready.</strong> The app needs an OBD-II adapter to read your car. <a href="#adapter">Which one to buy →</a></span></p>
+    <div class="beta-dl">
       <div>
         <h3>Windows beta: download now</h3>
         <p>Free for Windows 10 and 11 (64-bit). Installs in a few seconds, no administrator password needed, and keeps itself up to date.</p>
