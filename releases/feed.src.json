@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+10",
+      "latest": "1.0.0+11",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-10/BellsOBD-Beta.apk",
-      "sha256": "2c4014df6b7af70f4b53a2d7b007c3f24e28d6e23e90e2f8a9ef19fa74fa5745",
-      "notes": "Beta 10: beta testers keep full access for good, as a thank-you. Adds open-source licenses to About."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-11/BellsOBD-Beta.apk",
+      "sha256": "cdd33e2fa5728a2060188bd7de9272a83766762246f3ebbae084bf34856c77dd",
+      "notes": "Beta 11: beta testers keep full access for good, as a thank-you. Adds open-source licenses to About and Amazon Associates links for adapters and parts."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+10",
+      "latest": "1.0.0+11",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-10/BellsOBD-Beta-Setup.exe",
-      "sha256": "39818195696029c77e8525434dca120d10dccd10c6932c99d428f8be08fe6a4f",
-      "notes": "Beta 10: beta testers keep full access for good, as a thank-you. Adds open-source licenses to About."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-11/BellsOBD-Beta-Setup.exe",
+      "sha256": "b1cc5b3d21d0cc2a6d15d07a39dee32285d892106f486341847108d88e49ffdb",
+      "notes": "Beta 11: beta testers keep full access for good, as a thank-you. Adds open-source licenses to About and Amazon Associates links for adapters and parts."
     },
     "ios": {
       "latest": "1.0.0",
