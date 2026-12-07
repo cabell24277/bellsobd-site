@@ -160,6 +160,17 @@
   }
   .cmpnote{color:var(--muted);font-size:.84rem;margin-top:14px;max-width:70ch}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+  @media (max-width:860px){.quotes{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.quotes{grid-template-columns:1fr}}
+  .quote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;display:flex;flex-direction:column}
+  .quote blockquote{margin:0;flex:1;font-size:.98rem;position:relative;padding-top:26px}
+  .quote blockquote::before{content:"\201C";position:absolute;top:-10px;left:-2px;font-family:var(--display);font-size:3rem;line-height:1;color:var(--accent)}
+  .quote figcaption{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:.86rem}
+  .quote .qname{font-weight:600}
+  .quote .qcar{color:var(--muted)}
+  .quote .qtag{color:var(--muted);font-size:.78rem;margin-top:4px}
   /* pricing */
   .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
   @media (max-width:760px){.prices{grid-template-columns:1fr}}
@@ -634,6 +645,27 @@
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Used-car heads-up</h3><p>Flags a check engine light that was cleared recently, so a seller can't hide a problem before a test drive.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><h3>Live data</h3><p>Watch RPM, temperature, fuel trims and more update in real time, with graphs you can record to a file.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></div><h3>Safety recalls</h3><p>Hands your VIN to NHTSA's official by-VIN check — the only source that knows which recalls are still open on your exact car.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials: real quotes only, each with the person's written OK to use their words and
+     name. Anyone who got free Pro (beta testers) keeps the "Beta tester, got Pro free" line: the
+     FTC requires that disclosure. Remove the hidden attribute once there's at least one quote. -->
+<section id="stories" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">In their words</span>
+      <h2>What drivers are saying.</h2>
+      <p>Real notes from people who've used Bell's OBD on their own cars, shared with their permission.</p>
+    </div>
+    <div class="quotes">
+      <!-- Copy this block for each quote:
+      <figure class="quote">
+        <blockquote><p>Their words, exactly as they sent them.</p></blockquote>
+        <figcaption><span class="qname">First name, last initial</span><span class="qcar">Year Make Model</span><span class="qtag">Beta tester, got Pro free</span></figcaption>
+      </figure>
+      -->
     </div>
   </div>
 </section>
