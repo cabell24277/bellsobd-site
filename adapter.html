@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Right Adapter · Bell's OBD</title>
+<meta name="description" content="Which OBD-II adapter to buy for your car, so every feature of Bell's OBD works: the best pick for your make, and why.">
+<meta name="theme-color" content="#cf7718">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
+    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
+    --accent:#cf7718; --accent-ink:#8a4b08; --on-accent:#ffffff;
+    --good:#1f9d57;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
+    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
+    --accent:#eea648; --accent-ink:#f2bd72; --on-accent:#1b1205; --good:#43cf82; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
+    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
+    --accent:#eea648; --accent-ink:#f2bd72; --on-accent:#1b1205; --good:#43cf82; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  header{border-bottom:1px solid var(--line);background:var(--surface)}
+  header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none;color:inherit}
+  .mark{width:26px;height:26px}
+  .back{margin-left:auto;font-size:.9rem;color:var(--accent-ink);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  main .wrap{padding-block:clamp(28px,6vw,52px)}
+  h1{font-family:var(--display);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 10px}
+  h2{font-family:var(--display);font-size:1.2rem;margin:38px 0 12px;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  a{color:var(--accent-ink)}
+  .lead{font-size:1.05rem;color:var(--muted);max-width:56ch}
+  .carrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 18px}
+  .carrow label{font-weight:600;font-size:.95rem}
+  .carrow select{font:inherit;font-size:.98rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;max-width:100%}
+  .carrow select:focus-visible,.buy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .rec{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:20px 20px 18px}
+  .rec-for{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
+  .gear-name{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.2}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+  .tag{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+  .tag.best{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink)}
+  .why{margin:0 0 10px}
+  .detail{color:var(--muted);font-size:.93rem;margin:0 0 14px}
+  .works{font-size:.86rem;color:var(--muted);margin:0 0 16px}
+  .works b{color:var(--good);font-weight:600}
+  .buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
+  .buy:hover{filter:brightness(1.05)}
+  .buy.soft{background:var(--surface-2);color:var(--fg);min-height:40px;padding:8px 14px;font-weight:600;font-size:.92rem}
+  .gear-list{display:grid;gap:12px}
+  .gear{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .gear .gear-name{font-size:1.05rem}
+  .gear .detail{margin-bottom:10px}
+  .gear.is-pick{border-color:var(--accent)}
+  .fine{font-size:.85rem;color:var(--muted);margin-top:26px}
+  .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:14px 16px;margin:22px 0 0;font-size:.93rem}
+  footer{border-top:1px solid var(--line);background:var(--surface-2);margin-top:40px}
+  footer .wrap{padding-block:26px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
+        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
+        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
+      </svg>
+      Bell's OBD
+    </a>
+    <a class="back" href="index.html">← Back to home</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 id="title">The right adapter for your car</h1>
+    <p class="lead" id="lead">Every feature in Bell's OBD works through the adapter you plug in. Some cars need a better one to reach every module. Pick your make to see what we recommend, and why.</p>
+
+    <div class="carrow">
+      <label for="make">What do you drive?</label>
+      <select id="make"></select>
+    </div>
+
+    <section class="rec" id="rec" aria-live="polite"></section>
+
+    <h2>Every adapter that works with Bell's OBD</h2>
+    <div class="gear-list" id="all"></div>
+
+    <div class="note">The app tests your adapter when it connects and tells you what it can and can't reach on your car, so you'll know right away if it's a good match. Questions? Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</div>
+    <p class="fine">Links open an Amazon search, so check the listing for current price and details. We're not affiliated with these brands. As an Amazon Associate, Bell's OBD earns from qualifying purchases, at no extra cost to you.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Christopher A Bell</span>
+    <nav>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:support@bellsobd.com">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // The same adapters and per-make advice as the apps (shopping.dart / Shopping.swift).
+  // The apps open this page as adapter.html?pick=<slug>&car=<make>.
+  var ALL='iPhone, Android and PC';
+  var GEAR=[
+    {id:'veepeak',n:'Veepeak OBDCheck BLE+',tier:'Budget',conn:'Bluetooth LE',best:'Best value',q:'Veepeak OBDCheck BLE+',on:ALL,
+      d:'The best value. Reliable Bluetooth LE on iPhone and Android, and reads everything this app needs on the main bus.'},
+    {id:'vgate-ble',n:'Vgate iCar Pro Bluetooth 4.0 (BLE)',tier:'Budget',conn:'Bluetooth LE',best:'Cheapest reliable',q:'Vgate iCar Pro Bluetooth 4.0 OBD2',on:ALL,
+      d:'The cheapest pick that’s still dependable. Sleeps by itself, so it can stay plugged in.'},
+    {id:'obdlink-cx',n:'OBDLink CX',tier:'Mid-range',conn:'Bluetooth LE',best:'Fastest Bluetooth LE',q:'OBDLink CX Bluetooth OBD2',on:ALL,
+      d:'Fast and rock-solid, and reaches more manufacturer modules than the cheap ones. It doesn’t reach Ford/Mazda MS-CAN body modules.'},
+    {id:'mx-wifi',n:'OBDLink MX Wi-Fi',tier:'Premium',conn:'Wi-Fi',best:'Best overall',q:'OBDLink MX WiFi',on:ALL,
+      d:'The one that does everything in this app on every device, including Ford/Mazda MS-CAN body modules, which it switches to by itself. Your device joins its Wi-Fi, so there’s no internet while connected.'},
+    {id:'mx-plus',n:'OBDLink MX+',tier:'Premium',conn:'Bluetooth (classic)',best:'Best for Android',q:'OBDLink MX+',on:'Android only',
+      d:'Switches to Ford/Mazda MS-CAN by itself and is very fast. It uses classic Bluetooth, so iPhones can’t connect to it. Pick the MX Wi-Fi if you also use an iPhone or PC.'},
+    {id:'vlinker-fs',n:'vLinker FS (BLE)',tier:'Budget',conn:'Bluetooth LE',best:'Ford/Mazda',q:'vLinker FS BLE OBD2',on:'iPhone and Android',
+      d:'Made-for-iPhone certified, so it pairs smoothly. Built for Ford/Mazda and routes to the MS-CAN body bus on its own.'},
+    {id:'vgate-wifi',n:'Vgate iCar Pro Wi-Fi',tier:'Budget',conn:'Wi-Fi',best:'Wi-Fi option',q:'Vgate iCar Pro WiFi OBD2',on:ALL,
+      d:'Wi-Fi instead of Bluetooth: your device joins its network, so there’s no internet while connected. Pick this only if you specifically want Wi-Fi.'},
+    {id:'ms-switch',n:'Wi-Fi ELM327 with HS/MS-CAN switch',tier:'Budget',conn:'Wi-Fi',best:'Ford MS-CAN on a budget',q:'ELM327 WiFi HS-CAN MS-CAN switch FORScan',on:ALL,
+      d:'The cheapest way to reach Ford climate, door, SYNC and parking-aid modules (MS-CAN). Flip its switch as the app guides you.'}
+  ];
+  var MAKES=[['ford','Ford / Lincoln / Mercury','Ford'],['gm','Chevrolet / GMC / Buick / Cadillac','GM'],['chrysler','Chrysler / Dodge / Jeep / Ram','Chrysler/Jeep'],
+    ['toyota','Toyota / Lexus / Scion','Toyota/Lexus'],['honda','Honda / Acura','Honda/Acura'],['nissan','Nissan / Infiniti','Nissan'],
+    ['hyundaiKia','Hyundai / Kia / Genesis','Hyundai/Kia'],['subaru','Subaru','Subaru'],['mazda','Mazda','Mazda'],['vw','Volkswagen / Audi / Porsche','VW/Audi'],
+    ['bmw','BMW / MINI','BMW/MINI'],['mercedes','Mercedes-Benz','Mercedes'],['mitsubishi','Mitsubishi','Mitsubishi'],['volvo','Volvo','Volvo'],
+    ['jaguarLandRover','Jaguar / Land Rover','Jaguar/Land Rover'],['suzuki','Suzuki','Suzuki'],['other','Something else','your car']];
+  function gear(id){for(var i=0;i<GEAR.length;i++)if(GEAR[i].id===id)return GEAR[i];return null;}
+  function makeRow(k){for(var i=0;i<MAKES.length;i++)if(MAKES[i][0]===k)return MAKES[i];return null;}
+  function advice(k){
+    var s=(makeRow(k)||MAKES[MAKES.length-1])[2];
+    if(k==='ford'||k==='mazda')return ['mx-wifi',s+' puts climate, SYNC, doors and parking-aid on a separate MS-CAN bus. An OBDLink MX Wi-Fi (any device) or MX+ (Android) switches to it automatically; a cheap adapter with a manual HS/MS-CAN switch also works. Engine, transmission, ABS and airbag read fine on any adapter.'];
+    if(k==='bmw')return ['obdlink-cx','BMW/MINI body modules use CAN extended addressing, which cheap clones can’t send. An OBDLink handles it reliably; a basic adapter still reads engine, transmission and ABS.'];
+    if(k==='toyota'||k==='subaru')return ['obdlink-cx','Most systems read on any adapter. A few Toyota/Lexus body modules use extended addressing, which an OBDLink reaches best.'];
+    if(k==='vw'||k==='mercedes'||k==='volvo'||k==='jaguarLandRover')return ['obdlink-cx',s+' cars have many modules and read best with a fast, fully featured adapter like an OBDLink. (Pre-2010 VW/Audi use TP2.0, which no ELM327 can read.)'];
+    if(k==='other'||!makeRow(k))return ['mx-wifi','The OBDLink MX Wi-Fi works with every car this app supports, on iPhone, Android and PC.'];
+    return ['veepeak',s+' uses standard CAN diagnostics, so a good budget Bluetooth LE adapter does everything this app offers. Spend more only if you want an OBDLink’s extra speed.'];
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function amazon(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q).replace(/%20/g,'+')+'&tag=bellsobd-20';}
+  function tags(g,best){return '<div class="tags">'+(best?'<span class="tag best">'+esc(g.best)+'</span>':'')+'<span class="tag">'+esc(g.tier)+'</span><span class="tag">'+esc(g.conn)+'</span></div>';}
+
+  var q=new URLSearchParams(location.search);
+  var car=makeRow(q.get('car'))?q.get('car'):'';
+  var fromApp=q.has('pick')||q.has('car');
+  var forced=gear(q.get('pick'));
+  var sel=document.getElementById('make');
+  sel.innerHTML=(car?'':'<option value="" selected>Choose your make…</option>')+MAKES.map(function(m){return '<option value="'+m[0]+'"'+(m[0]===car?' selected':'')+'>'+esc(m[1])+'</option>';}).join('');
+  if(fromApp){
+    document.getElementById('title').textContent='Get the best adapter for '+(car&&car!=='other'?'your '+makeRow(car)[2]:'your car');
+    document.getElementById('lead').textContent='Your adapter can’t reach everything on your car, so some features in Bell’s OBD are limited. Here’s the one we recommend, and why.';
+  }
+
+  function render(){
+    var k=sel.value, a=advice(k||'other');
+    // The app's own pick wins for the make it was opened for (it knows the connected adapter).
+    var g=(forced&&k===car)?forced:gear(a[0]);
+    var why=(g.id===a[0])?a[1]:g.d;
+    var who=k&&k!=='other'?'your '+makeRow(k)[2]:'any car';
+    document.getElementById('rec').innerHTML=
+      '<div class="rec-for">Recommended for '+esc(who)+'</div>'+
+      '<div class="gear-name">'+esc(g.n)+'</div>'+tags(g,true)+
+      '<p class="why">'+esc(why)+'</p>'+
+      (g.id===a[0]?'<p class="detail">'+esc(g.d)+'</p>':'')+
+      '<p class="works">Works with Bell’s OBD on <b>'+esc(g.on)+'</b>.</p>'+
+      '<a class="buy" href="'+amazon(g.q)+'" target="_blank" rel="sponsored noopener">View '+esc(g.n)+' on Amazon →</a>';
+    document.getElementById('all').innerHTML=GEAR.map(function(x){
+      return '<div class="gear'+(x.id===g.id?' is-pick':'')+'"><div class="gear-name">'+esc(x.n)+'</div>'+tags(x,true)+
+        '<p class="detail">'+esc(x.d)+' Works on '+esc(x.on)+'.</p>'+
+        '<a class="buy soft" href="'+amazon(x.q)+'" target="_blank" rel="sponsored noopener">View on Amazon →</a></div>';
+    }).join('');
+  }
+  sel.onchange=function(){
+    try{var u=new URL(location.href);if(sel.value)u.searchParams.set('car',sel.value);history.replaceState(null,'',u);}catch(e){}
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
