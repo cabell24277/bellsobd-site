@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+4",
+      "latest": "1.0.0+6",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-app/releases/download/beta-4/BellsOBD-Beta.apk",
-      "sha256": "2e400cc3b6a8bc614e3a9ded3b1abc813645f019938cd88c8aceb18f6761fe8e",
-      "notes": "First Android beta: all four tabs (My Car, Live Data, Fuel, Tools)."
+      "url": "https://github.com/cabell24277/bellsobd-site/releases/download/beta-6/BellsOBD-Beta.apk",
+      "sha256": "79cefe727dab3fadf1a5b1fcccb08b095eee5e579bcb03e12781ab8f9d27c2c4",
+      "notes": "Beta 6: Demo mode now has its own button, plus security fixes."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+4",
+      "latest": "1.0.0+6",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-app/releases/download/beta-4/BellsOBD-Beta-Setup.exe",
-      "sha256": "da1cd63b382a51af144fff55dd59299132a7e3ee84494aeeffd0a0b2f7b2cf39",
-      "notes": "Beta 4: all four tabs (My Car, Live Data, Fuel, Tools)."
+      "url": "https://github.com/cabell24277/bellsobd-site/releases/download/beta-6/BellsOBD-Beta-Setup.exe",
+      "sha256": "1d2e78b506de1024b2794e49725b02c8652d56a21dfd16174f30066a8a10683c",
+      "notes": "Beta 6: Demo mode now has its own button, plus security fixes."
     },
     "ios": {
       "latest": "1.0.0",

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Download Stats · Bell's OBD</title>
+<style>
+  :root{
+    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
+    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
+    --accent:#cf7718; --accent-ink:#8a4b08;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
+    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
+    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
+    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
+    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  header{border-bottom:1px solid var(--line);background:var(--surface)}
+  header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+  .brand{font-family:var(--display);font-weight:700;text-decoration:none;color:inherit}
+  .back{margin-left:auto;font-size:.9rem;color:var(--accent-ink);text-decoration:none}
+  main .wrap{padding-block:32px 48px}
+  h1{font-family:var(--display);font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.1;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 24px;font-size:.95rem}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+  .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .tile .n{font-family:var(--display);font-size:2.2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+  .tile .l{color:var(--muted);font-size:.88rem;margin-top:6px}
+  .tile.total{border-left:3px solid var(--accent)}
+  h2{font-family:var(--display);font-size:1.15rem;margin:0 0 10px}
+  .tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  .note{color:var(--muted);font-size:.88rem;margin-top:18px}
+  .err{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:14px 16px}
+  button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+  .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .bar span{color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/">Bell's OBD</a><a class="back" href="/">Back to site</a></div></header>
+<main><div class="wrap">
+  <h1>Download stats</h1>
+  <p class="sub">Live counts of the beta app downloads, read from GitHub's release counters.</p>
+  <div class="bar"><button id="refresh" type="button">Refresh</button><span id="when">Loading…</span></div>
+  <div id="out"></div>
+  <p class="note">Each number is how many times a file was downloaded from GitHub, including by someone downloading again or by the app updating itself, so it's a little higher than the number of people. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
+</div></main>
+<script>
+(function(){
+  var API = 'https://api.github.com/repos/cabell24277/bellsobd-site/releases?per_page=100';
+  var out = document.getElementById('out'), when = document.getElementById('when');
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function kind(name){ return /\.apk$/i.test(name) ? 'Android' : /\.exe$/i.test(name) ? 'Windows' : 'Other'; }
+  function tile(n, label, extra){ var t = el('div', 'tile' + (extra ? ' ' + extra : '')); t.appendChild(el('div', 'n', String(n))); t.appendChild(el('div', 'l', label)); return t; }
+  function load(){
+    when.textContent = 'Loading…';
+    fetch(API, {headers: {'Accept': 'application/vnd.github+json'}})
+      .then(function(r){ if (!r.ok) throw new Error(r.status === 403 ? 'GitHub limits how often this can refresh (60 times an hour). Try again in a few minutes.' : 'GitHub answered ' + r.status + '.'); return r.json(); })
+      .then(function(releases){
+        var totals = {Windows: 0, Android: 0, Other: 0}, rows = [];
+        releases.forEach(function(rel){
+          var w = 0, a = 0;
+          (rel.assets || []).forEach(function(as){ var k = kind(as.name), n = +as.download_count || 0; totals[k] += n; if (k === 'Windows') w += n; else if (k === 'Android') a += n; });
+          rows.push({tag: String(rel.tag_name || ''), date: rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '', w: w, a: a});
+        });
+        out.replaceChildren();
+        if (!releases.length) { out.appendChild(el('div', 'err', 'No public downloads have been published yet.')); when.textContent = 'Updated ' + new Date().toLocaleTimeString(); return; }
+        var tiles = el('div', 'tiles');
+        tiles.appendChild(tile(totals.Windows + totals.Android, 'Total downloads', 'total'));
+        tiles.appendChild(tile(totals.Windows, 'Windows'));
+        tiles.appendChild(tile(totals.Android, 'Android'));
+        out.appendChild(tiles);
+        out.appendChild(el('h2', null, 'By release'));
+        var box = el('div', 'tablebox'), table = el('table'), head = el('tr');
+        ['Release', 'Published', 'Windows', 'Android'].forEach(function(h, i){ var th = el('th', null, h); if (i > 1) th.style.textAlign = 'right'; head.appendChild(th); });
+        var thead = el('thead'); thead.appendChild(head); table.appendChild(thead);
+        var tbody = el('tbody');
+        rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', null, r.tag)); tr.appendChild(el('td', null, r.date)); tr.appendChild(el('td', 'num', String(r.w))); tr.appendChild(el('td', 'num', String(r.a))); tbody.appendChild(tr); });
+        table.appendChild(tbody); box.appendChild(table); out.appendChild(box);
+        when.textContent = 'Updated ' + new Date().toLocaleTimeString();
+      })
+      .catch(function(e){ out.replaceChildren(el('div', 'err', 'Couldn’t load the counts. ' + (e && e.message ? e.message : ''))); when.textContent = ''; });
+  }
+  document.getElementById('refresh').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
