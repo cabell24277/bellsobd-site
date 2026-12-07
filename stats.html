@@ -61,7 +61,7 @@
   <p class="sub">Live counts of the beta app downloads, read from GitHub's release counters.</p>
   <div class="bar"><button id="refresh" type="button">Refresh</button><span id="when">Loading…</span></div>
   <div id="out"></div>
-  <p class="note">Each number is how many times a file was downloaded from GitHub, including by someone downloading again or by the app updating itself, so it's a little higher than the number of people. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
+  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 50. Earlier releases mixed updates into the same counts. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
 </div></main>
 <script>
 (function(){
@@ -70,7 +70,9 @@
               'https://api.github.com/repos/cabell24277/bellsobd-site/releases?per_page=100'];
   var out = document.getElementById('out'), when = document.getElementById('when');
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function kind(name){ return /\.apk$/i.test(name) ? 'Android' : /\.exe$/i.test(name) ? 'Windows' : 'Other'; }
+  // "-Update" copies are what the apps' updater downloads; the rest are people installing from the website.
+  function kind(name){ return !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? 'Update' : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
+  var FIRST = 19, LIMIT = 50;
   function tile(n, label, extra){ var t = el('div', 'tile' + (extra ? ' ' + extra : '')); t.appendChild(el('div', 'n', String(n))); t.appendChild(el('div', 'l', label)); return t; }
   function load(){
     when.textContent = 'Loading…';
@@ -84,25 +86,26 @@
       .then(function(lists){
         var releases = [].concat.apply([], lists).filter(function(r){ return r && Array.isArray(r.assets); });
         releases.sort(function(a, b){ return String(b.published_at || '').localeCompare(String(a.published_at || '')); });
-        var totals = {Windows: 0, Android: 0, Other: 0}, rows = [];
+        var totals = {Windows: 0, Android: 0, Update: 0, Other: 0}, rows = [], fresh = 0;
         releases.forEach(function(rel){
-          var w = 0, a = 0;
-          (rel.assets || []).forEach(function(as){ var k = kind(as.name), n = +as.download_count || 0; totals[k] += n; if (k === 'Windows') w += n; else if (k === 'Android') a += n; });
-          rows.push({tag: String(rel.tag_name || ''), date: rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '', w: w, a: a});
+          var w = 0, a = 0, u = 0, m = /^beta-(\d+)$/.exec(String(rel.tag_name || '')), counted = !!m && +m[1] >= FIRST;
+          (rel.assets || []).forEach(function(as){ var k = kind(as.name), n = +as.download_count || 0; totals[k] += n; if (k === 'Windows') w += n; else if (k === 'Android') a += n; else if (k === 'Update') u += n; if (counted && (k === 'Windows' || k === 'Android')) fresh += n; });
+          rows.push({tag: String(rel.tag_name || ''), date: rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '', w: w, a: a, u: u});
         });
         out.replaceChildren();
         if (!releases.length) { out.appendChild(el('div', 'err', 'No public downloads have been published yet.')); when.textContent = 'Updated ' + new Date().toLocaleTimeString(); return; }
         var tiles = el('div', 'tiles');
-        tiles.appendChild(tile(totals.Windows + totals.Android, 'Total downloads', 'total'));
-        tiles.appendChild(tile(totals.Windows, 'Windows'));
-        tiles.appendChild(tile(totals.Android, 'Android'));
+        tiles.appendChild(tile(fresh + ' of ' + LIMIT, 'New testers (beta closes at ' + LIMIT + ')', 'total'));
+        tiles.appendChild(tile(totals.Windows, 'Windows (website)'));
+        tiles.appendChild(tile(totals.Android, 'Android (website)'));
+        tiles.appendChild(tile(totals.Update, 'App updates'));
         out.appendChild(tiles);
         out.appendChild(el('h2', null, 'By release'));
         var box = el('div', 'tablebox'), table = el('table'), head = el('tr');
-        ['Release', 'Published', 'Windows', 'Android'].forEach(function(h, i){ var th = el('th', null, h); if (i > 1) th.style.textAlign = 'right'; head.appendChild(th); });
+        ['Release', 'Published', 'Windows', 'Android', 'Updates'].forEach(function(h, i){ var th = el('th', null, h); if (i > 1) th.style.textAlign = 'right'; head.appendChild(th); });
         var thead = el('thead'); thead.appendChild(head); table.appendChild(thead);
         var tbody = el('tbody');
-        rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', null, r.tag)); tr.appendChild(el('td', null, r.date)); tr.appendChild(el('td', 'num', String(r.w))); tr.appendChild(el('td', 'num', String(r.a))); tbody.appendChild(tr); });
+        rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', null, r.tag)); tr.appendChild(el('td', null, r.date)); tr.appendChild(el('td', 'num', String(r.w))); tr.appendChild(el('td', 'num', String(r.a))); tr.appendChild(el('td', 'num', String(r.u))); tbody.appendChild(tr); });
         table.appendChild(tbody); box.appendChild(table); out.appendChild(box);
         when.textContent = 'Updated ' + new Date().toLocaleTimeString();
       })
