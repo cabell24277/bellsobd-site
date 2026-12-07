@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+7",
+      "latest": "1.0.0+8",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-site/releases/download/beta-7/BellsOBD-Beta.apk",
-      "sha256": "3e78b15ab964e25afd49a982e7a90f61f1dcda9ae3389490ad412aa3163db1e5",
-      "notes": "Beta 7: security fixes."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-8/BellsOBD-Beta.apk",
+      "sha256": "4c0ac60dd3df43a7c6f7851181bae6ce6877a3d097b9e6aa02d5bb1df2cd9bf8",
+      "notes": "Beta 8: security fixes."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+7",
+      "latest": "1.0.0+8",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-site/releases/download/beta-7/BellsOBD-Beta-Setup.exe",
-      "sha256": "ff5518ec3920cded4f229d5ec1ec38a048da4f4b42c2104c3038ccceab27292b",
-      "notes": "Beta 7: security fixes."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-8/BellsOBD-Beta-Setup.exe",
+      "sha256": "3aaf0ea10fc3f3dd37b8ec950eff7096656d828abf3571bdecad0696a385b552",
+      "notes": "Beta 8: security fixes."
     },
     "ios": {
       "latest": "1.0.0",

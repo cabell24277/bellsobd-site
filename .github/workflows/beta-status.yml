@@ -1,0 +1,51 @@
+name: Close the beta when it's full
+
+# Every hour: once the Android and Windows betas pass 50 downloads in total,
+#  * index.html is marked closed (data-beta="closed"), hiding "Wanted: beta testers";
+#  * the update feed records when the beta closed (beta.closedAt). Devices that
+#    joined before then keep free unlimited use; new installs get the free trial
+#    and then the paywall. Older beta builds (without the paywall) must update.
+# Does nothing after that.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: beta-status
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Count downloads and close if needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q '<html lang="en" data-beta="closed">' index.html; then echo "Already closed."; exit 0; fi
+          total=0
+          for repo in bellsobd-downloads bellsobd-site; do
+            n=$(gh api "repos/cabell24277/$repo/releases?per_page=100" --jq '[.[].assets[] | select(.name|test("\\.(apk|exe)$";"i")) | .download_count] | add // 0' 2>/dev/null || echo 0)
+            total=$((total + n))
+          done
+          echo "::notice title=Beta downloads::$total of 50 so far."
+          if [ "$total" -le 50 ]; then exit 0; fi
+          sed -i 's|<html lang="en">|<html lang="en" data-beta="closed">|' index.html
+          python3 - <<'PY'
+          import json, time
+          p = 'releases/feed.src.json'
+          d = json.load(open(p))
+          d.setdefault('beta', {})['closedAt'] = int(time.time())
+          for k in ('windows-beta', 'android-beta'):
+              r = d.get('platforms', {}).get(k)
+              if r and r.get('latest'):
+                  r['minSupported'] = r['latest']   # builds from before the paywall must update
+          open(p, 'w').write(json.dumps(d, indent=2) + '\n')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Beta is full: close the beta testers section and the beta"
+          git push
+          # Pushes made by this job don't start other workflows, so start the signing directly.
+          gh workflow run sign-feed.yml --ref main
