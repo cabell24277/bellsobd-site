@@ -1638,25 +1638,32 @@
 </script>
 
 <script>
-// The "Wanted: beta testers" section closes after the 50th beta download
-// (GitHub's public download counts). A scheduled job on GitHub also writes
-// data-beta="closed" into this page once that happens, so it stays closed for
-// good even when the count can't be read.
+// The "Wanted: beta testers" section closes after 50 new testers: downloads of
+// the installers from this site (GitHub's public download counts). The apps'
+// updater downloads separate "-Update" copies, so updates aren't counted. Older
+// releases mixed the two, so counting starts with beta 19. A scheduled job on
+// GitHub also writes data-beta="closed" into this page once that happens, so it
+// stays closed for good even when the count can't be read.
 (function(){
-  var LIMIT = 50, root = document.documentElement;
+  var LIMIT = 50, FIRST = 19, root = document.documentElement;
   function close(){ root.setAttribute('data-beta', 'closed'); }
-  try { if (localStorage.getItem('betaClosed') === '1') close(); } catch (e) {}
+  try { localStorage.removeItem('betaClosed'); if (localStorage.getItem('betaClosed19') === '1') close(); } catch (e) {}
   if (root.getAttribute('data-beta') === 'closed' || !window.fetch) return;
-  var repos = ['bellsobd-downloads', 'bellsobd-site'];
+  var repos = ['bellsobd-downloads'];
   Promise.all(repos.map(function(r){
     return fetch('https://api.github.com/repos/cabell24277/' + r + '/releases?per_page=100')
       .then(function(res){ return res.ok ? res.json() : []; });
   })).then(function(lists){
     var total = 0;
     lists.forEach(function(list){ (Array.isArray(list) ? list : []).forEach(function(rel){
-      (rel.assets || []).forEach(function(a){ if (/\.(apk|exe)$/i.test(a.name || '')) total += +a.download_count || 0; });
+      var m = /^beta-(\d+)$/.exec(rel.tag_name || '');
+      if (!m || +m[1] < FIRST) return;
+      (rel.assets || []).forEach(function(a){
+        var n = a.name || '';
+        if (/\.(apk|exe)$/i.test(n) && !/update/i.test(n)) total += +a.download_count || 0;
+      });
     }); });
-    if (total > LIMIT) { close(); try { localStorage.setItem('betaClosed', '1'); } catch (e) {} }
+    if (total >= LIMIT) { close(); try { localStorage.setItem('betaClosed19', '1'); } catch (e) {} }
   }).catch(function(){});
 })();
 </script>

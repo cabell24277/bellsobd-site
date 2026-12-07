@@ -1,6 +1,8 @@
 name: Close the beta when it's full
 
-# Every hour: once the Android and Windows betas pass 50 downloads in total,
+# Every hour: once 50 new testers have downloaded the Android or Windows beta
+# from the website (the installers' download counts from beta 19 on; the apps'
+# updater downloads separate "-Update" copies, which aren't counted),
 #  * index.html is marked closed (data-beta="closed"), hiding "Wanted: beta testers";
 #  * the update feed records when the beta closed (beta.closedAt). Devices that
 #    joined before then keep free unlimited use; new installs get the free trial
@@ -24,13 +26,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if grep -q '<html lang="en" data-beta="closed">' index.html; then echo "Already closed."; exit 0; fi
-          total=0
-          for repo in bellsobd-downloads bellsobd-site; do
-            n=$(gh api "repos/cabell24277/$repo/releases?per_page=100" --jq '[.[].assets[] | select(.name|test("\\.(apk|exe)$";"i")) | .download_count] | add // 0' 2>/dev/null || echo 0)
-            total=$((total + n))
-          done
-          echo "::notice title=Beta downloads::$total of 50 so far."
-          if [ "$total" -le 50 ]; then exit 0; fi
+          total=$(gh api "repos/cabell24277/bellsobd-downloads/releases?per_page=100" --jq '
+            [.[] | select(.tag_name|test("^beta-[0-9]+$")) | select((.tag_name|ltrimstr("beta-")|tonumber) >= 19)
+             | .assets[] | select(.name|test("\\.(apk|exe)$";"i")) | select(.name|test("update";"i")|not)
+             | .download_count] | add // 0' 2>/dev/null || echo 0)
+          echo "::notice title=New beta testers::$total of 50 so far."
+          if [ "$total" -lt 50 ]; then exit 0; fi
           sed -i 's|<html lang="en">|<html lang="en" data-beta="closed">|' index.html
           python3 - <<'PY'
           import json, time
