@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+12",
+      "latest": "1.0.0+16",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-12/BellsOBD-Beta.apk",
-      "sha256": "290413b83fa6bef0f1ce2d3a01f3d7302e21c79b0e99bf9fa668ec62f29494de",
-      "notes": "Beta 12: the PC app now works with USB, Bluetooth and Bluetooth LE adapters, not just Wi-Fi. Android downloads updates for you."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-16/BellsOBD-Beta.apk",
+      "sha256": "45522ee606abcc339c9a28c8e03c234544b3bec55d4d6da8a916208a5e1630a1",
+      "notes": "Beta 16: try the demo on your own car (pick year, make and model), about 1,950 more Ford factory codes, a warning with the best adapter for your car if yours is a generic one, and the build number in About."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+12",
+      "latest": "1.0.0+16",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-12/BellsOBD-Beta-Setup.exe",
-      "sha256": "2f419b57fcc8de60f90afa00433fc25f7a4974fd301435b368f9d4777171ff45",
-      "notes": "Beta 12: the PC app now works with USB, Bluetooth and Bluetooth LE adapters, not just Wi-Fi. Android downloads updates for you."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-16/BellsOBD-Beta-Setup.exe",
+      "sha256": "7933c8419b067ad54567ade35494e7890fabd8817ff3bcd8344d436da7a403b8",
+      "notes": "Beta 16: try the demo on your own car (pick year, make and model), about 1,950 more Ford factory codes, a warning with the best adapter for your car if yours is a generic one, and the build number in About."
     },
     "ios": {
       "latest": "1.0.0",
