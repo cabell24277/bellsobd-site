@@ -269,6 +269,18 @@
   .dgc .gn{font-size:.72rem;color:var(--imut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dgc .gv{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:3px}
   .dgc svg{display:block;margin-top:7px;width:100%;height:28px}
+  button.dgc{appearance:none;border:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;min-width:0}
+  button.dgc:active{opacity:.82}
+  .dpkl{display:flex;flex-direction:column;gap:8px}
+  .dpk{appearance:none;border:none;font:inherit;color:inherit;cursor:pointer;text-align:left;width:100%;display:flex;align-items:center;gap:12px;background:var(--icard);border-radius:13px;padding:11px 13px}
+  .dpk .bx{width:24px;height:24px;border-radius:50%;border:2px solid var(--iln);flex:none;display:grid;place-items:center;color:#fff}
+  .dpk .bx .ic{width:14px;height:14px}
+  .dpk.on .bx{background:var(--ia);border-color:var(--ia)}
+  .dpk .pn{font-weight:600;font-size:.9rem}
+  .dpk .pv{margin-left:auto;font-size:.82rem;color:var(--imut);font-variant-numeric:tabular-nums;flex:none}
+  .dpkh{display:flex;align-items:baseline;justify-content:space-between;font-size:.8rem;color:var(--imut);margin:0 2px}
+  .dbig2{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .dgraph{display:block;width:100%;height:170px;margin-top:12px}
   .dlive{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--igrn)}
   .dlive .ld{width:8px;height:8px;border-radius:50%;background:var(--igrn);flex:none}
   .dtool{display:flex;gap:13px;align-items:center;background:var(--icard);border-radius:15px;padding:12px 13px}
@@ -889,26 +901,102 @@
     });
   }
   // ---- Live Data tab ----
-  var GG=[
-    {n:'Engine RPM',v:'812',p:'0,20 14,16 28,22 42,15 56,19 70,14 84,20 100,17'},
-    {n:'Vehicle speed',v:'0 mph',p:'0,24 20,24 40,24 60,24 80,24 100,24'},
-    {n:'Coolant temp',v:'197°F',p:'0,26 20,20 40,14 60,10 80,9 100,9'},
-    {n:'Engine load',v:'24%',p:'0,18 16,22 32,15 48,20 64,16 80,21 100,17'},
-    {n:'Throttle position',v:'14%',p:'0,22 16,20 32,23 48,19 64,22 80,20 100,22'},
-    {n:'Module voltage',v:'14.1 V',p:'0,13 20,12 40,13 60,12 80,13 100,12'}
+  // Every sensor the demo truck reports (idling, warmed up). The values agree
+  // with the scan: a slightly lean mixture (+11% total trim) and a rough idle.
+  var SENSORS=[
+    {n:'Engine RPM',v:'812',k:'noisy'},
+    {n:'Vehicle speed',v:'0 mph',k:'flat'},
+    {n:'Coolant temp',v:'197°F',k:'rise'},
+    {n:'Engine load',v:'24%',k:'noisy'},
+    {n:'Throttle position',v:'14%',k:'noisy'},
+    {n:'Module voltage',v:'14.1 V',k:'steady'},
+    {n:'Intake air temp',v:'88°F',k:'steady'},
+    {n:'Mass air flow',v:'4.9 g/s',k:'noisy'},
+    {n:'Short-term fuel trim',v:'+4%',k:'noisy'},
+    {n:'Long-term fuel trim',v:'+7%',k:'steady'},
+    {n:'Intake manifold pressure',v:'4.8 psi',k:'noisy'},
+    {n:'Timing advance',v:'14°',k:'noisy'},
+    {n:'Fuel level',v:'62%',k:'steady'},
+    {n:'Engine oil temp',v:'205°F',k:'rise'},
+    {n:'Catalyst temp',v:'1,040°F',k:'rise'},
+    {n:'O2 sensor (downstream)',v:'0.62 V',k:'noisy'},
+    {n:'Barometric pressure',v:'14.6 psi',k:'flat'},
+    {n:'Outside air temp',v:'54°F',k:'flat'},
+    {n:'Run time',v:'14 min',k:'rise'},
+    {n:'Distance since codes cleared',v:'1,284 mi',k:'flat'}
   ];
+  var SEL=[0,1,2,3,4,5];
+  var MAXSEL=12;
+  // A believable history line for each sensor, the same every time.
+  function series(i,kind,n){
+    var out=[],x=(i+1)*9301%233280,k;
+    for(k=0;k<n;k++){
+      x=(x*9301+49297)%233280;
+      var r=x/233280-.5, f=k/(n-1), y;
+      if(kind==='flat')y=.5;
+      else if(kind==='rise')y=.2+.6*(1-Math.exp(-3*f))+r*.04;
+      else if(kind==='steady')y=.5+r*.08;
+      else y=.5+r*.45;
+      out.push(Math.max(.05,Math.min(.95,y)));
+    }
+    return out;
+  }
+  function pts(arr,h){
+    return arr.map(function(y,k){return (k*100/(arr.length-1)).toFixed(1)+','+((1-y)*h).toFixed(1);}).join(' ');
+  }
   function liveData(){
-    var cards=GG.map(function(g){
-      return '<div class="dgc"><div class="gn">'+esc(g.n)+'</div><div class="gv">'+esc(g.v)+'</div>'+
-        '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="'+g.p+'" fill="none" stroke="var(--ia)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>';
+    var cards=SEL.map(function(i){
+      var g=SENSORS[i];
+      return '<button class="dgc" data-s="'+i+'"><div class="gn">'+esc(g.n)+'</div><div class="gv">'+esc(g.v)+'</div>'+
+        '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="'+pts(series(i,g.k,14),30)+'" fill="none" stroke="var(--ia)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>';
     }).join('');
     render({title:'Live Data',lg:true,body:
       '<div class="dlive" style="margin:0 2px 2px"><span class="ld"></span>Live · about 10&times;/sec · demo truck</div>'+
       '<div class="dgg">'+cards+'</div>'+
-      '<button class="dbtn soft">Choose Sensors</button>'+
-      '<div class="dacthint">Pick from dozens of sensors and tap any one for a full-screen graph. Record a drive to a file you can open in a spreadsheet.</div>'
+      '<button class="dbtn soft" id="dPick">Choose Sensors ('+SEL.length+')</button>'+
+      '<div class="dacthint">Pick from dozens of sensors and tap any one for a full-screen graph. Record a drive to a file you can open in a spreadsheet.</div>',
+      after:function(){
+        document.getElementById('dPick').onclick=pickSensors;
+        var q=screen.querySelectorAll('.dgc'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){sensorGraph(+this.getAttribute('data-s'));};}
+      }
     });
   }
+  function pickSensors(){
+    var rows=SENSORS.map(function(g,i){
+      var on=SEL.indexOf(i)>=0;
+      return '<button class="dpk'+(on?' on':'')+'" data-s="'+i+'" aria-pressed="'+on+'"><span class="bx">'+(on?ic('ok',14):'')+'</span>'+
+        '<span class="pn">'+esc(g.n)+'</span><span class="pv">'+esc(g.v)+'</span></button>';
+    }).join('');
+    render({title:'Choose Sensors',back:'Live Data',onBack:liveData,body:
+      '<div class="dpkh"><span>'+SEL.length+' of '+MAXSEL+' max selected</span><span>Tap to add or remove</span></div>'+
+      '<div class="dpkl">'+rows+'</div>'+
+      '<button class="dbtn" id="dDone">Done</button>',
+      after:function(){
+        var q=screen.querySelectorAll('.dpk'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){
+          var i=+this.getAttribute('data-s'),at=SEL.indexOf(i);
+          if(at>=0){if(SEL.length>1)SEL.splice(at,1);}
+          else if(SEL.length<MAXSEL){SEL.push(i);}
+          var top=screen.querySelector('.dwrap');var y=top?top.scrollTop:0;
+          pickSensors();
+          top=screen.querySelector('.dwrap');if(top)top.scrollTop=y;
+        };}
+        document.getElementById('dDone').onclick=liveData;
+      }
+    });
+  }
+  function sensorGraph(i){
+    var g=SENSORS[i];
+    render({title:g.n,back:'Live Data',onBack:liveData,body:
+      '<div class="dcard"><div class="dlive"><span class="ld"></span>Live · last 60 seconds</div>'+
+        '<div class="dbig2" style="margin-top:8px">'+esc(g.v)+'</div>'+
+        '<svg class="dgraph" viewBox="0 0 100 60" preserveAspectRatio="none"><polyline points="'+pts(series(i,g.k,40),60)+'" fill="none" stroke="var(--ia)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'+
+      '</div>'+
+      '<div class="dacthint">In the app, tap Record to save every selected sensor to a spreadsheet file while you drive.</div>'
+    });
+  }
+
   // ---- Tools tab ----
   var TOOLS=[
     {icon:'steth',c:'var(--ired)',n:'Full Health Report',s:'One tap: every system, codes, parts, readiness'},
