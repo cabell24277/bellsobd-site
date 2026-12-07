@@ -8,10 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0",
+      "latest": "1.0.0+4",
       "minSupported": "1.0.0",
-      "url": "https://bellsobd.com/",
-      "notes": ""
+      "url": "https://github.com/cabell24277/bellsobd-app/releases/download/beta-4/BellsOBD-Beta.apk",
+      "sha256": "2e400cc3b6a8bc614e3a9ded3b1abc813645f019938cd88c8aceb18f6761fe8e",
+      "notes": "First Android beta: all four tabs (My Car, Live Data, Fuel, Tools)."
     },
     "windows": {
       "latest": "1.0.0",
@@ -20,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+3",
+      "latest": "1.0.0+4",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-app/releases/download/beta-3/BellsOBD-Beta-Setup.exe",
-      "sha256": "55194030fcd1acecf5c3f84c3026e71088709a0c5ef3cca330b841eaaf0e5396",
-      "notes": "First Windows beta: all four tabs (My Car, Live Data, Fuel, Tools)."
+      "url": "https://github.com/cabell24277/bellsobd-app/releases/download/beta-4/BellsOBD-Beta-Setup.exe",
+      "sha256": "da1cd63b382a51af144fff55dd59299132a7e3ee84494aeeffd0a0b2f7b2cf39",
+      "notes": "Beta 4: all four tabs (My Car, Live Data, Fuel, Tools)."
     },
     "ios": {
       "latest": "1.0.0",
