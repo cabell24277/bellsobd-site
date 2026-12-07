@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+16",
+      "latest": "1.0.0+19",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-16/BellsOBD-Beta.apk",
-      "sha256": "45522ee606abcc339c9a28c8e03c234544b3bec55d4d6da8a916208a5e1630a1",
-      "notes": "Beta 16: try the demo on your own car (pick year, make and model), about 1,950 more Ford factory codes, a warning with the best adapter for your car if yours is a generic one, and the build number in About."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-19/BellsOBD-Beta-Update.apk",
+      "sha256": "ee49b000e8b5adfe8b99783ace6640bd44e1a6ebd9dcbd81b0bcd405d7f3f7e1",
+      "notes": "Beta 19: the adapter warning now opens a page on bellsobd.com showing the best adapter for your car and why, and the app says plainly that Teslas can't be read over OBD-II instead of suggesting an adapter."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+16",
+      "latest": "1.0.0+19",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-16/BellsOBD-Beta-Setup.exe",
-      "sha256": "7933c8419b067ad54567ade35494e7890fabd8817ff3bcd8344d436da7a403b8",
-      "notes": "Beta 16: try the demo on your own car (pick year, make and model), about 1,950 more Ford factory codes, a warning with the best adapter for your car if yours is a generic one, and the build number in About."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-19/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "b90208a7bc5f8a9cf99f1106510d47c8f268bc7653accf6626a7d4c2f9b11a34",
+      "notes": "Beta 19: the adapter warning now opens a page on bellsobd.com showing the best adapter for your car and why, and the app says plainly that Teslas can't be read over OBD-II instead of suggesting an adapter."
     },
     "ios": {
       "latest": "1.0.0",
