@@ -1,6 +1,6 @@
 name: Close the beta when it's full
 
-# Every hour: once 50 new testers have downloaded the Android or Windows beta
+# Every hour: once 75 new testers have downloaded the Android or Windows beta
 # from the website (the installers' download counts from beta 19 on; the apps'
 # updater downloads separate "-Update" copies, which aren't counted),
 #  * index.html is marked closed (data-beta="closed"), hiding "Wanted: beta testers";
@@ -30,8 +30,8 @@ jobs:
             [.[] | select(.tag_name|test("^beta-[0-9]+$")) | select((.tag_name|ltrimstr("beta-")|tonumber) >= 19)
              | .assets[] | select(.name|test("\\.(apk|exe)$";"i")) | select(.name|test("update";"i")|not)
              | .download_count] | add // 0' 2>/dev/null || echo 0)
-          echo "::notice title=New beta testers::$total of 50 so far."
-          if [ "$total" -lt 50 ]; then exit 0; fi
+          echo "::notice title=New beta testers::$total of 75 so far."
+          if [ "$total" -lt 75 ]; then exit 0; fi
           sed -i 's|<html lang="en">|<html lang="en" data-beta="closed">|' index.html
           python3 - <<'PY'
           import json, time

@@ -61,7 +61,7 @@
   <p class="sub">Live counts of the beta app downloads, read from GitHub's release counters.</p>
   <div class="bar"><button id="refresh" type="button">Refresh</button><span id="when">Loading…</span></div>
   <div id="out"></div>
-  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 50. Earlier releases mixed updates into the same counts. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
+  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 75. Earlier releases mixed updates into the same counts. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
 </div></main>
 <script>
 (function(){
@@ -72,7 +72,7 @@
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // "-Update" copies are what the apps' updater downloads; the rest are people installing from the website.
   function kind(name){ return !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? 'Update' : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
-  var FIRST = 19, LIMIT = 50;
+  var FIRST = 19, LIMIT = 75;
   function tile(n, label, extra){ var t = el('div', 'tile' + (extra ? ' ' + extra : '')); t.appendChild(el('div', 'n', String(n))); t.appendChild(el('div', 'l', label)); return t; }
   function load(){
     when.textContent = 'Loading…';
