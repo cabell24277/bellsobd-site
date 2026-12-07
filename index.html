@@ -284,6 +284,42 @@
   .dgraph{display:block;width:100%;height:170px;margin-top:12px}
   .dlive{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--igrn)}
   .dlive .ld{width:8px;height:8px;border-radius:50%;background:var(--igrn);flex:none}
+  button.dtool,button.dchk,button.dkvb,button.dcardb{appearance:none;border:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+  button.dchk{background:none}
+  button.dkvb{background:none;padding:7px 0}
+  button.dcardb{background:var(--icard);display:block}
+  button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{opacity:.75}
+  .dchk .dchev{align-self:center;margin-left:2px;font-size:1.2rem}
+  .dchk > div{flex:1}
+  .demo-screen .cd{font-size:.76rem;color:var(--imut);line-height:1.35}
+  .dflbl .dchev{font-size:1.3rem}
+  .drow2{display:flex;gap:10px}
+  .drow2 > *{flex:1;min-width:0}
+  .dbtn.sm{min-height:42px;font-size:.86rem;border-radius:12px;padding:0 8px}
+  .dbtn.red{background:var(--ired)}
+  .dbtn.softred{background:color-mix(in srgb,var(--ired) 12%,transparent);color:var(--ired)}
+  .dkv{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;padding:7px 0;border-bottom:1px solid var(--iln)}
+  .dkv:last-child{border-bottom:0}
+  .dkv b{font-variant-numeric:tabular-nums;text-align:right}
+  .dinput{width:100%;font:inherit;font-size:1.6rem;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);font-variant-numeric:tabular-nums;box-sizing:border-box}
+  .drec{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--ired)}
+  .drec .ld{width:8px;height:8px;border-radius:50%;background:var(--ired);animation:dblink 1s steps(2) infinite}
+  @keyframes dblink{50%{opacity:.2}}
+  .dlive.paused{color:var(--imut)}
+  .dlive.paused .ld{background:var(--imut)}
+  .dtoast{font-size:.8rem;font-weight:600;color:var(--igrn);text-align:center;line-height:1.35}
+  .dtoast:empty{display:none}
+  .dnum{width:22px;height:22px;border-radius:50%;background:var(--ia);color:#fff;font-size:.74rem;font-weight:700;display:grid;place-items:center;flex:none}
+  .dhud{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dhg{background:var(--icard);border-radius:16px;padding:16px 8px;text-align:center}
+  .dhg .hv{font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+  .dhg .hu{font-size:.72rem;color:var(--imut);font-weight:600;margin-top:4px}
+  .dhud.on{transform:scaleX(-1)}
+  .dhud.on .dhg{background:#000;color:#3dff7a}
+  .dhud.on .dhg .hu{color:#2bb35a}
+  .dmon{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--iln);font-size:.86rem}
+  .dmon:last-child{border-bottom:0}
+  .dmon .ms{margin-left:auto;font-weight:700;font-size:.78rem;text-align:right}
   .dtool{display:flex;gap:13px;align-items:center;background:var(--icard);border-radius:15px;padding:12px 13px}
   .dtool .tt{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
   .dtool .tt .ic{width:21px;height:21px}
@@ -743,7 +779,11 @@
       return '<button class="dtabb'+(t.id===tab?' on':'')+'" data-tab="'+t.id+'">'+ic(t.icon,23)+'<span class="tl">'+esc(t.label)+'</span></button>';
     }).join('')+'</div>';
   }
+  var TICK=null;
+  function stopTick(){if(TICK){clearInterval(TICK);TICK=null;}}
+  function on(id,f){var e=document.getElementById(id);if(e)e.onclick=f;}
   function render(o){
+    stopTick();
     var h='<div class="dnav">'+
       (o.back?'<button class="dback" id="dBack">‹ '+esc(o.back)+'</button>':'')+
       '<div class="dttl'+(o.lg?' lg':'')+'">'+esc(o.title)+'</div>'+
@@ -751,7 +791,7 @@
     screen.innerHTML=h+'<div class="dwrap">'+o.body+'</div>'+tabbar();
     if(o.back){var b=document.getElementById('dBack');if(b)b.onclick=o.onBack;}
     var tb=screen.querySelectorAll('.dtabb'),k;
-    for(k=0;k<tb.length;k++){tb[k].onclick=function(){var id=this.getAttribute('data-tab');if(id===tab)return;tab=id;for(var j=0;j<TABS.length;j++){if(TABS[j].id===id){TABS[j].go();break;}}};}
+    for(k=0;k<tb.length;k++){tb[k].onclick=function(){var id=this.getAttribute('data-tab');tab=id;for(var j=0;j<TABS.length;j++){if(TABS[j].id===id){TABS[j].go();break;}}};}
     if(o.after)o.after();
   }
   function home(){
@@ -772,17 +812,17 @@
       '</div>'+
       '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'
     });
-    document.getElementById('dScan').onclick=scanning;
-    document.getElementById('dErase').onclick=scanning;
+    document.getElementById('dScan').onclick=function(){scanning(results);};
+    document.getElementById('dErase').onclick=function(){scanning(erased,true);};
   }
-  function scanning(){
+  function scanning(next,erase){
     render({title:'My Car',lg:true,body:
       '<div class="dctr">'+
         '<div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="dArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="dPc">0%</div></div>'+
         '<div class="dscan" id="dSc">Starting scan…</div>'+
       '</div>'
     });
-    var steps=['Reading the engine computer…','Checking the transmission…','Checking ABS / brakes…','Checking the airbags…','Checking body modules…','Reading trouble codes…'];
+    var steps=erase?['Reading the engine computer…','Reading distance since codes were cleared…','Counting warm-ups…','Checking readiness monitors…']:['Reading the engine computer…','Checking the transmission…','Checking ABS / brakes…','Checking the airbags…','Checking body modules…','Reading trouble codes…'];
     var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc'),i=0,n=steps.length;
     (function go(){
       i++;
@@ -790,7 +830,7 @@
       if(arc)arc.style.strokeDashoffset=(326.7*(1-p)).toFixed(1);
       if(pc)pc.textContent=Math.round(p*100)+'%';
       if(sc&&steps[i-1])sc.textContent=steps[i-1];
-      if(i>=n){setTimeout(results,520);}else{setTimeout(go,520);}
+      if(i>=n){setTimeout(function(){if(document.getElementById('dArc'))(next||results)();},520);}else{setTimeout(go,520);}
     })();
   }
   function results(){
@@ -808,11 +848,14 @@
       '</div></div>'+
       '<div class="dseclbl">Systems</div>'+
       '<div class="dgrid">'+tiles+'</div>'+
-      '<button class="dbtn soft" id="dAgain">Scan Again</button>',
+      (CLEARED?'<div class="dcard" style="border:1px solid var(--iorg)"><div class="dtxt"><b>These codes came back after clearing.</b> The problems are still there, so they need a repair.</div></div>':'')+
+      '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
+      '<button class="dbtn softred" id="dClear">Clear Codes</button>',
       after:function(){
+        on('dClear',clearCodes);
         var q=screen.querySelectorAll('.dsq'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){openSystem(+this.getAttribute('data-i'));};}
-        var a=document.getElementById('dAgain');if(a)a.onclick=home;
+        on('dAgain',function(){scanning(results);});
       }
     });
   }
@@ -845,12 +888,12 @@
       }
     });
   }
-  function openCode(code,sysI){
+  function openCode(code,sysI,bk){
     var c=C[code];
     var affects=c.a.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('');
     var fixes=c.f.map(function(x){return '<div class="dln">'+ic('wrench',17)+'<div>'+esc(x)+'</div></div>';}).join('');
     var good=c.note?('<div class="dcard"><div class="dslbl">Good to know</div><div class="dtxt">'+esc(c.note)+'</div></div>'):'';
-    render({title:code,back:SYS[sysI].name,onBack:function(){openSystem(sysI);},body:
+    render({title:code,back:bk?bk.label:SYS[sysI].name,onBack:bk?bk.fn:function(){openSystem(sysI);},body:
       '<div class="dcard">'+
         '<div class="dbig">'+esc(code)+'</div>'+
         '<div class="dhl">'+esc(c.h)+'</div>'+
@@ -867,59 +910,171 @@
   // ---- Fuel & Health tab (the newest feature: live mpg + Miles to Empty) ----
   function stat(k,v){return '<div class="dst"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>';}
   // Matches the demo truck's scan: misfire (P0300), low boost (P0299) and a
-  // tired catalytic converter (P0420) show up here too.
+  // tired catalytic converter (P0420) show up here too. Tap any item for advice.
   var HEALTH=[
-    {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked soon.',v:'Misfiring'},
-    {icon:'gauge',st:'bad',t:'Turbo boost',d:'Boost is lower than the engine asked for (P0299), often a leaking intake hose or clamp.',v:'4 psi low'},
-    {icon:'shield',st:'warn',t:'Catalytic converter',d:'Cleaning the exhaust less well than it should (P0420). Fix the misfire first, as it can damage the converter.',v:'Weak'},
-    {icon:'fuel',st:'warn',t:'Fuel mixture',d:'Running a little lean: the computer is adding fuel to make up for extra air, which fits a boost leak.',v:'+11%'},
-    {icon:'gauge',st:'warn',t:'Idle speed',d:'A little rough while stopped, which fits the misfire.',v:'812 rpm'},
-    {icon:'therm',st:'ok',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F'},
-    {icon:'bolt',st:'ok',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V'}
+    {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked soon.',v:'Misfiring',code:'P0300',
+      m:'The engine computer is counting misfires: one or more cylinders aren’t firing every time. That’s the shake at idle, and it burns extra fuel.',
+      s:['Start with the spark plugs and ignition coils. They’re the most common cause.','Check for a vacuum or boost leak. It fits the low boost and lean mixture below.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
+      mech:'P0300 random misfire (pending), worst at idle, with a lean total fuel trim of about +11%.',urg:'Get it checked soon'},
+    {icon:'gauge',st:'bad',t:'Turbo boost',d:'Boost is lower than the engine asked for (P0299), often a leaking intake hose or clamp.',v:'4 psi low',code:'P0299',
+      m:'Under load the turbo made about 4 psi less boost than the engine asked for. The truck feels slow, especially when towing or passing.',
+      s:['Look over the intake hoses and clamps between the turbo, the intercooler and the engine for oil, cracks or loose clamps.','Avoid heavy towing until it’s fixed.','A shop can smoke-test the intake to find a leak in minutes.'],
+      mech:'P0299 underboost, about 4 psi below desired under load. Please smoke-test the charge-air system.',urg:'Get it checked soon'},
+    {icon:'shield',st:'warn',t:'Catalytic converter',d:'Cleaning the exhaust less well than it should (P0420). Fix the misfire first, as it can damage the converter.',v:'Weak',code:'P0420',
+      m:'The downstream oxygen sensor shows the converter isn’t storing oxygen like a healthy one. Unburned fuel from a misfire is a common cause.',
+      s:['Fix the misfire first, then clear the code and drive a few days.','If P0420 comes back, check for exhaust leaks before replacing the converter.','The truck will fail an emissions test while this code is set.'],
+      mech:'P0420 catalyst efficiency below threshold, bank 1. Misfire present, so fix that first.',urg:'Fix when convenient'},
+    {icon:'fuel',st:'warn',t:'Fuel mixture',d:'Running a little lean: the computer is adding fuel to make up for extra air, which fits a boost leak.',v:'+11%',
+      m:'Fuel trim is how much the computer adjusts the fuel. +11% total means it’s adding fuel to make up for air the sensors didn’t measure.',
+      s:['A leak after the air flow sensor is the usual cause. It fits the boost problem.','A dirty mass air flow sensor can also do this. Cleaner spray costs about $10.','Under +10% is normal. Over +25% sets a lean code.'],
+      mech:'Short-term +4%, long-term +7% (total +11%) at idle, warm.',urg:'Keep an eye on it'},
+    {icon:'gauge',st:'warn',t:'Idle speed',d:'A little rough while stopped, which fits the misfire.',v:'812 rpm',
+      m:'The idle speed is right, but it wobbles more than it should. That matches the misfire.',
+      s:['Fixing the misfire should smooth it out.','If it stays rough afterwards, have the throttle body cleaned.'],
+      mech:'Idle 812 rpm warm, fluctuating ±40 rpm.',urg:'Keep an eye on it'},
+    {icon:'therm',st:'ok',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F',
+      m:'The engine warmed up normally and stays where it should, so the thermostat and cooling system look healthy.',s:['Nothing to do.'],urg:'Looks good'},
+    {icon:'bolt',st:'ok',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V',
+      m:'With the engine running, 13.8–14.7 volts means the alternator is charging the battery properly.',s:['Nothing to do. Run the Battery & Charging Test in Tools for a full check.'],urg:'Looks good'}
   ];
   var HCOL={bad:'var(--ired)',warn:'var(--iorg)',ok:'var(--igrn)'};
+  var FUEL={gal:16.1,tank:26,mpg:19.8,reserve:1.5,adj:1,matched:false};
+  function fuelRange(){return Math.max(0,Math.round((FUEL.gal-FUEL.reserve)*FUEL.mpg*FUEL.adj));}
   function fuel(){
-    var checks=HEALTH.map(function(c){
+    var checks=HEALTH.map(function(c,i){
       var col=HCOL[c.st];
-      return '<div class="dchk"><span class="ic" style="color:'+col+'">'+SVG[c.icon]+'</span>'+
-        '<div style="min-width:0"><div class="ct">'+esc(c.t)+'</div><div class="cd">'+esc(c.d)+'</div></div>'+
-        '<span class="cv" style="color:'+col+'">'+esc(c.v)+'</span></div>';
+      return '<button class="dchk" data-h="'+i+'"><span class="ic" style="color:'+col+'">'+SVG[c.icon]+'</span>'+
+        '<div style="min-width:0"><div class="ct" style="display:flex;gap:8px;align-items:baseline"><span>'+esc(c.t)+'</span><span class="cv" style="color:'+col+'">'+esc(c.v)+'</span></div><div class="cd">'+esc(c.d)+'</div></div>'+
+        '<span class="dchev">›</span></button>';
     }).join('<div class="ddiv" style="margin:0"></div>');
+    var pct=Math.round(FUEL.gal/FUEL.tank*100);
+    var note=FUEL.matched?'Matched to your dashboard. Miles to Empty now follows your car’s own reading.'
+      :'Using '+FUEL.mpg+' mpg from your trip average, and counting down to a '+FUEL.reserve+' gal reserve so it reads like your car’s low-fuel warning.';
     render({title:'Fuel & Health',lg:true,body:
       '<div class="dlive" style="margin:0 2px -2px">'+'<span class="ld"></span>Monitoring · demo truck</div>'+
-      // Gas mileage
       '<div class="dcard">'+
         '<div class="dflbl">'+ic('fuel',19)+'Gas Mileage</div>'+
-        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">21.4</span><span class="dfu">mpg</span></div>'+
+        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum" id="dMpg">21.4</span><span class="dfu">mpg</span></div>'+
         '<div class="ddiv"></div>'+
         '<div class="dsrow">'+stat('Trip average','19.8 mpg')+stat('Distance','12.4 mi')+stat('Fuel used','0.63 gal')+'</div>'+
       '</div>'+
-      // Miles to empty
       '<div class="dcard">'+
         '<div class="dflbl">'+ic('road',19)+'Miles to Empty<span class="dfrt">2025 Ford F-150</span></div>'+
-        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">289</span><span class="dfu">mi</span></div>'+
-        '<div class="dbar"><i style="width:62%;background:var(--igrn)"></i></div>'+
-        '<div class="def"><span>E</span><span>62% · 16.1 gal left</span><span>F</span></div>'+
-        '<div class="dnote">Using 19.8 mpg from your trip average, and counting down to a 1.5 gal reserve so it reads like your car’s low-fuel warning.</div>'+
+        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">'+fuelRange()+'</span><span class="dfu">mi</span></div>'+
+        '<div class="dbar"><i style="width:'+pct+'%;background:var(--igrn)"></i></div>'+
+        '<div class="def"><span>E</span><span>'+pct+'% · '+FUEL.gal.toFixed(1)+' gal left</span><span>F</span></div>'+
+        '<div class="dnote">'+esc(note)+'</div>'+
+        '<div class="drow2" style="margin-top:12px"><button class="dbtn soft sm" id="dMatch">Match My Dashboard</button><button class="dbtn soft sm" id="dFill">I Just Filled Up</button></div>'+
       '</div>'+
-      // Coach
-      '<div class="dcard">'+
-        '<div class="dflbl">'+ic('leaf',19)+'Fuel Economy Coach</div>'+
+      '<button class="dcard dcardb" id="dCoach">'+
+        '<div class="dflbl">'+ic('leaf',19)+'Fuel Economy Coach<span class="dchev">›</span></div>'+
         '<div style="display:flex;align-items:center;gap:15px;margin-top:12px">'+
           '<div class="dring2"><svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" fill="none" stroke="color-mix(in srgb,var(--igrn) 18%,transparent)" stroke-width="7"/><circle cx="33" cy="33" r="28" fill="none" stroke="var(--igrn)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="24.6" transform="rotate(-90 33 33)"/></svg><div class="pc">86<small>eco</small></div></div>'+
           '<div style="min-width:0"><div style="font-weight:600;font-size:.92rem;color:var(--igrn);display:flex;gap:7px;align-items:center">'+ic('leaf',16)+'Nice and steady — easy on fuel.</div>'+
-          '<div class="cd" style="margin-top:5px">Smooth starts and stops. Fixing the misfire and boost leak should win back a few more mpg.</div></div>'+
+          '<div class="cd" style="margin-top:5px">Smooth starts and stops. Tap for 5 ways to win back a few more mpg.</div></div>'+
         '</div>'+
         '<div class="ddiv"></div>'+
         '<div class="dsrow">'+stat('Idle','9%')+stat('Hard starts','1')+stat('Hard stops','0')+stat('Over 70 mph','2 min')+'</div>'+
-      '</div>'+
-      // Running condition
+      '</button>'+
       '<div class="dcard">'+
         '<div class="dflbl">'+ic('steth',19)+'Running Condition<span class="dfrt" style="color:var(--ired)">52/100</span></div>'+
         '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:var(--ired)">'+ic('tri',26)+'</span><div><div style="font-weight:700;font-size:1.05rem">Needs attention</div><div class="cd">2 problems, 3 to watch · matches your codes</div></div></div>'+
         '<div class="ddiv"></div>'+checks+
       '</div>'+
-      '<div class="dacthint" style="margin-top:2px">Mileage and range are estimated from the engine’s own sensors. Calibrate after a fill-up, or tap Match My Dashboard, to line them up with your car exactly.</div>'
+      '<div class="dacthint" style="margin-top:2px">Mileage and range are estimated from the engine’s own sensors. Tap any item above for what it means and what to do.</div>',
+      after:function(){
+        var q=screen.querySelectorAll('.dchk'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){healthItem(+this.getAttribute('data-h'));};}
+        on('dMatch',matchDash);on('dFill',filledUp);on('dCoach',coach);
+        var n=0,mp=document.getElementById('dMpg');
+        TICK=setInterval(function(){n++;if(mp)mp.textContent=(21.4+Math.sin(n/2)*.6+(Math.random()-.5)*.3).toFixed(1);},900);
+      }
+    });
+  }
+  function healthItem(i){
+    var c=HEALTH[i],col=HCOL[c.st];
+    var steps=c.s.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('');
+    render({title:c.t,back:'Fuel',onBack:fuel,body:
+      '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,'+col+' 15%,transparent);color:'+col+'">'+ic(c.icon,24)+'</div>'+
+        '<div style="min-width:0"><div style="font-weight:700;font-size:1.2rem;color:'+col+'">'+esc(c.v)+'</div><div class="dssub">'+esc(c.urg)+'</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">What it means</div><div class="dtxt">'+esc(c.m)+'</div></div>'+
+      '<div class="dcard"><div class="dslbl">What to do</div>'+steps+'</div>'+
+      (c.mech?'<div class="dcard"><div class="dslbl">Tell your mechanic</div><div class="dtxt">'+esc(c.mech)+'</div></div>':'')+
+      (c.code?'<button class="dbtn soft" id="dSeeCode">See code '+esc(c.code)+'</button>':''),
+      after:function(){on('dSeeCode',function(){openCode(c.code,null,{label:c.t,fn:function(){healthItem(i);}});});}
+    });
+  }
+  var TIPS=[
+    {i:'engine',t:'Fix the misfire and boost leak',d:'Engine faults are one of the biggest causes of poor mileage. Fixing these two could win back 1–3 mpg.'},
+    {i:'road',t:'Ease off above 70 mph',d:'You spent 2 minutes over 70 mph. Most trucks lose about 15% mileage between 60 and 75 mph.'},
+    {i:'gauge',t:'Cut the idling',d:'The engine idled for 9% of this trip. Idling gets 0 mpg; switch off if you’ll be parked more than a minute.'},
+    {i:'leaf',t:'Keep starts gentle',d:'1 hard start this trip. Building speed smoothly saves fuel and is easier on the transmission.'},
+    {i:'circ',t:'Check the tire pressure',d:'Tires 5 psi low can cost about 2% in mileage. The right pressure is on the sticker in the driver’s door.'}
+  ];
+  function coach(){
+    var rows=TIPS.map(function(t){return '<div class="dcard"><div class="dflbl" style="font-size:.95rem">'+ic(t.i,19)+esc(t.t)+'</div><div class="dtxt" style="margin-top:7px;color:var(--imut)">'+esc(t.d)+'</div></div>';}).join('');
+    render({title:'Fuel Economy Coach',back:'Fuel',onBack:fuel,body:
+      '<div class="dcard"><div class="dmeta"><span>Eco score this trip</span><b style="color:var(--igrn)">86 / 100</b></div></div>'+
+      '<div class="dseclbl">Tips for this truck</div>'+rows
+    });
+  }
+  function matchDash(){
+    render({title:'Match My Dashboard',back:'Fuel',onBack:fuel,body:
+      '<div class="dcard"><div class="dtxt">Type the “miles to empty” your truck’s dashboard shows right now. Bell’s OBD will line its estimate up with your car’s own reading.</div>'+
+        '<label class="dslbl" for="dDashIn" style="display:block;margin-top:14px">Dashboard reading (miles)</label>'+
+        '<input class="dinput" id="dDashIn" type="number" inputmode="numeric" min="1" max="999" value="'+fuelRange()+'">'+
+        '<div class="dnote" id="dDashErr"></div></div>'+
+      '<button class="dbtn" id="dDashSave">Save</button>'+
+      (FUEL.matched?'<button class="dbtn soft" id="dDashUndo">Go Back to the Estimate</button>':''),
+      after:function(){
+        on('dDashSave',function(){
+          var v=parseInt(document.getElementById('dDashIn').value,10),raw=(FUEL.gal-FUEL.reserve)*FUEL.mpg;
+          if(!(v>=1&&v<=999)){document.getElementById('dDashErr').textContent='Enter a number from 1 to 999.';return;}
+          FUEL.adj=v/raw;FUEL.matched=true;fuel();
+        });
+        on('dDashUndo',function(){FUEL.adj=1;FUEL.matched=false;fuel();});
+      }
+    });
+  }
+  function filledUp(){
+    render({title:'I Just Filled Up',back:'Fuel',onBack:fuel,body:
+      '<div class="dcard"><div class="dtxt">Tap below right after filling the tank all the way. Miles to Empty restarts from a full '+FUEL.tank+' gal tank, and your next fill-up checks how accurate the mileage estimate is.</div></div>'+
+      '<button class="dbtn" id="dFull">I Filled the Tank</button>',
+      after:function(){on('dFull',function(){FUEL.gal=FUEL.tank;fuel();});}
+    });
+  }
+  function erased(){
+    render({title:'Erased Codes Check',back:'My Car',onBack:home,body:
+      '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+        '<div><div style="font-weight:700;font-size:1.05rem">No sign of recently erased codes</div><div class="dssub">The car has been driven a long way since codes were last cleared.</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">The evidence</div>'+
+        kv('Distance since codes cleared','1,284 mi')+kv('Warm-ups since cleared','87')+kv('Engine run time since cleared','41 h')+kv('Readiness monitors','6 of 8 ready')+'</div>'+
+      '<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), these counters reset to zero and the monitors go back to “not ready”. Here they haven’t.</div></div>'+
+      '<button class="dbtn" id="dToScan">Scan My Car</button>',
+      after:function(){on('dToScan',function(){scanning(results);});}
+    });
+  }
+  var CLEARED=false;
+  function clearCodes(){
+    render({title:'Clear Codes',back:'My Car',onBack:results,body:
+      '<div class="dcard"><div class="drowh"><div style="color:var(--iorg)">'+ic('tri',32)+'</div><div><div style="font-weight:700;font-size:1.05rem">Clear all '+totalFaults+' codes?</div><div class="dssub">Only do this after a repair.</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Clearing will</div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Turn off the check engine light (it comes back if the problem is still there).</div></div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Erase the freeze frame snapshots, so save a report first.</div></div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Reset the smog readiness monitors. The car won’t pass a test until it’s driven 50–100 miles.</div></div></div>'+
+      '<button class="dbtn red" id="dClearGo">Clear All Codes</button>'+
+      '<button class="dbtn soft" id="dClearNo">Cancel</button>',
+      after:function(){
+        on('dClearNo',results);
+        on('dClearGo',function(){busy('Clear Codes','My Car',results,['Clearing the engine computer…','Clearing the transmission…','Clearing ABS / brakes…','Clearing body modules…'],function(){
+          CLEARED=true;
+          render({title:'Clear Codes',back:'My Car',onBack:home,body:
+            '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+            '<div><div style="font-weight:700;font-size:1.05rem">Codes cleared</div><div class="dssub">The check engine light is off.</div></div></div></div>'+
+            '<div class="dcard"><div class="dtxt">If a problem is still there, its code comes back, sometimes right away, sometimes after a drive. Scan again to see.</div></div>'+
+            '<button class="dbtn" id="dReScan">Scan Again</button>',after:function(){on('dReScan',function(){scanning(results);});}});
+        });});
+      }
     });
   }
   // ---- Live Data tab ----
@@ -966,21 +1121,86 @@
   function pts(arr,h){
     return arr.map(function(y,k){return (k*100/(arr.length-1)).toFixed(1)+','+((1-y)*h).toFixed(1);}).join(' ');
   }
+  // Live values: each sensor keeps a 40-point history that moves on every tick.
+  var HIST={},BASE={},PAUSED=false,REC=null,SAVED='';
+  var AMP={noisy:.12,steady:.03,rise:.02,flat:0};
+  function hist(i){if(!HIST[i]){HIST[i]=series(i,SENSORS[i].k,40);BASE[i]=HIST[i][39];}return HIST[i];}
+  function stepAll(){
+    for(var i=0;i<SENSORS.length;i++){
+      var h=hist(i),k=SENSORS[i].k,last=h[h.length-1],r=Math.random()-.5,y;
+      if(k==='flat')y=last;
+      else if(k==='noisy')y=.5+(last-.5)*.5+r*.45;
+      else if(k==='steady')y=.5+r*.08;
+      else y=last+r*.02;
+      h.shift();h.push(Math.max(.05,Math.min(.95,y)));
+    }
+  }
+  function parseV(v){
+    var m=/^([+-]?)([\d,]*\.?\d+)(.*)$/.exec(v);if(!m)return null;
+    var s=m[2].replace(/,/g,'');
+    return {sign:m[1],n:parseFloat(s)*(m[1]==='-'?-1:1),d:(s.split('.')[1]||'').length,u:m[3],comma:m[2].indexOf(',')>=0};
+  }
+  function num(i){var p=parseV(SENSORS[i].v);if(!p)return null;var h=hist(i);return p.n*(1+(h[h.length-1]-BASE[i])*2*AMP[SENSORS[i].k]);}
+  function val(i){
+    var p=parseV(SENSORS[i].v),n=num(i);if(!p)return SENSORS[i].v;
+    var t=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:p.d,maximumFractionDigits:p.d,useGrouping:p.comma});
+    return (n<0?'−':(p.sign==='+'?'+':''))+t+p.u;
+  }
+  function spark(i,n,h){var a=hist(i);return pts(a.slice(a.length-n),h);}
+  function liveTick(){
+    if(PAUSED)return;
+    stepAll();
+    var q=screen.querySelectorAll('[data-live]'),k;
+    for(k=0;k<q.length;k++){var i=+q[k].getAttribute('data-live');q[k].textContent=val(i);}
+    q=screen.querySelectorAll('[data-spark]');
+    for(k=0;k<q.length;k++){var j=+q[k].getAttribute('data-spark'),n=+q[k].getAttribute('data-n'),hh=+q[k].getAttribute('data-h');q[k].setAttribute('points',spark(j,n,hh));}
+    if(REC){
+      var t=(Date.now()-REC.t0)/1000;
+      REC.rows.push([t.toFixed(2)].concat(REC.sel.map(function(i){var n=num(i);return n==null?'':n.toFixed(2);})));
+      var e=document.getElementById('dRecT');if(e)e.textContent=Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2);
+    }
+  }
+  function saveFile(name,text,type){
+    try{
+      var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');
+      a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(u);},4000);
+      return true;
+    }catch(e){return false;}
+  }
+  function csvField(s){return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+  function stopRec(){
+    var head=['Time (s)'].concat(REC.sel.map(function(i){return SENSORS[i].n;}));
+    var csv=[head.map(csvField).join(',')].concat(REC.rows.map(function(r){return r.join(',');})).join('\n')+'\n';
+    var n=REC.rows.length;REC=null;
+    SAVED=saveFile('Live Data (demo).csv',csv,'text/csv')?'Saved “Live Data (demo).csv” with '+n+' readings. It opens in Excel, Numbers or Google Sheets.':'';
+    liveData();
+  }
   function liveData(){
     var cards=SEL.map(function(i){
       var g=SENSORS[i];
-      return '<button class="dgc" data-s="'+i+'"><div class="gn">'+esc(g.n)+'</div><div class="gv">'+esc(g.v)+'</div>'+
-        '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="'+pts(series(i,g.k,14),30)+'" fill="none" stroke="var(--ia)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>';
+      return '<button class="dgc" data-s="'+i+'"><div class="gn">'+esc(g.n)+'</div><div class="gv" data-live="'+i+'">'+esc(val(i))+'</div>'+
+        '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline data-spark="'+i+'" data-n="14" data-h="30" points="'+spark(i,14,30)+'" fill="none" stroke="var(--ia)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>';
     }).join('');
+    var status=REC?'<span class="drec"><span class="ld"></span>Recording <span id="dRecT">0:00</span></span>'
+      :(PAUSED?'<span class="dlive paused"><span class="ld"></span>Paused</span>':'<span class="dlive"><span class="ld"></span>Live · demo truck</span>');
     render({title:'Live Data',lg:true,body:
-      '<div class="dlive" style="margin:0 2px 2px"><span class="ld"></span>Live · about 10&times;/sec · demo truck</div>'+
+      '<div style="margin:0 2px 2px">'+status+'</div>'+
+      '<div class="drow2">'+
+        '<button class="dbtn soft sm" id="dPause">'+(PAUSED?'Resume':'Pause')+'</button>'+
+        (REC?'<button class="dbtn red sm" id="dRec">Stop & Save</button>':'<button class="dbtn softred sm" id="dRec">● Record</button>')+
+      '</div>'+
+      (SAVED?'<div class="dtoast">'+esc(SAVED)+'</div>':'')+
       '<div class="dgg">'+cards+'</div>'+
-      '<button class="dbtn soft" id="dPick">Choose Sensors ('+SEL.length+')</button>'+
-      '<div class="dacthint">Pick from dozens of sensors and tap any one for a full-screen graph. Record a drive to a file you can open in a spreadsheet.</div>',
+      '<button class="dbtn soft" id="dPick"'+(REC?' disabled style="opacity:.5"':'')+'>Choose Sensors ('+SEL.length+')</button>'+
+      '<div class="dacthint">Tap any sensor for a full-screen graph. Record saves every selected sensor to a spreadsheet file.</div>',
       after:function(){
-        document.getElementById('dPick').onclick=pickSensors;
+        if(!REC)on('dPick',pickSensors);
+        on('dPause',function(){PAUSED=!PAUSED;liveData();});
+        on('dRec',function(){if(REC){stopRec();}else{SAVED='';PAUSED=false;REC={t0:Date.now(),rows:[],sel:SEL.slice()};liveData();}});
         var q=screen.querySelectorAll('.dgc'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){sensorGraph(+this.getAttribute('data-s'));};}
+        TICK=setInterval(liveTick,500);
       }
     });
   }
@@ -1011,34 +1231,192 @@
   function sensorGraph(i){
     var g=SENSORS[i];
     render({title:g.n,back:'Live Data',onBack:liveData,body:
-      '<div class="dcard"><div class="dlive"><span class="ld"></span>Live · last 60 seconds</div>'+
-        '<div class="dbig2" style="margin-top:8px">'+esc(g.v)+'</div>'+
-        '<svg class="dgraph" viewBox="0 0 100 60" preserveAspectRatio="none"><polyline points="'+pts(series(i,g.k,40),60)+'" fill="none" stroke="var(--ia)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'+
+      '<div class="dcard"><div class="dlive"><span class="ld"></span>Live · last 20 seconds</div>'+
+        '<div class="dbig2" style="margin-top:8px" data-live="'+i+'">'+esc(val(i))+'</div>'+
+        '<svg class="dgraph" viewBox="0 0 100 60" preserveAspectRatio="none"><polyline data-spark="'+i+'" data-n="40" data-h="60" points="'+spark(i,40,60)+'" fill="none" stroke="var(--ia)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'+
       '</div>'+
-      '<div class="dacthint">In the app, tap Record to save every selected sensor to a spreadsheet file while you drive.</div>'
+      '<div class="dacthint">The graph keeps moving while the engine runs. Go back to Live Data to record it to a file.</div>',
+      after:function(){TICK=setInterval(liveTick,500);}
     });
   }
 
   // ---- Tools tab ----
   var TOOLS=[
-    {icon:'steth',c:'var(--ired)',n:'Full Health Report',s:'One tap: every system, codes, parts, readiness'},
-    {icon:'oil',c:'var(--iorg)',n:'Oil / Service Light Reset',s:'Step-by-step for your car'},
-    {icon:'leaf',c:'var(--igrn)',n:'Smog Check Readiness',s:'Will it pass an emissions test?'},
-    {icon:'eye',c:'#8e5cff',n:'Freeze Frame',s:'Sensor snapshot from when a code was set'},
-    {icon:'bolt',c:'#d9a400',n:'Battery & Charging Test',s:'Battery, cranking and alternator'},
-    {icon:'shield',c:'var(--ired)',n:'Safety Recalls',s:'Free government recall check for this car'},
-    {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'PDF, text or print for your mechanic'},
-    {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield'}
+    {icon:'steth',c:'var(--ired)',n:'Full Health Report',s:'One tap: every system, codes, parts, readiness',go:function(){report();}},
+    {icon:'oil',c:'var(--iorg)',n:'Oil / Service Light Reset',s:'Step-by-step for your car',go:function(){oilReset();}},
+    {icon:'leaf',c:'var(--igrn)',n:'Smog Check Readiness',s:'Will it pass an emissions test?',go:function(){readiness();}},
+    {icon:'eye',c:'#8e5cff',n:'Freeze Frame',s:'Sensor snapshot from when a code was set',go:function(){freezeFrame();}},
+    {icon:'bolt',c:'#d9a400',n:'Battery & Charging Test',s:'Battery, cranking and alternator',go:function(){battery();}},
+    {icon:'shield',c:'var(--ired)',n:'Safety Recalls',s:'Free government recall check for this car',go:function(){recalls();}},
+    {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'Save a file or print it for your mechanic',go:function(){shareReport();}},
+    {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield',go:function(){dashboard();}}
   ];
   function tools(){
-    var rows=TOOLS.map(function(t){
-      return '<div class="dtool"><span class="tt" style="background:color-mix(in srgb,'+t.c+' 15%,transparent);color:'+t.c+'">'+ic(t.icon,21)+'</span>'+
-        '<div style="min-width:0"><div class="tn">'+esc(t.n)+'</div><div class="ts">'+esc(t.s)+'</div></div><span class="tc">›</span></div>';
+    var rows=TOOLS.map(function(t,i){
+      return '<button class="dtool" data-t="'+i+'"><span class="tt" style="background:color-mix(in srgb,'+t.c+' 15%,transparent);color:'+t.c+'">'+ic(t.icon,21)+'</span>'+
+        '<div style="min-width:0"><div class="tn">'+esc(t.n)+'</div><div class="ts">'+esc(t.s)+'</div></div><span class="tc">›</span></button>';
     }).join('');
     render({title:'Tools',lg:true,body:
-      rows+'<div class="dacthint">Reading your car is free. Clearing codes, running on-board tests and service resets are part of Pro.</div>'
+      rows+'<div class="dacthint">Reading your car is free. Clearing codes, running on-board tests and service resets are part of Pro.</div>',
+      after:function(){
+        var q=screen.querySelectorAll('.dtool'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){TOOLS[+this.getAttribute('data-t')].go();};}
+      }
     });
   }
+  function kv(k,v,col){return '<div class="dkv"><span>'+esc(k)+'</span><b'+(col?' style="color:'+col+'"':'')+'>'+esc(v)+'</b></div>';}
+  function busy(title,back,onBack,steps,done){
+    render({title:title,back:back,onBack:onBack,body:
+      '<div class="dctr"><div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="dArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="dPc">0%</div></div>'+
+      '<div class="dscan" id="dSc">'+esc(steps[0])+'</div></div>',
+      after:function(){
+        var i=0,n=steps.length;
+        TICK=setInterval(function(){
+          i++;var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc');
+          if(arc)arc.style.strokeDashoffset=(326.7*(1-i/n)).toFixed(1);
+          if(pc)pc.textContent=Math.round(i/n*100)+'%';
+          if(i>=n){stopTick();setTimeout(function(){if(document.getElementById('dArc'))done();},350);}
+          else if(sc)sc.textContent=steps[i];
+        },650);
+      }
+    });
+  }
+  var REPORT_BACK=null;
+  function reportBody(){
+    var codes=[];SYS.forEach(function(s){s.codes.forEach(function(c){codes.push(c);});});
+    var codeRows=codes.map(function(c){
+      return '<button class="dkv dkvb" data-code="'+c+'"><span><span class="ccode" style="font-family:var(--mono);font-weight:700">'+esc(c)+'</span> <span style="color:var(--imut)">'+esc(C[c].kind)+'</span></span><b style="color:'+uColor[C[c].u]+'">'+esc(uLabel[C[c].u])+' ›</b></button>';
+    }).join('');
+    var probs=HEALTH.filter(function(h){return h.st!=='ok';}).map(function(h){return kv(h.t,h.v,HCOL[h.st]);}).join('');
+    return '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',36)+'</div>'+
+        '<div><div class="dstitle">Needs attention</div><div class="dssub">2025 Ford F-150 (demo truck) · VIN '+esc(V.vin)+'</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Trouble codes ('+codes.length+')</div>'+codeRows+'</div>'+
+      '<div class="dcard"><div class="dslbl">Running condition · 52/100</div>'+probs+'</div>'+
+      '<div class="dcard"><div class="dslbl">Smog check readiness</div>'+kv('Monitors ready','6 of 8')+kv('Would it pass?','Not yet','var(--ired)')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Battery & charging</div>'+kv('Charging voltage','14.1 V · Good','var(--igrn)')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Safety recalls</div>'+kv('Open recalls','Checked live with NHTSA in the app')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Maintenance due</div>'+kv('Oil life',OIL+'%',OIL<15?'var(--iorg)':'var(--igrn)')+'</div>';
+  }
+  function wireReportCodes(back){
+    var q=screen.querySelectorAll('.dkvb'),k;
+    for(k=0;k<q.length;k++){q[k].onclick=function(){openCode(this.getAttribute('data-code'),null,back);};}
+  }
+  function report(){
+    busy('Full Health Report','Tools',tools,['Reading every computer…','Checking readiness monitors…','Testing the charging system…','Checking maintenance…','Building your report…'],reportView);
+  }
+  function reportView(){
+    render({title:'Health Report',back:'Tools',onBack:tools,body:reportBody()+'<button class="dbtn soft" id="dShare">Share or Print This Report</button>',
+      after:function(){wireReportCodes({label:'Report',fn:reportView});on('dShare',shareReport);}});
+  }
+  function reportText(){
+    var L=['Bell’s OBD Health Report (demo)','2025 Ford F-150 (demo truck) · VIN '+V.vin,'Overall: Needs attention','','TROUBLE CODES'];
+    SYS.forEach(function(s){s.codes.forEach(function(c){L.push('  '+c+' ('+C[c].kind+', '+s.name+'): '+C[c].h+' '+uLabel[C[c].u]+'.');});});
+    L.push('','RUNNING CONDITION: 52/100');
+    HEALTH.forEach(function(h){L.push('  '+h.t+': '+h.v+'. '+h.d);});
+    L.push('','SMOG CHECK READINESS: 6 of 8 monitors ready (Catalyst and EVAP not ready). Would not pass yet.','BATTERY & CHARGING: 14.1 V while running. Good.','MAINTENANCE: Oil life '+OIL+'%.','','Made with Bell’s OBD · bellsobd.com');
+    return L.join('\n')+'\n';
+  }
+  function shareReport(){
+    render({title:'Share Report',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dtxt">Send the full report to your mechanic, or keep it with your records. In the app it goes straight to Messages, Mail, Files or a printer.</div></div>'+
+      '<button class="dbtn" id="dTxt">Save as Text File</button>'+
+      '<button class="dbtn soft" id="dPrint">Open Printable Report</button>'+
+      '<div class="dtoast" id="dShareMsg"></div>'+
+      '<div class="dseclbl">Preview</div>'+reportBody(),
+      after:function(){
+        wireReportCodes({label:'Share',fn:shareReport});
+        on('dTxt',function(){if(saveFile('Bells OBD Report (demo).txt',reportText(),'text/plain'))document.getElementById('dShareMsg').textContent='Saved “Bells OBD Report (demo).txt”.';});
+        on('dPrint',function(){
+          var html='<!doctype html><meta charset="utf-8"><title>Bell’s OBD Report (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(reportText())+'<script>print()<\/script>';
+          var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+          var w=window.open(u,'_blank');if(!w)location.href=u;
+        });
+      }
+    });
+  }
+  var OIL=9;
+  function oilReset(){
+    var steps=['Turn the ignition ON without starting the engine (press Start without the brake).','Use the LEFT arrow pad on the steering wheel to go to Settings → Vehicle → Oil Life.','Press and hold OK until the display says “Oil life set to 100%”.','Turn the ignition off. Then tap below so Bell’s OBD can check it worked.'];
+    var rows=steps.map(function(s,i){return '<div class="dln"><span class="dnum">'+(i+1)+'</span><div>'+esc(s)+'</div></div>';}).join('');
+    render({title:'Oil Reset',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dmeta"><span>Oil life right now</span><b style="color:'+(OIL<15?'var(--iorg)':'var(--igrn)')+'">'+OIL+'%</b></div></div>'+
+      '<div class="dcard"><div class="dslbl">2025 Ford F-150 · do this in the truck</div>'+rows+'</div>'+
+      '<button class="dbtn" id="dOilChk">I Did It, Check the Reset</button>'+
+      '<div class="dacthint">Bell’s OBD rereads the oil life afterwards, so you know the reset really took.</div>',
+      after:function(){on('dOilChk',function(){busy('Oil Reset','Tools',tools,['Reading the oil life monitor…','Comparing with before…'],function(){
+        OIL=100;
+        render({title:'Oil Reset',back:'Tools',onBack:tools,body:
+          '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">The reset worked</div><div class="dssub">Oil life went from 9% to 100%. The service reminder is off.</div></div></div></div>'+
+          '<button class="dbtn soft" id="dOilBack">Back to Tools</button>',after:function(){on('dOilBack',tools);}});
+      });});}
+    });
+  }
+  var MONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','no'],['EVAP system','no'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
+  function readiness(){
+    var lbl={ok:['Ready','var(--igrn)','ok'],no:['Not ready','var(--ired)','tri'],na:['Not on this truck','var(--imut)','info']};
+    var rows=MONS.map(function(m){var l=lbl[m[1]];return '<div class="dmon"><span style="color:'+l[1]+'">'+ic(l[2],19)+'</span>'+esc(m[0])+'<span class="ms" style="color:'+l[1]+'">'+l[0]+'</span></div>';}).join('');
+    render({title:'Smog Check',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',36)+'</div>'+
+        '<div><div class="dstitle">Would not pass yet</div><div class="dssub">The check engine light is on, and 2 monitors aren’t ready.</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Monitors · 6 of 8 ready</div>'+rows+'</div>'+
+      '<div class="dcard"><div class="dslbl">How to get it ready</div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Fix the misfire, boost leak and catalytic converter codes first.</div></div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Then drive 50–100 miles over a few days, with some steady highway speed and an overnight cold start.</div></div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Check here again before the test. Most states allow 1 not-ready monitor.</div></div></div>'
+    });
+  }
+  function freezeFrame(){
+    render({title:'Freeze Frame',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dbig">P0299</div><div class="dhl">'+esc(C.P0299.h)+'</div><div class="dssub" style="margin-top:6px">The engine computer saved these readings the moment the code was set.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Snapshot</div>'+
+        kv('Vehicle speed','47 mph')+kv('Engine RPM','2,860')+kv('Engine load','78%')+kv('Boost (manifold)','9.1 psi')+kv('Throttle','64%')+
+        kv('Coolant temp','196°F')+kv('Intake air temp','91°F')+kv('Short-term fuel trim','+12%')+kv('Long-term fuel trim','+7%')+kv('Fuel system','Closed loop')+'</div>'+
+      '<div class="dcard"><div class="dslbl">What it tells you</div><div class="dtxt">It happened while accelerating hard at highway speed. Boost was low and the fuel trim was lean, which points to an intake leak rather than a worn turbo.</div></div>'
+    });
+  }
+  function battery(){
+    render({title:'Battery Test',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dtxt">Checks the battery at rest, while the engine cranks, and the alternator while it runs. Takes about 30 seconds.</div></div>'+
+      '<button class="dbtn" id="dBatGo">Start Test</button>',
+      after:function(){on('dBatGo',function(){busy('Battery Test','Tools',tools,['Engine off: reading the battery at rest…','Start the engine now…','Measuring the voltage while cranking…','Engine running: checking the alternator…'],function(){
+        render({title:'Battery Test',back:'Tools',onBack:tools,body:
+          '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">Battery and charging look healthy</div><div class="dssub">No need to replace anything.</div></div></div></div>'+
+          '<div class="dcard">'+kv('Resting voltage','12.6 V · Good','var(--igrn)')+kv('Lowest while cranking','10.4 V · Good','var(--igrn)')+kv('Charging (running)','14.1 V · Good','var(--igrn)')+'</div>'+
+          '<div class="dacthint">A battery below 9.6 V while cranking is weak and should be tested at a parts store.</div>'+
+          '<button class="dbtn soft" id="dBatAgain">Test Again</button>',after:function(){on('dBatAgain',battery);}});
+      });});}
+    });
+  }
+  function recalls(){
+    render({title:'Safety Recalls',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dslbl">This truck</div>'+kv('Vehicle','2025 Ford F-150')+kv('VIN',V.vin)+'</div>'+
+      '<div class="dcard"><div class="dtxt">Checks the U.S. government (NHTSA) recall database for open safety recalls. It’s free, and the repairs are free at the dealer.</div></div>'+
+      '<button class="dbtn" id="dRecGo">Check for Recalls</button>',
+      after:function(){on('dRecGo',function(){busy('Safety Recalls','Tools',tools,['Decoding the VIN…','Asking NHTSA…'],function(){
+        render({title:'Safety Recalls',back:'Tools',onBack:tools,body:
+          '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">No open recalls found</div><div class="dssub">For the demo truck’s VIN. The app checks your real VIN the same way.</div></div></div></div>'+
+          '<a class="dbtn soft" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Look Up Your Own VIN at NHTSA.gov</a>'});
+      });});}
+    });
+  }
+  var HUD=false;
+  function dashboard(){
+    var G=[[1,'Speed'],[0,'RPM'],[2,'Coolant'],[5,'Battery']];
+    var cells=G.map(function(g){var p=parseV(SENSORS[g[0]].v);return '<div class="dhg"><div class="hv" data-gauge="'+g[0]+'">'+esc(gaugeVal(g[0]))+'</div><div class="hu">'+esc(g[1]+(p&&p.u.trim()?' ('+p.u.trim()+')':''))+'</div></div>';}).join('');
+    render({title:'Dashboard',back:'Tools',onBack:tools,body:
+      '<div class="dhud'+(HUD?' on':'')+'">'+cells+'</div>'+
+      '<button class="dbtn'+(HUD?'':' soft')+'" id="dHud">'+(HUD?'Turn Off HUD Mode':'HUD Mode (Windshield)')+'</button>'+
+      '<div class="dacthint">HUD mode mirrors the gauges, so with the phone flat on the dash they read correctly as a reflection in the windshield at night.</div>',
+      after:function(){
+        on('dHud',function(){HUD=!HUD;dashboard();});
+        TICK=setInterval(function(){stepAll();var q=screen.querySelectorAll('[data-gauge]'),k;for(k=0;k<q.length;k++)q[k].textContent=gaugeVal(+q[k].getAttribute('data-gauge'));},500);
+      }
+    });
+  }
+  function gaugeVal(i){var p=parseV(SENSORS[i].v),n=num(i);return p?Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:p.d,maximumFractionDigits:p.d}):SENSORS[i].v;}
   home();
 })();
 </script>
