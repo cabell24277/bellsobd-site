@@ -410,7 +410,8 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
-      <p>This is the app's built-in Demo Mode — the same simulated 2016 Ford Escape the app ships with — running right in your browser. Scan the car and dig into a code, then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed.</p>
+      <p>This is the app's built-in Demo Mode, running right in your browser: a simulated 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX+</strong> adapter plugged in, so you can see everything the app can do. Scan the truck and dig into a code, then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed to try it.</p>
+      <p style="font-size:.9rem">On your own car, you get every feature shown here as long as your adapter can do it. A capable adapter like the MX+ reaches ABS, airbags, transmission and body modules; a basic ELM327 covers the engine and emissions. The app tests your adapter and tells you which you have. <a href="#adapter">Which adapter should I buy?</a></p>
     </div>
     <div class="demo-stage">
       <div class="demo-phone">
@@ -537,7 +538,7 @@
         <div class="aditem">
           <div class="adtop"><span class="adname">OBDLink MX+</span><span class="adbadge">Bluetooth LE</span><span class="adbadge">Top pick</span></div>
           <div class="admeta"><span class="adprice">~$100</span><span class="adstars">★ <b>4.6</b></span></div>
-          <div class="adnote">The most capable consumer adapter — reaches more systems and supports advanced functions.</div>
+          <div class="adnote">The most capable consumer adapter, and the one plugged into the demo above: reaches ABS, airbag, transmission and body modules (including Ford's MS-CAN) and unlocks every feature in the app.</div>
           <a class="adlink" href="https://www.amazon.com/s?k=OBDLink+MX%2B" target="_blank" rel="noopener">View on Amazon →</a>
         </div>
       </div>
@@ -616,7 +617,7 @@
     <div class="faq">
       <details open><summary>What's free, and what's Pro?</summary><p>Scanning your car and reading every result — all modules, OEM and generic codes, readiness and the health summary — is free forever, with no account and no ads. The repair guides (what's wrong and how to fix it), live monitoring and exporting are free to try for your first several checks; after that they're part of Pro, along with anything that writes to the car: clearing codes, service resets and on-board tests.</p></details>
       <details><summary>Will it work on my car?</summary><p>It works with standard OBD-II, which covers virtually every car sold in the US from 1996 on. How deep it can go into things like ABS and airbags depends on your car and your adapter — and the app is upfront about what it can and can't reach instead of pretending.</p></details>
-      <details><summary>Do I need to buy anything else?</summary><p>Yes — an OBD-II adapter, a small plug for the port under your dashboard. Any standard ELM327 Wi-Fi or Bluetooth LE adapter works, including cheap ones. It's not included with the app.</p></details>
+      <details><summary>Do I need to buy anything else?</summary><p>Yes — an OBD-II adapter, a small plug for the port under your dashboard. Any standard ELM327 Wi-Fi or Bluetooth LE adapter works for the engine and emissions, including cheap ones. To unlock everything the demo shows (ABS, airbags, transmission and body modules), get a fully capable adapter like the OBDLink MX+. It's not included with the app.</p></details>
       <details><summary>Is there an Android or PC version?</summary><p>They're coming. Bell's OBD is launching on iPhone first, and Android and Windows versions are already in development on the same shared engine, so they'll give the same plain-English answers. Want in early? Join the beta and tell us which platform you're on.</p></details>
       <details><summary>Is my data private?</summary><p>Yes. There are no accounts, no ads and no tracking, and nothing about your car is sent to the developer. The recall check opens NHTSA's official site in your browser; the app itself sends nothing.</p></details>
       <details><summary>Can it really spot a shady used-car deal?</summary><p>It can flag a check engine light that looks like it was cleared recently — a common trick to hide a problem long enough to make a sale. Plug in at the lot and you'll know before you sign.</p></details>
@@ -672,15 +673,15 @@
   function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;';});}
 
-  // The app's built-in Demo Mode: a simulated 2016 Ford Escape — same vehicle, codes and
-  // plain-language text the app ships with.
-  var V={make:'Ford / Lincoln / Mercury',vin:'1FMCU9J90GUA12345',volts:'14.1 V'};
+  // The app's built-in Demo Mode: a simulated 2025 Ford F-150 with an OBDLink MX+ plugged
+  // in, using the same kind of plain-language text the app ships with.
+  var V={make:'Ford / Lincoln / Mercury',vin:'1FTFW1EG9SFA12345',volts:'14.1 V',adapter:'OBDLink MX+'};
   var uLabel={low:'Fix when convenient',medium:'Get it checked soon',high:'Get it checked right away',stop:'Stop driving'};
   var uColor={low:'var(--ia)',medium:'var(--iorg)',high:'var(--ired)',stop:'var(--ired)'};
   var uIcon={low:'info',medium:'circ',high:'tri',stop:'tri'};
   var C={
     'P0420':{kind:'Stored',u:'low',h:"The catalytic converter isn't cleaning the exhaust as well as it should.",a:["Emissions test: the car will fail","Sometimes a rotten-egg smell"],d:"Safe to drive. Fix before your next emissions test.",f:["Check for exhaust leaks and oxygen sensor problems first","Fix any misfires (they cause this)","Replace the catalytic converter"]},
-    'P0171':{kind:'Stored',u:'medium',h:"The engine is getting too much air or too little fuel (running lean).",a:["Gas mileage","Power and smooth running","Can lead to misfires"],d:"Safe to drive for now. Get it checked soon.",f:["Vacuum leak (cracked hose or intake gasket)","Dirty mass air flow sensor (cleaning is cheap)","Weak fuel pump or clogged fuel filter"]},
+    'P0299':{kind:'Stored',u:'medium',h:"The turbocharger isn't making as much boost as the engine asked for.",a:["Power, especially when towing or passing","Gas mileage"],d:"Safe to drive gently. Get it checked soon, and avoid heavy towing until it's fixed.",f:["Leaking intercooler hose or boot (most common)","Wastegate actuator or its vacuum line","Boost pressure sensor","Turbocharger"]},
     'P0300':{kind:'Pending',u:'high',h:"The engine is misfiring: fuel isn't burning properly, so it shakes or loses power.",a:["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],d:"Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",f:["Spark plug","Ignition coil","Fuel injector","Vacuum leak"],note:"Pending: seen once but not confirmed. If it happens again, the warning light will come on."},
     'P0715':{kind:'Stored',u:'high',h:"The automatic transmission has a problem.",a:["Shifting: it may be harsh, late or stuck in one gear (limp mode)","Can damage the transmission if ignored"],d:"Drive gently and only as far as needed. Get it checked right away.",f:["Check transmission fluid level and condition first","Shift solenoid","Speed sensor","Transmission control module"]},
     'C0035':{kind:'Stored',u:'medium',h:"The ABS / traction control system has a problem.",a:["Anti-lock brakes (switched off)","Traction and stability control (switched off)","Sometimes the speedometer and cruise control"],d:"Your normal brakes still work. Leave extra stopping distance, especially in rain or snow.",f:["Wheel speed sensor or its wiring (most common)","Dirty or cracked tone ring","ABS module"]},
@@ -688,7 +689,7 @@
     'B1086':{kind:'Stored',u:'low',h:"Something in the body electronics needs a look (lights, locks, windows, climate, airbags…).",a:["Comfort, convenience or safety features"],d:"Usually safe to drive. If an airbag light is on, get it checked right away.",f:["Look the code up online for your exact car"]}
   };
   var SYS=[
-    {name:'Engine',icon:'engine',codes:['P0420','P0171','P0300']},
+    {name:'Engine',icon:'engine',codes:['P0420','P0299','P0300']},
     {name:'Transmission',icon:'gears',codes:['P0715']},
     {name:'Brakes / ABS',icon:'brake',codes:['C0035','U0121']},
     {name:'Airbags',icon:'airbag',codes:[]},
@@ -724,7 +725,7 @@
         '<div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
         '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">'+esc(V.make)+'</div>'+
           '<div class="dvin">VIN '+esc(V.vin)+'</div>'+
-          '<div class="dsub"><span class="ddot" style="background:var(--iorg)"></span>Demo car (simulated) · '+esc(V.volts)+'</div></div>'+
+          '<div class="dsub"><span class="ddot" style="background:var(--iorg)"></span>Demo truck (simulated) · '+esc(V.adapter)+' · '+esc(V.volts)+'</div></div>'+
       '</div></div>'+
       '<div class="dcard"><div class="drowh">'+
         '<div style="color:var(--ia)">'+ic('steth',38)+'</div>'+
@@ -844,21 +845,21 @@
         '<span class="cv">'+esc(c.v)+'</span></div>';
     }).join('<div class="ddiv" style="margin:0"></div>');
     render({title:'Fuel & Health',lg:true,body:
-      '<div class="dlive" style="margin:0 2px -2px">'+'<span class="ld"></span>Monitoring · demo car</div>'+
+      '<div class="dlive" style="margin:0 2px -2px">'+'<span class="ld"></span>Monitoring · demo truck</div>'+
       // Gas mileage
       '<div class="dcard">'+
         '<div class="dflbl">'+ic('fuel',19)+'Gas Mileage</div>'+
-        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">28.6</span><span class="dfu">mpg</span></div>'+
+        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">21.4</span><span class="dfu">mpg</span></div>'+
         '<div class="ddiv"></div>'+
-        '<div class="dsrow">'+stat('Trip average','24.9 mpg')+stat('Distance','12.4 mi')+stat('Fuel used','0.50 gal')+'</div>'+
+        '<div class="dsrow">'+stat('Trip average','19.8 mpg')+stat('Distance','12.4 mi')+stat('Fuel used','0.63 gal')+'</div>'+
       '</div>'+
       // Miles to empty
       '<div class="dcard">'+
-        '<div class="dflbl">'+ic('road',19)+'Miles to Empty<span class="dfrt">2016 Ford Escape</span></div>'+
-        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">216</span><span class="dfu">mi</span></div>'+
+        '<div class="dflbl">'+ic('road',19)+'Miles to Empty<span class="dfrt">2025 Ford F-150</span></div>'+
+        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">289</span><span class="dfu">mi</span></div>'+
         '<div class="dbar"><i style="width:62%;background:var(--igrn)"></i></div>'+
-        '<div class="def"><span>E</span><span>62% · 9.6 gal left</span><span>F</span></div>'+
-        '<div class="dnote">Using 24.9 mpg from your trip average, and counting down to a 0.9 gal reserve so it reads like your car’s low-fuel warning.</div>'+
+        '<div class="def"><span>E</span><span>62% · 16.1 gal left</span><span>F</span></div>'+
+        '<div class="dnote">Using 19.8 mpg from your trip average, and counting down to a 1.5 gal reserve so it reads like your car’s low-fuel warning.</div>'+
       '</div>'+
       // Coach
       '<div class="dcard">'+
@@ -895,7 +896,7 @@
         '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="'+g.p+'" fill="none" stroke="var(--ia)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>';
     }).join('');
     render({title:'Live Data',lg:true,body:
-      '<div class="dlive" style="margin:0 2px 2px"><span class="ld"></span>Live · about 4&times;/sec · demo car</div>'+
+      '<div class="dlive" style="margin:0 2px 2px"><span class="ld"></span>Live · about 10&times;/sec · demo truck</div>'+
       '<div class="dgg">'+cards+'</div>'+
       '<button class="dbtn soft">Choose Sensors</button>'+
       '<div class="dacthint">Pick from dozens of sensors and tap any one for a full-screen graph. Record a drive to a file you can open in a spreadsheet.</div>'
