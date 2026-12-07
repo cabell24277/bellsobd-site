@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+11",
+      "latest": "1.0.0+12",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-11/BellsOBD-Beta.apk",
-      "sha256": "cdd33e2fa5728a2060188bd7de9272a83766762246f3ebbae084bf34856c77dd",
-      "notes": "Beta 11: beta testers keep full access for good, as a thank-you. Adds open-source licenses to About and Amazon Associates links for adapters and parts."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-12/BellsOBD-Beta.apk",
+      "sha256": "290413b83fa6bef0f1ce2d3a01f3d7302e21c79b0e99bf9fa668ec62f29494de",
+      "notes": "Beta 12: the PC app now works with USB, Bluetooth and Bluetooth LE adapters, not just Wi-Fi. Android downloads updates for you."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+11",
+      "latest": "1.0.0+12",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-11/BellsOBD-Beta-Setup.exe",
-      "sha256": "b1cc5b3d21d0cc2a6d15d07a39dee32285d892106f486341847108d88e49ffdb",
-      "notes": "Beta 11: beta testers keep full access for good, as a thank-you. Adds open-source licenses to About and Amazon Associates links for adapters and parts."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-12/BellsOBD-Beta-Setup.exe",
+      "sha256": "2f419b57fcc8de60f90afa00433fc25f7a4974fd301435b368f9d4777171ff45",
+      "notes": "Beta 12: the PC app now works with USB, Bluetooth and Bluetooth LE adapters, not just Wi-Fi. Android downloads updates for you."
     },
     "ios": {
       "latest": "1.0.0",
