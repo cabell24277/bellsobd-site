@@ -140,17 +140,17 @@
   .buyguide{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
   .buyguide h3{font-family:var(--display);font-size:1.08rem;margin:0 0 3px}
   .buyguide .bgsub{color:var(--muted);font-size:.85rem;margin:0 0 14px;line-height:1.45}
-  .adlist{display:flex;flex-direction:column}
-  .aditem{border-top:1px solid var(--line);padding:13px 0}
-  .aditem:first-child{border-top:none;padding-top:2px}
-  .adtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .adname{font-weight:700;font-size:.98rem}
-  .adbadge{font-size:.6rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:999px;padding:2px 7px}
-  .admeta{display:flex;align-items:center;gap:12px;margin-top:5px;font-size:.92rem;flex-wrap:wrap}
-  .adprice{font-weight:700;font-variant-numeric:tabular-nums}
-  .adnote{color:var(--muted);font-size:.85rem;margin-top:5px;line-height:1.4}
-  .adlink{display:inline-block;margin-top:7px;font-size:.84rem;font-weight:600;color:var(--accent-ink);text-decoration:none}
-  .adlink:hover{text-decoration:underline}
+  .picklist{display:flex;flex-direction:column}
+  .pick{border-top:1px solid var(--line);padding:13px 0}
+  .pick:first-child{border-top:none;padding-top:2px}
+  .pick-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pick-name{font-weight:700;font-size:.98rem}
+  .pick-tag{font-size:.6rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:999px;padding:2px 7px}
+  .pick-meta{display:flex;align-items:center;gap:12px;margin-top:5px;font-size:.92rem;flex-wrap:wrap}
+  .pick-tier{font-weight:700;font-variant-numeric:tabular-nums}
+  .pick-note{color:var(--muted);font-size:.85rem;margin-top:5px;line-height:1.4}
+  .pick-link{display:inline-block;margin-top:7px;font-size:.84rem;font-weight:600;color:var(--accent-ink);text-decoration:none}
+  .pick-link:hover{text-decoration:underline}
   .buyguide .fine{color:var(--muted);font-size:.74rem;margin-top:14px;line-height:1.45;border-top:1px solid var(--line);padding-top:12px}
   .why .wrap{max-width:760px}
   .why .story{font-size:1.1rem;line-height:1.7;margin-top:20px;display:flex;flex-direction:column;gap:14px}
@@ -570,35 +570,35 @@
       <span class="eyebrow">Read this first</span>
       <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;margin-top:10px">You'll need an adapter.</h2>
       <p style="color:var(--muted);margin-top:12px;max-width:46ch">The app talks to your car through a small plug that goes in the OBD-II port under the dashboard. It can't read your car without one, and the adapter isn't sold with the app.</p>
-      <p style="color:var(--muted);margin-top:12px;max-width:46ch">The good news: almost any standard ELM327 Wi-Fi or Bluetooth&nbsp;LE adapter works, and they're inexpensive. The app even tests your adapter and tells you what it can and can't do before it scans. A few popular picks are on the right.</p>
+      <p style="color:var(--muted);margin-top:12px;max-width:46ch">The good news: almost any standard ELM327 Wi-Fi or Bluetooth&nbsp;LE adapter works, and they're inexpensive. The app even tests your adapter and tells you what it can and can't do before it scans. Here are a few popular picks.</p>
     </div>
     <div class="buyguide">
       <h3>Which one should I buy?</h3>
       <p class="bgsub"><strong>Wi-Fi</strong> and <strong>Bluetooth&nbsp;LE</strong> adapters work on every version — iPhone, Android and PC — so they're the safest pick. The cheap "classic Bluetooth" ELM327s are an Android-only bonus (iPhone can't pair with them). These are popular picks, budget options first.</p>
-      <div class="adlist">
-        <div class="aditem">
-          <div class="adtop"><span class="adname">Veepeak OBDCheck BLE</span><span class="adbadge">Bluetooth LE</span></div>
-          <div class="admeta"><span class="adprice">Budget</span></div>
-          <div class="adnote">The budget favorite for iPhone. Reads codes and live data; standard diagnostics.</div>
-          <a class="adlink" href="https://www.amazon.com/s?k=Veepeak+OBDCheck+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
+      <div class="picklist">
+        <div class="pick">
+          <div class="pick-top"><span class="pick-name">Veepeak OBDCheck BLE</span><span class="pick-tag">Bluetooth LE</span></div>
+          <div class="pick-meta"><span class="pick-tier">Budget</span></div>
+          <div class="pick-note">The budget favorite for iPhone. Reads codes and live data; standard diagnostics.</div>
+          <a class="pick-link" href="https://www.amazon.com/s?k=Veepeak+OBDCheck+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
-        <div class="aditem">
-          <div class="adtop"><span class="adname">Vgate iCar Pro BLE 4.0</span><span class="adbadge">Bluetooth LE</span></div>
-          <div class="admeta"><span class="adprice">Budget</span></div>
-          <div class="adnote">Low-power with auto-sleep, so it won't drain the battery if you leave it plugged in.</div>
-          <a class="adlink" href="https://www.amazon.com/s?k=Vgate+iCar+Pro+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
+        <div class="pick">
+          <div class="pick-top"><span class="pick-name">Vgate iCar Pro BLE 4.0</span><span class="pick-tag">Bluetooth LE</span></div>
+          <div class="pick-meta"><span class="pick-tier">Budget</span></div>
+          <div class="pick-note">Low-power with auto-sleep, so it won't drain the battery if you leave it plugged in.</div>
+          <a class="pick-link" href="https://www.amazon.com/s?k=Vgate+iCar+Pro+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
-        <div class="aditem">
-          <div class="adtop"><span class="adname">OBDLink CX</span><span class="adbadge">Bluetooth LE</span></div>
-          <div class="admeta"><span class="adprice">Mid-range</span></div>
-          <div class="adnote">Faster and more reliable than the budget picks, on iPhone and Android. Reads Ford's main bus only, not the MS-CAN body modules.</div>
-          <a class="adlink" href="https://www.amazon.com/s?k=OBDLink+CX&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
+        <div class="pick">
+          <div class="pick-top"><span class="pick-name">OBDLink CX</span><span class="pick-tag">Bluetooth LE</span></div>
+          <div class="pick-meta"><span class="pick-tier">Mid-range</span></div>
+          <div class="pick-note">Faster and more reliable than the budget picks, on iPhone and Android. Reads Ford's main bus only, not the MS-CAN body modules.</div>
+          <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+CX&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
-        <div class="aditem">
-          <div class="adtop"><span class="adname">OBDLink MX Wi-Fi</span><span class="adbadge">Wi-Fi</span><span class="adbadge">Top pick</span></div>
-          <div class="admeta"><span class="adprice">Premium</span></div>
-          <div class="adnote">The one plugged into the demo above. Works with every version of the app (iPhone, Android and PC) and reaches ABS, airbag, transmission and body modules, including Ford's MS-CAN, so it unlocks every feature.</div>
-          <a class="adlink" href="https://www.amazon.com/s?k=OBDLink+MX+WiFi&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
+        <div class="pick">
+          <div class="pick-top"><span class="pick-name">OBDLink MX Wi-Fi</span><span class="pick-tag">Wi-Fi</span><span class="pick-tag">Top pick</span></div>
+          <div class="pick-meta"><span class="pick-tier">Premium</span></div>
+          <div class="pick-note">The one plugged into the demo above. Works with every version of the app (iPhone, Android and PC) and reaches ABS, airbag, transmission and body modules, including Ford's MS-CAN, so it unlocks every feature.</div>
+          <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+MX+WiFi&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
       </div>
       <p class="fine">Check the current Amazon listing for price and details. Links open an Amazon search; we're not affiliated with these brands. As an Amazon Associate, Bell's OBD earns from qualifying purchases, at no extra cost to you.</p>
