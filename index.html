@@ -832,18 +832,24 @@
   }
   // ---- Fuel & Health tab (the newest feature: live mpg + Miles to Empty) ----
   function stat(k,v){return '<div class="dst"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>';}
+  // Matches the demo truck's scan: misfire (P0300), low boost (P0299) and a
+  // tired catalytic converter (P0420) show up here too.
   var HEALTH=[
-    {icon:'therm',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F'},
-    {icon:'fuel',t:'Fuel mixture',d:"The engine's getting the right amount of fuel — not running rich or lean.",v:'+2%'},
-    {icon:'gauge',t:'Idle speed',d:'Smooth and steady while stopped.',v:'812 rpm'},
-    {icon:'bolt',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V'},
-    {icon:'ok',t:'Oxygen sensor',d:'Switching normally — reading the exhaust as it should.',v:'OK'}
+    {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked soon.',v:'Misfiring'},
+    {icon:'gauge',st:'bad',t:'Turbo boost',d:'Boost is lower than the engine asked for (P0299), often a leaking intake hose or clamp.',v:'4 psi low'},
+    {icon:'shield',st:'warn',t:'Catalytic converter',d:'Cleaning the exhaust less well than it should (P0420). Fix the misfire first, as it can damage the converter.',v:'Weak'},
+    {icon:'fuel',st:'warn',t:'Fuel mixture',d:'Running a little lean: the computer is adding fuel to make up for extra air, which fits a boost leak.',v:'+11%'},
+    {icon:'gauge',st:'warn',t:'Idle speed',d:'A little rough while stopped, which fits the misfire.',v:'812 rpm'},
+    {icon:'therm',st:'ok',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F'},
+    {icon:'bolt',st:'ok',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V'}
   ];
+  var HCOL={bad:'var(--ired)',warn:'var(--iorg)',ok:'var(--igrn)'};
   function fuel(){
     var checks=HEALTH.map(function(c){
-      return '<div class="dchk"><span class="ic" style="color:var(--igrn)">'+SVG[c.icon]+'</span>'+
+      var col=HCOL[c.st];
+      return '<div class="dchk"><span class="ic" style="color:'+col+'">'+SVG[c.icon]+'</span>'+
         '<div style="min-width:0"><div class="ct">'+esc(c.t)+'</div><div class="cd">'+esc(c.d)+'</div></div>'+
-        '<span class="cv">'+esc(c.v)+'</span></div>';
+        '<span class="cv" style="color:'+col+'">'+esc(c.v)+'</span></div>';
     }).join('<div class="ddiv" style="margin:0"></div>');
     render({title:'Fuel & Health',lg:true,body:
       '<div class="dlive" style="margin:0 2px -2px">'+'<span class="ld"></span>Monitoring · demo truck</div>'+
@@ -868,15 +874,15 @@
         '<div style="display:flex;align-items:center;gap:15px;margin-top:12px">'+
           '<div class="dring2"><svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" fill="none" stroke="color-mix(in srgb,var(--igrn) 18%,transparent)" stroke-width="7"/><circle cx="33" cy="33" r="28" fill="none" stroke="var(--igrn)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="24.6" transform="rotate(-90 33 33)"/></svg><div class="pc">86<small>eco</small></div></div>'+
           '<div style="min-width:0"><div style="font-weight:600;font-size:.92rem;color:var(--igrn);display:flex;gap:7px;align-items:center">'+ic('leaf',16)+'Nice and steady — easy on fuel.</div>'+
-          '<div class="cd" style="margin-top:5px">Smooth starts and stops. Keep it up and you’ll beat the EPA rating.</div></div>'+
+          '<div class="cd" style="margin-top:5px">Smooth starts and stops. Fixing the misfire and boost leak should win back a few more mpg.</div></div>'+
         '</div>'+
         '<div class="ddiv"></div>'+
         '<div class="dsrow">'+stat('Idle','9%')+stat('Hard starts','1')+stat('Hard stops','0')+stat('Over 70 mph','2 min')+'</div>'+
       '</div>'+
       // Running condition
       '<div class="dcard">'+
-        '<div class="dflbl">'+ic('steth',19)+'Running Condition<span class="dfrt" style="color:var(--igrn)">94/100</span></div>'+
-        '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:var(--igrn)">'+ic('ok',26)+'</span><div><div style="font-weight:700;font-size:1.05rem">Running well</div><div class="cd">5 checks passed</div></div></div>'+
+        '<div class="dflbl">'+ic('steth',19)+'Running Condition<span class="dfrt" style="color:var(--ired)">52/100</span></div>'+
+        '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:var(--ired)">'+ic('tri',26)+'</span><div><div style="font-weight:700;font-size:1.05rem">Needs attention</div><div class="cd">2 problems, 3 to watch · matches your codes</div></div></div>'+
         '<div class="ddiv"></div>'+checks+
       '</div>'+
       '<div class="dacthint" style="margin-top:2px">Mileage and range are estimated from the engine’s own sensors. Calibrate after a fill-up, or tap Match My Dashboard, to line them up with your car exactly.</div>'
