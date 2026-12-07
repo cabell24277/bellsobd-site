@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+6",
+      "latest": "1.0.0+7",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-site/releases/download/beta-6/BellsOBD-Beta.apk",
-      "sha256": "79cefe727dab3fadf1a5b1fcccb08b095eee5e579bcb03e12781ab8f9d27c2c4",
-      "notes": "Beta 6: Demo mode now has its own button, plus security fixes."
+      "url": "https://github.com/cabell24277/bellsobd-site/releases/download/beta-7/BellsOBD-Beta.apk",
+      "sha256": "3e78b15ab964e25afd49a982e7a90f61f1dcda9ae3389490ad412aa3163db1e5",
+      "notes": "Beta 7: security fixes."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+6",
+      "latest": "1.0.0+7",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-site/releases/download/beta-6/BellsOBD-Beta-Setup.exe",
-      "sha256": "1d2e78b506de1024b2794e49725b02c8652d56a21dfd16174f30066a8a10683c",
-      "notes": "Beta 6: Demo mode now has its own button, plus security fixes."
+      "url": "https://github.com/cabell24277/bellsobd-site/releases/download/beta-7/BellsOBD-Beta-Setup.exe",
+      "sha256": "ff5518ec3920cded4f229d5ec1ec38a048da4f4b42c2104c3038ccceab27292b",
+      "notes": "Beta 7: security fixes."
     },
     "ios": {
       "latest": "1.0.0",
@@ -43,5 +43,6 @@
   "beta": {
     "unlimited": true,
     "message": "Thanks for testing Bell's OBD!"
-  }
+  },
+  "issued": null
 }
