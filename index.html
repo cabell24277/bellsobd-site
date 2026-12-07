@@ -65,6 +65,7 @@
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
   .store-badge{display:inline-flex;align-items:center;gap:11px;background:var(--fg);color:var(--bg);border:none;border-radius:13px;padding:11px 18px;font-family:var(--body);cursor:pointer;text-align:left;opacity:.68;text-decoration:none}
   .store-badge:hover{opacity:1}
+  .store-badge.live{opacity:1;background:var(--accent);color:var(--bg)}
   .store-badge svg{width:22px;height:22px;flex:none}
   .store-badge .l1{font-size:.68rem;opacity:.8;display:block;line-height:1.2}
   .store-badge .l2{font-size:1.05rem;font-weight:600;display:block;line-height:1.15}
@@ -336,6 +337,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#adapter">Adapter</a>
       <a href="#beta">Beta</a>
+      <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
     </nav>
   </div>
@@ -357,13 +359,13 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5V3.5c0-.6.6-1 1.1-.7l14.8 8.5c.5.3.5 1 0 1.3L4.1 21.2c-.5.3-1.1-.1-1.1-.7Z"/></svg>
           <span><span class="l1">Coming soon to</span><span class="l2">Google Play</span></span>
         </a>
-        <a class="store-badge" href="#platforms" aria-label="Windows PC version coming soon">
+        <a class="store-badge live" href="https://github.com/cabell24277/bellsobd-app/releases/latest/download/BellsOBD-Beta-Setup.exe" aria-label="Download the free Windows PC beta">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l8-1.1v7.1H3V5Zm9-1.2L21 3v8H12V3.8ZM3 12h8v7.1L3 18v-6Zm9 0h9v8l-9-1.2V12Z"/></svg>
-          <span><span class="l1">Coming soon for</span><span class="l2">Windows PC</span></span>
+          <span><span class="l1">Download the free beta for</span><span class="l2">Windows PC</span></span>
         </a>
         <a class="soon" href="#beta" style="text-decoration:none">Launching soon →</a>
       </div>
-      <p class="platforms-note">iPhone first — <strong>Android and Windows versions are on the way.</strong></p>
+      <p class="platforms-note"><strong>Windows beta out now</strong> (free download) — iPhone and Android on the way. <a href="#download">How to install</a></p>
     </div>
 
     <div class="phone" aria-hidden="false">
@@ -618,7 +620,7 @@
         </ul>
       </div>
     </div>
-    <div class="beta-dl">
+    <div class="beta-dl" id="download">
       <div>
         <h3>Windows beta: download now</h3>
         <p>Free for Windows 10 and 11 (64-bit). Installs in a few seconds, no administrator password needed, and keeps itself up to date.</p>
