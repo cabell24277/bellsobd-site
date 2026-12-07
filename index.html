@@ -300,6 +300,10 @@
   .btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;border-radius:12px;padding:13px 22px;font-size:1rem}
   .btn-primary:hover{filter:brightness(1.06)}
   .beta-note{color:var(--muted);font-size:.85rem;max-width:36ch}
+  .beta-dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:20px 22px}
+  .beta-dl>div{flex:1 1 320px;min-width:0}
+  .beta-dl h3{font-size:1.1rem}
+  .beta-dl p{margin-top:6px}
 
   /* footer */
   footer{border-top:1px solid var(--line);background:var(--surface-2)}
@@ -564,8 +568,8 @@
   <div class="wrap">
     <div class="sec-head" style="max-width:54ch">
       <span class="eyebrow">One app, every device</span>
-      <h2>Coming to Android and Windows.</h2>
-      <p>Bell's OBD launches on iPhone first. The same plain-English scanner — built on one shared engine — is now in the works for Android phones and Windows PCs, so you get the same honest answers whatever you reach for.</p>
+      <h2>On iPhone and Windows. Android next.</h2>
+      <p>Bell's OBD launches on iPhone first, and the Windows beta is ready to download. The same plain-English scanner — built on one shared engine — is coming to Android phones next, so you get the same honest answers whatever you reach for.</p>
     </div>
     <div class="grid">
       <div class="feat">
@@ -580,11 +584,11 @@
       </div>
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M3 5l8-1.1v7.1H3V5Zm9-1.2L21 3v8H12V3.8ZM3 12h8v7.1L3 18v-6Zm9 0h9v8l-9-1.2V12Z"/></svg></div>
-        <h3>Windows PC <span class="plat-tag">Coming soon</span></h3>
-        <p>A desktop version for home mechanics — connect over Wi-Fi or a USB adapter and read the whole car on the big screen.</p>
+        <h3>Windows PC <span class="plat-tag live">Beta</span></h3>
+        <p>A desktop version for home mechanics — connect over Wi-Fi or a USB adapter and read the whole car on the big screen. <a href="https://github.com/cabell24277/bellsobd-app/releases/latest/download/BellsOBD-Beta-Setup.exe">Download the Windows beta</a> (Windows 10 or 11, 64-bit).</p>
       </div>
     </div>
-    <p class="fine" style="margin-top:20px">Want to help test the Android or Windows version early? <a href="#beta">Sign up below</a> and tell us which one.</p>
+    <p class="fine" style="margin-top:20px">Want to help test the Android version early? <a href="#beta">Sign up below</a>. The Windows beta is free to download now.</p>
   </div>
 </section>
 
@@ -613,6 +617,14 @@
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> A quick note on your vehicle (year, make, model) and adapter</li>
         </ul>
       </div>
+    </div>
+    <div class="beta-dl">
+      <div>
+        <h3>Windows beta: download now</h3>
+        <p>Free for Windows 10 and 11 (64-bit). Installs in a few seconds, no administrator password needed, and keeps itself up to date.</p>
+        <p class="beta-note" style="max-width:none">Windows may say <em>“Windows protected your PC”</em> because the app is new. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+      </div>
+      <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-app/releases/latest/download/BellsOBD-Beta-Setup.exe">Download for Windows</a>
     </div>
     <div class="beta-cta">
       <a class="btn-primary" href="mailto:support@bellsobd.com?subject=Beta%20tester%20sign-up&amp;body=I%27d%20like%20to%20help%20test%20Bell%27s%20OBD.%0D%0A%0D%0AVehicle(s)%20(year%2C%20make%2C%20model)%3A%0D%0AAdapter%20(brand%2Fmodel%2C%20Wi-Fi%20or%20Bluetooth)%3A%0D%0AiPhone%20model%20%26%20iOS%20version%3A%0D%0A%0D%0AThanks!">Email to join the beta</a>
