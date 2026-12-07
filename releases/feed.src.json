@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file and push; the Sign release feed action signs it into feed.json. latest = newest version; minSupported = oldest version allowed to run (raise it to force everyone to update); url = store page or installer; sha256 = installer checksum (lets the PC app install it automatically). owner = the owner-code verifier (raise generation with a new code to re-lock old unlocks). beta.unlimited = beta builds get unlimited use; set it to false, or set beta.endsAt (Unix seconds), to end that.",
+  "_readme": "Edit this file and push; the Sign release feed action signs it into feed.json. latest = newest version; minSupported = oldest version allowed to run (raise it to force everyone to update); url = store page or installer; sha256 = installer checksum (lets the PC app install it automatically). owner = the owner-code verifier (raise generation with a new code to re-lock old unlocks). beta.unlimited = beta builds get unlimited use; set it to false, or set beta.endsAt (Unix seconds), to end that for everyone except beta testers, who keep full access for good. beta.closedAt (Unix seconds) closes the beta to new testers; the beta-status action sets it at 51 downloads.",
   "platforms": {
     "android": {
       "latest": "1.0.0",
@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+8",
+      "latest": "1.0.0+10",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-8/BellsOBD-Beta.apk",
-      "sha256": "4c0ac60dd3df43a7c6f7851181bae6ce6877a3d097b9e6aa02d5bb1df2cd9bf8",
-      "notes": "Beta 8: security fixes."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-10/BellsOBD-Beta.apk",
+      "sha256": "2c4014df6b7af70f4b53a2d7b007c3f24e28d6e23e90e2f8a9ef19fa74fa5745",
+      "notes": "Beta 10: beta testers keep full access for good, as a thank-you. Adds open-source licenses to About."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+8",
+      "latest": "1.0.0+10",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-8/BellsOBD-Beta-Setup.exe",
-      "sha256": "3aaf0ea10fc3f3dd37b8ec950eff7096656d828abf3571bdecad0696a385b552",
-      "notes": "Beta 8: security fixes."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-10/BellsOBD-Beta-Setup.exe",
+      "sha256": "39818195696029c77e8525434dca120d10dccd10c6932c99d428f8be08fe6a4f",
+      "notes": "Beta 10: beta testers keep full access for good, as a thank-you. Adds open-source licenses to About."
     },
     "ios": {
       "latest": "1.0.0",
