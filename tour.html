@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How Bell's OBD works</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -456,10 +458,10 @@
   replayBtn.addEventListener('click',function(){ userPaused=false; });
   function extPlay(){ if(elapsed>=total||userPaused||playing)return; playing=true;last=null;setBtn(); }
   function extPause(){ if(playing){playing=false;last=null;setBtn();paint(true);} }
-  window.addEventListener('message',function(e){ var d=e&&e.data; if(d&&d.__bellsTourCmd){ if(d.t==='play')extPlay(); else if(d.t==='pause')extPause(); } });
+  window.addEventListener('message',function(e){ if(!e||e.source!==window.parent||(location.origin!=='null'&&e.origin!==location.origin))return; var d=e.data; if(d&&d.__bellsTourCmd){ if(d.t==='play')extPlay(); else if(d.t==='pause')extPause(); } });
 
   // report our height so the parent can size the iframe with no inner scrollbar
-  function postH(){ try{ parent.postMessage({__bellsTour:true,t:'h',h:document.documentElement.scrollHeight},'*'); }catch(_){} }
+  function postH(){ try{ parent.postMessage({__bellsTour:true,t:'h',h:document.documentElement.scrollHeight},location.origin==='null'?'*':location.origin); }catch(_){} }
   window.addEventListener('load',postH); window.addEventListener('resize',postH);
   setTimeout(postH,200); setTimeout(postH,1000);
 })();

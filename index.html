@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bell's OBD — Plain-English OBD-II scanner for iPhone</title>
 <meta name="description" content="Bell's OBD turns a cheap ELM327 adapter into a full car scanner that explains every trouble code in plain English. Scanning your car is free; plain-English explanations, the health summary, repair guides, live monitoring, exporting and clearing codes are Pro.">
@@ -449,10 +451,11 @@
   var f=document.getElementById('tourFrame');
   if(!f)return;
   window.addEventListener('message',function(e){
-    var d=e&&e.data;
+    if(!e||e.source!==f.contentWindow)return;   // only our own walkthrough frame
+    var d=e.data;
     if(d&&d.__bellsTour&&d.t==='h'&&typeof d.h==='number'&&d.h>200){ f.style.height=Math.ceil(d.h)+'px'; }
   });
-  function cmd(t){ try{ f.contentWindow.postMessage({__bellsTourCmd:true,t:t},'*'); }catch(_){} }
+  function cmd(t){ try{ f.contentWindow.postMessage({__bellsTourCmd:true,t:t},location.origin==='null'?'*':location.origin); }catch(_){} }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(en){ cmd(en.isIntersecting?'play':'pause'); }); },{threshold:0.35}).observe(f);
   } else { cmd('play'); }
