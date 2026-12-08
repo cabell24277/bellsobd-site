@@ -130,16 +130,19 @@
     {id:'vgate-ble',n:'Vgate iCar Pro Bluetooth 4.0 (BLE)',tier:'Budget',conn:'Bluetooth LE',best:'Cheapest reliable',q:'Vgate iCar Pro Bluetooth 4.0 OBD2',on:ALL,
       d:'The cheapest pick that’s still dependable. Sleeps by itself, so it can stay plugged in.'},
     {id:'obdlink-cx',n:'OBDLink CX',tier:'Mid-range',conn:'Bluetooth LE',best:'Fastest Bluetooth LE',q:'OBDLink CX Bluetooth OBD2',on:ALL,
-      d:'Fast and rock-solid, and reaches more manufacturer modules than the cheap ones. It doesn’t reach Ford/Mazda MS-CAN body modules.'},
+      d:'Fast and rock-solid, and reaches more manufacturer modules than the cheap ones. It doesn’t reach Ford/Mazda MS-CAN body modules.',
+      dg:'Fast and rock-solid, and reaches more manufacturer modules than the cheap ones.'},
     {id:'mx-wifi',n:'OBDLink MX Wi-Fi',tier:'Premium',conn:'Wi-Fi',best:'Best overall',q:'OBDLink MX WiFi',on:ALL,
-      d:'The one that does everything in this app on every device, including Ford/Mazda MS-CAN body modules, which it switches to by itself. Your device joins its Wi-Fi, so there’s no internet while connected.'},
+      d:'The one that does everything in this app on every device, including Ford/Mazda MS-CAN body modules, which it switches to by itself. Your device joins its Wi-Fi, so there’s no internet while connected.',
+      dg:'The one that does everything in this app on every device. Your device joins its Wi-Fi, so there’s no internet while connected.'},
     {id:'mx-plus',n:'OBDLink MX+',tier:'Premium',conn:'Bluetooth (classic)',best:'Best for Android',q:'OBDLink MX+',on:'Android only',
-      d:'Switches to Ford/Mazda MS-CAN by itself and is very fast. It uses classic Bluetooth, so iPhones can’t connect to it. Pick the MX Wi-Fi if you also use an iPhone or PC.'},
-    {id:'vlinker-fs',n:'vLinker FS (BLE)',tier:'Budget',conn:'Bluetooth LE',best:'Ford/Mazda',q:'vLinker FS BLE OBD2',on:'iPhone and Android',
+      d:'Switches to Ford/Mazda MS-CAN by itself and is very fast. It uses classic Bluetooth, so iPhones can’t connect to it. Pick the MX Wi-Fi if you also use an iPhone or PC.',
+      dg:'Very fast and fully featured. It uses classic Bluetooth, so iPhones can’t connect to it. Pick the MX Wi-Fi if you also use an iPhone or PC.'},
+    {id:'vlinker-fs',fordOnly:true,n:'vLinker FS (BLE)',tier:'Budget',conn:'Bluetooth LE',best:'Ford/Mazda',q:'vLinker FS BLE OBD2',on:'iPhone and Android',
       d:'Made-for-iPhone certified, so it pairs smoothly. Built for Ford/Mazda and routes to the MS-CAN body bus on its own.'},
     {id:'vgate-wifi',n:'Vgate iCar Pro Wi-Fi',tier:'Budget',conn:'Wi-Fi',best:'Wi-Fi option',q:'Vgate iCar Pro WiFi OBD2',on:ALL,
       d:'Wi-Fi instead of Bluetooth: your device joins its network, so there’s no internet while connected. Pick this only if you specifically want Wi-Fi.'},
-    {id:'ms-switch',n:'Wi-Fi ELM327 with HS/MS-CAN switch',tier:'Budget',conn:'Wi-Fi',best:'Ford MS-CAN on a budget',q:'ELM327 WiFi HS-CAN MS-CAN switch FORScan',on:ALL,
+    {id:'ms-switch',fordOnly:true,n:'Wi-Fi ELM327 with HS/MS-CAN switch',tier:'Budget',conn:'Wi-Fi',best:'Ford MS-CAN on a budget',q:'ELM327 WiFi HS-CAN MS-CAN switch FORScan',on:ALL,
       d:'The cheapest way to reach Ford climate, door, SYNC and parking-aid modules (MS-CAN). Flip its switch as the app guides you.'}
   ];
   var MAKES=[['ford','Ford / Lincoln / Mercury','Ford'],['gm','Chevrolet / GMC / Buick / Cadillac','GM'],['chrysler','Chrysler / Dodge / Jeep / Ram','Chrysler/Jeep'],
@@ -158,6 +161,11 @@
     if(k==='other'||!makeRow(k))return ['mx-wifi','The OBDLink MX Wi-Fi works with every car this app supports, on iPhone, Android and PC.'];
     return ['veepeak',s+' uses standard CAN diagnostics, so a good budget Bluetooth LE adapter does everything this app offers. Spend more only if you want an OBDLink’s extra speed.'];
   }
+  // Ford/Mazda's MS-CAN body bus only matters on a Ford or Mazda: for other makes, leave out the
+  // Ford-only adapters and the MS-CAN notes. With no make chosen, show everything.
+  function fordish(k){return !k||k==='other'||k==='ford'||k==='mazda';}
+  function desc(x,k){return fordish(k)?x.d:(x.dg||x.d);}
+  function listFor(k){return GEAR.filter(function(x){return fordish(k)||!x.fordOnly;});}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function amazon(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q).replace(/%20/g,'+')+'&tag=bellsobd-20';}
   function tags(g,best){return '<div class="tags">'+(best?'<span class="tag best">'+esc(g.best)+'</span>':'')+'<span class="tag">'+esc(g.tier)+'</span><span class="tag">'+esc(g.conn)+'</span></div>';}
@@ -186,18 +194,18 @@
     }
     // The app's own pick wins for the make it was opened for (it knows the connected adapter).
     var g=(forced&&k===car)?forced:gear(a[0]);
-    var why=(g.id===a[0])?a[1]:g.d;
+    var why=(g.id===a[0])?a[1]:desc(g,k);
     var who=k&&k!=='other'?'your '+makeRow(k)[2]:'any car';
     document.getElementById('rec').innerHTML=
       '<div class="rec-for">Recommended for '+esc(who)+'</div>'+
       '<div class="gear-name">'+esc(g.n)+'</div>'+tags(g,true)+
       '<p class="why">'+esc(why)+'</p>'+
-      (g.id===a[0]?'<p class="detail">'+esc(g.d)+'</p>':'')+
+      (g.id===a[0]?'<p class="detail">'+esc(desc(g,k))+'</p>':'')+
       '<p class="works">Works with Bell’s OBD on <b>'+esc(g.on)+'</b>.</p>'+
       '<a class="buy" href="'+amazon(g.q)+'" target="_blank" rel="sponsored noopener">View '+esc(g.n)+' on Amazon →</a>';
-    document.getElementById('all').innerHTML=GEAR.map(function(x){
+    document.getElementById('all').innerHTML=listFor(k).map(function(x){
       return '<div class="gear'+(x.id===g.id?' is-pick':'')+'"><div class="gear-name">'+esc(x.n)+'</div>'+tags(x,true)+
-        '<p class="detail">'+esc(x.d)+' Works on '+esc(x.on)+'.</p>'+
+        '<p class="detail">'+esc(desc(x,k))+' Works on '+esc(x.on)+'.</p>'+
         '<a class="buy soft" href="'+amazon(x.q)+'" target="_blank" rel="sponsored noopener">View on Amazon →</a></div>';
     }).join('');
   }
