@@ -415,6 +415,27 @@
   .btn-primary:hover{filter:brightness(1.06)}
   .beta-note{color:var(--muted);font-size:.85rem;max-width:36ch}
   .beta-dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:20px 22px}
+  /* Beta sign-up step before the download */
+  .su{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--surface);color:var(--fg);width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+  .su::backdrop{background:rgba(10,12,15,.55)}
+  .su form,.su .su-step{padding:22px 22px 20px}
+  .su h2{font-family:var(--display);font-size:1.3rem;line-height:1.2;margin:0 0 6px}
+  .su p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
+  .su .su-row{display:grid;grid-template-columns:1fr 96px;gap:10px}
+  .su label{display:block;font-size:.85rem;font-weight:600;margin:0 0 12px;min-width:0}
+  .su input{display:block;width:100%;min-width:0;margin-top:5px;font:inherit;font-size:1rem;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+  .su input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .su .su-hint{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:4px}
+  .su .su-err{color:var(--danger);font-size:.88rem;min-height:1.2em;margin:-4px 0 10px}
+  .su .su-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+  .su button,.su .su-btn{font:inherit;font-weight:600;font-size:.98rem;border-radius:12px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
+  .su .su-go{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .su .su-go[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+  .su .su-x{background:none;border:0;color:var(--muted);padding:8px 6px;font-weight:500}
+  .su .su-mail{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .su .su-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:.8rem;font-weight:700;margin-right:8px;flex:none}
+  .su h3{display:flex;align-items:center;font-size:1rem;margin:16px 0 8px}
+  @media (max-width:420px){.su .su-row{grid-template-columns:1fr 80px}}
   .beta-dl>div{flex:1 1 320px;min-width:0}
   .beta-dl h3{font-size:1.1rem}
   .beta-dl p{margin-top:6px}
@@ -472,11 +493,11 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.3 12.7c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.6.6 1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3 0 0-1.9-.8-2-2.8ZM14.4 6.3c.5-.7.9-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-1 1.6-.8 2.5.9.1 1.8-.4 2.4-1.1Z"/></svg>
           <span><span class="l1">Coming soon to the</span><span class="l2">App Store</span></span>
         </a>
-        <a class="store-badge live" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk" aria-label="Download the free Android beta">
+        <a class="store-badge live" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk" data-dl="Android" aria-label="Download the free Android beta">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5V3.5c0-.6.6-1 1.1-.7l14.8 8.5c.5.3.5 1 0 1.3L4.1 21.2c-.5.3-1.1-.1-1.1-.7Z"/></svg>
           <span><span class="l1">Download the free beta for</span><span class="l2">Android</span></span>
         </a>
-        <a class="store-badge live" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" aria-label="Download the free Windows PC beta">
+        <a class="store-badge live" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" data-dl="Windows" aria-label="Download the free Windows PC beta">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l8-1.1v7.1H3V5Zm9-1.2L21 3v8H12V3.8ZM3 12h8v7.1L3 18v-6Zm9 0h9v8l-9-1.2V12Z"/></svg>
           <span><span class="l1">Download the free beta for</span><span class="l2">Windows PC</span></span>
         </a>
@@ -813,12 +834,12 @@
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M3 20.5V3.5c0-.6.6-1 1.1-.7l14.8 8.5c.5.3.5 1 0 1.3L4.1 21.2c-.5.3-1.1-.1-1.1-.7Z"/></svg></div>
         <h3>Android <span class="plat-tag live">Beta</span></h3>
-        <p>It even works with the cheap classic-Bluetooth adapters an iPhone can't use — plus Wi-Fi and USB. <a href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk">Download the Android beta</a> (Android 7 or newer).</p>
+        <p>It even works with the cheap classic-Bluetooth adapters an iPhone can't use — plus Wi-Fi and USB. <a href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk" data-dl="Android">Download the Android beta</a> (Android 7 or newer).</p>
       </div>
       <div class="feat">
         <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M3 5l8-1.1v7.1H3V5Zm9-1.2L21 3v8H12V3.8ZM3 12h8v7.1L3 18v-6Zm9 0h9v8l-9-1.2V12Z"/></svg></div>
         <h3>Windows PC <span class="plat-tag live">Beta</span></h3>
-        <p>A desktop version for home mechanics — connect over Wi-Fi or a USB adapter and read the whole car on the big screen. <a href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe">Download the Windows beta</a> (Windows 10 or 11, 64-bit).</p>
+        <p>A desktop version for home mechanics — connect over Wi-Fi or a USB adapter and read the whole car on the big screen. <a href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" data-dl="Windows">Download the Windows beta</a> (Windows 10 or 11, 64-bit).</p>
       </div>
     </div>
     <p class="fine" style="margin-top:20px">The Android and Windows betas are free to download now. <a href="#download">How to install</a></p>
@@ -863,7 +884,7 @@
         <p>Free for Windows 10 and 11 (64-bit). Installs in a few seconds, no administrator password needed, and keeps itself up to date.</p>
         <p class="beta-note" style="max-width:none">Windows may say <em>“Windows protected your PC”</em> because the app is new. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
       </div>
-      <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe">Download for Windows</a>
+      <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" data-dl="Windows">Download for Windows</a>
     </div>
     <div class="beta-dl">
       <div>
@@ -871,10 +892,10 @@
         <p>Free for Android 7 and newer. Open this page on your phone, tap the button, then open the downloaded file to install.</p>
         <p class="beta-note" style="max-width:none">Android will ask to allow installs from your browser the first time. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back and tap <strong>Install</strong>. If Google Play Protect warns that the app is new, tap <strong>Install anyway</strong>. New betas install over the old one.</p>
       </div>
-      <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk">Download for Android</a>
+      <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk" data-dl="Android">Download for Android</a>
     </div>
     <div class="beta-cta beta-recruit">
-      <a class="btn-primary" href="mailto:support@bellsobd.com?subject=Beta%20tester%20sign-up&amp;body=I%27d%20like%20to%20help%20test%20Bell%27s%20OBD.%0D%0A%0D%0AVehicle(s)%20(year%2C%20make%2C%20model)%3A%0D%0AAdapter%20(brand%2Fmodel%2C%20Wi-Fi%20or%20Bluetooth)%3A%0D%0AiPhone%20model%20%26%20iOS%20version%3A%0D%0A%0D%0AThanks!">Email to join the beta</a>
+      <a class="btn-primary" href="mailto:support@bellsobd.com?subject=Beta%20tester%20sign-up&amp;body=I%27d%20like%20to%20help%20test%20Bell%27s%20OBD.%0D%0A%0D%0AFirst%20name%20and%20last%20initial%3A%0D%0AVehicle(s)%20(year%2C%20make%2C%20model)%3A%0D%0AAdapter%20(brand%2Fmodel%2C%20Wi-Fi%20or%20Bluetooth)%3A%0D%0AiPhone%20model%20%26%20iOS%20version%3A%0D%0A%0D%0AThanks!">Email to join the beta</a>
       <span class="beta-note">The beta runs on Apple TestFlight (free). Send a note and we'll email you an invite link.</span>
     </div>
   </div>
@@ -1992,6 +2013,81 @@
     }); });
     if (total >= LIMIT) { close(); try { localStorage.setItem('betaClosed19', '1'); } catch (e) {} }
   }).catch(function(){});
+})();
+</script>
+
+<dialog class="su" id="betaSignup" aria-labelledby="suTitle">
+  <form id="suForm" novalidate>
+    <h2 id="suTitle">Before you download</h2>
+    <p>Beta testers send us a quick email so we know which cars and adapters the app is being tested on. Fill this in and we'll write it for you.</p>
+    <div class="su-row">
+      <label>First name<input id="suFirst" name="first" autocomplete="given-name" maxlength="30" required></label>
+      <label>Last initial<input id="suInitial" name="initial" maxlength="1" required autocapitalize="characters"></label>
+    </div>
+    <label>Vehicle you'll test on<input id="suCar" name="car" maxlength="80" required placeholder="2015 Ford F-150"><span class="su-hint">Year, make and model. More than one? List them all.</span></label>
+    <label>Adapter you plan to use<input id="suAdapter" name="adapter" maxlength="80" required placeholder="Veepeak OBDCheck BLE+"><span class="su-hint">Brand and model. Not sure yet? Write “not sure”.</span></label>
+    <div class="su-err" id="suErr" role="alert"></div>
+    <div class="su-btns"><button type="submit" class="su-go">Next</button><button type="button" class="su-x" data-close>Cancel</button></div>
+  </form>
+  <div class="su-step" id="suSend" hidden>
+    <h2>Send the email, then download</h2>
+    <h3><span class="su-n">1</span>Send this to support@bellsobd.com</h3>
+    <div class="su-mail" id="suText"></div>
+    <div class="su-btns"><a class="su-btn" id="suOpen" href="#">Open in my email app</a><button type="button" id="suCopy">Copy text</button></div>
+    <p class="su-hint" id="suCopied" style="margin-top:8px">Use Gmail or another email website? Copy the text and send it to <strong>support@bellsobd.com</strong>.</p>
+    <h3><span class="su-n">2</span>Download the beta</h3>
+    <div class="su-btns"><a class="su-btn su-go" id="suDl" href="#" aria-disabled="true">Download</a><button type="button" class="su-x" data-close>Close</button></div>
+  </div>
+</dialog>
+<script>
+// Beta testers email us their first name, last initial, vehicle and adapter before the
+// Android/Windows download. The site never sends or stores what they type: it only builds
+// an email for them to send from their own email app, and remembers in this browser that
+// they've done this step. Once the beta is full, downloads go straight through.
+(function(){
+  var dlg=document.getElementById('betaSignup');
+  if(!dlg||typeof dlg.showModal!=='function')return;
+  var form=document.getElementById('suForm'),send=document.getElementById('suSend'),err=document.getElementById('suErr');
+  var open=document.getElementById('suOpen'),dl=document.getElementById('suDl'),copied=document.getElementById('suCopied');
+  var KEY='bellsobd.betaSignup',platform='',url='',text='';
+  function done(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function closed(){return document.documentElement.getAttribute('data-beta')==='closed';}
+  function val(id){return document.getElementById(id).value.replace(/\s+/g,' ').trim();}
+  function unlock(){dl.removeAttribute('aria-disabled');try{localStorage.setItem(KEY,'1');}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[data-dl]');
+    if(!a||closed()||done())return;
+    e.preventDefault();
+    platform=a.getAttribute('data-dl');url=a.href;
+    form.hidden=false;send.hidden=true;err.textContent='';
+    dlg.showModal();
+    document.getElementById('suFirst').focus();
+  });
+  dlg.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')||e.target===dlg)dlg.close();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=val('suFirst'),ini=val('suInitial').toUpperCase(),car=val('suCar'),ad=val('suAdapter');
+    if(!/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' .-]{0,29}$/.test(first))return void(err.textContent='Please enter your first name.');
+    if(!/^[A-ZÀ-Þ]$/.test(ini))return void(err.textContent='Please enter the first letter of your last name.');
+    if(car.length<4)return void(err.textContent='Please enter the year, make and model you\u2019ll test on.');
+    if(ad.length<2)return void(err.textContent='Please enter the adapter you plan to use (or \u201cnot sure\u201d).');
+    var who=first+' '+ini+'.';
+    text='Name: '+who+'\nVehicle: '+car+'\nAdapter: '+ad+'\nTesting on: '+platform+'\n\nI\u2019m downloading the '+platform+' beta from bellsobd.com.';
+    var subject='Beta tester: '+who+' ('+platform+')';
+    open.href='mailto:support@bellsobd.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));
+    document.getElementById('suText').textContent='Subject: '+subject+'\n\n'+text;
+    dl.href=url;dl.textContent='Download for '+(platform==='Windows'?'Windows':'Android');
+    dl.setAttribute('aria-disabled','true');
+    form.hidden=true;send.hidden=false;open.focus();
+  });
+  open.addEventListener('click',function(){unlock();});
+  document.getElementById('suCopy').addEventListener('click',function(){
+    var full='To: support@bellsobd.com\nSubject: '+document.getElementById('suText').textContent.replace(/^Subject: /,'');
+    function ok(){copied.textContent='Copied. Paste it into a new email to support@bellsobd.com and send it.';unlock();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(ok,function(){sel();});}else sel();
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('suText'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);copied.textContent='Text selected: copy it and send it to support@bellsobd.com.';unlock();}
+  });
+  dl.addEventListener('click',function(e){if(dl.getAttribute('aria-disabled')==='true'){e.preventDefault();return;}setTimeout(function(){dlg.close();},300);});
 })();
 </script>
 </body>
