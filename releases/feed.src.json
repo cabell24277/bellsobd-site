@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.2.0+22",
+      "latest": "1.3.0+23",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-22/BellsOBD-Beta-Update.apk",
-      "sha256": "f4825e6273d4bc9edcbc387dda0a4d5163077a4639e342d06fad2fbd9001c726",
-      "notes": "Beta 22 (version 1.2 beta): every trouble code, including generic and maker-defined ones, now has a plain English answer, plain English fixes and a Most likely cause, read from the part named in the code. Blink-code answers were checked and corrected."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-23/BellsOBD-Beta-Update.apk",
+      "sha256": "0e3c5f66447a75477f11c30afc80d326c9793faeb11407b012942245f445fa8f",
+      "notes": "Beta 23 (version 1.3 beta): plain English meanings for 55 more manufacturer codes (Ford body, lighting, anti-theft, remote start and AWD, plus Toyota, Nissan, Hyundai/Kia, Subaru, GM, Mitsubishi and Suzuki). The adapter advice now recommends the adapter that unlocks the most on your car, and knows the OBDLink CX can’t reach Ford/Mazda MS-CAN."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.2.0+22",
+      "latest": "1.3.0+23",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-22/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "7fb50080941e39a98288cd085124e581083bd8d76d154bdeb723e280add80148",
-      "notes": "Beta 22 (version 1.2 beta): every trouble code, including generic and maker-defined ones, now has a plain English answer, plain English fixes and a Most likely cause, read from the part named in the code. Blink-code answers were checked and corrected."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-23/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "c54622c924d4cc13285053870495a9af24d75579ee6ebe340cd7aef3064cb56d",
+      "notes": "Beta 23 (version 1.3 beta): plain English meanings for 55 more manufacturer codes (Ford body, lighting, anti-theft, remote start and AWD, plus Toyota, Nissan, Hyundai/Kia, Subaru, GM, Mitsubishi and Suzuki). The adapter advice now recommends the adapter that unlocks the most on your car, and knows the OBDLink CX can’t reach Ford/Mazda MS-CAN."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "1.2.0+22",
+      "latest": "1.3.0+23",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "Build 22 for iPhone testers (version 1.2 beta): the same as the Android and Windows beta 22, with plain English answers and a Most likely cause for every code. Email support@bellsobd.com for the newest file."
+      "notes": "Build 23 for iPhone testers (version 1.3 beta): the same as the Android and Windows beta 23, with more manufacturer codes and better adapter advice. Email support@bellsobd.com for the newest file."
     }
   },
   "owner": {
