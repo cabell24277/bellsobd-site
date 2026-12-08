@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.3.0+23",
+      "latest": "1.4.0+24",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-23/BellsOBD-Beta-Update.apk",
-      "sha256": "0e3c5f66447a75477f11c30afc80d326c9793faeb11407b012942245f445fa8f",
-      "notes": "Beta 23 (version 1.3 beta): plain English meanings for 55 more manufacturer codes (Ford body, lighting, anti-theft, remote start and AWD, plus Toyota, Nissan, Hyundai/Kia, Subaru, GM, Mitsubishi and Suzuki). The adapter advice now recommends the adapter that unlocks the most on your car, and knows the OBDLink CX can’t reach Ford/Mazda MS-CAN."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-24/BellsOBD-Beta-Update.apk",
+      "sha256": "9bbfcc53afd208aabc0287c4a178bc43279b51511346200eb36c39a79efddb8e",
+      "notes": "Beta 24 (version 1.4 beta): the full scan now reads GM's single-wire body bus (2016 and older, needs an OBDLink MX+ or MX Wi-Fi) and Jaguar/Land Rover body modules on MS-CAN, automatically when your adapter can switch networks. Plain English answers for 122 Volvo engine codes and 17 more GM and Corvette codes, sharper answers for engine computer, cooling fan, leak-detection pump and relay codes, and better adapter advice for GM, Jaguar, Land Rover and Volvo."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.3.0+23",
+      "latest": "1.4.0+24",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-23/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "c54622c924d4cc13285053870495a9af24d75579ee6ebe340cd7aef3064cb56d",
-      "notes": "Beta 23 (version 1.3 beta): plain English meanings for 55 more manufacturer codes (Ford body, lighting, anti-theft, remote start and AWD, plus Toyota, Nissan, Hyundai/Kia, Subaru, GM, Mitsubishi and Suzuki). The adapter advice now recommends the adapter that unlocks the most on your car, and knows the OBDLink CX can’t reach Ford/Mazda MS-CAN."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-24/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "519adf3de0eab023fe92dbc15093c358ab42e174852e0db343a8af38aa57229c",
+      "notes": "Beta 24 (version 1.4 beta): the full scan now reads GM's single-wire body bus (2016 and older, needs an OBDLink MX+ or MX Wi-Fi) and Jaguar/Land Rover body modules on MS-CAN, automatically when your adapter can switch networks. Plain English answers for 122 Volvo engine codes and 17 more GM and Corvette codes, sharper answers for engine computer, cooling fan, leak-detection pump and relay codes, and better adapter advice for GM, Jaguar, Land Rover and Volvo."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "1.3.0+23",
+      "latest": "1.4.0+24",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "Build 23 for iPhone testers (version 1.3 beta): the same as the Android and Windows beta 23, with more manufacturer codes and better adapter advice. Email support@bellsobd.com for the newest file."
+      "notes": "Build 24 for iPhone testers (version 1.4 beta): the same as the Android and Windows beta 24, with GM single-wire and Jaguar/Land Rover body modules, Volvo and Corvette codes and better adapter advice. Email support@bellsobd.com for the newest file."
     }
   },
   "owner": {
