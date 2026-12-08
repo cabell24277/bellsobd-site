@@ -78,7 +78,7 @@
   .prereq svg{width:24px;height:24px;flex:none;color:var(--accent-ink);margin-top:1px}
   .prereq p{margin:0;font-size:.95rem;line-height:1.5}
   .prereq a{color:var(--accent-ink);font-weight:600;white-space:nowrap}
-  .prereq-sm{max-width:none;margin:0 0 16px;font-size:.92rem;line-height:1.5}
+  .prereq-sm{max-width:none;margin:16px 0;font-size:.92rem;line-height:1.5}
   .platforms-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
   .platforms-note strong{color:var(--fg);font-weight:600}
   .plat-tag{display:inline-block;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink)}
@@ -182,7 +182,7 @@
   .price .note{font-size:.8rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 
   /* adapter */
-  .adapter .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+  .adapter .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
   @media (max-width:800px){.adapter .wrap{grid-template-columns:1fr;gap:24px}}
   .callout{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px;font-size:.96rem}
   .buyguide{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
@@ -588,7 +588,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
-      <p>This is the app's built-in Demo Mode, running right in your browser. It's a simulation: pick your car's year, make and model below to see how the app works on a car like it. It starts as a 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX&nbsp;Wi-Fi</strong> adapter plugged in, so you can see everything the app can do. Scan it and dig into a code, then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed to try the simulation; reading your actual car needs one.</p>
+      <p>This is the app's built-in Demo Mode, running right in your browser. It's a simulation: pick your car's year, make and model below to see how the app works on a car like it. It starts as a 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX&nbsp;Wi-Fi</strong> adapter plugged in, so you can see everything the app can do. Scan it and dig into a code (every scan makes up a different set of problems), then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed to try the simulation; reading your actual car needs one.</p>
       <p style="font-size:.9rem">On your own car, you get every feature shown here as long as your adapter can do it. A capable adapter like the MX&nbsp;Wi-Fi reaches ABS, airbags, transmission and body modules; a basic ELM327 covers the engine and emissions. The app tests your adapter and tells you which you have. <a href="#adapter">Which adapter should I buy?</a> · <a href="#try-your-car">Simulate your car in the app</a></p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
@@ -630,7 +630,7 @@
         <ol>
           <li>Open Bell's OBD. On <b>Let's check your car</b>, tap <b>Just looking? See a simulation of your car</b>.</li>
           <li>Choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>, then tap <b>Simulate my&nbsp;…</b></li>
-          <li>The app runs a simulated scan. The results are made up for that kind of car, to show what the app finds and how it explains it.</li>
+          <li>The app runs a simulated scan. The results are made up for that kind of car (a different set of problems each time), to show what the app finds and how it explains it.</li>
           <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy for it and why.</li>
           <li>Tap <b>Try a different car</b> to compare another one.</li>
         </ol>
@@ -641,7 +641,7 @@
         <ol>
           <li>Open Bell's OBD and go to <b>My Car</b>.</li>
           <li>Under <b>No adapter yet?</b>, choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>.</li>
-          <li>Tap <b>Simulate my&nbsp;…</b> (called <b>Try demo</b> in beta&nbsp;19 and earlier). The app runs a simulated scan of that kind of car.</li>
+          <li>Tap <b>Simulate my&nbsp;…</b> (called <b>Try demo</b> in beta&nbsp;19 and earlier). The app runs a simulated scan of that kind of car, with a different made-up set of problems each time.</li>
           <li>Scroll down to <b>Best adapter for your&nbsp;…</b> to see which adapter to buy for it and why.</li>
           <li>To try another car, pick it under <b>Simulate your car</b> and tap <b>Simulate my&nbsp;…</b> again. (In beta&nbsp;19, tap <b>Disconnect</b> first.)</li>
         </ol>
@@ -950,7 +950,8 @@
 
   // The app's built-in Demo Mode, with an OBDLink MX Wi-Fi plugged in. Pick a year, make and
   // model like in the apps: the catalog, the network each car uses, the modules that answer,
-  // the VIN and the fault codes follow the same rules as the apps' demo (demo_vehicle.dart).
+  // and the VIN follow the same rules as the apps' demo (demo_vehicle.dart). Like the apps, each scan
+  // picks a fresh, made-up set of fault codes.
   // Model names are the makers' trademarks, used only to identify cars.
   var CAT=[["Acura","honda",["19U","5J8","5J8","5J8"],[["Integra",1996,2001,"c"],["Integra",2023,0,"c"],["TL",1996,2014,"c"],["TLX",2015,0,"c"],["RSX",2002,2006,"c"],["TSX",2004,2014,"c"],["RL",1996,2012,"c"],["RLX",2014,2020,"c"],["ILX",2013,2022,"c"],["NSX",2017,2022,"c"],["MDX",2001,0,"s"],["RDX",2007,0,"s"],["ZDX",2010,2013,"s"]]],["Alfa Romeo","chrysler",["ZAR","ZAS"],[["Giulia",2017,0,"c"],["Stelvio",2018,0,"s"],["Tonale",2024,0,"s"]]],["Audi","vw",["WAU","WA1"],[["A3",2006,0,"c"],["A4",1996,0,"c"],["A5",2008,0,"c"],["A6",1996,0,"c"],["A8",1997,0,"c"],["TT",2000,2023,"c"],["Q3",2015,0,"s"],["Q5",2009,0,"s"],["Q7",2007,0,"s"],["Q8",2019,0,"s"]]],["BMW","bmw",["WBA","5UX"],[["2 Series",2014,0,"c"],["3 Series",1996,0,"c"],["4 Series",2014,0,"c"],["5 Series",1996,0,"c"],["7 Series",1996,0,"c"],["Z4",2003,2026,"c"],["X1",2012,0,"s"],["X3",2004,0,"s"],["X5",2000,0,"s"],["X7",2019,0,"s"]]],["Buick","gm",["1G4","5GA","5GA","5GA"],[["Century",1997,2005,"c"],["LeSabre",1996,2005,"c"],["Park Avenue",1997,2005,"c"],["Regal",1997,2004,"c"],["Regal",2011,2020,"c"],["LaCrosse",2005,2019,"c"],["Lucerne",2006,2011,"c"],["Verano",2012,2017,"c"],["Rendezvous",2002,2007,"s"],["Rainier",2004,2007,"s"],["Enclave",2008,0,"s"],["Encore",2013,2022,"s"],["Encore GX",2020,0,"s"],["Envision",2016,0,"s"],["Envista",2024,0,"s"]]],["Cadillac","gm",["1G6","1GY","1GY","1GY"],[["DeVille",1996,2005,"c"],["DTS",2006,2011,"c"],["CTS",2003,2019,"c"],["ATS",2013,2019,"c"],["CT4",2020,0,"c"],["CT5",2020,0,"c"],["Escalade",1999,0,"s"],["SRX",2004,2016,"s"],["XT4",2019,0,"s"],["XT5",2017,0,"s"],["XT6",2020,2025,"s"]]],["Chevrolet","gm",["1G1","1GN","1GC","1GC"],[["Avalanche",2002,2013,"t"],["Blazer",1996,2005,"s"],["Blazer",2019,0,"s"],["Camaro",1996,2002,"c"],["Camaro",2010,2024,"c"],["Cavalier",1996,2005,"c"],["Cobalt",2005,2010,"c"],["Colorado",2004,2012,"t"],["Colorado",2015,0,"t"],["Corvette",1997,0,"c"],["Cruze",2011,2019,"c"],["Equinox",2005,0,"s"],["Express",1996,0,"v"],["HHR",2006,2011,"s"],["Impala",2000,2020,"c"],["Malibu",1997,2025,"c"],["Monte Carlo",1996,2007,"c"],["S-10",1996,2004,"t"],["Silverado 1500",1999,0,"t"],["Silverado 2500HD",2001,0,"t"],["Sonic",2012,2020,"c"],["Spark",2013,2022,"c"],["Suburban",1996,0,"s"],["Tahoe",1996,0,"s"],["Trailblazer",2002,2009,"s"],["Trailblazer",2021,0,"s"],["Traverse",2009,0,"s"],["Trax",2015,0,"s"],["Volt",2011,2019,"c"]]],["Chrysler","chrysler",["2C3","1C4","1C4","2C4"],[["200",2011,2017,"c"],["300",2005,2023,"c"],["300M",1999,2004,"c"],["Concorde",1996,2004,"c"],["PT Cruiser",2001,2010,"c"],["Sebring",1996,2010,"c"],["Pacifica",2004,2008,"s"],["Pacifica",2017,0,"v"],["Town & Country",1996,2016,"v"]]],["Dodge","chrysler",["2C3","1C4","1D7","2C4"],[["Avenger",2008,2014,"c"],["Caliber",2007,2012,"c"],["Challenger",2008,2023,"c"],["Charger",2006,2023,"c"],["Charger",2025,0,"c"],["Dakota",1996,2011,"t"],["Dart",2013,2016,"c"],["Durango",1998,2009,"s"],["Durango",2011,0,"s"],["Grand Caravan",1996,2020,"v"],["Intrepid",1996,2004,"c"],["Journey",2009,2020,"s"],["Neon",1996,2005,"c"],["Ram 1500",1996,2010,"t"],["Ram 2500",1996,2010,"t"],["Stratus",1996,2006,"c"],["Viper",1996,2017,"c"]]],["Fiat","chrysler",["3C3","ZFB"],[["500",2012,2019,"c"],["500X",2016,2023,"s"]]],["Ford","ford",["1FA","1FM","1FT","1FT"],[["Bronco",2021,0,"s"],["Bronco Sport",2021,0,"s"],["Crown Victoria",1996,2011,"c"],["E-Series",1996,2014,"v"],["EcoSport",2018,2022,"s"],["Edge",2007,2024,"s"],["Escape",2001,0,"s"],["Escort",1996,2003,"c"],["Excursion",2000,2005,"s"],["Expedition",1997,0,"s"],["Explorer",1996,0,"s"],["F-150",1996,0,"t"],["F-250 Super Duty",1999,0,"t"],["Fiesta",2011,2019,"c"],["Five Hundred",2005,2007,"c"],["Flex",2009,2019,"s"],["Focus",2000,2018,"c"],["Freestar",2004,2007,"v"],["Freestyle",2005,2007,"s"],["Fusion",2006,2020,"c"],["Maverick",2022,0,"t"],["Mustang",1996,0,"c"],["Ranger",1996,2011,"t"],["Ranger",2019,0,"t"],["Taurus",1996,2019,"c"],["Transit",2015,0,"v"],["Windstar",1996,2003,"v"]]],["Genesis","hyundaiKia",["KMT","KMU"],[["G70",2019,0,"c"],["G80",2017,0,"c"],["G90",2017,0,"c"],["GV70",2022,0,"s"],["GV80",2021,0,"s"]]],["GMC","gm",["1GT","1GK","1GT","1GT"],[["Acadia",2007,0,"s"],["Canyon",2004,2012,"t"],["Canyon",2015,0,"t"],["Envoy",2002,2009,"s"],["Jimmy",1996,2005,"s"],["Savana",1996,0,"v"],["Sierra 1500",1999,0,"t"],["Sierra 2500HD",2001,0,"t"],["Sonoma",1996,2004,"t"],["Terrain",2010,0,"s"],["Yukon",1996,0,"s"],["Yukon XL",2000,0,"s"]]],["Honda","honda",["1HG","5J6","5FP","5FN"],[["Accord",1996,0,"c"],["Civic",1996,0,"c"],["CR-V",1997,0,"s"],["Crosstour",2010,2015,"s"],["Element",2003,2011,"s"],["Fit",2007,2020,"c"],["HR-V",2016,0,"s"],["Insight",2000,2006,"c"],["Insight",2010,2014,"c"],["Insight",2019,2022,"c"],["Odyssey",1996,0,"v"],["Passport",1996,2002,"s"],["Passport",2019,0,"s"],["Pilot",2003,0,"s"],["Prelude",1997,2001,"c"],["Prelude",2026,0,"c"],["Ridgeline",2006,2014,"t"],["Ridgeline",2017,0,"t"],["S2000",2000,2009,"c"]]],["Hummer","gm",["5GR","5GR","5GT"],[["H2",2003,2009,"s"],["H3",2006,2010,"s"]]],["Hyundai","hyundaiKia",["KMH","KM8","5NT","KMH"],[["Accent",1996,2022,"c"],["Azera",2006,2017,"c"],["Elantra",1996,0,"c"],["Genesis Coupe",2010,2016,"c"],["Kona",2018,0,"s"],["Palisade",2020,0,"s"],["Santa Cruz",2022,0,"t"],["Santa Fe",2001,0,"s"],["Sonata",1996,0,"c"],["Tiburon",1997,2008,"c"],["Tucson",2005,0,"s"],["Veloster",2012,2022,"c"],["Venue",2020,0,"s"]]],["Infiniti","nissan",["JN1","JN8"],[["FX35",2003,2012,"s"],["G35",2003,2008,"c"],["G37",2008,2013,"c"],["I30",1996,2001,"c"],["M35",2006,2010,"c"],["Q50",2014,0,"c"],["Q60",2014,2022,"c"],["QX50",2014,0,"s"],["QX56",2004,2013,"s"],["QX60",2013,0,"s"],["QX80",2014,0,"s"]]],["Jaguar","jaguarLandRover",["SAJ","SAD"],[["F-Pace",2017,0,"s"],["S-Type",2000,2008,"c"],["X-Type",2002,2008,"c"],["XF",2009,2024,"c"],["XJ",1996,2019,"c"]]],["Jeep","chrysler",["1C4","1C4","1C6"],[["Cherokee",1996,2001,"s"],["Cherokee",2014,2023,"s"],["Commander",2006,2010,"s"],["Compass",2007,0,"s"],["Gladiator",2020,0,"t"],["Grand Cherokee",1996,0,"s"],["Grand Wagoneer",2022,0,"s"],["Liberty",2002,2012,"s"],["Patriot",2007,2017,"s"],["Renegade",2015,2023,"s"],["Wagoneer",2022,0,"s"],["Wrangler",1997,0,"s"]]],["Kia","hyundaiKia",["KNA","5XY","KNA","KNM"],[["Carnival",2022,0,"v"],["Forte",2010,2024,"c"],["K4",2025,0,"c"],["K5",2021,0,"c"],["Optima",2001,2020,"c"],["Rio",2001,2023,"c"],["Sedona",2002,2021,"v"],["Seltos",2021,0,"s"],["Sorento",2003,0,"s"],["Soul",2010,0,"s"],["Spectra",2000,2009,"c"],["Sportage",1996,2002,"s"],["Sportage",2005,0,"s"],["Stinger",2018,2023,"c"],["Telluride",2020,0,"s"]]],["Land Rover","jaguarLandRover",["SAL","SAL"],[["Defender",2020,0,"s"],["Discovery",1996,2004,"s"],["Discovery",2017,0,"s"],["LR4",2010,2016,"s"],["Range Rover",1996,0,"s"],["Range Rover Evoque",2012,0,"s"],["Range Rover Sport",2006,0,"s"]]],["Lexus","toyota",["JTH","JTJ"],[["ES",1996,0,"c"],["GS",1996,2020,"c"],["IS",2001,0,"c"],["LS",1996,0,"c"],["RC",2015,0,"c"],["SC",1996,2010,"c"],["GX",2003,0,"s"],["LX",1996,0,"s"],["NX",2015,0,"s"],["RX",1999,0,"s"],["UX",2019,0,"s"]]],["Lincoln","ford",["1LN","5LM","5LT"],[["Aviator",2003,2005,"s"],["Aviator",2020,0,"s"],["Continental",1996,2002,"c"],["Continental",2017,2020,"c"],["Corsair",2020,0,"s"],["LS",2000,2006,"c"],["Mark LT",2006,2008,"t"],["MKC",2015,2019,"s"],["MKS",2009,2016,"c"],["MKT",2010,2019,"s"],["MKX",2007,2018,"s"],["MKZ",2007,2020,"c"],["Nautilus",2019,0,"s"],["Navigator",1998,0,"s"],["Town Car",1996,2011,"c"]]],["Mazda","mazda",["JM1","JM3","4F4","JM1"],[["626",1996,2002,"c"],["B-Series",1996,2009,"t"],["CX-3",2016,2021,"s"],["CX-30",2020,0,"s"],["CX-5",2013,0,"s"],["CX-50",2023,0,"s"],["CX-9",2007,2023,"s"],["CX-90",2024,0,"s"],["Mazda3",2004,0,"c"],["Mazda5",2006,2015,"v"],["Mazda6",2003,2021,"c"],["Millenia",1996,2002,"c"],["MPV",1996,2006,"v"],["MX-5 Miata",1996,0,"c"],["Protege",1996,2003,"c"],["RX-8",2004,2011,"c"],["Tribute",2001,2011,"s"]]],["Mercedes-Benz","mercedes",["WDD","4JG","WDD","W1Y"],[["C-Class",1996,0,"c"],["CLA",2014,0,"c"],["E-Class",1996,0,"c"],["S-Class",1996,0,"c"],["GL-Class",2007,2016,"s"],["GLA",2015,0,"s"],["GLC",2016,0,"s"],["GLE",2016,0,"s"],["GLS",2017,0,"s"],["M-Class",1998,2015,"s"],["Sprinter",2010,0,"v"]]],["Mercury","ford",["1ME","4M2","1ME","2MR"],[["Cougar",1999,2002,"c"],["Grand Marquis",1996,2011,"c"],["Mariner",2005,2011,"s"],["Milan",2006,2011,"c"],["Monterey",2004,2007,"v"],["Mountaineer",1997,2010,"s"],["Sable",1996,2005,"c"],["Sable",2008,2009,"c"],["Villager",1996,2002,"v"]]],["MINI","bmw",["WMW","WMZ"],[["Cooper",2002,0,"c"],["Countryman",2011,0,"s"]]],["Mitsubishi","mitsubishi",["JA3","JA4"],[["Eclipse",1996,2012,"c"],["Eclipse Cross",2018,0,"s"],["Endeavor",2004,2011,"s"],["Galant",1996,2012,"c"],["Lancer",2002,2017,"c"],["Mirage",1997,2002,"c"],["Mirage",2014,2024,"c"],["Montero",1996,2006,"s"],["Outlander",2003,0,"s"],["Outlander Sport",2011,0,"s"]]],["Nissan","nissan",["1N4","5N1","1N6","5N1"],[["350Z",2003,2009,"c"],["370Z",2009,2020,"c"],["Altima",1996,0,"c"],["Armada",2004,0,"s"],["Frontier",1998,0,"t"],["Juke",2011,2017,"s"],["Kicks",2018,0,"s"],["Maxima",1996,2023,"c"],["Murano",2003,0,"s"],["Pathfinder",1996,0,"s"],["Quest",1996,2017,"v"],["Rogue",2008,0,"s"],["Sentra",1996,0,"c"],["Titan",2004,2024,"t"],["Versa",2007,0,"c"],["Xterra",2000,2015,"s"],["Z",2023,0,"c"]]],["Pontiac","gm",["1G2","5GM","1G2","1GM"],[["Aztek",2001,2005,"s"],["Bonneville",1996,2005,"c"],["Firebird",1996,2002,"c"],["G6",2005,2010,"c"],["G8",2008,2009,"c"],["Grand Am",1996,2005,"c"],["Grand Prix",1996,2008,"c"],["Montana",1999,2006,"v"],["Solstice",2006,2009,"c"],["Sunfire",1996,2005,"c"],["Torrent",2006,2009,"s"]]],["Porsche","vw",["WP0","WP1"],[["911",1996,0,"c"],["Boxster",1997,0,"c"],["Cayenne",2003,0,"s"],["Macan",2015,2025,"s"],["Panamera",2010,0,"c"]]],["Ram","chrysler",["1C6","1C6","1C6","3C6"],[["1500",2011,0,"t"],["2500",2011,0,"t"],["3500",2011,0,"t"],["ProMaster",2014,0,"v"]]],["Saturn","gm",["1G8","5GZ"],[["Aura",2007,2009,"c"],["Ion",2003,2007,"c"],["L-Series",2000,2005,"c"],["Outlook",2007,2010,"s"],["S-Series",1996,2002,"c"],["Sky",2007,2009,"c"],["Vue",2002,2010,"s"]]],["Scion","toyota",["JTK","JTL"],[["FR-S",2013,2016,"c"],["tC",2005,2016,"c"],["xA",2004,2006,"c"],["xB",2004,2015,"c"],["xD",2008,2014,"c"]]],["Subaru","subaru",["JF1","JF2","JF1"],[["Ascent",2019,0,"s"],["Baja",2003,2006,"t"],["BRZ",2013,0,"c"],["Crosstrek",2013,0,"s"],["Forester",1998,0,"s"],["Impreza",1996,0,"c"],["Legacy",1996,2025,"c"],["Outback",1996,0,"s"],["Tribeca",2006,2014,"s"],["WRX",2002,0,"c"]]],["Suzuki","suzuki",["JS2","JS3"],[["Forenza",2004,2008,"c"],["Grand Vitara",1999,2013,"s"],["SX4",2007,2013,"c"]]],["Toyota","toyota",["4T1","2T3","5TF","5TD"],[["4Runner",1996,0,"s"],["86",2017,0,"c"],["Avalon",1996,2022,"c"],["C-HR",2018,2022,"s"],["Camry",1996,0,"c"],["Celica",1996,2005,"c"],["Corolla",1996,0,"c"],["Corolla Cross",2022,0,"s"],["Echo",2000,2005,"c"],["FJ Cruiser",2007,2014,"s"],["Grand Highlander",2024,0,"s"],["Highlander",2001,0,"s"],["Land Cruiser",1996,2021,"s"],["Land Cruiser",2024,0,"s"],["Matrix",2003,2013,"c"],["Prius",2001,0,"c"],["RAV4",1996,0,"s"],["Sequoia",2001,0,"s"],["Sienna",1998,0,"v"],["Solara",1999,2008,"c"],["Supra",2020,0,"c"],["Tacoma",1996,0,"t"],["Tundra",2000,0,"t"],["Venza",2009,2015,"s"],["Venza",2021,2024,"s"],["Yaris",2007,2020,"c"]]],["Volkswagen","vw",["3VW","1V2","3VW","WV2"],[["Atlas",2018,0,"s"],["Atlas Cross Sport",2020,0,"s"],["Beetle",1998,2019,"c"],["CC",2009,2017,"c"],["Eos",2007,2016,"c"],["Golf",1996,2021,"c"],["GTI",1996,0,"c"],["Jetta",1996,0,"c"],["Passat",1996,2022,"c"],["Routan",2009,2014,"v"],["Taos",2022,0,"s"],["Tiguan",2009,0,"s"],["Touareg",2004,2017,"s"]]],["Volvo","volvo",["YV1","YV4"],[["850",1996,1997,"c"],["S60",2001,0,"c"],["S70",1998,2000,"c"],["S80",1999,2016,"c"],["S90",2017,0,"c"],["V60",2015,0,"c"],["V70",1998,2010,"c"],["XC40",2019,0,"s"],["XC60",2010,0,"s"],["XC70",2003,2016,"s"],["XC90",2003,0,"s"]]]];
   var FIRST=1996,LATEST=2027;
@@ -1065,30 +1066,73 @@
     var o=OEM_TRANS[g];
     C[o[0]]={kind:'Stored',u:'medium',h:o[2],a:["Shifting may be harsh, late or slipping","The transmission may go into limp mode"],d:"Drive gently and get it checked soon.",f:["Check the transmission fluid level and condition first","Wiring and connector at the transmission","The part named in the code","Transmission control module (rare)"],note:'Factory code ('+GROUPNAME[g]+'): '+o[1]+'. Manufacturer codes like this are read free, alongside the generic ones.'};
   });
-  function applyCar(car){
-    CAR=car;
-    V={make:car.name,vin:car.vin,volts:'14.1 V',adapter:'OBDLink MX Wi-Fi'};
-    var kwp=car.proto==='kwp',oem=OEM_TRANS[car.group];
-    var body=car.ms?['B1249']:(car.can&&car.group==='ford'?['B1318']:[]);
+  // More codes the simulation can pick from (plain-language, like the app).
+  var WHEEL={C0035:'left-front',C0040:'right-front',C0045:'left-rear',C0050:'right-rear'};
+  Object.keys(WHEEL).forEach(function(k){
+    C[k]={kind:'Stored',u:'medium',h:"The ABS / traction control system has a problem with the "+WHEEL[k]+" wheel speed sensor.",a:C.C0035.a,d:C.C0035.d,f:["The "+WHEEL[k]+" wheel speed sensor or its wiring (most common)","Dirty or cracked tone ring","ABS module"]};
+  });
+  [1,2,3,4].forEach(function(n){
+    C['P030'+n]={kind:'Stored',u:'high',h:"Cylinder "+n+" is misfiring: the fuel in it isn't burning properly, so the engine shakes or loses power.",a:["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],d:"Drive gently and get it checked soon. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",f:["Ignition coil on cylinder "+n+" (swap it with a neighboring one to test)","Spark plug","Fuel injector","Low compression (rare)"]};
+  });
+  C.P0174={kind:'Stored',u:'medium',h:"The other side of the engine (bank 2) is running lean too: more air is getting in than the computer can match with fuel.",a:C.P0171.a,d:C.P0171.d,f:["Vacuum leak that affects both sides, such as the intake gasket (most common)","Dirty mass air flow sensor","Weak fuel pump or clogged fuel filter"],note:"Lean codes on both banks together point to something both sides share, like a vacuum leak or the air flow sensor."};
+  C.P0128={kind:'Stored',u:'low',h:"The engine is taking too long to warm up, usually because the thermostat is stuck open.",a:["Heater output (lukewarm in winter)","Gas mileage"],d:"Safe to drive. Replace the thermostat when convenient.",f:["Thermostat stuck open (most common)","Coolant temperature sensor","Low coolant level"]};
+  C.P0135={kind:'Stored',u:'low',h:"The heater in the front oxygen sensor isn't working, so the sensor is slow to start reading after a cold start.",a:["Gas mileage and emissions right after a cold start","Emissions test (the monitor won't finish)"],d:"Safe to drive. Fix it before your next emissions test.",f:["Oxygen sensor (bank 1, sensor 1) with a failed heater (most common)","Blown fuse for the sensor heater","Wiring or connector to the sensor"]};
+  C.P0455={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a large leak, often just a loose or missing gas cap.",a:["Sometimes a fuel smell","Emissions test: the car will fail"],d:"Safe to drive. Check the gas cap first: tighten it until it clicks.",f:["Loose, missing or worn gas cap (most common)","Cracked EVAP hose","Purge or vent valve stuck open"]};
+  C.P0456={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a very small leak.",a:["Emissions test: the car will fail"],d:"Safe to drive. Fix it before your next emissions test.",f:["Worn gas cap seal (try a new cap first, it's cheap)","Small crack in an EVAP hose","Leaking purge or vent valve"]};
+  C.P0442={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a small leak.",a:["Sometimes a fuel smell","Emissions test: the car will fail"],d:"Safe to drive. Check the gas cap first.",f:["Loose or worn gas cap (most common)","Cracked EVAP hose","Leaking purge or vent valve"]};
+  C.P0700={kind:'Stored',u:'medium',h:"The transmission computer found a problem and turned on the check engine light.",a:["Shifting may be harsh or late","The transmission may go into limp mode"],d:"Drive gently and get it checked soon.",f:["Read the transmission computer's own code (a full scan shows it)","Check the transmission fluid level and condition","Wiring to the transmission"]};
+  C.P0741={kind:'Stored',u:'medium',h:"The torque converter clutch isn't locking up, so the transmission slips a little at highway speed.",a:["Gas mileage on the highway","Transmission temperature"],d:"Safe to drive gently. Get it checked soon.",f:["Check the transmission fluid level and condition first","Torque converter clutch solenoid","Worn torque converter"]};
+  C.P0730={kind:'Stored',u:'high',h:"The transmission is slipping: the gear it's in doesn't match the speed of the car.",a:["Shifting and acceleration","Can damage the transmission if ignored"],d:"Drive gently and only as far as needed. Get it checked right away.",f:["Check the transmission fluid level and condition first","Shift solenoid","Worn clutches inside the transmission"]};
+  C.U0100={kind:'Stored',u:'medium',h:"A module lost contact with the engine computer for a moment.",a:["Gauges or warning lights may act up","Features that need engine data may switch off"],d:"Usually safe to drive. If the engine also stalls or won't start, get it checked right away.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","Engine computer power or ground"]};
+  C.U0140={kind:'Stored',u:'medium',h:"A module lost contact with the body control module.",a:["Lights, locks or wipers may act up"],d:"Usually safe to drive. Check the other codes: they often point to the real cause.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","Body control module"]};
+
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function chance(p){return Math.random()<p;}
+  // The engine "story" behind a simulated scan. Each one keeps the codes, the Fuel & Health checks,
+  // the freeze frame and the smog monitors in agreement, and a new one is picked for every scan.
+  var STORIES=[
+    {id:'classic',w:2},{id:'cyl',w:2},{id:'lean',w:1.5},{id:'evap',w:2},{id:'thermo',w:1},{id:'o2',w:1},{id:'clean',w:1.5}
+  ];
+  var ENG;  // the current engine story
+  function rollFaults(car){
+    var tot=0,r,i;STORIES.forEach(function(x){tot+=x.w;});
+    r=Math.random()*tot;for(i=0;i<STORIES.length;i++){r-=STORIES[i].w;if(r<0)break;}
+    ENG=story(STORIES[Math.min(i,STORIES.length-1)].id,car);
+    var kwp=car.proto==='kwp',oem=OEM_TRANS[car.group],trans=[],abs=[],body=[];
+    if(car.can&&chance(.35))trans=oem&&chance(.3)?['P0700',oem[0]]:[pick(['P0715','P0700','P0741','P0730'].concat(oem?[oem[0]]:[]))];
+    if((car.can||kwp)&&chance(.35)){abs=[pick(['C0035','C0040','C0045','C0050'])];if(car.can&&chance(.5))abs.push('U0121');}
+    if(car.ms){if(chance(.4))body=['B1249'];}
+    else if(car.can&&car.group==='ford'){if(chance(.35))body=['B1318'];}
+    else if(car.can&&chance(.2))body=[pick(['U0100','U0140'])];
     SYS=[
-      {name:'Engine',icon:'engine',codes:['P0420',car.turbo?'P0299':'P0171','P0300']},
-      {name:'Transmission',icon:'gears',codes:['P0715'].concat(oem?[oem[0]]:[]),na:!car.can},
-      {name:'Brakes / ABS',icon:'brake',codes:car.can?['C0035','U0121']:['C0035'],na:!car.can&&!kwp},
+      {name:'Engine',icon:'engine',codes:ENG.codes},
+      {name:'Transmission',icon:'gears',codes:trans,na:!car.can},
+      {name:'Brakes / ABS',icon:'brake',codes:abs,na:!car.can&&!kwp},
       {name:'Airbags',icon:'airbag',codes:[],na:!car.can&&!kwp},
       {name:'Body & Electrical',icon:'carside',codes:body,na:!car.can}
     ];
-    SYS.forEach(function(s){if(s.na)s.codes=[];});
+    SYS.forEach(function(s){
+      if(s.na)s.codes=[];
+      // After Clear Codes, problems that are still there set their code again (pending codes need more driving).
+      s.back=s.codes.filter(function(c){return C[c].kind!=='Pending'&&chance(.6);});
+    });
     totalFaults=SYS.reduce(function(n,s){return n+s.codes.length;},0);
-    var lean=!car.turbo;
-    HEALTH[1]=lean?LEAN_ITEM:TURBO_ITEM;
-    HEALTH[0].s[1]=lean?'Check for a vacuum leak. It fits the lean mixture below.':'Check for a vacuum or boost leak. It fits the low boost and lean mixture below.';
-    HEALTH[2].s[2]='The '+car.noun+' will fail an emissions test while this code is set.';
-    HEALTH[3].d='Running a little lean: the computer is adding fuel to make up for extra air, which fits a '+(lean?'vacuum':'boost')+' leak.';
-    HEALTH[3].s[0]='A leak after the air flow sensor is the usual cause. It fits the '+(lean?'lean code':'boost problem')+'.';
-    TIPS[0].t='Fix the misfire and '+(lean?'vacuum':'boost')+' leak';
+    HEALTH=ENG.items.concat(baseItems(ENG));
+    TIPS[0]=ENG.tip||{i:'engine',t:'Keep up with maintenance',d:'No engine faults right now. A clean air filter, fresh spark plugs and the right oil keep the mileage where it should be.'};
+    SENSORS[0].v=ENG.rough?'812':'752';
+    SENSORS[2].v=ENG.id==='thermo'?'162°F':'197°F';
+    SENSORS[8].v=ENG.lean?'+4%':'+1%';
+    SENSORS[9].v=ENG.lean?'+7%':'+2%';
+    MONS.forEach(function(m){if(m[1]!=='na')m[1]=ENG.notReady.indexOf(m[0])>=0?'no':'ok';});
+    CLEARED=false;HIST={};BASE={};
+  }
+  function applyCar(car){
+    CAR=car;
+    V={make:car.name,vin:car.vin,volts:'14.1 V',adapter:'OBDLink MX Wi-Fi'};
     var F={t:[26,19.8,21.4],s:[18.5,24.6,26.1],c:[14.5,31.2,33],v:[19.5,21.7,23.2]}[car.body];
     FUEL={tank:F[0],mpg:F[1],now:F[2],gal:Math.round(F[0]*6.2)/10,reserve:Math.round(F[0]*0.6)/10,adj:1,matched:false};
-    CLEARED=false;OIL=9;HIST={};BASE={};PAUSED=false;REC=null;SAVED='';
+    OIL=9;PAUSED=false;REC=null;SAVED='';
+    rollFaults(car);
     SEL=[];for(var i=0;i<SENSORS.length&&SEL.length<6;i++)if(hasSensor(i))SEL.push(i);
   }
   function hasSensor(i){return !!CAR.pid[SENSORS[i].p];}
@@ -1137,7 +1181,7 @@
       '</div>'+
       '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'
     });
-    document.getElementById('dScan').onclick=function(){scanning(results);};
+    document.getElementById('dScan').onclick=function(){rollFaults(CAR);scanning(results);};
     document.getElementById('dErase').onclick=function(){scanning(erased,true);};
   }
   function scanning(next,erase){
@@ -1168,14 +1212,16 @@
     }).join('');
     render({title:'My Car',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
-        '<div style="color:var(--ired)">'+ic('tri',40)+'</div>'+
-        '<div><div class="dstitle">'+totalFaults+' problems found</div><div class="dssub">Scanned just now · '+CAR.modules+' module'+(CAR.modules===1?'':'s')+' checked</div></div>'+
+        (totalFaults?'<div style="color:var(--ired)">'+ic('tri',40)+'</div>':'<div style="color:var(--igrn)">'+ic('ok',40)+'</div>')+
+        '<div><div class="dstitle">'+(totalFaults?totalFaults+' problem'+(totalFaults===1?'':'s')+' found':'No problems found')+'</div><div class="dssub">Scanned just now · '+CAR.modules+' module'+(CAR.modules===1?'':'s')+' checked</div></div>'+
       '</div></div>'+
       '<div class="dseclbl">Systems</div>'+
       '<div class="dgrid">'+tiles+'</div>'+
-      (CLEARED?'<div class="dcard" style="border:1px solid var(--iorg)"><div class="dtxt"><b>These codes came back after clearing.</b> The problems are still there, so they need a repair.</div></div>':'')+
+      (CLEARED&&totalFaults?'<div class="dcard" style="border:1px solid var(--iorg)"><div class="dtxt"><b>These codes came back after clearing.</b> The problems are still there, so they need a repair.</div></div>':'')+
+      (CLEARED&&!totalFaults?'<div class="dcard"><div class="dtxt">Nothing has come back yet. Some problems take a drive or two to set their code again, so scan again in a few days.</div></div>':'')+
+      '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each new scan from My Car picks a different set of problems.</div>'+
       '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
-      '<button class="dbtn softred" id="dClear">Clear Codes</button>',
+      (totalFaults?'<button class="dbtn softred" id="dClear">Clear Codes</button>':''),
       after:function(){
         on('dClear',clearCodes);
         var q=screen.querySelectorAll('.dsq'),k;
@@ -1244,39 +1290,120 @@
   }
   // ---- Fuel & Health tab (the newest feature: live mpg + Miles to Empty) ----
   function stat(k,v){return '<div class="dst"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>';}
-  // Matches the demo car's scan: misfire (P0300), low boost (P0299) or a lean mixture (P0171), and a
-  // tired catalytic converter (P0420) show up here too. Tap any item for advice.
-  var TURBO_ITEM={icon:'gauge',st:'bad',t:'Turbo boost',d:'Boost is lower than the engine asked for (P0299), often a leaking intake hose or clamp.',v:'4 psi low',code:'P0299',
+  // Fuel & Health checks for each engine story. They agree with the simulated codes; tap any item for advice.
+  function turboItem(){return {icon:'gauge',st:'bad',t:'Turbo boost',d:'Boost is lower than the engine asked for (P0299), often a leaking intake hose or clamp.',v:'4 psi low',code:'P0299',
       m:'Under load the turbo made about 4 psi less boost than the engine asked for. The truck feels slow, especially when towing or passing.',
       s:['Look over the intake hoses and clamps between the turbo, the intercooler and the engine for oil, cracks or loose clamps.','Avoid heavy towing until it’s fixed.','A shop can smoke-test the intake to find a leak in minutes.'],
-      mech:'P0299 underboost, about 4 psi below desired under load. Please smoke-test the charge-air system.',urg:'Get it checked soon'};
-  var LEAN_ITEM={icon:'gauge',st:'bad',t:'Vacuum leak',d:'The engine is pulling in air the sensors didn’t measure (P0171), often a cracked hose or intake gasket.',v:'Likely',code:'P0171',
-      m:'The engine computer had to add a lot of extra fuel to make up for unmeasured air, enough to set a lean code. A vacuum leak is the usual cause, and it’s worst at idle.',
+      mech:'P0299 underboost, about 4 psi below desired under load. Please smoke-test the charge-air system.',urg:'Get it checked soon'};}
+  function leanItem(both){return {icon:'gauge',st:'bad',t:'Vacuum leak',d:'The engine is pulling in air the sensors didn’t measure ('+(both?'P0171 and P0174':'P0171')+'), often a cracked hose or intake gasket.',v:'Likely',code:'P0171',
+      m:'The engine computer had to add a lot of extra fuel to make up for unmeasured air, enough to set a lean code'+(both?' on both sides of the engine':'')+'. A vacuum leak is the usual cause, and it’s worst at idle.',
       s:['With the engine idling, listen for a hiss around the intake.','Check the intake hoses and the PCV valve hose for cracks or loose fittings.','A shop can smoke-test the intake to find a leak in minutes.'],
-      mech:'P0171 system too lean, bank 1, with total fuel trim about +11% at idle. Please smoke-test the intake.',urg:'Get it checked soon'};
-  var HEALTH=[
-    {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked soon.',v:'Misfiring',code:'P0300',
-      m:'The engine computer is counting misfires: one or more cylinders aren’t firing every time. That’s the shake at idle, and it burns extra fuel.',
-      s:['Start with the spark plugs and ignition coils. They’re the most common cause.','Check for a vacuum or boost leak. It fits the low boost and lean mixture below.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
-      mech:'P0300 random misfire (pending), worst at idle, with a lean total fuel trim of about +11%.',urg:'Get it checked soon'},
-    TURBO_ITEM,
-    {icon:'shield',st:'warn',t:'Catalytic converter',d:'Cleaning the exhaust less well than it should (P0420). Fix the misfire first, as it can damage the converter.',v:'Weak',code:'P0420',
-      m:'The downstream oxygen sensor shows the converter isn’t storing oxygen like a healthy one. Unburned fuel from a misfire is a common cause.',
-      s:['Fix the misfire first, then clear the code and drive a few days.','If P0420 comes back, check for exhaust leaks before replacing the converter.','The truck will fail an emissions test while this code is set.'],
-      mech:'P0420 catalyst efficiency below threshold, bank 1. Misfire present, so fix that first.',urg:'Fix when convenient'},
-    {icon:'fuel',st:'warn',t:'Fuel mixture',d:'Running a little lean: the computer is adding fuel to make up for extra air, which fits a boost leak.',v:'+11%',
-      m:'Fuel trim is how much the computer adjusts the fuel. +11% total means it’s adding fuel to make up for air the sensors didn’t measure.',
-      s:['A leak after the air flow sensor is the usual cause. It fits the boost problem.','A dirty mass air flow sensor can also do this. Cleaner spray costs about $10.','Under +10% is normal. Over +25% sets a lean code.'],
-      mech:'Short-term +4%, long-term +7% (total +11%) at idle, warm.',urg:'Keep an eye on it'},
-    {icon:'gauge',st:'warn',t:'Idle speed',d:'A little rough while stopped, which fits the misfire.',v:'812 rpm',
-      m:'The idle speed is right, but it wobbles more than it should. That matches the misfire.',
-      s:['Fixing the misfire should smooth it out.','If it stays rough afterwards, have the throttle body cleaned.'],
-      mech:'Idle 812 rpm warm, fluctuating ±40 rpm.',urg:'Keep an eye on it'},
-    {icon:'therm',st:'ok',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F',
-      m:'The engine warmed up normally and stays where it should, so the thermostat and cooling system look healthy.',s:['Nothing to do.'],urg:'Looks good'},
-    {icon:'bolt',st:'ok',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V',
-      m:'With the engine running, 13.8–14.7 volts means the alternator is charging the battery properly.',s:['Nothing to do. Run the Battery & Charging Test in Tools for a full check.'],urg:'Looks good'}
-  ];
+      mech:(both?'P0171 and P0174':'P0171')+' system too lean, with total fuel trim about +11% at idle. Please smoke-test the intake.',urg:'Get it checked soon'};}
+  var FF_TURBO={code:'P0299',rows:[['Vehicle speed','47 mph'],['Engine RPM','2,860'],['Engine load','78%'],['Boost (manifold)','9.1 psi'],['Throttle','64%'],['Coolant temp','196°F'],['Intake air temp','91°F'],['Short-term fuel trim','+12%'],['Long-term fuel trim','+7%'],['Fuel system','Closed loop']],
+    text:'It happened while accelerating hard at highway speed. Boost was low and the fuel trim was lean, which points to an intake leak rather than a worn turbo.'};
+  var FF_LEAN={code:'P0171',rows:[['Vehicle speed','0 mph'],['Engine RPM','742'],['Engine load','21%'],['Manifold pressure','4.6 psi'],['Throttle','12%'],['Coolant temp','195°F'],['Intake air temp','84°F'],['Short-term fuel trim','+9%'],['Long-term fuel trim','+17%'],['Fuel system','Closed loop']],
+    text:'It happened at idle, fully warmed up, with both fuel trims high. Extra air that shows up most at idle points to a vacuum leak rather than a weak fuel pump.'};
+  function story(id,car){
+    var noun=car.noun,e={id:id,codes:[],items:[],notReady:[],rough:false,lean:false,ff:null,tip:null,fix:''};
+    if(id==='classic'){
+      var turbo=car.turbo;
+      e.codes=['P0420',turbo?'P0299':'P0171','P0300'];e.rough=true;e.lean=true;e.notReady=['Catalyst','EVAP system'];
+      e.items=[
+        {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked soon.',v:'Misfiring',code:'P0300',
+          m:'The engine computer is counting misfires: one or more cylinders aren’t firing every time. That’s the shake at idle, and it burns extra fuel.',
+          s:['Start with the spark plugs and ignition coils. They’re the most common cause.',turbo?'Check for a vacuum or boost leak. It fits the low boost and lean mixture below.':'Check for a vacuum leak. It fits the lean mixture below.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
+          mech:'P0300 random misfire (pending), worst at idle, with a lean total fuel trim of about +11%.',urg:'Get it checked soon'},
+        turbo?turboItem():leanItem(false),
+        {icon:'shield',st:'warn',t:'Catalytic converter',d:'Cleaning the exhaust less well than it should (P0420). Fix the misfire first, as it can damage the converter.',v:'Weak',code:'P0420',
+          m:'The downstream oxygen sensor shows the converter isn’t storing oxygen like a healthy one. Unburned fuel from a misfire is a common cause.',
+          s:['Fix the misfire first, then clear the code and drive a few days.','If P0420 comes back, check for exhaust leaks before replacing the converter.','The '+noun+' will fail an emissions test while this code is set.'],
+          mech:'P0420 catalyst efficiency below threshold, bank 1. Misfire present, so fix that first.',urg:'Fix when convenient'}
+      ];
+      e.leak=turbo?'boost':'vacuum';e.ff=turbo?FF_TURBO:FF_LEAN;
+      e.tip={i:'engine',t:'Fix the misfire and '+e.leak+' leak',d:'Engine faults are one of the biggest causes of poor mileage. Fixing these two could win back 1–3 mpg.'};
+      e.fix='Fix the misfire, '+e.leak+' leak and catalytic converter codes first.';
+    }else if(id==='cyl'){
+      var n=pick([1,2,3,4]),code='P030'+n;
+      e.codes=[code];e.rough=true;e.notReady=['Catalyst'];
+      e.items=[{icon:'engine',st:'bad',t:'Misfire',d:'Cylinder '+n+' is misfiring ('+code+'), so the engine shakes and wastes fuel.',v:'Cylinder '+n,code:code,
+        m:'The engine computer is counting misfires in cylinder '+n+'. That’s the shake you feel at idle, and it sends unburned fuel into the catalytic converter.',
+        s:['Swap the cylinder '+n+' ignition coil with a neighboring one, clear the code and drive. If the misfire moves with the coil, replace the coil.','If it stays on cylinder '+n+', replace the spark plug next.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
+        mech:code+' cylinder '+n+' misfire, worst at idle. Fuel trims normal.',urg:'Get it checked soon'}];
+      e.ff={code:code,rows:[['Vehicle speed','0 mph'],['Engine RPM','748'],['Engine load','22%'],['Throttle','12%'],['Coolant temp','194°F'],['Intake air temp','79°F'],['Short-term fuel trim','+1%'],['Long-term fuel trim','+2%'],['Fuel system','Closed loop']],
+        text:'It happened at idle, fully warmed up, with normal fuel trims. A misfire in one cylinder with normal fuel trims usually points to that cylinder’s ignition coil or spark plug.'};
+      e.tip={i:'engine',t:'Fix the cylinder '+n+' misfire',d:'A misfiring cylinder wastes fuel and can damage the catalytic converter. Fixing it could win back 1–2 mpg.'};
+      e.fix='Fix the misfire first.';
+    }else if(id==='lean'){
+      var both=car.body!=='c';
+      e.codes=both?['P0171','P0174']:['P0171'];e.lean=true;
+      e.items=[leanItem(both)];e.ff=FF_LEAN;
+      e.tip={i:'engine',t:'Fix the vacuum leak',d:'A vacuum leak makes the engine burn extra fuel to make up for the extra air. Fixing it could win back 1–2 mpg.'};
+      e.fix='Fix the vacuum leak, then clear the code.';
+    }else if(id==='evap'){
+      var ev=pick(['P0455','P0456','P0442']);
+      e.codes=[ev];e.notReady=['EVAP system'];
+      e.items=[{icon:'fuel',st:'warn',t:'Fuel vapor (EVAP) leak',d:'The system that traps gas fumes has a leak ('+ev+'). Check the gas cap first.',v:{P0455:'Large leak',P0456:'Tiny leak',P0442:'Small leak'}[ev],code:ev,
+        m:'The engine computer seals the fuel tank and checks that it holds pressure. It didn’t, so fumes may be escaping. A loose gas cap is the most common cause.',
+        s:['Tighten the gas cap until it clicks, or replace it if the seal is cracked.','Clear the code and drive for a few days. The computer retests the system on its own.','If it comes back, a shop can smoke-test the EVAP system to find the leak.'],
+        mech:ev+' EVAP leak detected. Gas cap checked first; please smoke-test the EVAP system.',urg:'Fix when convenient'}];
+      e.ff={code:ev,rows:[['Vehicle speed','0 mph'],['Engine RPM','735'],['Engine load','19%'],['Coolant temp','72°F'],['Intake air temp','61°F'],['Fuel level','48%'],['Fuel system','Open loop (warming up)']],
+        text:'It was set during the leak test the engine computer runs after a cold start, with the tank about half full.'};
+      e.tip={i:'fuel',t:'Check the gas cap',d:'A loose cap lets fuel evaporate. Tighten it until it clicks after every fill-up.'};
+      e.fix='Fix the EVAP leak (check the gas cap first), then clear the code.';
+    }else if(id==='thermo'){
+      e.codes=['P0128'];
+      e.items=[{icon:'therm',st:'warn',t:'Engine temperature',d:'Taking too long to warm up (P0128). The thermostat is likely stuck open.',v:'162°F',code:'P0128',
+        m:'After 20 minutes of driving the engine is still well below its normal 195–220°F. A thermostat stuck open lets coolant run through the radiator all the time, so the engine never fully warms up.',
+        s:['Replace the thermostat. It’s an inexpensive part.','Check the coolant level while you’re there.','The heater will blow warmer once it’s fixed.'],
+        mech:'P0128 coolant below thermostat regulating temperature; it levels off around 162°F after 20 minutes.',urg:'Fix when convenient'}];
+      e.ff={code:'P0128',rows:[['Vehicle speed','58 mph'],['Engine RPM','1,920'],['Engine load','34%'],['Coolant temp','158°F'],['Intake air temp','41°F'],['Short-term fuel trim','+1%'],['Long-term fuel trim','+2%'],['Fuel system','Closed loop']],
+        text:'It was set after 20 minutes of highway driving on a cold day, with the engine still only at 158°F. That points to a thermostat stuck open.'};
+      e.tip={i:'therm',t:'Replace the thermostat',d:'A cold engine runs rich and wastes fuel. Fixing a stuck-open thermostat could win back 1–2 mpg.'};
+      e.fix='Replace the thermostat, then clear the code.';
+    }else if(id==='o2'){
+      e.codes=['P0135'];e.notReady=['O2 sensor heater'];
+      e.items=[{icon:'gauge',st:'warn',t:'Oxygen sensor heater',d:'The front oxygen sensor’s heater has failed (P0135), so it’s slow after a cold start.',v:'Not heating',code:'P0135',
+        m:'The oxygen sensor only works when it’s hot, so it has a built-in heater. That heater has stopped working, so after a cold start the engine runs on a rough fuel estimate until the exhaust warms the sensor.',
+        s:['Check the sensor heater fuse first.','Replace the front oxygen sensor (bank 1, sensor 1).','The '+noun+' won’t pass an emissions test until this is fixed.'],
+        mech:'P0135 O2 sensor heater circuit, bank 1 sensor 1. Fuse checked.',urg:'Fix when convenient'}];
+      e.ff={code:'P0135',rows:[['Vehicle speed','0 mph'],['Engine RPM','1,150'],['Engine load','27%'],['Coolant temp','61°F'],['Intake air temp','55°F'],['Fuel system','Open loop (warming up)']],
+        text:'It was set a minute after a cold start, when the computer checks that the sensor heater is drawing power.'};
+      e.fix='Replace the oxygen sensor, then clear the code.';
+    }
+    return e;
+  }
+  // The checks every engine story shows, in good or bad shape to match it.
+  function baseItems(e){
+    var out=[];
+    out.push(e.lean?{icon:'fuel',st:'warn',t:'Fuel mixture',d:'Running a little lean: the computer is adding fuel to make up for extra air, which fits a '+(e.leak||'vacuum')+' leak.',v:'+11%',
+        m:'Fuel trim is how much the computer adjusts the fuel. +11% total means it’s adding fuel to make up for air the sensors didn’t measure.',
+        s:['A leak after the air flow sensor is the usual cause. It fits the '+(e.leak==='boost'?'boost problem':'lean code')+'.','A dirty mass air flow sensor can also do this. Cleaner spray costs about $10.','Under +10% is normal. Over +25% sets a lean code.'],
+        mech:'Short-term +4%, long-term +7% (total +11%) at idle, warm.',urg:'Keep an eye on it'}
+      :{icon:'fuel',st:'ok',t:'Fuel mixture',d:'The computer is barely adjusting the fuel, which is what you want.',v:'+3%',
+        m:'Fuel trim is how much the computer adjusts the fuel. A few percent either way is normal.',s:['Nothing to do.'],urg:'Looks good'});
+    out.push(e.rough?{icon:'gauge',st:'warn',t:'Idle speed',d:'A little rough while stopped, which fits the misfire.',v:'812 rpm',
+        m:'The idle speed is right, but it wobbles more than it should. That matches the misfire.',
+        s:['Fixing the misfire should smooth it out.','If it stays rough afterwards, have the throttle body cleaned.'],mech:'Idle 812 rpm warm, fluctuating ±40 rpm.',urg:'Keep an eye on it'}
+      :{icon:'gauge',st:'ok',t:'Idle speed',d:'Smooth and steady while stopped.',v:'752 rpm',m:'The idle speed is right and steady, so the engine is running smoothly.',s:['Nothing to do.'],urg:'Looks good'});
+    if(e.id!=='thermo')out.push({icon:'therm',st:'ok',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F',
+      m:'The engine warmed up normally and stays where it should, so the thermostat and cooling system look healthy.',s:['Nothing to do.'],urg:'Looks good'});
+    out.push({icon:'bolt',st:'ok',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V',
+      m:'With the engine running, 13.8–14.7 volts means the alternator is charging the battery properly.',s:['Nothing to do. Run the Battery & Charging Test in Tools for a full check.'],urg:'Looks good'});
+    return out;
+  }
+  var HEALTH=[];
+  // Running condition from the checks: score, headline and colour.
+  function condition(){
+    var bad=0,warn=0;HEALTH.forEach(function(h){if(h.st==='bad')bad++;else if(h.st==='warn')warn++;});
+    var score=Math.max(35,100-bad*16-warn*7);
+    var parts=[];if(bad)parts.push(bad+' problem'+(bad===1?'':'s'));if(warn)parts.push(warn+' to watch');
+    if(bad)return {score:score,label:'Needs attention',col:'var(--ired)',icon:'tri',sub:parts.join(', ')};
+    if(warn)return {score:score,label:'Mostly good',col:'var(--iorg)',icon:'circ',sub:parts.join(', ')};
+    return {score:score,label:'Running well',col:'var(--igrn)',icon:'ok',sub:'Nothing to fix'};
+  }
+  function monsReady(){var r=0,n=0;MONS.forEach(function(m){if(m[1]!=='na'){n++;if(m[1]==='ok')r++;}});return {r:r,n:n};}
+  function milOn(){return SYS[0].codes.some(function(c){return C[c].kind!=='Pending';});}
+  function smogPass(){var m=monsReady();return !milOn()&&m.n-m.r<=1;}
   var HCOL={bad:'var(--ired)',warn:'var(--iorg)',ok:'var(--igrn)'};
   var FUEL={gal:16.1,tank:26,mpg:19.8,now:21.4,reserve:1.5,adj:1,matched:false};
   function fuelRange(){return Math.max(0,Math.round((FUEL.gal-FUEL.reserve)*FUEL.mpg*FUEL.adj));}
@@ -1287,7 +1414,7 @@
         '<div style="min-width:0"><div class="ct" style="display:flex;gap:8px;align-items:baseline"><span>'+esc(c.t)+'</span><span class="cv" style="color:'+col+'">'+esc(c.v)+'</span></div><div class="cd">'+esc(c.d)+'</div></div>'+
         '<span class="dchev">›</span></button>';
     }).join('<div class="ddiv" style="margin:0"></div>');
-    var pct=Math.round(FUEL.gal/FUEL.tank*100);
+    var pct=Math.round(FUEL.gal/FUEL.tank*100),cd=condition();
     var note=FUEL.matched?'Matched to your dashboard. Miles to Empty now follows your car’s own reading.'
       :'Using '+FUEL.mpg+' mpg from your trip average, and counting down to a '+FUEL.reserve+' gal reserve so it reads like your car’s low-fuel warning.';
     render({title:'Fuel & Health',lg:true,body:
@@ -1317,8 +1444,8 @@
         '<div class="dsrow">'+stat('Idle','9%')+stat('Hard starts','1')+stat('Hard stops','0')+stat('Over 70 mph','2 min')+'</div>'+
       '</button>'+
       '<div class="dcard">'+
-        '<div class="dflbl">'+ic('steth',19)+'Running Condition<span class="dfrt" style="color:var(--ired)">52/100</span></div>'+
-        '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:var(--ired)">'+ic('tri',26)+'</span><div><div style="font-weight:700;font-size:1.05rem">Needs attention</div><div class="cd">2 problems, 3 to watch · matches your codes</div></div></div>'+
+        '<div class="dflbl">'+ic('steth',19)+'Running Condition<span class="dfrt" style="color:'+cd.col+'">'+cd.score+'/100</span></div>'+
+        '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:'+cd.col+'">'+ic(cd.icon,26)+'</span><div><div style="font-weight:700;font-size:1.05rem">'+cd.label+'</div><div class="cd">'+esc(cd.sub)+' · matches your codes</div></div></div>'+
         '<div class="ddiv"></div>'+checks+
       '</div>'+
       '<div class="dacthint" style="margin-top:2px">Mileage and range are estimated from the engine’s own sensors. Tap any item above for what it means and what to do.</div>',
@@ -1345,7 +1472,7 @@
     });
   }
   var TIPS=[
-    {i:'engine',t:'Fix the misfire and boost leak',d:'Engine faults are one of the biggest causes of poor mileage. Fixing these two could win back 1–3 mpg.'},
+    {i:'engine',t:'Keep up with maintenance',d:''}, // replaced for each simulated scan
     {i:'road',t:'Ease off above 70 mph',d:'You spent 2 minutes over 70 mph. Most vehicles lose about 15% mileage between 60 and 75 mph.'},
     {i:'gauge',t:'Cut the idling',d:'The engine idled for 9% of this trip. Idling gets 0 mpg; switch off if you’ll be parked more than a minute.'},
     {i:'leaf',t:'Keep starts gentle',d:'1 hard start this trip. Building speed smoothly saves fuel and is easier on the transmission.'},
@@ -1389,8 +1516,8 @@
         '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
           '<div><div style="font-weight:700;font-size:1.05rem">No sign of recently erased codes</div><div class="dssub">Based on the readiness monitors.</div></div></div></div>'+
         '<div class="dcard"><div class="dslbl">The evidence</div>'+
-          kv('Readiness monitors','6 of 8 ready')+kv('Distance since codes cleared','Not reported by a '+CAR.year)+'</div>'+
-        '<div class="dcard"><div class="dtxt">Cars this old don’t report the distance since codes were cleared, so the monitors are the best clue. Clearing codes resets them to “not ready”, and getting 6 ready again takes days of driving.</div></div>'+
+          kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+kv('Distance since codes cleared','Not reported by a '+CAR.year)+'</div>'+
+        '<div class="dcard"><div class="dtxt">Cars this old don’t report the distance since codes were cleared, so the monitors are the best clue. Clearing codes resets them to “not ready”, and getting them ready again takes days of driving.</div></div>'+
         '<button class="dbtn" id="dToScan">Scan My Car</button>',
         after:function(){on('dToScan',function(){scanning(results);});}
       });
@@ -1400,7 +1527,7 @@
       '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
         '<div><div style="font-weight:700;font-size:1.05rem">No sign of recently erased codes</div><div class="dssub">The car has been driven a long way since codes were last cleared.</div></div></div></div>'+
       '<div class="dcard"><div class="dslbl">The evidence</div>'+
-        kv('Distance since codes cleared','1,284 mi')+kv('Warm-ups since cleared','87')+kv('Engine run time since cleared','41 h')+kv('Readiness monitors','6 of 8 ready')+'</div>'+
+        kv('Distance since codes cleared','1,284 mi')+kv('Warm-ups since cleared','87')+kv('Engine run time since cleared','41 h')+kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+'</div>'+
       '<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), these counters reset to zero and the monitors go back to “not ready”. Here they haven’t.</div></div>'+
       '<button class="dbtn" id="dToScan">Scan My Car</button>',
       after:function(){on('dToScan',function(){scanning(results);});}
@@ -1419,7 +1546,8 @@
       after:function(){
         on('dClearNo',results);
         on('dClearGo',function(){busy('Clear Codes','My Car',results,['Clearing the engine computer…','Clearing the transmission…','Clearing ABS / brakes…','Clearing body modules…'],function(){
-          CLEARED=true;
+          CLEARED=true;SYS.forEach(function(s){s.codes=s.back;s.back=s.back.slice();});
+          totalFaults=SYS.reduce(function(n,s){return n+s.codes.length;},0);
           render({title:'Clear Codes',back:'My Car',onBack:home,body:
             '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
             '<div><div style="font-weight:700;font-size:1.05rem">Codes cleared</div><div class="dssub">The check engine light is off.</div></div></div></div>'+
@@ -1640,15 +1768,22 @@
     var codeRows=codes.map(function(c){
       return '<button class="dkv dkvb" data-code="'+c+'"><span><span class="ccode" style="font-family:var(--mono);font-weight:700">'+esc(c)+'</span> <span style="color:var(--imut)">'+esc(C[c].kind)+'</span></span><b style="color:'+uColor[C[c].u]+'">'+esc(uLabel[C[c].u])+' ›</b></button>';
     }).join('');
-    var probs=HEALTH.filter(function(h){return h.st!=='ok';}).map(function(h){return kv(h.t,h.v,HCOL[h.st]);}).join('');
-    return '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',36)+'</div>'+
-        '<div><div class="dstitle">Needs attention</div><div class="dssub">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+') · VIN '+esc(V.vin)+'</div></div></div></div>'+
-      '<div class="dcard"><div class="dslbl">Trouble codes ('+codes.length+')</div>'+codeRows+'</div>'+
-      '<div class="dcard"><div class="dslbl">Running condition · 52/100</div>'+probs+'</div>'+
-      '<div class="dcard"><div class="dslbl">Smog check readiness</div>'+kv('Monitors ready','6 of 8')+kv('Would it pass?','Not yet','var(--ired)')+'</div>'+
+    var probs=HEALTH.filter(function(h){return h.st!=='ok';}).map(function(h){return kv(h.t,h.v,HCOL[h.st]);}).join('')||kv('Every check','Looks good','var(--igrn)');
+    var cd=condition(),ov=overall(),mr=monsReady(),pass=smogPass();
+    return '<div class="dcard"><div class="drowh"><div style="color:'+ov.col+'">'+ic(ov.icon,36)+'</div>'+
+        '<div><div class="dstitle">'+ov.label+'</div><div class="dssub">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+') · VIN '+esc(V.vin)+'</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Trouble codes ('+codes.length+')</div>'+(codeRows||kv('Stored codes','None','var(--igrn)'))+'</div>'+
+      '<div class="dcard"><div class="dslbl">Running condition · '+cd.score+'/100</div>'+probs+'</div>'+
+      '<div class="dcard"><div class="dslbl">Smog check readiness</div>'+kv('Monitors ready',mr.r+' of '+mr.n)+kv('Would it pass?',pass?'Yes':'Not yet',pass?'var(--igrn)':'var(--ired)')+'</div>'+
       '<div class="dcard"><div class="dslbl">Battery & charging</div>'+kv('Charging voltage','14.1 V · Good','var(--igrn)')+'</div>'+
       '<div class="dcard"><div class="dslbl">Safety recalls</div>'+kv('Open recalls','Checked live with NHTSA in the app')+'</div>'+
       '<div class="dcard"><div class="dslbl">Maintenance due</div>'+kv('Oil life',OIL+'%',OIL<15?'var(--iorg)':'var(--igrn)')+'</div>';
+  }
+  function overall(){
+    var cd=condition();
+    if(totalFaults||cd.label==='Needs attention')return {label:'Needs attention',col:'var(--ired)',icon:'tri'};
+    if(cd.label==='Mostly good')return {label:'Mostly good',col:'var(--iorg)',icon:'circ'};
+    return {label:'Looks good',col:'var(--igrn)',icon:'ok'};
   }
   function wireReportCodes(back){
     var q=screen.querySelectorAll('.dkvb'),k;
@@ -1662,11 +1797,13 @@
       after:function(){wireReportCodes({label:'Report',fn:reportView});on('dShare',shareReport);}});
   }
   function reportText(){
-    var L=['Bell’s OBD Health Report (demo)',CAR.name+' (demo '+CAR.noun+') · VIN '+V.vin,'Overall: Needs attention','','TROUBLE CODES'];
+    var L=['Bell’s OBD Health Report (demo)',CAR.name+' (demo '+CAR.noun+') · VIN '+V.vin,'Overall: '+overall().label,'','TROUBLE CODES'];
+    var nc=0;SYS.forEach(function(s){nc+=s.codes.length;});if(!nc)L.push('  None');
     SYS.forEach(function(s){s.codes.forEach(function(c){L.push('  '+c+' ('+C[c].kind+', '+s.name+'): '+C[c].h+' '+uLabel[C[c].u]+'.');});});
-    L.push('','RUNNING CONDITION: 52/100');
+    L.push('','RUNNING CONDITION: '+condition().score+'/100');
     HEALTH.forEach(function(h){L.push('  '+h.t+': '+h.v+'. '+h.d);});
-    L.push('','SMOG CHECK READINESS: 6 of 8 monitors ready (Catalyst and EVAP not ready). Would not pass yet.','BATTERY & CHARGING: 14.1 V while running. Good.','MAINTENANCE: Oil life '+OIL+'%.','','Made with Bell’s OBD · bellsobd.com');
+    var mr=monsReady(),nr=MONS.filter(function(m){return m[1]==='no';}).map(function(m){return m[0];});
+    L.push('','SMOG CHECK READINESS: '+mr.r+' of '+mr.n+' monitors ready'+(nr.length?' ('+nr.join(' and ')+' not ready)':'')+'. '+(smogPass()?'Would pass.':'Would not pass yet.'),'BATTERY & CHARGING: 14.1 V while running. Good.','MAINTENANCE: Oil life '+OIL+'%.','','Made with Bell’s OBD · bellsobd.com');
     return L.join('\n')+'\n';
   }
   function shareReport(){
@@ -1710,28 +1847,33 @@
   function readiness(){
     var lbl={ok:['Ready','var(--igrn)','ok'],no:['Not ready','var(--ired)','tri'],na:['Not on this '+CAR.noun,'var(--imut)','info']};
     var rows=MONS.map(function(m){var l=lbl[m[1]];return '<div class="dmon"><span style="color:'+l[1]+'">'+ic(l[2],19)+'</span>'+esc(m[0])+'<span class="ms" style="color:'+l[1]+'">'+l[0]+'</span></div>';}).join('');
+    var mr=monsReady(),notR=mr.n-mr.r,mil=milOn(),pass=smogPass(),why=[];
+    if(mil)why.push('the check engine light is on');
+    if(notR)why.push(notR+' monitor'+(notR===1?' isn’t':'s aren’t')+' ready');
+    var sub=pass?(notR?'1 monitor isn’t ready yet, which most states allow.':'The check engine light is off and every monitor is ready.'):'Because '+why.join(' and ')+'.';
+    var steps=pass?['Keep driving normally. Nothing needs fixing for the test.','Check here again just before the test.']
+      :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive 50–100 miles over a few days, with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 not-ready monitor.'];
     render({title:'Smog Check',back:'Tools',onBack:tools,body:
-      '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',36)+'</div>'+
-        '<div><div class="dstitle">Would not pass yet</div><div class="dssub">The check engine light is on, and 2 monitors aren’t ready.</div></div></div></div>'+
-      '<div class="dcard"><div class="dslbl">Monitors · 6 of 8 ready</div>'+rows+'</div>'+
-      '<div class="dcard"><div class="dslbl">How to get it ready</div>'+
-        '<div class="dln">'+ic('arrow',17)+'<div>Fix the misfire, '+(CAR.turbo?'boost':'vacuum')+' leak and catalytic converter codes first.</div></div>'+
-        '<div class="dln">'+ic('arrow',17)+'<div>Then drive 50–100 miles over a few days, with some steady highway speed and an overnight cold start.</div></div>'+
-        '<div class="dln">'+ic('arrow',17)+'<div>Check here again before the test. Most states allow 1 not-ready monitor.</div></div></div>'
+      '<div class="dcard"><div class="drowh"><div style="color:'+(pass?'var(--igrn)':'var(--ired)')+'">'+ic(pass?'ok':'tri',36)+'</div>'+
+        '<div><div class="dstitle">'+(pass?'Ready to pass':'Would not pass yet')+'</div><div class="dssub">'+esc(sub)+'</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Monitors · '+mr.r+' of '+mr.n+' ready</div>'+rows+'</div>'+
+      '<div class="dcard"><div class="dslbl">'+(pass?'Before the test':'How to get it ready')+'</div>'+
+        steps.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('')+'</div>'
     });
   }
   function freezeFrame(){
+    var f=ENG.ff;
+    if(!f||SYS[0].codes.indexOf(f.code)<0){
+      render({title:'Freeze Frame',back:'Tools',onBack:tools,body:
+        '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+        '<div><div style="font-weight:700;font-size:1.05rem">No freeze frame saved</div><div class="dssub">The engine computer saves one only when it sets a code.</div></div></div></div>'+
+        '<div class="dcard"><div class="dtxt">When a code is set, the engine computer records a snapshot of its sensors (speed, temperature, fuel trims and more) so you can see what the car was doing at that moment.</div></div>'});
+      return;
+    }
     render({title:'Freeze Frame',back:'Tools',onBack:tools,body:
-      (CAR.turbo?'<div class="dcard"><div class="dbig">P0299</div><div class="dhl">'+esc(C.P0299.h)+'</div><div class="dssub" style="margin-top:6px">The engine computer saved these readings the moment the code was set.</div></div>'+
-      '<div class="dcard"><div class="dslbl">Snapshot</div>'+
-        kv('Vehicle speed','47 mph')+kv('Engine RPM','2,860')+kv('Engine load','78%')+kv('Boost (manifold)','9.1 psi')+kv('Throttle','64%')+
-        kv('Coolant temp','196°F')+kv('Intake air temp','91°F')+kv('Short-term fuel trim','+12%')+kv('Long-term fuel trim','+7%')+kv('Fuel system','Closed loop')+'</div>'+
-      '<div class="dcard"><div class="dslbl">What it tells you</div><div class="dtxt">It happened while accelerating hard at highway speed. Boost was low and the fuel trim was lean, which points to an intake leak rather than a worn turbo.</div></div>'
-      :'<div class="dcard"><div class="dbig">P0171</div><div class="dhl">'+esc(C.P0171.h)+'</div><div class="dssub" style="margin-top:6px">The engine computer saved these readings the moment the code was set.</div></div>'+
-      '<div class="dcard"><div class="dslbl">Snapshot</div>'+
-        kv('Vehicle speed','0 mph')+kv('Engine RPM','742')+kv('Engine load','21%')+kv('Manifold pressure','4.6 psi')+kv('Throttle','12%')+
-        kv('Coolant temp','195°F')+kv('Intake air temp','84°F')+kv('Short-term fuel trim','+9%')+kv('Long-term fuel trim','+17%')+kv('Fuel system','Closed loop')+'</div>'+
-      '<div class="dcard"><div class="dslbl">What it tells you</div><div class="dtxt">It happened at idle, fully warmed up, with both fuel trims high. Extra air that shows up most at idle points to a vacuum leak rather than a weak fuel pump.</div></div>')
+      '<div class="dcard"><div class="dbig">'+esc(f.code)+'</div><div class="dhl">'+esc(C[f.code].h)+'</div><div class="dssub" style="margin-top:6px">The engine computer saved these readings the moment the code was set.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Snapshot</div>'+f.rows.map(function(r){return kv(r[0],r[1]);}).join('')+'</div>'+
+      '<div class="dcard"><div class="dslbl">What it tells you</div><div class="dtxt">'+esc(f.text)+'</div></div>'
     });
   }
   function battery(){

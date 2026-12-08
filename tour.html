@@ -459,7 +459,20 @@
   window.addEventListener('message',function(e){ if(!e||e.source!==window.parent||(location.origin!=='null'&&e.origin!==location.origin))return; var d=e.data; if(d&&d.__bellsTourCmd){ if(d.t==='play')extPlay(); else if(d.t==='pause')extPause(); } });
 
   // report our height so the parent can size the iframe with no inner scrollbar
-  function postH(){ try{ parent.postMessage({__bellsTour:true,t:'h',h:document.documentElement.scrollHeight},location.origin==='null'?'*':location.origin); }catch(_){} }
+  // Embedded: size to the content (not the frame), with room for the longest captions, and never
+  // shrink while it plays so the page doesn't jump. The demo is just below, so say so.
+  var embedded=window.parent!==window,maxH=0;
+  if(embedded){
+    document.body.style.minHeight='0';
+    var tiny=document.querySelector('p.tiny');
+    if(tiny)tiny.textContent='A visual walkthrough of the app. The live, tappable demo is just below.';
+  }
+  function postH(){
+    var h=embedded?Math.ceil(document.body.getBoundingClientRect().height)+48:document.documentElement.scrollHeight;
+    if(h<=maxH)return; maxH=h;
+    try{ parent.postMessage({__bellsTour:true,t:'h',h:h},location.origin==='null'?'*':location.origin); }catch(_){}
+  }
+  if(embedded&&'ResizeObserver' in window)new ResizeObserver(postH).observe(document.body);
   window.addEventListener('load',postH); window.addEventListener('resize',postH);
   setTimeout(postH,200); setTimeout(postH,1000);
 })();
