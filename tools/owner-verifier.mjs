@@ -18,10 +18,10 @@ const ITERATIONS = 600000;
 // The verifier the apps use today (public). Read from releases/feed.src.json
 // when run inside the website repo, so it stays current.
 let current = {
-  generation: 1,
-  salt: 'DkrfVEAY7cpuGXwwiiO2MQ==',
-  iterations: 150000,
-  hash: '7b215c9544a346bb3e7ebe572662629fffcdef4733479d36b4c109f6047e3777',
+  generation: 2,
+  salt: 'ovAAXrX07N1EGshuMK96kQ==',
+  iterations: 600000,
+  hash: 'd2f4022de31d3ba9ba56ba82cb8d4d2bde8e16f82fca2312716dee7a4439d137',
 };
 try {
   const o = JSON.parse(readFileSync(new URL('../releases/feed.src.json', import.meta.url), 'utf8')).owner;
