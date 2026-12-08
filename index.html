@@ -79,6 +79,7 @@
   .prereq p{margin:0;font-size:.95rem;line-height:1.5}
   .prereq a{color:var(--accent-ink);font-weight:600;white-space:nowrap}
   .prereq-sm{max-width:none;margin:16px 0;font-size:.92rem;line-height:1.5}
+  .beta-fresh #latestBeta{display:block;margin-top:6px;font-weight:600}
   .platforms-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
   .platforms-note strong{color:var(--fg);font-weight:600}
   .plat-tag{display:inline-block;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink)}
@@ -880,6 +881,10 @@
       </div>
     </div>
     <p class="prereq prereq-sm" id="download" role="note"><span><strong>Have your adapter ready.</strong> The app needs an OBD-II adapter to read your car. <a href="#adapter">Which one to buy →</a></span></p>
+    <div class="prereq prereq-sm beta-fresh" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
+      <p><strong>Beta testers: new builds come out almost every day.</strong> Always make sure you have the latest one before you test, and before you report a problem, since it may already be fixed. The app checks on its own every few hours. To check right now, tap the <strong>&#9432;</strong> button at the top of the app, then <strong>Check for updates</strong>. On iPhone, open TestFlight and tap <strong>Update</strong> if it shows.<span id="latestBeta" hidden></span></p>
+    </div>
     <div class="beta-dl">
       <div>
         <h3>Windows beta: download now</h3>
@@ -2138,6 +2143,22 @@
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('suText'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);copied.textContent='Text selected: copy it and send it to support@bellsobd.com.';unlock();}
   });
   dl.addEventListener('click',function(e){if(dl.getAttribute('aria-disabled')==='true'){e.preventDefault();return;}setTimeout(function(){dlg.close();},300);});
+})();
+</script>
+<script>
+// Show the newest Android/Windows beta build next to the "check for updates" notice,
+// read from the same update feed the apps use. Stays hidden if anything goes wrong.
+(function(){
+  var el=document.getElementById('latestBeta');
+  if(!el||!window.fetch||!window.atob)return;
+  fetch('releases/feed.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(f){
+    if(!f||typeof f.payload!=='string')return;
+    var p=JSON.parse(atob(f.payload)),a=p.platforms&&p.platforms['android-beta'],w=p.platforms&&p.platforms['windows-beta'];
+    function n(x){var m=x&&typeof x.latest==='string'&&/^([0-9.]+)\+([0-9]+)$/.exec(x.latest);return m?{v:m[1],b:+m[2]}:null;}
+    var x=n(a)||n(w),y=n(w)||x;if(!x)return;
+    var t=x.b===y.b?'build '+x.b:'Android build '+x.b+', Windows build '+y.b;
+    el.textContent='Latest Android and Windows beta: '+x.v+' ('+t+')';el.hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>
