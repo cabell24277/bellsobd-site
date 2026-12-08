@@ -191,7 +191,47 @@
    "drive": "Usually safe to drive.",
    "fixes": [
     "Pressure sensor or its hose",
+    "Wiring or connector",
     "The engine computer (on cars with the sensor built in)"
+   ]
+  },
+  "barosol": {
+   "headline": "The computer can't switch the solenoid it uses to read outside air pressure.",
+   "affects": [
+    "Fuel mixture and boost control (turbo engines)"
+   ],
+   "urgency": "low",
+   "drive": "Usually safe to drive.",
+   "fixes": [
+    "Barometric read solenoid",
+    "Its wiring or connector",
+    "Cracked vacuum hose at the solenoid"
+   ]
+  },
+  "fuelmix": {
+   "headline": "The fuel mixture is too rich or too lean, and the computer can't correct it.",
+   "affects": [
+    "Gas mileage, power and smooth running"
+   ],
+   "urgency": "medium",
+   "drive": "Usually OK to drive, but get it looked at soon.",
+   "fixes": [
+    "Worn oxygen sensor",
+    "Vacuum leak",
+    "Fuel pressure problem (pump, filter or regulator)",
+    "Leaking or dirty injector"
+   ]
+  },
+  "battemp": {
+   "headline": "The battery temperature reading the computer uses to set charging voltage is out of range.",
+   "affects": [
+    "Battery charging: it may charge too much or too little"
+   ],
+   "urgency": "low",
+   "drive": "Usually safe to drive.",
+   "fixes": [
+    "Battery temperature sensor (on many of these cars it is built into the engine computer)",
+    "Wiring or connector (on cars with a separate sensor)"
    ]
   },
   "speed": {
@@ -423,18 +463,20 @@
    "urgency": "low",
    "drive": "Not a fault by itself.",
    "fixes": [
-    "Turn the A/C off, put the transmission in Park or Neutral and keep your foot off the gas, then read the codes again"
+    "Turn the A/C off, put the transmission in Park or Neutral and keep your foot off the gas, then read the codes again",
+    "If it still shows, the Park/Neutral switch or its wiring"
    ]
   },
   "reminder": {
-   "headline": "The emissions maintenance reminder needs resetting.",
+   "headline": "The computer couldn't save the emissions maintenance reminder mileage.",
    "affects": [
-    "The reminder light"
+    "The maintenance reminder light"
    ],
    "urgency": "low",
    "drive": "Safe to drive.",
    "fixes": [
-    "Reset the emissions maintenance reminder (see the service manual)"
+    "Clear the code and see if it comes back",
+    "The engine computer, if it keeps coming back"
    ]
   }
  },
@@ -944,7 +986,7 @@
     },
     "44": {
      "meaning": "Battery temperature sensor (in the computer) out of range",
-     "topic": "charging"
+     "topic": "battemp"
     },
     "46": {
      "meaning": "Charging system voltage too high",
@@ -978,7 +1020,7 @@
     },
     "61": {
      "meaning": "Barometric read solenoid circuit fault",
-     "topic": "baro"
+     "topic": "barosol"
     },
     "62": {
      "meaning": "Emissions maintenance reminder mileage not saved",
@@ -1215,11 +1257,11 @@
     },
     "43": {
      "meaning": "Fuel supply system fault (mixture too lean or rich)",
-     "topic": "lean"
+     "topic": "fuelmix"
     },
     "45": {
      "meaning": "Fuel system too rich or too lean",
-     "topic": "rich"
+     "topic": "fuelmix"
     },
     "70": {
      "meaning": "Automatic transmission fault (the transmission has its own codes)",
