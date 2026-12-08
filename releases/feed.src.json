@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+19",
+      "latest": "1.0.0+20",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-19/BellsOBD-Beta-Update.apk",
-      "sha256": "ee49b000e8b5adfe8b99783ace6640bd44e1a6ebd9dcbd81b0bcd405d7f3f7e1",
-      "notes": "Beta 19: the adapter warning now opens a page on bellsobd.com showing the best adapter for your car and why, and the app says plainly that Teslas can't be read over OBD-II instead of suggesting an adapter."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-20/BellsOBD-Beta-Update.apk",
+      "sha256": "03b85ce6c74cf9ff2c6bfef40ae2318ad062d968ccfb3f3c3e2101cac977849d",
+      "notes": "Beta 20: Android Bluetooth LE adapters connect reliably, the app tries every paired and USB adapter instead of giving up on the first, more adapter brands are recognized, and the demo's freeze frame and misfire tests match the codes it shows."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+19",
+      "latest": "1.0.0+20",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-19/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "b90208a7bc5f8a9cf99f1106510d47c8f268bc7653accf6626a7d4c2f9b11a34",
-      "notes": "Beta 19: the adapter warning now opens a page on bellsobd.com showing the best adapter for your car and why, and the app says plainly that Teslas can't be read over OBD-II instead of suggesting an adapter."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-20/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "095eaf4a06e79c38ea04de56d8c94743f1901ed73dd40208aa3e83dc2a12f736",
+      "notes": "Beta 20: Android Bluetooth LE adapters connect reliably, the app tries every paired and USB adapter instead of giving up on the first, more adapter brands are recognized, and the demo's freeze frame and misfire tests match the codes it shows."
     },
     "ios": {
       "latest": "1.0.0",
