@@ -377,8 +377,16 @@
   .dkv:last-child{border-bottom:0}
   .dkv b{font-variant-numeric:tabular-nums;text-align:right}
   .dinput{width:100%;font:inherit;font-size:1.6rem;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);font-variant-numeric:tabular-nums;box-sizing:border-box}
-  .dnote{width:100%;font:inherit;font-size:.95rem;line-height:1.4;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);box-sizing:border-box;resize:vertical;min-height:64px;display:block;margin:6px 0 12px}
-  .dnote:focus{outline:2px solid var(--ia);outline-offset:0;border-color:transparent}
+  .dnotebox{width:100%;font:inherit;font-size:.95rem;line-height:1.4;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);box-sizing:border-box;resize:vertical;min-height:64px;display:block;margin:6px 0 12px}
+  .dchips{display:flex;flex-wrap:wrap;gap:7px}
+  .dchip{appearance:none;border:1px solid var(--iln);background:transparent;color:var(--ifg);font:inherit;font-size:.86rem;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer}
+  .dchip.on{background:var(--ia);border-color:var(--ia);color:#fff}
+  .dol{margin:0;padding-left:20px;font-size:.89rem;line-height:1.45}
+  .dol li{margin-bottom:6px}
+  .dbrow{display:flex;gap:10px;font-size:.84rem;line-height:1.4;padding:7px 0;border-bottom:1px solid var(--iln)}
+  .dbrow b{flex:none;min-width:34px}
+  .dcard details summary{cursor:pointer;font-weight:600;font-size:.92rem}
+  .dnotebox:focus{outline:2px solid var(--ia);outline-offset:0;border-color:transparent}
   .drec{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--ired)}
   .drec .ld{width:8px;height:8px;border-radius:50%;background:var(--ired);animation:dblink 1s steps(2) infinite}
   @keyframes dblink{50%{opacity:.2}}
@@ -506,6 +514,7 @@
         </a>
       </div>
       <p class="platforms-note"><strong>Android and Windows betas out now</strong> (free downloads). iPhone version by email request for now. <a href="#download">How to install</a></p>
+      <p class="platforms-note"><strong>New: cars from 1981–1995, too.</strong> No port? The app reads the Check Engine light's blink codes for GM, Ford, Chrysler, Toyota and Honda. <a href="#older-cars">How it works</a></p>
     </div>
 
     <div class="phone" aria-hidden="false">
@@ -743,6 +752,25 @@
   </div>
 </section>
 
+<section id="older-cars">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">New · Cars from 1981 to 1995</span>
+      <h2>Older cars, too.</h2>
+      <p>Cars from before 1996 don't have an OBD-II port, so no plug-in scanner can read them. But most of them can flash their trouble codes on the Check Engine light. Bell's OBD shows you how to make the light flash on your car, how to count the flashes, and what each code means, in the same plain English as everything else. No adapter needed.</p>
+    </div>
+    <div class="grid">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Step by step for your make</h3><p>Where the test plug is, which two terminals to connect with a paperclip (or which way to turn the key), and how to read the flashes.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></div><h3>Type in what you counted</h3><p>Enter the codes and get what each one means, how urgent it is, whether it's OK to drive, and the usual fixes.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6h-11L5 17Z"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><path d="M7.5 11l1.5-4h6l1.5 4"/></svg></div><h3>Five makes to start</h3><p>GM (Chevrolet, GMC, Pontiac, Buick, Oldsmobile, Cadillac), Ford (and Lincoln, Mercury), Chrysler (Dodge, Plymouth, Eagle, and Jeep from about 1991), Toyota (and Lexus) and Honda (and Acura).</p></div>
+    </div>
+    <div class="beta-cta">
+      <a class="btn-primary" href="#demo" data-demo-blink>Try it in the demo</a>
+      <span class="beta-note">In the iPhone, Android and Windows apps: tap <strong>Car from before 1996?</strong> on the first screen, or find <strong>Blink Codes</strong> in Tools.</span>
+    </div>
+  </div>
+</section>
+
 <!-- Testimonials: real quotes only, each with the person's written OK to use their words and
      name. Anyone who got free Pro (beta testers) keeps the "Beta tester, got Pro free" line: the
      FTC requires that disclosure. Remove the hidden attribute once there's at least one quote. -->
@@ -921,6 +949,7 @@
       <details open><summary>What's free, and what's Pro?</summary><p>Scanning your car and finding out what's wrong is free forever: all modules, OEM and generic codes with their names, what every code means in plain English, how urgent it is and whether you can keep driving, the health summary, readiness monitors and battery voltage, with no account and no ads. The repair guides (how to fix it), live monitoring and exporting are free for your first 6 checks; after that they're part of Pro, along with anything that writes to the car: clearing codes, service resets and on-board tests.</p></details>
       <details><summary>Will I be charged when the free checks run out?</summary><p>No. There's no free trial that turns into a subscription, and the app never asks for a card or an account. When your 6 free checks are used, the repair guides, live monitoring and exporting lock; scanning and the meaning of every code stay free. You're only charged if you choose to buy Pro.</p></details>
       <details><summary>Will it work on my car?</summary><p>It works with standard OBD-II, which covers virtually every car sold in the US from 1996 on. How deep it can go into things like ABS and airbags depends on your car and your adapter — and the app is upfront about what it can and can't reach instead of pretending. The exception is fully electric cars such as Teslas, which don't use OBD-II.</p></details>
+      <details><summary>What about cars from before 1996?</summary><p>Those cars (often called OBD-I) have no OBD-II port, so no adapter can read them. For GM, Ford, Chrysler, Toyota and Honda cars from about 1981 to 1995, the app's Blink Codes tool shows how to make the Check Engine light flash its codes, then explains each code in plain English. <a href="#older-cars">More about blink codes</a></p></details>
       <details><summary>Does it work on a Tesla or other electric car?</summary><p>No. Fully electric cars are exempt from the emissions rules that require OBD-II, and Teslas don't use it at all: their diagnostics only work with Tesla's own tools, and there's no adapter that changes that. If the app reads a Tesla's VIN, it tells you so rather than suggesting an adapter. Hybrids and plug-in hybrids have a gas engine and a standard OBD-II port, so they work.</p></details>
       <details><summary>Do I need to buy anything else?</summary><p>Yes — an OBD-II adapter, a small plug for the port under your dashboard. Any standard ELM327 Wi-Fi or Bluetooth LE adapter works for the engine and emissions, including cheap ones. To unlock everything the demo shows (ABS, airbags, transmission and body modules), get a fully capable adapter like the OBDLink MX Wi-Fi. It's not included with the app.</p></details>
       <details><summary>Does the demo read my car?</summary><p>No. When you pick your car in Demo Mode, the app shows a simulation: made-up results for that year, make and model, so you can see how the app works on a car like yours and which adapter to buy. It doesn't connect to your car. To read your actual car, plug an OBD-II adapter into the port under its dashboard and connect the app to it. <a href="#try-your-car">How to simulate your car</a></p></details>
@@ -974,6 +1003,7 @@
     bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
     therm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z"/><circle cx="12" cy="17" r="1.4" fill="currentColor" stroke="none"/></svg>',
     shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 8.2-7 9.5-4-1.3-7-5.2-7-9.5v-5z"/><path d="M12 8v4" stroke-linecap="round"/><circle cx="12" cy="15.2" r=".9" fill="currentColor" stroke="none"/></svg>',
+    bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>',
     chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7.5L7 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5Z"/><path d="M8 10h8M8 13.2h5"/></svg>',
     share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M6 12v6a1.6 1.6 0 0 0 1.6 1.6h8.8A1.6 1.6 0 0 0 18 18v-6"/></svg>',
     oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>'
@@ -1212,10 +1242,12 @@
         '<button class="dact fill" id="dScan">'+ic('search',25)+'Scan My Car</button>'+
         '<button class="dact ghost" id="dErase">'+ic('eye',25)+'Check for Erased Codes</button>'+
       '</div>'+
-      '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'
+      '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'+
+      '<button class="dbtn soft" id="dBlinkHome" style="margin-top:4px">'+ic('bulb',20)+' Car from before 1996?</button>'
     });
     document.getElementById('dScan').onclick=function(){rollFaults(CAR);scanning(results);};
     document.getElementById('dErase').onclick=function(){scanning(erased,true);};
+    on('dBlinkHome',function(){blink('My Car',home);});
   }
   function scanning(next,erase){
     render({title:'My Car',lg:true,body:
@@ -1766,6 +1798,7 @@
     {icon:'shield',c:'var(--ired)',n:'Safety Recalls',s:'Free government recall check for this car',go:function(){recalls();}},
     {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'Save a file or print it for your mechanic',go:function(){shareReport();}},
     {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield',go:function(){dashboard();}},
+    {icon:'bulb',c:'#d9a400',n:'Blink Codes (1981\u20131995 Cars)',s:'No OBD-II port? Read the Check Engine light',go:function(){blink('Tools',tools);}},
     {icon:'chat',c:'#5b6cf0',n:'Send Notes to Developer',s:'What worked, what didn\u2019t, what was confusing',go:function(){notes('Tools',tools);}}
   ];
   function tools(){
@@ -1781,6 +1814,80 @@
       }
     });
   }
+  // Blink codes for 1981–1995 cars: the same data file (blink_codes.json) and answers as the apps.
+  var BLINK=null,BLINKP=null,BLINKMAKE='gm',BLINKIN='',BLINKRES=null;
+  function loadBlink(){
+    if(!BLINKP)BLINKP=fetch('blink_codes.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;})
+      .then(function(j){BLINK=(j&&j.makes&&j.topics)?j:null;if(!BLINK)BLINKP=null;return BLINK;})
+      .catch(function(){BLINKP=null;return null;});
+    return BLINKP;
+  }
+  function blinkSplit(t){
+    var out=[];(String(t).match(/[0-9]+/g)||[]).forEach(function(x){x=x.replace(/^0+/,'');if(x&&x.length<=3&&out.indexOf(x)<0&&out.length<20)out.push(x);});
+    return out;
+  }
+  function blinkMake(){for(var i=0;i<BLINK.makes.length;i++)if(BLINK.makes[i].id===BLINKMAKE)return BLINK.makes[i];return BLINK.makes[0];}
+  function blinkExplain(m,code){
+    var e=m.codes[code],t=e&&BLINK.topics[e.topic];
+    if(!e||!t)return {code:code,known:false,fault:false,h:'This isn’t a '+m.name+' code we know.',a:[],u:'medium',
+      d:'Count the flashes again: a long pause separates codes, a short pause separates digits.',f:['Check a service manual for your exact car']};
+    return {code:code,known:true,fault:!e.info,meaning:e.meaning,h:e.headline||t.headline,a:t.affects||[],u:t.urgency,d:t.drive,f:t.fixes||[]};
+  }
+  function blinkResult(m,r){
+    var status=!r.known?'Not found':(r.fault?uLabel[r.u]:'Not a fault'),col=!r.known?'var(--imut)':(r.fault?uColor[r.u]:'var(--igrn)');
+    function part(t,l){return l&&l.length?'<div class="dslbl" style="margin:12px 0 5px">'+esc(t)+'</div><div class="dtxt">'+l.map(function(x){return '• '+esc(x);}).join('<br>')+'</div>':'';}
+    return '<div class="dcard"><div class="dmeta"><b>'+esc(m.name+' '+r.code)+'</b><b style="color:'+col+'">'+esc(status)+'</b></div>'+
+      (r.meaning?'<div class="dssub">'+esc(r.meaning)+'</div>':'')+
+      '<div class="dtxt" style="font-weight:600;margin-top:9px">'+esc(r.h)+'</div>'+
+      part('What it affects',r.a)+part(r.fault?'Can I drive?':'What to do',[r.d])+part(r.fault?'Usual fixes':'Next',r.f)+'</div>';
+  }
+  function blink(back,onBack){
+    if(!BLINK){
+      render({title:'Blink Codes',back:back,onBack:onBack,body:'<div class="dcard"><div class="dtxt" id="dBlinkLoad">Loading…</div></div>'});
+      loadBlink().then(function(b){
+        if(b)blink(back,onBack);
+        else{var el=document.getElementById('dBlinkLoad');if(el)el.textContent='Couldn’t load the blink code list. Check your connection and try again.';}
+      });
+      return;
+    }
+    var m=blinkMake();
+    function ol(l){return '<ol class="dol">'+l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';}
+    function ul(l){return '<ul class="dol">'+l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
+    var chips=BLINK.makes.map(function(x){return '<button class="dchip'+(x.id===m.id?' on':'')+'" data-mk="'+esc(x.id)+'" aria-pressed="'+(x.id===m.id)+'">'+esc(x.name)+'</button>';}).join('');
+    var all=Object.keys(m.codes).map(function(k){return '<div class="dbrow"><b>'+esc(k)+'</b><span>'+esc(m.codes[k].meaning)+'</span></div>';}).join('');
+    render({title:'Blink Codes',back:back,onBack:onBack,body:
+      '<div class="dcard"><div class="dtxt">Cars from before 1996 don’t have an OBD-II port, so no adapter can read them. Most can flash their trouble codes on the Check Engine light instead. Pick the make, follow the steps, count the flashes, then type the codes in here.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Your car</div><div class="dchips">'+chips+'</div><div class="dssub" style="margin-top:9px">'+esc(m.brands+' · '+m.years)+'</div></div>'+
+      '<div class="dcard"><div class="dslbl">1. Make the light flash</div>'+ol(m.steps)+(m.caution?'<div class="dssub" style="color:var(--iorg)">'+esc(m.caution)+'</div>':'')+'</div>'+
+      '<div class="dcard"><div class="dslbl">2. Count the flashes</div>'+ul(m.reading)+'</div>'+
+      '<div class="dcard"><label class="dslbl" for="dBlinkIn" style="display:block">3. Look up the codes</label>'+
+        '<input class="dinput" id="dBlinkIn" inputmode="text" autocomplete="off" placeholder="12 34 55" value="'+esc(BLINKIN)+'"></div>'+
+      '<button class="dbtn" id="dBlinkGo">Look Up</button>'+
+      '<div id="dBlinkRes"></div>'+
+      '<div class="dcard"><div class="dslbl">4. After the repair</div>'+ul(m.clearing)+'</div>'+
+      '<div class="dcard"><details><summary>Every '+esc(m.name)+' code ('+Object.keys(m.codes).length+')</summary><div style="margin-top:6px">'+all+'</div></details></div>'+
+      '<div class="dacthint">'+esc(BLINK.note)+'</div>',
+      after:function(){
+        var inp=document.getElementById('dBlinkIn'),res=document.getElementById('dBlinkRes');
+        function show(){
+          if(!BLINKRES){res.innerHTML='';return;}
+          res.innerHTML=BLINKRES.length?BLINKRES.map(function(r){return blinkResult(m,r);}).join(''):
+            '<div class="dacthint">Type the numbers you counted, separated by spaces.</div>';
+        }
+        function go(){BLINKIN=inp.value;BLINKRES=blinkSplit(BLINKIN).map(function(c){return blinkExplain(m,c);});show();}
+        on('dBlinkGo',go);
+        inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go();}};
+        show();
+        var q=screen.querySelectorAll('.dchip'),k;
+        for(k=0;k<q.length;k++)q[k].onclick=function(){BLINKMAKE=this.getAttribute('data-mk');BLINKRES=null;blink(back,onBack);};
+      }
+    });
+  }
+  // Links on the page ("Try it in the demo") open this screen.
+  (function(){
+    var q=document.querySelectorAll('[data-demo-blink]'),k;
+    for(k=0;k<q.length;k++)q[k].addEventListener('click',function(){tab='tools';blink('Tools',tools);});
+  })();
   // "Send Notes to Developer", the same screen and email as the apps (feedback.dart / Feedback.swift).
   var NOTES={w:'',d:'',c:''};
   function notesDetails(){
@@ -1793,7 +1900,7 @@
       body:[sec('What worked?',NOTES.w),sec('What didn\u2019t work?',NOTES.d),sec('Anything confusing or missing?',NOTES.c),'---'].concat(notesDetails()).join('\n')};
   }
   function notes(back,onBack){
-    function box(id,label,hint,v){return '<label class="dslbl" for="'+id+'" style="display:block">'+esc(label)+'</label><textarea class="dnote" id="'+id+'" rows="2" placeholder="'+esc(hint)+'">'+esc(v)+'</textarea>';}
+    function box(id,label,hint,v){return '<label class="dslbl" for="'+id+'" style="display:block">'+esc(label)+'</label><textarea class="dnotebox" id="'+id+'" rows="2" placeholder="'+esc(hint)+'">'+esc(v)+'</textarea>';}
     render({title:'Send Notes',back:back,onBack:onBack,body:
       '<div class="dcard"><div class="dtxt">Tell us how the app did on your car. Fill in whatever applies; you\u2019ll see the email before it goes, and it comes from your own email app.</div></div>'+
       '<div class="dcard">'+box('dNw','What worked?','e.g. It read all 9 modules and the ABS code',NOTES.w)+

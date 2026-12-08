@@ -1,0 +1,1231 @@
+{
+ "version": 1,
+ "note": "Code meanings can differ by engine and year. These are the usual meanings for fuel-injected engines; check a service manual for your exact car before replacing parts.",
+ "topics": {
+  "info": {
+   "headline": "Not a fault.",
+   "affects": [],
+   "urgency": "low",
+   "drive": "Nothing to fix for this one.",
+   "fixes": []
+  },
+  "memory": {
+   "headline": "The computer lost its saved memory, usually because the battery was disconnected.",
+   "affects": [
+    "Nothing, if the battery was recently disconnected or replaced"
+   ],
+   "urgency": "low",
+   "drive": "Fine to drive. If you never disconnected the battery, check for a loose battery cable or a blown computer fuse.",
+   "fixes": [
+    "Nothing, if the battery was disconnected recently",
+    "Loose or corroded battery terminals",
+    "Computer memory fuse"
+   ]
+  },
+  "rpm": {
+   "headline": "The engine computer isn't getting a clean engine-speed signal.",
+   "affects": [
+    "Starting and running: the engine may stall or not start"
+   ],
+   "urgency": "high",
+   "drive": "If it runs, it may stall without warning. Get it checked soon and avoid long trips.",
+   "fixes": [
+    "Crank or cam position sensor (or the pickup inside the distributor)",
+    "Loose or damaged wiring to that sensor",
+    "Distributor or timing problem"
+   ]
+  },
+  "ignition": {
+   "headline": "The computer isn't controlling the spark properly.",
+   "affects": [
+    "Engine running: misfires, stalling or poor power"
+   ],
+   "urgency": "high",
+   "drive": "Get it checked soon. If the engine shakes or misfires badly, drive gently or not at all.",
+   "fixes": [
+    "Ignition module or coil",
+    "Wiring between the computer and the ignition",
+    "Distributor problem"
+   ]
+  },
+  "o2": {
+   "headline": "The oxygen sensor isn't giving a useful reading.",
+   "affects": [
+    "Gas mileage",
+    "Emissions"
+   ],
+   "urgency": "medium",
+   "drive": "Usually safe to drive. Mileage may drop until it is fixed.",
+   "fixes": [
+    "Worn-out oxygen sensor (common on older cars)",
+    "Damaged or loose sensor wiring",
+    "Exhaust leak near the sensor"
+   ]
+  },
+  "o2heater": {
+   "headline": "The oxygen sensor's heater isn't working.",
+   "affects": [
+    "Gas mileage and emissions right after a cold start"
+   ],
+   "urgency": "low",
+   "drive": "Safe to drive.",
+   "fixes": [
+    "Oxygen sensor (the heater is built in)",
+    "Heater fuse or wiring"
+   ]
+  },
+  "lean": {
+   "headline": "The engine is running lean: too much air or too little fuel.",
+   "affects": [
+    "Gas mileage, power and smooth running",
+    "Running lean for a long time can overheat the engine"
+   ],
+   "urgency": "medium",
+   "drive": "Usually OK to drive, but get it looked at soon. Stop if it starts running badly.",
+   "fixes": [
+    "Vacuum leak (cracked hose or intake gasket)",
+    "Weak fuel pump, clogged fuel filter or dirty injectors",
+    "Worn oxygen sensor",
+    "Exhaust leak before the oxygen sensor"
+   ]
+  },
+  "rich": {
+   "headline": "The engine is running rich: too much fuel.",
+   "affects": [
+    "Gas mileage",
+    "The catalytic converter can overheat over time"
+   ],
+   "urgency": "medium",
+   "drive": "Usually OK to drive, but get it looked at soon.",
+   "fixes": [
+    "Leaking injector or fuel pressure too high (pressure regulator)",
+    "Faulty coolant temperature sensor",
+    "Worn oxygen sensor",
+    "Very dirty air filter"
+   ]
+  },
+  "coolant": {
+   "headline": "The engine temperature sensor's reading doesn't make sense.",
+   "affects": [
+    "Cold starts, idle and gas mileage",
+    "On some cars, the cooling fan"
+   ],
+   "urgency": "medium",
+   "drive": "Usually OK to drive. Watch the temperature gauge; if it climbs, pull over.",
+   "fixes": [
+    "Coolant temperature sensor",
+    "Its connector or wiring",
+    "Low coolant"
+   ]
+  },
+  "cold": {
+   "headline": "The engine is taking too long to warm up.",
+   "affects": [
+    "Heater output and gas mileage"
+   ],
+   "urgency": "low",
+   "drive": "Safe to drive.",
+   "fixes": [
+    "Thermostat stuck open (most common)",
+    "Coolant temperature sensor"
+   ]
+  },
+  "airtemp": {
+   "headline": "The intake air temperature sensor's reading doesn't make sense.",
+   "affects": [
+    "Gas mileage and cold starts"
+   ],
+   "urgency": "low",
+   "drive": "Safe to drive.",
+   "fixes": [
+    "Air temperature sensor",
+    "Its connector or wiring"
+   ]
+  },
+  "tps": {
+   "headline": "The throttle position sensor's reading doesn't make sense.",
+   "affects": [
+    "Idle, acceleration and (automatics) shifting"
+   ],
+   "urgency": "medium",
+   "drive": "Usually OK to drive gently. Get it checked soon if it hesitates or shifts strangely.",
+   "fixes": [
+    "Throttle position sensor",
+    "Its connector or wiring",
+    "Sensor adjustment (on some engines)"
+   ]
+  },
+  "map": {
+   "headline": "The engine vacuum (MAP) sensor reading is wrong.",
+   "affects": [
+    "Power, idle and gas mileage"
+   ],
+   "urgency": "medium",
+   "drive": "Usually OK to drive. Get it checked soon.",
+   "fixes": [
+    "Cracked or loose vacuum hose to the sensor (check first)",
+    "MAP sensor",
+    "Its connector or wiring"
+   ]
+  },
+  "maf": {
+   "headline": "The air flow sensor reading is wrong.",
+   "affects": [
+    "Power, idle and gas mileage",
+    "Possible stalling"
+   ],
+   "urgency": "medium",
+   "drive": "Usually OK to drive. Get it checked soon.",
+   "fixes": [
+    "Dirty or failed air flow sensor",
+    "Air leak between the sensor and the engine",
+    "Its connector or wiring"
+   ]
+  },
+  "baro": {
+   "headline": "The barometric (altitude) pressure reading is wrong.",
+   "affects": [
+    "Fuel mixture, mostly at different altitudes"
+   ],
+   "urgency": "low",
+   "drive": "Usually safe to drive.",
+   "fixes": [
+    "Pressure sensor or its hose",
+    "The engine computer (on cars with the sensor built in)"
+   ]
+  },
+  "speed": {
+   "headline": "The computer isn't getting a vehicle speed signal.",
+   "affects": [
+    "Speedometer, cruise control and (some cars) shifting and idle"
+   ],
+   "urgency": "low",
+   "drive": "Usually safe to drive. If the speedometer is dead, watch your speed.",
+   "fixes": [
+    "Vehicle speed sensor",
+    "Its wiring",
+    "Speedometer drive gear or cable (older cars)"
+   ]
+  },
+  "egr": {
+   "headline": "The EGR (exhaust gas recirculation) system isn't working right.",
+   "affects": [
+    "Emissions",
+    "Engine knock (pinging) under load, or a rough idle if it sticks open"
+   ],
+   "urgency": "low",
+   "drive": "Usually safe to drive. Use the right fuel and avoid heavy loads if it pings.",
+   "fixes": [
+    "Clogged EGR passages or valve (carbon)",
+    "EGR valve",
+    "Cracked vacuum hose or EGR control solenoid",
+    "EGR position sensor (where fitted)"
+   ]
+  },
+  "idle": {
+   "headline": "The idle speed control isn't working right.",
+   "affects": [
+    "Idle: too high, too low or stalling at stops"
+   ],
+   "urgency": "low",
+   "drive": "Usually safe to drive. Be ready for stalling when you stop.",
+   "fixes": [
+    "Dirty throttle body or idle air valve (clean first)",
+    "Idle air control valve or motor",
+    "Vacuum leak"
+   ]
+  },
+  "knock": {
+   "headline": "The engine knock sensor system isn't working right.",
+   "affects": [
+    "Power: the computer may hold back timing",
+    "Undetected knock can damage the engine"
+   ],
+   "urgency": "medium",
+   "drive": "OK to drive gently. Use the recommended fuel and avoid hard acceleration until fixed.",
+   "fixes": [
+    "Knock sensor or its wiring",
+    "Low-octane fuel",
+    "Carbon build-up"
+   ]
+  },
+  "computer": {
+   "headline": "The engine computer found a problem with itself or its memory chip.",
+   "affects": [
+    "Engine running: it may run on backup settings"
+   ],
+   "urgency": "high",
+   "drive": "Get it checked soon. The engine may run poorly or stall.",
+   "fixes": [
+    "Loose or corroded computer connectors (check first)",
+    "Memory chip (PROM) not seated right (GM)",
+    "Engine computer"
+   ]
+  },
+  "fuelpump": {
+   "headline": "There's a problem in the fuel pump circuit.",
+   "affects": [
+    "Starting and running: the engine may stall or not start"
+   ],
+   "urgency": "high",
+   "drive": "The car could stall or not restart. Get it checked before long trips.",
+   "fixes": [
+    "Fuel pump relay",
+    "Fuel pump wiring or fuse",
+    "Weak fuel pump"
+   ]
+  },
+  "injector": {
+   "headline": "There's a problem in the fuel injector circuit.",
+   "affects": [
+    "Engine running: misfires, poor power, stalling"
+   ],
+   "urgency": "high",
+   "drive": "Get it checked soon. If the engine runs badly, avoid driving.",
+   "fixes": [
+    "Injector wiring or connector",
+    "Fuel injector",
+    "Injector driver in the engine computer"
+   ]
+  },
+  "charging": {
+   "headline": "The charging system isn't working right.",
+   "affects": [
+    "Battery: it may go flat, or be overcharged",
+    "Lights and electronics"
+   ],
+   "urgency": "high",
+   "drive": "Get it checked soon. If the battery light is on or lights dim, the car may stop running when the battery runs out.",
+   "fixes": [
+    "Alternator or its voltage regulator",
+    "Loose or worn drive belt",
+    "Battery cables and connections"
+   ]
+  },
+  "evap": {
+   "headline": "The fuel vapor (EVAP) purge system isn't working right.",
+   "affects": [
+    "Emissions",
+    "Possibly a fuel smell"
+   ],
+   "urgency": "low",
+   "drive": "Safe to drive.",
+   "fixes": [
+    "Purge solenoid or its wiring",
+    "Cracked vacuum hose",
+    "Charcoal canister"
+   ]
+  },
+  "air": {
+   "headline": "The secondary air (air pump) system isn't working right.",
+   "affects": [
+    "Emissions"
+   ],
+   "urgency": "low",
+   "drive": "Safe to drive.",
+   "fixes": [
+    "Air pump or its belt",
+    "Air diverter valve or hoses",
+    "Control solenoid or wiring"
+   ]
+  },
+  "fan": {
+   "headline": "There's a problem in the cooling fan circuit.",
+   "affects": [
+    "Engine temperature: it can overheat in traffic"
+   ],
+   "urgency": "medium",
+   "drive": "Watch the temperature gauge, especially in traffic. Pull over if it climbs.",
+   "fixes": [
+    "Fan relay or fuse",
+    "Fan motor",
+    "Wiring"
+   ]
+  },
+  "relay": {
+   "headline": "There's a problem in one of the computer's control circuits.",
+   "affects": [
+    "The feature that circuit runs (A/C, cruise control and so on)"
+   ],
+   "urgency": "low",
+   "drive": "Usually safe to drive.",
+   "fixes": [
+    "The relay or solenoid for that circuit",
+    "Its fuse or wiring"
+   ]
+  },
+  "trans": {
+   "headline": "The computer found a problem with the automatic transmission controls.",
+   "affects": [
+    "Shifting: harsh or late shifts, or no lockup"
+   ],
+   "urgency": "medium",
+   "drive": "Usually OK to drive gently. Get it checked soon to avoid transmission wear.",
+   "fixes": [
+    "Transmission solenoid or its wiring",
+    "Transmission sensor or switch",
+    "Low or burnt transmission fluid"
+   ]
+  },
+  "vtec": {
+   "headline": "The VTEC system isn't working right.",
+   "affects": [
+    "Power at high RPM"
+   ],
+   "urgency": "medium",
+   "drive": "OK to drive, with less power at high RPM.",
+   "fixes": [
+    "Low or dirty engine oil (check first)",
+    "VTEC solenoid or its screen",
+    "VTEC pressure switch or wiring"
+   ]
+  },
+  "turbo": {
+   "headline": "The turbo boost control isn't working right.",
+   "affects": [
+    "Power, or the engine may be over-boosting"
+   ],
+   "urgency": "medium",
+   "drive": "Drive gently and get it checked soon. Over-boost can damage the engine.",
+   "fixes": [
+    "Wastegate control solenoid or hoses",
+    "Wastegate",
+    "Boost sensor"
+   ]
+  },
+  "start": {
+   "headline": "The computer isn't seeing the starter signal.",
+   "affects": [
+    "Cold starting"
+   ],
+   "urgency": "low",
+   "drive": "Usually safe to drive.",
+   "fixes": [
+    "Starter signal wire or fuse",
+    "Park/neutral switch"
+   ]
+  },
+  "load": {
+   "headline": "The electrical load detector isn't working.",
+   "affects": [
+    "Idle with lights or A/C on"
+   ],
+   "urgency": "low",
+   "drive": "Safe to drive.",
+   "fixes": [
+    "Electrical load detector (in the under-hood fuse box)",
+    "Its wiring"
+   ]
+  },
+  "switches": {
+   "headline": "Something wasn't in test position when you read the codes.",
+   "affects": [],
+   "urgency": "low",
+   "drive": "Not a fault by itself.",
+   "fixes": [
+    "Turn the A/C off, put the transmission in Park or Neutral and keep your foot off the gas, then read the codes again"
+   ]
+  },
+  "reminder": {
+   "headline": "The emissions maintenance reminder needs resetting.",
+   "affects": [
+    "The reminder light"
+   ],
+   "urgency": "low",
+   "drive": "Safe to drive.",
+   "fixes": [
+    "Reset the emissions maintenance reminder (see the service manual)"
+   ]
+  }
+ },
+ "makes": [
+  {
+   "id": "gm",
+   "name": "GM",
+   "brands": "Chevrolet, GMC, Pontiac, Buick, Oldsmobile, Cadillac",
+   "years": "1981–1995",
+   "light": "Check Engine or Service Engine Soon light",
+   "steps": [
+    "Park, set the parking brake and turn the engine off.",
+    "Find the diagnostic plug (ALDL) under the dashboard on the driver's side: a flat 12-pin plug with two rows of terminals.",
+    "Connect the two terminals at the end of the top row, marked A and B, with a paperclip bent into a U or a short jumper wire.",
+    "Turn the key to ON. Don't start the engine.",
+    "Watch the Check Engine light and count the flashes."
+   ],
+   "reading": [
+    "Each code has two digits. Count the flashes, then a short pause, then count again: flash, pause, flash-flash is code 12.",
+    "A longer pause separates one code from the next. Each code flashes three times.",
+    "Code 12 always comes first: it means the test is running. If only 12 repeats, no problems are stored."
+   ],
+   "clearing": [
+    "Turn the key off and remove the paperclip. Don't start the engine while it's connected.",
+    "To clear the codes after a repair, disconnect the battery's negative cable for 30 seconds (this also resets the radio and clock)."
+   ],
+   "caution": "If your car has a 16-pin plug instead (some 1994–95 GM), this method usually doesn't work.",
+   "codes": {
+    "12": {
+     "meaning": "No engine speed signal: normal with the key on and the engine off. It flashes first to show the test is running.",
+     "topic": "info",
+     "headline": "Normal: the test is running.",
+     "info": true
+    },
+    "13": {
+     "meaning": "Oxygen sensor circuit open (no signal)",
+     "topic": "o2"
+    },
+    "14": {
+     "meaning": "Coolant temperature sensor circuit: high temperature shown (signal voltage low)",
+     "topic": "coolant"
+    },
+    "15": {
+     "meaning": "Coolant temperature sensor circuit: low temperature shown (signal voltage high)",
+     "topic": "coolant"
+    },
+    "21": {
+     "meaning": "Throttle position sensor circuit: signal voltage high",
+     "topic": "tps"
+    },
+    "22": {
+     "meaning": "Throttle position sensor circuit: signal voltage low",
+     "topic": "tps"
+    },
+    "23": {
+     "meaning": "Intake air temperature sensor circuit: low temperature shown",
+     "topic": "airtemp"
+    },
+    "24": {
+     "meaning": "Vehicle speed sensor: no signal",
+     "topic": "speed"
+    },
+    "25": {
+     "meaning": "Intake air temperature sensor circuit: high temperature shown",
+     "topic": "airtemp"
+    },
+    "32": {
+     "meaning": "EGR system fault",
+     "topic": "egr"
+    },
+    "33": {
+     "meaning": "MAP sensor: signal voltage high (low vacuum). On engines with an air flow sensor: air flow signal too high",
+     "topic": "map"
+    },
+    "34": {
+     "meaning": "MAP sensor: signal voltage low (high vacuum). On engines with an air flow sensor: air flow signal too low",
+     "topic": "map"
+    },
+    "35": {
+     "meaning": "Idle speed control: idle speed error",
+     "topic": "idle"
+    },
+    "42": {
+     "meaning": "Electronic spark timing (EST) circuit fault",
+     "topic": "ignition"
+    },
+    "43": {
+     "meaning": "Electronic spark control: knock sensor circuit",
+     "topic": "knock"
+    },
+    "44": {
+     "meaning": "Oxygen sensor shows lean exhaust",
+     "topic": "lean"
+    },
+    "45": {
+     "meaning": "Oxygen sensor shows rich exhaust",
+     "topic": "rich"
+    },
+    "51": {
+     "meaning": "PROM or MEM-CAL (memory chip) error: faulty or not seated right",
+     "topic": "computer"
+    },
+    "53": {
+     "meaning": "System voltage too high (on most fuel-injected engines)",
+     "topic": "charging"
+    },
+    "54": {
+     "meaning": "Fuel pump circuit: low voltage",
+     "topic": "fuelpump"
+    },
+    "55": {
+     "meaning": "Engine computer (ECM) fault",
+     "topic": "computer"
+    }
+   }
+  },
+  {
+   "id": "ford",
+   "name": "Ford",
+   "brands": "Ford, Lincoln, Mercury",
+   "years": "1984–1995",
+   "light": "Check Engine light",
+   "steps": [
+    "Park, set the parking brake, turn the engine off, turn the A/C off, and put the transmission in Park (or Neutral for a manual).",
+    "In the engine bay, usually near the driver-side fender or firewall, find the self-test connector: a six-pin plug shaped like a trapezoid, with a separate single-wire plug next to it.",
+    "Connect the single-wire plug to the signal-return terminal (usually terminal 2) of the six-pin plug with a jumper wire. If you're not sure which terminal it is, check a wiring diagram for your car.",
+    "Turn the key to ON. Don't start the engine.",
+    "After a few seconds, watch the Check Engine light and count the flashes."
+   ],
+   "reading": [
+    "Codes have two digits on most cars up to about 1991, and three digits after that.",
+    "Count the flashes for each digit. A short pause separates the digits, and a longer pause separates one code from the next.",
+    "First come the codes for problems right now, then a single flash, then the codes saved from earlier drives.",
+    "Code 11 (or 111) means no problems."
+   ],
+   "clearing": [
+    "Turn the key off and remove the jumper wire.",
+    "To clear saved codes after a repair, start the test again and remove the jumper while the codes are flashing, or disconnect the battery's negative cable for 30 seconds."
+   ],
+   "caution": "Never connect the jumper to the six-pin plug's power terminal.",
+   "codes": {
+    "11": {
+     "meaning": "System pass: no problems found",
+     "topic": "info",
+     "headline": "No problems found.",
+     "info": true
+    },
+    "14": {
+     "meaning": "Ignition pickup (PIP) signal erratic",
+     "topic": "rpm"
+    },
+    "15": {
+     "meaning": "Computer memory test failed. In the saved codes, usually means power to the computer's memory was lost (battery disconnected)",
+     "topic": "memory"
+    },
+    "18": {
+     "meaning": "Spark output (SPOUT) circuit open, or loss of the ignition (tach) signal",
+     "topic": "ignition"
+    },
+    "21": {
+     "meaning": "Engine coolant temperature sensor out of range",
+     "topic": "coolant"
+    },
+    "22": {
+     "meaning": "MAP or barometric pressure sensor out of range",
+     "topic": "map"
+    },
+    "23": {
+     "meaning": "Throttle position sensor out of range",
+     "topic": "tps"
+    },
+    "24": {
+     "meaning": "Air charge (intake air) temperature sensor out of range",
+     "topic": "airtemp"
+    },
+    "26": {
+     "meaning": "Mass air flow sensor out of range",
+     "topic": "maf"
+    },
+    "29": {
+     "meaning": "No signal from the vehicle speed sensor",
+     "topic": "speed"
+    },
+    "31": {
+     "meaning": "EGR position/pressure sensor circuit: voltage below minimum",
+     "topic": "egr"
+    },
+    "32": {
+     "meaning": "EGR sensor voltage below the closed-valve value",
+     "topic": "egr"
+    },
+    "33": {
+     "meaning": "EGR valve not opening (no EGR flow seen)",
+     "topic": "egr"
+    },
+    "34": {
+     "meaning": "EGR sensor voltage out of range",
+     "topic": "egr"
+    },
+    "35": {
+     "meaning": "EGR sensor circuit: voltage above maximum",
+     "topic": "egr"
+    },
+    "41": {
+     "meaning": "Oxygen sensor shows lean (no switching)",
+     "topic": "lean"
+    },
+    "42": {
+     "meaning": "Oxygen sensor shows rich (no switching)",
+     "topic": "rich"
+    },
+    "44": {
+     "meaning": "Secondary air (air pump) system not working",
+     "topic": "air"
+    },
+    "51": {
+     "meaning": "Coolant temperature sensor: signal too high (open circuit)",
+     "topic": "coolant"
+    },
+    "53": {
+     "meaning": "Throttle position sensor: signal too high",
+     "topic": "tps"
+    },
+    "54": {
+     "meaning": "Air charge temperature sensor: signal too high (open circuit)",
+     "topic": "airtemp"
+    },
+    "56": {
+     "meaning": "Mass air flow sensor: signal too high",
+     "topic": "maf"
+    },
+    "61": {
+     "meaning": "Coolant temperature sensor: signal too low (shorted)",
+     "topic": "coolant"
+    },
+    "63": {
+     "meaning": "Throttle position sensor: signal too low",
+     "topic": "tps"
+    },
+    "64": {
+     "meaning": "Air charge temperature sensor: signal too low (shorted)",
+     "topic": "airtemp"
+    },
+    "66": {
+     "meaning": "Mass air flow sensor: signal too low",
+     "topic": "maf"
+    },
+    "67": {
+     "meaning": "Transmission not in Park or Neutral, or A/C on, during the test",
+     "topic": "switches",
+     "info": true
+    },
+    "85": {
+     "meaning": "Canister purge solenoid circuit fault",
+     "topic": "evap"
+    },
+    "87": {
+     "meaning": "Fuel pump primary circuit fault",
+     "topic": "fuelpump"
+    },
+    "95": {
+     "meaning": "Fuel pump secondary circuit fault (ground side)",
+     "topic": "fuelpump"
+    },
+    "96": {
+     "meaning": "Fuel pump secondary circuit fault (open)",
+     "topic": "fuelpump"
+    },
+    "111": {
+     "meaning": "System pass: no problems found",
+     "topic": "info",
+     "headline": "No problems found.",
+     "info": true
+    },
+    "112": {
+     "meaning": "Intake air temperature sensor: signal low (shorted)",
+     "topic": "airtemp"
+    },
+    "113": {
+     "meaning": "Intake air temperature sensor: signal high (open circuit)",
+     "topic": "airtemp"
+    },
+    "114": {
+     "meaning": "Intake air temperature sensor out of range",
+     "topic": "airtemp"
+    },
+    "116": {
+     "meaning": "Coolant temperature sensor out of range",
+     "topic": "coolant"
+    },
+    "117": {
+     "meaning": "Coolant temperature sensor: signal low (shorted)",
+     "topic": "coolant"
+    },
+    "118": {
+     "meaning": "Coolant temperature sensor: signal high (open circuit)",
+     "topic": "coolant"
+    },
+    "121": {
+     "meaning": "Throttle position sensor out of range",
+     "topic": "tps"
+    },
+    "122": {
+     "meaning": "Throttle position sensor: signal low",
+     "topic": "tps"
+    },
+    "123": {
+     "meaning": "Throttle position sensor: signal high",
+     "topic": "tps"
+    },
+    "157": {
+     "meaning": "Mass air flow sensor: signal below minimum",
+     "topic": "maf"
+    },
+    "158": {
+     "meaning": "Mass air flow sensor: signal above maximum",
+     "topic": "maf"
+    },
+    "159": {
+     "meaning": "Mass air flow sensor out of range",
+     "topic": "maf"
+    },
+    "172": {
+     "meaning": "Oxygen sensor (first or only bank) shows lean",
+     "topic": "lean"
+    },
+    "173": {
+     "meaning": "Oxygen sensor (first or only bank) shows rich",
+     "topic": "rich"
+    },
+    "175": {
+     "meaning": "Oxygen sensor (second bank) shows lean",
+     "topic": "lean"
+    },
+    "176": {
+     "meaning": "Oxygen sensor (second bank) shows rich",
+     "topic": "rich"
+    },
+    "211": {
+     "meaning": "Ignition pickup (PIP) circuit fault",
+     "topic": "rpm"
+    },
+    "212": {
+     "meaning": "Loss of the ignition (tach) signal to the computer",
+     "topic": "ignition"
+    },
+    "213": {
+     "meaning": "Spark output (SPOUT) circuit open",
+     "topic": "ignition"
+    },
+    "327": {
+     "meaning": "EGR sensor circuit: voltage below minimum",
+     "topic": "egr"
+    },
+    "332": {
+     "meaning": "Not enough EGR flow",
+     "topic": "egr"
+    },
+    "337": {
+     "meaning": "EGR sensor circuit: voltage above maximum",
+     "topic": "egr"
+    },
+    "452": {
+     "meaning": "No signal from the vehicle speed sensor",
+     "topic": "speed"
+    },
+    "511": {
+     "meaning": "Computer memory (ROM) test failed",
+     "topic": "computer"
+    },
+    "512": {
+     "meaning": "Keep-alive memory lost (battery disconnected, or a power problem to the computer)",
+     "topic": "memory"
+    },
+    "513": {
+     "meaning": "Computer internal voltage fault",
+     "topic": "computer"
+    },
+    "556": {
+     "meaning": "Fuel pump relay (primary) circuit fault",
+     "topic": "fuelpump"
+    },
+    "558": {
+     "meaning": "EGR vacuum control solenoid circuit fault",
+     "topic": "egr"
+    },
+    "565": {
+     "meaning": "Canister purge solenoid circuit fault",
+     "topic": "evap"
+    }
+   }
+  },
+  {
+   "id": "chrysler",
+   "name": "Chrysler",
+   "brands": "Chrysler, Dodge, Plymouth, Eagle, Jeep (about 1991 on)",
+   "years": "1983–1995",
+   "light": "Check Engine light",
+   "steps": [
+    "Park, set the parking brake and turn the engine off.",
+    "Turn the key ON, OFF, ON, OFF, ON within five seconds, and leave it ON. Don't start the engine.",
+    "The Check Engine light comes on for a couple of seconds, then starts flashing codes. Count the flashes."
+   ],
+   "reading": [
+    "Each code has two digits. Count the flashes, then a short pause, then count again: flash-flash-flash, pause, flash-flash is code 32.",
+    "A longer pause separates one code from the next.",
+    "Code 55 is always last: it means the end of the codes. If you only see 55, no problems are stored."
+   ],
+   "clearing": [
+    "Turn the key off.",
+    "To clear the codes after a repair, disconnect the battery's negative cable for 30 seconds. Code 12 will show next time: that's normal after the battery is disconnected."
+   ],
+   "caution": "Jeeps from before about 1991 use a different system, and this method doesn't work on them.",
+   "codes": {
+    "11": {
+     "meaning": "No ignition (crank) reference signal seen since the battery was connected",
+     "topic": "rpm"
+    },
+    "12": {
+     "meaning": "The computer's memory was cleared recently (battery or computer disconnected)",
+     "topic": "memory",
+     "info": true
+    },
+    "13": {
+     "meaning": "MAP sensor vacuum: no change in reading (check its vacuum hose)",
+     "topic": "map"
+    },
+    "14": {
+     "meaning": "MAP sensor voltage too low or too high",
+     "topic": "map"
+    },
+    "15": {
+     "meaning": "No vehicle speed (distance) sensor signal",
+     "topic": "speed"
+    },
+    "17": {
+     "meaning": "Engine stays cold too long",
+     "topic": "cold"
+    },
+    "21": {
+     "meaning": "Oxygen sensor signal stays at the center (not switching)",
+     "topic": "o2"
+    },
+    "22": {
+     "meaning": "Coolant temperature sensor voltage too high or too low",
+     "topic": "coolant"
+    },
+    "23": {
+     "meaning": "Intake (charge) air temperature sensor voltage too high or too low",
+     "topic": "airtemp"
+    },
+    "24": {
+     "meaning": "Throttle position sensor voltage too high or too low",
+     "topic": "tps"
+    },
+    "25": {
+     "meaning": "Idle speed control (AIS motor) circuit fault",
+     "topic": "idle"
+    },
+    "26": {
+     "meaning": "Fuel injector circuit: peak current not reached",
+     "topic": "injector"
+    },
+    "27": {
+     "meaning": "Fuel injector control circuit not responding",
+     "topic": "injector"
+    },
+    "31": {
+     "meaning": "EVAP canister purge solenoid circuit fault",
+     "topic": "evap"
+    },
+    "32": {
+     "meaning": "EGR solenoid circuit or EGR system fault",
+     "topic": "egr"
+    },
+    "33": {
+     "meaning": "A/C clutch relay circuit fault",
+     "topic": "relay"
+    },
+    "34": {
+     "meaning": "Speed control (cruise) solenoid circuit fault",
+     "topic": "relay"
+    },
+    "35": {
+     "meaning": "Radiator fan relay circuit fault",
+     "topic": "fan"
+    },
+    "36": {
+     "meaning": "Turbo wastegate solenoid circuit fault (turbo engines)",
+     "topic": "turbo"
+    },
+    "37": {
+     "meaning": "Transmission torque converter lockup solenoid circuit (on some: shift indicator light)",
+     "topic": "trans"
+    },
+    "41": {
+     "meaning": "Alternator field not switching properly",
+     "topic": "charging"
+    },
+    "42": {
+     "meaning": "Auto shutdown (ASD) / fuel pump relay circuit fault",
+     "topic": "fuelpump"
+    },
+    "43": {
+     "meaning": "Ignition coil control circuit fault",
+     "topic": "ignition"
+    },
+    "44": {
+     "meaning": "Battery temperature sensor (in the computer) out of range",
+     "topic": "charging"
+    },
+    "46": {
+     "meaning": "Charging system voltage too high",
+     "topic": "charging"
+    },
+    "47": {
+     "meaning": "Charging system voltage too low",
+     "topic": "charging"
+    },
+    "51": {
+     "meaning": "Oxygen sensor stuck lean (fuel mixture lean)",
+     "topic": "lean"
+    },
+    "52": {
+     "meaning": "Oxygen sensor stuck rich (fuel mixture rich)",
+     "topic": "rich"
+    },
+    "53": {
+     "meaning": "Internal engine computer fault",
+     "topic": "computer"
+    },
+    "54": {
+     "meaning": "No camshaft (distributor sync) pickup signal",
+     "topic": "rpm"
+    },
+    "55": {
+     "meaning": "End of codes",
+     "topic": "info",
+     "headline": "End of the codes: not a fault.",
+     "info": true
+    },
+    "61": {
+     "meaning": "Barometric read solenoid circuit fault",
+     "topic": "baro"
+    },
+    "62": {
+     "meaning": "Emissions maintenance reminder mileage not saved",
+     "topic": "reminder"
+    },
+    "63": {
+     "meaning": "The computer couldn't save to its memory (EEPROM write denied)",
+     "topic": "computer"
+    }
+   }
+  },
+  {
+   "id": "toyota",
+   "name": "Toyota",
+   "brands": "Toyota, Lexus",
+   "years": "1985–1995",
+   "light": "Check Engine light",
+   "steps": [
+    "Park, set the parking brake, turn the engine off, turn the A/C off, and put the transmission in Park (or Neutral for a manual). Keep your foot off the gas.",
+    "Find the diagnosis box in the engine bay (often near the fuse box or a strut tower, labeled DIAGNOSIS) and open its lid. The terminal names are printed inside the lid. Some 1990s models also have the same terminals in a plug under the dashboard.",
+    "Connect terminals TE1 and E1 with a paperclip or a short jumper wire.",
+    "Turn the key to ON. Don't start the engine.",
+    "Watch the Check Engine light and count the flashes."
+   ],
+   "reading": [
+    "If the light blinks evenly and quickly, on and off, over and over, no problems are stored.",
+    "Otherwise each code has two digits: count the flashes, a pause of about a second and a half, then count again. Flash, pause, flash-flash is code 12.",
+    "A longer pause separates one code from the next, and the whole list repeats after an even longer pause."
+   ],
+   "clearing": [
+    "Turn the key off and remove the jumper wire.",
+    "To clear the codes after a repair, pull the EFI fuse for at least 10 seconds with the key off, or disconnect the battery's negative cable."
+   ],
+   "caution": "Use only terminals TE1 and E1. Connecting the wrong terminals can damage the engine computer.",
+   "codes": {
+    "12": {
+     "meaning": "No engine speed (NE/G) signal to the computer while cranking",
+     "topic": "rpm"
+    },
+    "13": {
+     "meaning": "Engine speed (NE) signal missing at higher RPM",
+     "topic": "rpm"
+    },
+    "14": {
+     "meaning": "No ignition confirmation (IGF) signal from the igniter",
+     "topic": "ignition"
+    },
+    "16": {
+     "meaning": "Automatic transmission control signal fault",
+     "topic": "trans"
+    },
+    "21": {
+     "meaning": "Main oxygen sensor signal or heater fault",
+     "topic": "o2"
+    },
+    "22": {
+     "meaning": "Coolant temperature sensor circuit open or shorted",
+     "topic": "coolant"
+    },
+    "24": {
+     "meaning": "Intake air temperature sensor circuit open or shorted",
+     "topic": "airtemp"
+    },
+    "25": {
+     "meaning": "Air-fuel mixture lean",
+     "topic": "lean"
+    },
+    "26": {
+     "meaning": "Air-fuel mixture rich",
+     "topic": "rich"
+    },
+    "27": {
+     "meaning": "Rear (sub) oxygen sensor signal fault",
+     "topic": "o2"
+    },
+    "28": {
+     "meaning": "Second-bank oxygen sensor signal fault (V6/V8)",
+     "topic": "o2"
+    },
+    "31": {
+     "meaning": "Vacuum (MAP) sensor or air flow meter circuit fault",
+     "topic": "map"
+    },
+    "32": {
+     "meaning": "Air flow meter circuit fault",
+     "topic": "maf"
+    },
+    "34": {
+     "meaning": "Turbocharging pressure fault (turbo models)",
+     "topic": "turbo"
+    },
+    "41": {
+     "meaning": "Throttle position sensor circuit fault",
+     "topic": "tps"
+    },
+    "42": {
+     "meaning": "Vehicle speed sensor: no signal",
+     "topic": "speed"
+    },
+    "43": {
+     "meaning": "No starter signal (STA) seen",
+     "topic": "start"
+    },
+    "51": {
+     "meaning": "A/C on, throttle not fully closed, or transmission not in Park/Neutral while reading codes",
+     "topic": "switches",
+     "info": true
+    },
+    "52": {
+     "meaning": "Knock sensor signal fault",
+     "topic": "knock"
+    },
+    "53": {
+     "meaning": "Knock control fault inside the engine computer",
+     "topic": "knock"
+    },
+    "55": {
+     "meaning": "Second knock sensor signal fault (V6/V8)",
+     "topic": "knock"
+    },
+    "71": {
+     "meaning": "EGR system fault",
+     "topic": "egr"
+    }
+   }
+  },
+  {
+   "id": "honda",
+   "name": "Honda",
+   "brands": "Honda, Acura",
+   "years": "1988–1995",
+   "light": "Check Engine light, or a red light on the engine computer",
+   "steps": [
+    "Park, set the parking brake and turn the engine off.",
+    "About 1988–1991: the engine computer is under the passenger-side carpet or behind the passenger kick panel. It has a small red light you can see through a little window.",
+    "About 1992–1995: find the two-pin service check connector under the passenger side of the dashboard, near the glovebox or kick panel (often blue or brown). Connect its two terminals with a paperclip or a short jumper wire.",
+    "Turn the key to ON. Don't start the engine.",
+    "Watch the red light on the computer (older cars) or the Check Engine light (newer cars) and count the flashes."
+   ],
+   "reading": [
+    "Honda codes use long and short flashes. Each long flash counts as 10 and each short flash as 1.",
+    "One long flash and four short flashes is code 14. Four short flashes alone is code 4.",
+    "A pause separates one code from the next. If the light doesn't flash at all, no problems are stored."
+   ],
+   "clearing": [
+    "Turn the key off and remove the paperclip.",
+    "To clear the codes after a repair, pull the BACK UP (radio) fuse in the under-hood fuse box for 10 seconds, or disconnect the battery's negative cable. This also resets the radio and clock."
+   ],
+   "caution": "If the light stays on solid and won't flash, the engine computer itself may have a problem.",
+   "codes": {
+    "1": {
+     "meaning": "Front (primary) oxygen sensor fault",
+     "topic": "o2"
+    },
+    "3": {
+     "meaning": "MAP sensor electrical fault",
+     "topic": "map"
+    },
+    "4": {
+     "meaning": "Crank angle sensor (CKP) fault",
+     "topic": "rpm"
+    },
+    "5": {
+     "meaning": "MAP sensor vacuum fault (check its hose)",
+     "topic": "map"
+    },
+    "6": {
+     "meaning": "Coolant temperature sensor fault",
+     "topic": "coolant"
+    },
+    "7": {
+     "meaning": "Throttle position sensor fault",
+     "topic": "tps"
+    },
+    "8": {
+     "meaning": "TDC (top dead center) sensor fault",
+     "topic": "rpm"
+    },
+    "9": {
+     "meaning": "Cylinder position (CYP) sensor fault",
+     "topic": "rpm"
+    },
+    "10": {
+     "meaning": "Intake air temperature sensor fault",
+     "topic": "airtemp"
+    },
+    "12": {
+     "meaning": "EGR system fault",
+     "topic": "egr"
+    },
+    "13": {
+     "meaning": "Barometric pressure sensor fault",
+     "topic": "baro"
+    },
+    "14": {
+     "meaning": "Idle air control valve (EACV/IACV) fault",
+     "topic": "idle"
+    },
+    "15": {
+     "meaning": "Ignition output signal fault",
+     "topic": "ignition"
+    },
+    "16": {
+     "meaning": "Fuel injector circuit fault",
+     "topic": "injector"
+    },
+    "17": {
+     "meaning": "Vehicle speed sensor fault",
+     "topic": "speed"
+    },
+    "19": {
+     "meaning": "Automatic transmission lockup control solenoid fault",
+     "topic": "trans"
+    },
+    "20": {
+     "meaning": "Electrical load detector (ELD) fault",
+     "topic": "load"
+    },
+    "21": {
+     "meaning": "VTEC solenoid valve fault",
+     "topic": "vtec"
+    },
+    "22": {
+     "meaning": "VTEC oil pressure switch fault",
+     "topic": "vtec"
+    },
+    "23": {
+     "meaning": "Knock sensor fault",
+     "topic": "knock"
+    },
+    "41": {
+     "meaning": "Front oxygen sensor heater fault",
+     "topic": "o2heater"
+    },
+    "43": {
+     "meaning": "Fuel supply system fault (mixture too lean or rich)",
+     "topic": "lean"
+    },
+    "45": {
+     "meaning": "Fuel system too rich or too lean",
+     "topic": "rich"
+    },
+    "70": {
+     "meaning": "Automatic transmission fault (the transmission has its own codes)",
+     "topic": "trans"
+    }
+   }
+  }
+ ]
+}
