@@ -164,7 +164,8 @@
 
   var q=new URLSearchParams(location.search);
   var car=makeRow(q.get('car'))?q.get('car'):'';
-  var fromApp=q.has('pick')||q.has('car');
+  // Opened from the app (after it checked the adapter), not from the website's demo.
+  var fromApp=(q.has('pick')||q.has('car'))&&q.get('from')!=='site';
   var forced=gear(q.get('pick'));
   var sel=document.getElementById('make');
   sel.innerHTML=(car?'':'<option value="" selected>Choose your make…</option>')+MAKES.map(function(m){return '<option value="'+m[0]+'"'+(m[0]===car?' selected':'')+'>'+esc(m[1])+'</option>';}).join('');

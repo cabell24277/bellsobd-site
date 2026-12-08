@@ -229,6 +229,18 @@
   .cp-f select{font:inherit;font-size:.95rem;font-weight:500;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;min-width:0;min-height:42px}
   .cp-f select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
   .cp-note{margin:10px 0 0;font-size:.82rem;color:var(--muted);line-height:1.45}
+  .cp-fit{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.45}
+  .cp-fit b{font-weight:600}
+  .howto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:26px}
+  .howto-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
+  .howto-card h3{font-family:var(--display);font-size:1.1rem;font-weight:600;margin:0 0 10px}
+  .howto-card ol{margin:0;padding-left:1.25em;display:grid;gap:8px}
+  .howto-card li{line-height:1.5}
+  .howto-card .fine-print{margin:12px 0 0;font-size:.85rem;color:var(--muted);line-height:1.45}
+  .howto-learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
+  .howto-learn div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+  .howto-learn h3{font-family:var(--display);font-size:1rem;font-weight:600;margin:0 0 6px}
+  .howto-learn p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
   @media (max-width:520px){.cp-row{grid-template-columns:96px minmax(0,1fr)}.cp-m{grid-column:1 / -1}}
   .demo-phone{--ia:#165cbe;--ibg:#f1f1f6;--icard:#fff;--ifg:#11131a;--imut:#70707a;--iln:#e3e3ea;--ired:#e5402f;--igrn:#28a745;--iorg:#f08a16;
     width:min(332px,92vw);background:#0b0c0f;border:10px solid #0b0c0f;border-radius:44px;box-shadow:0 28px 66px -30px rgba(0,0,0,.6);overflow:hidden}
@@ -573,7 +585,7 @@
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
       <p>This is the app's built-in Demo Mode, running right in your browser. Pick your own car's year, make and model below to see how the app works on it. It starts as a 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX&nbsp;Wi-Fi</strong> adapter plugged in, so you can see everything the app can do. Scan it and dig into a code, then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed to try it.</p>
-      <p style="font-size:.9rem">On your own car, you get every feature shown here as long as your adapter can do it. A capable adapter like the MX&nbsp;Wi-Fi reaches ABS, airbags, transmission and body modules; a basic ELM327 covers the engine and emissions. The app tests your adapter and tells you which you have. <a href="#adapter">Which adapter should I buy?</a></p>
+      <p style="font-size:.9rem">On your own car, you get every feature shown here as long as your adapter can do it. A capable adapter like the MX&nbsp;Wi-Fi reaches ABS, airbags, transmission and body modules; a basic ELM327 covers the engine and emissions. The app tests your adapter and tells you which you have. <a href="#adapter">Which adapter should I buy?</a> · <a href="#try-your-car">Try it on your car in the app</a></p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Demo car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -584,10 +596,58 @@
       </div>
       <p class="cp-note" id="dcNote" hidden></p>
       <p class="cp-note">Fully electric cars, such as Teslas, aren't listed: they don't use OBD-II.</p>
+      <p class="cp-fit" id="dcFit"></p>
     </form>
     <div class="demo-stage">
       <div class="demo-phone">
         <div class="demo-screen" id="demoScreen"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="try-your-car">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:56ch">
+      <span class="eyebrow">Before you buy an adapter</span>
+      <h2>Try the app on your own car.</h2>
+      <p>The app's Demo Mode lets you pick your car's year, make and model, then shows what Bell's OBD finds on it, as if an adapter were plugged in. You'll see how the app behaves on your car, and it tells you which adapter to buy for it. Nothing connects to a real car.</p>
+    </div>
+    <div class="howto-grid">
+      <div class="howto-card">
+        <h3>On iPhone</h3>
+        <ol>
+          <li>Open Bell's OBD. On <b>Let's check your car</b>, tap <b>Just looking? Try a demo on your car</b>.</li>
+          <li>Choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>, then tap <b>Try it on my&nbsp;…</b></li>
+          <li>The demo scans your car. Read the results to see what the app finds and how it explains it.</li>
+          <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy and why.</li>
+          <li>Tap <b>Try a different car</b> to compare another one.</li>
+        </ol>
+        <p class="fine-print">Closed that screen? Scroll down to <b>No adapter yet?</b>, pick your car and tap <b>Try demo</b>. While a demo is running, <b>Try it on your car</b> on the <b>My Car</b> tab switches cars.</p>
+      </div>
+      <div class="howto-card">
+        <h3>On Android and Windows</h3>
+        <ol>
+          <li>Open Bell's OBD and go to <b>My Car</b>.</li>
+          <li>Under <b>No adapter yet?</b>, choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>.</li>
+          <li>Tap <b>Try demo:&nbsp;…</b> The app connects to the simulated car and scans it.</li>
+          <li>Scroll down to <b>Best adapter for your&nbsp;…</b> to see which adapter to buy and why.</li>
+          <li>To try another car, tap <b>Disconnect</b>, pick it, and tap <b>Try demo</b> again.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="howto-learn">
+      <div>
+        <h3>How the app acts on your car</h3>
+        <p>Older cars (mostly before 2008) use older networks. The demo shows what can be read on them: engine codes, live data and readiness checks. Newer cars show every system the app reaches, such as ABS, airbags, transmission and body modules.</p>
+      </div>
+      <div>
+        <h3>Which adapter to buy</h3>
+        <p>The demo pretends a top-of-the-line OBDLink MX Wi-Fi is plugged in, so you see everything. The app then names the adapter your car needs. For most cars a budget adapter is enough; Ford and Mazda body modules need one that reaches their second network. <a href="adapter.html">See the adapter for your make →</a></p>
+      </div>
+      <div>
+        <h3>Your results will differ</h3>
+        <p>The demo car's trouble codes are made up to show how the app explains them. Your own car's codes, mileage and sensor readings come from your car once you plug in an adapter.</p>
       </div>
     </div>
   </div>
@@ -1705,6 +1765,16 @@
   }
   function gaugeVal(i){var p=parseV(SENSORS[i].v),n=num(i);return p?Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:p.d,maximumFractionDigits:p.d}):SENSORS[i].v;}
 
+  // The adapter to get for the demo car (the same advice as the apps and adapter.html).
+  // Older, pre-CAN cars read on any ELM327, so they get the best-value pick.
+  function adapterFor(car){
+    var g=car.group;
+    if(!car.can)return {id:'veepeak',n:'Veepeak OBDCheck BLE+',why:'A '+car.year+' uses an older network that every ELM327 adapter reads, so the best-value one is all you need.'};
+    if(g==='ford'||g==='mazda')return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on iPhone, Android and PC.'};
+    if(g==='bmw'||g==='toyota'||g==='subaru'||g==='vw'||g==='mercedes'||g==='volvo'||g==='jaguarLandRover')return {id:'obdlink-cx',n:'OBDLink CX',why:'It reaches the manufacturer modules that cheap adapters often miss on '+GROUPNAME[g]+' cars.'};
+    return {id:'veepeak',n:'Veepeak OBDCheck BLE+',why:GROUPNAME[g]+' uses standard diagnostics, so the best-value adapter reads everything the app offers.'};
+  }
+
   // ---- Year / make / model picker (lists only cars sold that year, like the apps) ----
   var selY=document.getElementById('dcYear'),selMk=document.getElementById('dcMake'),selMd=document.getElementById('dcModel');
   var noteEl=document.getElementById('dcNote'),nameEl=document.getElementById('dcName');
@@ -1717,6 +1787,8 @@
     opts(selY,ys,CAR.year);opts(selMk,makesFor(CAR.year),CAR.make);opts(selMd,modelsFor(CAR.year,CAR.make),CAR.model);
     var n=protoNote(CAR);noteEl.textContent=n;noteEl.hidden=!n;
     if(nameEl)nameEl.textContent=CAR.name;
+    var fit=document.getElementById('dcFit');
+    if(fit){var f=adapterFor(CAR);fit.innerHTML='Adapter to get for a '+esc(CAR.year+' '+CAR.make)+': <b>'+esc(f.n)+'</b>. '+esc(f.why)+' <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">Why, and where to buy →</a>';}
   }
   function pickCar(y,make,model){
     var car=buildCar(y,make,model);
