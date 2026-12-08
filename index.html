@@ -544,13 +544,13 @@
         <div class="pick">
           <div class="pick-top"><span class="pick-name">OBDLink MX Wi-Fi</span><span class="pick-tag">Wi-Fi</span><span class="pick-tag">Top pick</span></div>
           <div class="pick-meta"><span class="pick-tier">Premium</span></div>
-          <div class="pick-note">The one plugged into the demo below. Works with every version of the app (iPhone, Android and PC) and reaches ABS, airbag, transmission and body modules, including Ford's MS-CAN, so it unlocks every feature.</div>
+          <div class="pick-note">The one plugged into the demo below. Works with every version of the app (iPhone, Android and PC) and reaches ABS, airbag, transmission and body modules, including Ford's MS-CAN and GM's single-wire bus, so it unlocks every feature.</div>
           <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+MX+WiFi&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
         <div class="pick">
           <div class="pick-top"><span class="pick-name">OBDLink CX</span><span class="pick-tag">Bluetooth LE</span></div>
           <div class="pick-meta"><span class="pick-tier">Mid-range</span></div>
-          <div class="pick-note">Our pick for most cars that aren't a Ford or Mazda: faster and more reliable than the budget picks, on iPhone, Android and PC. Reads Ford's main bus only, not the MS-CAN body modules.</div>
+          <div class="pick-note">Our pick for most cars: faster and more reliable than the budget picks, on iPhone, Android and PC. It doesn't reach the second body bus on Ford/Mazda, 2005–2016 GM or Ford-era Jaguar/Land Rover.</div>
           <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+CX&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
         <div class="pick">
@@ -686,7 +686,7 @@
       </div>
       <div>
         <h3>Which adapter to buy</h3>
-        <p>The simulation pretends a top-of-the-line OBDLink MX Wi-Fi is plugged in, so you see everything. The app then names the adapter that unlocks the most on your car. For most cars that's the OBDLink CX (a budget adapter reads the same systems, more slowly); Ford and Mazda body modules need one that reaches their second network. <a href="adapter.html">See the adapter for your make →</a></p>
+        <p>The simulation pretends a top-of-the-line OBDLink MX Wi-Fi is plugged in, so you see everything. The app then names the adapter that unlocks the most on your car. For most cars that's the OBDLink CX (a budget adapter reads the same systems, more slowly); Ford and Mazda, 2005–2016 GM and Ford-era Jaguar/Land Rover body modules need one that reaches their second network. <a href="adapter.html">See the adapter for your make →</a></p>
       </div>
       <div>
         <h3>Your real results come from an adapter</h3>
@@ -1087,12 +1087,15 @@
     car.vin=makeVin(car,w);
     car.proto=protocolFor(car.year,car.group);
     car.can=car.proto==='can';
-    car.ms=(car.group==='ford'||car.group==='mazda')&&car.can&&car.year<=2019;
+    car.ms=((car.group==='ford'||car.group==='mazda')&&car.year<=2019||car.group==='jaguarLandRover'&&car.year<=2016)&&car.can;
+    car.sw=car.group==='gm'&&car.can&&car.year<=2016;
     car.turbo=car.name==='2025 Ford F-150';
     var g=car.group,awd=body==='t'||body==='s',y2=car.year,n;
     // How many modules answer a full scan (the same list the apps' demo adapter answers from).
     if(!car.can)n=car.proto==='kwp'?3:1;
     else if(g==='ford'||g==='mazda')n=car.ms?(8+(y2>=2010)+(y2>=2011)*3+(y2>=2008)+(awd||body==='v')):(9+awd);
+    else if(car.sw)n=9;
+    else if(g==='jaguarLandRover'&&car.ms)n=8;
     else n={gm:8,chrysler:7,toyota:9,subaru:7,honda:7,nissan:7,hyundaiKia:7,vw:8,bmw:7}[g]||6;
     car.modules=n;
     var pid={};
@@ -1106,7 +1109,8 @@
   }
   function protoNote(car){
     if(!car.can)return 'A '+car.year+' uses an older network ('+PNAME[car.proto]+'). You’ll see what the app can read on it: engine codes, live data and readiness'+(car.proto==='kwp'?', plus ABS and airbag':'')+'.';
-    if(car.ms)return 'Its body modules (climate, doors, radio) are on '+GROUPNAME[car.group]+'’s MS-CAN bus; the demo adapter reaches them.';
+    if(car.ms)return 'Its body modules (climate, doors, radio) are on a separate MS-CAN bus; the demo adapter reaches them.';
+    if(car.sw)return 'Its radio, climate and keyless entry are on GM’s single-wire CAN bus; the demo adapter reaches them.';
     return '';
   }
 
@@ -2115,8 +2119,10 @@
   function adapterFor(car){
     var g=car.group;
     if(car.proto==='pwm'||car.proto==='vpw')return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'A '+car.year+' uses the older J1850 network, which the OBDLink MX reads fully and quickly, on iPhone, Android and PC.'};
-    if(g==='ford'||g==='mazda')return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on iPhone, Android and PC.'};
-    if(g==='bmw'||g==='toyota'||g==='subaru'||g==='vw'||g==='mercedes'||g==='volvo'||g==='jaguarLandRover')return {id:'obdlink-cx',n:'OBDLink CX',why:'It reaches the manufacturer modules that cheap adapters often miss on '+GROUPNAME[g]+' cars.'};
+    if(g==='ford'||g==='mazda'||car.ms)return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on iPhone, Android and PC.'};
+    if(car.sw)return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It also reaches the radio, climate and keyless-entry modules on GM’s single-wire network, which only the OBDLink MX models can, on iPhone, Android and PC.'};
+    if(g==='volvo')return {id:'obdlink-cx',n:'OBDLink CX',why:'It reads what Volvo shares the standard way, fastest and most reliably. (Volvo’s own VIDA/DiCE tool reaches every module in Volvo’s private language; no regular adapter does.)'};
+    if(g==='bmw'||g==='toyota'||g==='subaru'||g==='vw'||g==='mercedes'||g==='jaguarLandRover')return {id:'obdlink-cx',n:'OBDLink CX',why:'It reaches the manufacturer modules that cheap adapters often miss on '+GROUPNAME[g]+' cars.'};
     return {id:'obdlink-cx',n:'OBDLink CX',why:'It reads every system the app reaches on '+GROUPNAME[g]+' cars, fastest and most reliably. A budget Veepeak reads the same systems, more slowly.'};
   }
 
