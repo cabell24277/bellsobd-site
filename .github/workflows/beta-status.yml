@@ -1,16 +1,22 @@
 name: Close the beta when it's full
 
-# Every hour: once 75 new testers have downloaded the Android or Windows beta
-# from the website (the installers' download counts from beta 19 on; the apps'
-# updater downloads separate "-Update" copies, which aren't counted),
+# Once 75 new testers have downloaded the Android or Windows beta from the
+# website (the installers' download counts from beta 19 on; the apps' updater
+# downloads separate "-Update" copies, which aren't counted),
 #  * index.html is marked closed (data-beta="closed"), hiding "Wanted: beta testers";
 #  * the update feed records when the beta closed (beta.closedAt). Devices that
 #    joined before then keep free unlimited use; new installs get the free trial
 #    and then the paywall. Older beta builds (without the paywall) must update.
 # Does nothing after that.
+#
+# GitHub often skips or delays scheduled runs, so a run doesn't rely on the
+# schedule: it checks every 5 minutes for about 50 minutes, then starts the next
+# run itself (unless one is already running or waiting). The schedule is only a
+# backup that restarts the watch if that chain ever breaks. Once the beta is
+# closed, every run stops straight away.
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,21 +25,26 @@ concurrency: beta-status
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Count downloads and close if needed
+      - name: Watch the download count and close the beta when it's full
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if grep -q '<html lang="en" data-beta="closed">' index.html; then echo "Already closed."; exit 0; fi
-          total=$(gh api "repos/cabell24277/bellsobd-downloads/releases?per_page=100" --jq '
-            [.[] | select(.tag_name|test("^beta-[0-9]+$")) | select((.tag_name|ltrimstr("beta-")|tonumber) >= 19)
-             | .assets[] | select(.name|test("\\.(apk|exe)$";"i")) | select(.name|test("update";"i")|not)
-             | .download_count] | add // 0' 2>/dev/null || echo 0)
-          echo "::notice title=New beta testers::$total of 75 so far."
-          if [ "$total" -lt 75 ]; then exit 0; fi
-          sed -i 's|<html lang="en">|<html lang="en" data-beta="closed">|' index.html
-          python3 - <<'PY'
+          closed() { grep -q '<html lang="en" data-beta="closed">' index.html; }
+          count() {
+            gh api "repos/cabell24277/bellsobd-downloads/releases?per_page=100" --jq '
+              [.[] | select(.tag_name|test("^beta-[0-9]+$")) | select((.tag_name|ltrimstr("beta-")|tonumber) >= 19)
+               | .assets[] | select(.name|test("\\.(apk|exe)$";"i")) | select(.name|test("update";"i")|not)
+               | .download_count] | add // 0' 2>/dev/null || echo 0
+          }
+          close_beta() {
+            # Start from the latest site, so edits made while this run watched don't block the push.
+            git fetch -q origin main && git reset -q --hard origin/main
+            if closed; then echo "Already closed."; return 0; fi
+            sed -i 's|<html lang="en">|<html lang="en" data-beta="closed">|' index.html
+            python3 - <<'PY'
           import json, time
           p = 'releases/feed.src.json'
           d = json.load(open(p))
@@ -44,9 +55,28 @@ jobs:
                   r['minSupported'] = r['latest']   # builds from before the paywall must update
           open(p, 'w').write(json.dumps(d, indent=2) + '\n')
           PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Beta is full: close the beta testers section and the beta"
-          git push
-          # Pushes made by this job don't start other workflows, so start the signing directly.
-          gh workflow run sign-feed.yml --ref main
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qam "Beta is full: close the beta testers section and the beta"
+            git push
+            # Pushes made by this job don't start other workflows, so start the signing directly.
+            gh workflow run sign-feed.yml --ref main
+          }
+
+          if closed; then echo "Already closed."; exit 0; fi
+          for i in $(seq 1 10); do
+            total=$(count)
+            echo "$(date -u +%H:%M) UTC: $total of 75 new beta testers."
+            if [ "$total" -ge 75 ]; then
+              echo "::notice title=New beta testers::$total of 75: closing the beta."
+              close_beta
+              exit 0
+            fi
+            [ "$i" -lt 10 ] && sleep 300
+          done
+          echo "::notice title=New beta testers::$total of 75 so far."
+
+          # Keep watching: start the next run, unless another is already running or waiting.
+          others=$(gh run list --workflow beta-status.yml --limit 20 --json databaseId,status \
+            --jq '[.[] | select(.databaseId != ($ENV.GITHUB_RUN_ID|tonumber)) | select(.status != "completed")] | length' 2>/dev/null || echo 1)
+          if [ "$others" = "0" ]; then gh workflow run beta-status.yml --ref main; fi
