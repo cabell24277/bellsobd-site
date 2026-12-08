@@ -1,0 +1,40 @@
+name: Download stats
+
+# The same numbers as bellsobd.com/stats.html, for when that page can't be
+# opened: run it from the Actions tab, then read the run's summary.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Count downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            for r in bellsobd-downloads bellsobd-site; do
+              gh api "repos/cabell24277/$r/releases?per_page=100" 2>/dev/null || echo '[]'
+            done
+          } | jq -rs '
+            def kind: if (test("\\.(apk|exe)$";"i")|not) then "Other"
+                      elif test("update";"i") then "Update"
+                      elif test("\\.apk$";"i") then "Android" else "Windows" end;
+            [.[][]] | sort_by(.published_at) | reverse
+            | map({tag: .tag_name, date: (.published_at // "" | .[0:10]),
+                   n: ((.tag_name | capture("^beta-(?<n>[0-9]+)$") | .n | tonumber) // 0),
+                   w: ([.assets[] | select(.name|kind=="Windows") | .download_count] | add // 0),
+                   a: ([.assets[] | select(.name|kind=="Android") | .download_count] | add // 0),
+                   u: ([.assets[] | select(.name|kind=="Update") | .download_count] | add // 0)}) as $rows
+            | "## Download stats",
+              "",
+              "| New testers (beta closes at 75) | Windows (website) | Android (website) | App updates |",
+              "|---:|---:|---:|---:|",
+              "| \([$rows[] | select(.n >= 19) | .w + .a] | add // 0) of 75 | \([$rows[].w] | add // 0) | \([$rows[].a] | add // 0) | \([$rows[].u] | add // 0) |",
+              "",
+              "| Release | Published | Windows | Android | Updates |",
+              "|---|---|---:|---:|---:|",
+              ($rows[] | "| \(.tag) | \(.date) | \(.w) | \(.a) | \(.u) |")
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
