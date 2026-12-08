@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install on iPhone · Bell's OBD</title>
+<meta name="description" content="How to install the Bell's OBD iPhone app with Sideloadly, step by step, before it's on the App Store.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
+    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
+    --accent:#cf7718; --accent-ink:#8a4b08;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
+    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
+    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
+    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
+    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  header{border-bottom:1px solid var(--line);background:var(--surface)}
+  header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none;color:inherit}
+  .mark{width:26px;height:26px}
+  .back{margin-left:auto;font-size:.9rem;color:var(--accent-ink);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  main .wrap{padding-block:clamp(32px,6vw,56px)}
+  h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
+  .updated{color:var(--muted);font-size:.9rem;margin:0 0 28px}
+  h2{font-family:var(--display);font-size:1.2rem;margin:34px 0 10px;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  ul{margin:0 0 14px;padding-left:1.2em}
+  li{margin-bottom:9px}
+  a{color:var(--accent-ink)}
+  .lead{font-size:1.08rem}
+  .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 18px;margin:24px 0;font-size:.95rem}
+  strong.caps{text-transform:uppercase;letter-spacing:.02em;font-size:.95em}
+  footer{border-top:1px solid var(--line);background:var(--surface-2);margin-top:40px}
+  footer .wrap{padding-block:26px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+  footer a{color:var(--muted)}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 14px}
+  .steps>li{counter-increment:s;position:relative;padding:0 0 0 46px;margin:0 0 22px}
+  .steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps h3{font-family:var(--display);font-size:1.05rem;margin:3px 0 6px}
+  .steps p{margin:0 0 8px}
+  .where{display:inline-block;font-size:.8rem;font-weight:600;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px;font-family:var(--body)}
+  .path{font-weight:600}
+  .need li{margin-bottom:6px}
+  .fix dt{font-weight:600;margin-top:14px}
+  .fix dd{margin:4px 0 0}
+  .cta{display:inline-block;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;border-radius:12px;padding:11px 18px;margin:4px 0 8px}
+  .cta:hover{filter:brightness(1.05)}
+  code{font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
+        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
+        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
+      </svg>
+      Bell's OBD
+    </a>
+    <a class="back" href="index.html">← Back to home</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Install Bell's OBD on iPhone</h1>
+    <p class="updated">Updated December 8, 2026</p>
+
+    <p class="lead">The iPhone version isn't on the App Store yet. Instead, we email you the app file and you put it on your iPhone yourself with <strong>Sideloadly</strong>, a free program for Windows and Mac. You'll download Sideloadly to your computer, connect your iPhone with a cable, and Sideloadly pushes the app onto your phone. The first time takes about 15 minutes.</p>
+
+    <div class="note">
+      <strong>Don't have the app file yet?</strong> Email us and we'll send it.<br>
+      <a class="cta" href="mailto:support@bellsobd.com?subject=iPhone%20version%20request&amp;body=I%27d%20like%20the%20iPhone%20version%20of%20Bell%27s%20OBD.%0D%0A%0D%0AFirst%20name%20and%20last%20initial%3A%0D%0AiPhone%20model%20and%20iOS%20version%3A%0D%0AVehicle(s)%20(year%2C%20make%2C%20model)%3A%0D%0AAdapter%20(brand%2Fmodel%2C%20Wi-Fi%20or%20Bluetooth)%3A%0D%0A%0D%0AThanks!">Email for the iPhone app</a><br>
+      Or write to <strong>support@bellsobd.com</strong> with your iPhone model and the car and adapter you'll use.
+    </div>
+
+    <h2 id="what-you-need">What you need</h2>
+    <ul class="need">
+      <li>An iPhone with <strong>iOS 16 or newer</strong> (check in <span class="path">Settings › General › About</span>).</li>
+      <li>A <strong>Windows PC or a Mac</strong>, and a cable that connects your iPhone to it.</li>
+      <li>An <strong>Apple ID</strong> (the free one you already use for the App Store is fine).</li>
+      <li>The <strong>Bell's OBD file</strong> we emailed you. Its name ends in <code>.ipa</code>.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Good to know before you start.</strong> Sideloadly is made by another company, not by us or Apple. It asks for your Apple ID password so Apple can sign the app for your phone; it's sent to Apple, and we never see it. If you'd rather not use your main Apple ID, you can make a second free one at appleid.apple.com and use that instead.
+    </div>
+
+    <h2 id="install">Install it</h2>
+    <ol class="steps">
+      <li>
+        <h3>Windows only: install iTunes and iCloud from Apple's website <span class="where">PC</span></h3>
+        <p>Sideloadly needs them to talk to your iPhone. Get them from <strong>apple.com</strong>, not from the Microsoft Store: the Store versions often stop Sideloadly from seeing your phone. If you already have the Store versions, uninstall them first.</p>
+        <p>On a Mac, skip this step.</p>
+      </li>
+      <li>
+        <h3>Download and install Sideloadly <span class="where">Computer</span></h3>
+        <p>Go to <a href="https://sideloadly.io" target="_blank" rel="noopener">sideloadly.io</a>, download the version for Windows or Mac, and install it. It's free. Only download it from that site.</p>
+      </li>
+      <li>
+        <h3>Save the app file <span class="where">Computer</span></h3>
+        <p>Save the <code>.ipa</code> file from our email somewhere easy to find, like your Desktop. If it arrived as a <code>.zip</code>, open the zip and take the <code>.ipa</code> out.</p>
+      </li>
+      <li>
+        <h3>Connect your iPhone <span class="where">iPhone</span></h3>
+        <p>Plug your iPhone into the computer and unlock it. If it asks <strong>Trust This Computer?</strong>, tap <strong>Trust</strong> and enter your passcode.</p>
+      </li>
+      <li>
+        <h3>Load the app into Sideloadly <span class="where">Computer</span></h3>
+        <p>Open Sideloadly. Your iPhone should appear in the <strong>iDevice</strong> box at the top. Drag the <code>.ipa</code> file onto the big <strong>IPA</strong> icon (or click the icon and choose the file).</p>
+      </li>
+      <li>
+        <h3>Enter your Apple ID and press Start <span class="where">Computer</span></h3>
+        <p>Type your Apple ID email in the <strong>Apple account</strong> box and click <strong>Start</strong>. When asked, enter your Apple ID password. If Apple sends a 6-digit code to your devices, type it into Sideloadly.</p>
+        <p>Leave the phone connected until the bottom of Sideloadly says <strong>Done</strong>. That takes a minute or two.</p>
+      </li>
+      <li>
+        <h3>Turn on Developer Mode <span class="where">iPhone</span></h3>
+        <p>Apple requires this for apps you install yourself. Open <span class="path">Settings › Privacy &amp; Security</span>, scroll to the bottom, tap <strong>Developer Mode</strong> and turn it on. Tap <strong>Restart</strong>. When the phone comes back on, tap <strong>Turn On</strong> and enter your passcode.</p>
+        <p>You only do this once. (Developer Mode only shows up after an app has been installed this way, so do step 6 first.)</p>
+      </li>
+      <li>
+        <h3>Trust your Apple ID for apps <span class="where">iPhone</span></h3>
+        <p>Open <span class="path">Settings › General › VPN &amp; Device Management</span>. Under <strong>Developer App</strong>, tap your Apple ID email, then tap <strong>Trust</strong> and <strong>Trust</strong> again.</p>
+      </li>
+      <li>
+        <h3>Open Bell's OBD <span class="where">iPhone</span></h3>
+        <p>Find <strong>Bell's OBD</strong> on your home screen and open it. When it asks, allow <strong>Bluetooth</strong> (for Bluetooth LE adapters) and <strong>Local Network</strong> (for Wi-Fi adapters). If you tapped Don't Allow by mistake, turn them on in <span class="path">Settings › Bell's OBD</span>.</p>
+        <p>No adapter yet? Tap <strong>Just looking? See a simulation of your car</strong> to try the app, and see <a href="adapter.html">which adapter to get</a>.</p>
+      </li>
+    </ol>
+
+    <h2 id="every-7-days">Every 7 days: reinstall it</h2>
+    <p>With a free Apple ID, Apple only lets apps you install yourself run for <strong>7 days</strong>. After that, Bell's OBD won't open. Nothing is lost: plug your iPhone back in, open Sideloadly and repeat steps 4 to 6 with the same file, or with a newer one. You don't need to do steps 7 and 8 again.</p>
+    <p>A paid Apple Developer account makes it last a year instead, but you don't need one.</p>
+
+    <h2 id="getting-new-versions">Getting new versions</h2>
+    <p>New test builds come out almost every day. Before you test, and before you report a problem, email <strong>support@bellsobd.com</strong> for the newest file. Install it with steps 3 to 6. It goes on over the old one. Use the same Apple ID every time so your settings and saved cars stay put.</p>
+
+    <h2 id="help">If something goes wrong</h2>
+    <dl class="fix">
+      <dt>Sideloadly doesn't show my iPhone.</dt>
+      <dd>Unlock the phone and tap Trust if it asks. Try another cable or USB port. On Windows, make sure iTunes and iCloud came from apple.com, not the Microsoft Store (step 1), then restart Sideloadly.</dd>
+      <dt>It says I've reached the maximum number of apps.</dt>
+      <dd>A free Apple ID can have 3 self-installed apps on a phone at once. Delete one you don't need, then try again.</dd>
+      <dt>The iPhone says "Untrusted Developer".</dt>
+      <dd>Do step 8, then open the app again.</dd>
+      <dt>I can't find Developer Mode.</dt>
+      <dd>It only appears once an app has been installed with Sideloadly. Finish step 6, then look again in Settings › Privacy &amp; Security.</dd>
+      <dt>The app stopped opening after a week.</dt>
+      <dd>That's Apple's 7-day limit for free Apple IDs. Reinstall it with steps 4 to 6.</dd>
+      <dt>Something else?</dt>
+      <dd>Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a> with what happened and a screenshot of the Sideloadly window, and we'll help.</dd>
+    </dl>
+
+    <p class="updated" style="margin-top:28px">Sideloadly, iPhone and Apple ID belong to their owners. Bell's OBD isn't affiliated with Sideloadly or Apple.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Christopher A Bell</span>
+    <nav>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:support@bellsobd.com">Support</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
