@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+20",
+      "latest": "1.0.0+21",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-20/BellsOBD-Beta-Update.apk",
-      "sha256": "03b85ce6c74cf9ff2c6bfef40ae2318ad062d968ccfb3f3c3e2101cac977849d",
-      "notes": "Beta 20: Android Bluetooth LE adapters connect reliably, the app tries every paired and USB adapter instead of giving up on the first, more adapter brands are recognized, and the demo's freeze frame and misfire tests match the codes it shows."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-21/BellsOBD-Beta-Update.apk",
+      "sha256": "ee92dbb90181c6a407d8d43d7e3859da3901e0220cfc82735a94d28e29081dc0",
+      "notes": "Beta 21: a new Send notes to the developer button (on My Car after a scan, and in Tools) writes an email for you with what worked, what didn't, and your car, adapter and last scan filled in."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+20",
+      "latest": "1.0.0+21",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-20/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "095eaf4a06e79c38ea04de56d8c94743f1901ed73dd40208aa3e83dc2a12f736",
-      "notes": "Beta 20: Android Bluetooth LE adapters connect reliably, the app tries every paired and USB adapter instead of giving up on the first, more adapter brands are recognized, and the demo's freeze frame and misfire tests match the codes it shows."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-21/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "86fb596957a3cfb0c27c1cd8687bd944bd164b94177bd830fb3c9dc207ea1972",
+      "notes": "Beta 21: a new Send notes to the developer button (on My Car after a scan, and in Tools) writes an email for you with what worked, what didn't, and your car, adapter and last scan filled in."
     },
     "ios": {
       "latest": "1.0.0",
