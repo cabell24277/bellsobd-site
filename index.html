@@ -231,6 +231,10 @@
   .cp-note{margin:10px 0 0;font-size:.82rem;color:var(--muted);line-height:1.45}
   .cp-fit{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.45}
   .cp-fit b{font-weight:600}
+  .sim-note{display:flex;gap:12px;align-items:flex-start;margin-top:22px;max-width:62ch;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;color:var(--fg);line-height:1.5}
+  .sim-note svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--accent-ink)}
+  .sim-note p{margin:0}
+  .sim-note p+p{margin-top:6px;color:var(--muted);font-size:.93rem}
   .howto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:26px}
   .howto-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
   .howto-card h3{font-family:var(--display);font-size:1.1rem;font-weight:600;margin:0 0 10px}
@@ -584,18 +588,18 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
-      <p>This is the app's built-in Demo Mode, running right in your browser. Pick your own car's year, make and model below to see how the app works on it. It starts as a 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX&nbsp;Wi-Fi</strong> adapter plugged in, so you can see everything the app can do. Scan it and dig into a code, then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed to try it.</p>
-      <p style="font-size:.9rem">On your own car, you get every feature shown here as long as your adapter can do it. A capable adapter like the MX&nbsp;Wi-Fi reaches ABS, airbags, transmission and body modules; a basic ELM327 covers the engine and emissions. The app tests your adapter and tells you which you have. <a href="#adapter">Which adapter should I buy?</a> · <a href="#try-your-car">Try it on your car in the app</a></p>
+      <p>This is the app's built-in Demo Mode, running right in your browser. It's a simulation: pick your car's year, make and model below to see how the app works on a car like it. It starts as a 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX&nbsp;Wi-Fi</strong> adapter plugged in, so you can see everything the app can do. Scan it and dig into a code, then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed to try the simulation; reading your actual car needs one.</p>
+      <p style="font-size:.9rem">On your own car, you get every feature shown here as long as your adapter can do it. A capable adapter like the MX&nbsp;Wi-Fi reaches ABS, airbags, transmission and body modules; a basic ELM327 covers the engine and emissions. The app tests your adapter and tells you which you have. <a href="#adapter">Which adapter should I buy?</a> · <a href="#try-your-car">Simulate your car in the app</a></p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
-      <div class="cp-head"><span class="cp-t">Demo car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
+      <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
       <div class="cp-row">
         <label class="cp-f cp-y"><span>Year</span><select id="dcYear"></select></label>
         <label class="cp-f"><span>Make</span><select id="dcMake"></select></label>
         <label class="cp-f cp-m"><span>Model</span><select id="dcModel"></select></label>
       </div>
       <p class="cp-note" id="dcNote" hidden></p>
-      <p class="cp-note">Fully electric cars, such as Teslas, aren't listed: they don't use OBD-II.</p>
+      <p class="cp-note">A simulation with made-up results: it doesn't connect to your car. Fully electric cars, such as Teslas, aren't listed: they don't use OBD-II.</p>
       <p class="cp-fit" id="dcFit"></p>
     </form>
     <div class="demo-stage">
@@ -610,44 +614,51 @@
   <div class="wrap">
     <div class="sec-head" style="max-width:56ch">
       <span class="eyebrow">Before you buy an adapter</span>
-      <h2>Try the app on your own car.</h2>
-      <p>The app's Demo Mode lets you pick your car's year, make and model, then shows what Bell's OBD finds on it, as if an adapter were plugged in. You'll see how the app behaves on your car, and it tells you which adapter to buy for it. Nothing connects to a real car.</p>
+      <h2>See a simulation of your car.</h2>
+      <p>The app's Demo Mode lets you pick your car's year, make and model, then shows a simulation of what Bell's OBD would find on a car like it. You'll see how the app behaves on that kind of car, and which adapter to buy for it.</p>
+    </div>
+    <div class="sim-note" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+      <div>
+        <p><strong>It's a simulation, not your car.</strong> Picking your car in Demo Mode shows made-up results for that year, make and model. The app doesn't connect to your car.</p>
+        <p>To read your actual car, you need an OBD-II adapter plugged into the port under its dashboard. Bell's OBD can't connect to a car without one. <a href="#adapter">Which adapter to buy →</a></p>
+      </div>
     </div>
     <div class="howto-grid">
       <div class="howto-card">
         <h3>On iPhone</h3>
         <ol>
-          <li>Open Bell's OBD. On <b>Let's check your car</b>, tap <b>Just looking? Try a demo on your car</b>.</li>
-          <li>Choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>, then tap <b>Try it on my&nbsp;…</b></li>
-          <li>The demo scans your car. Read the results to see what the app finds and how it explains it.</li>
-          <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy and why.</li>
+          <li>Open Bell's OBD. On <b>Let's check your car</b>, tap <b>Just looking? See a simulation of your car</b>.</li>
+          <li>Choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>, then tap <b>Simulate my&nbsp;…</b></li>
+          <li>The app runs a simulated scan. The results are made up for that kind of car, to show what the app finds and how it explains it.</li>
+          <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy for it and why.</li>
           <li>Tap <b>Try a different car</b> to compare another one.</li>
         </ol>
-        <p class="fine-print">Closed that screen? Scroll down to <b>No adapter yet?</b>, pick your car and tap <b>Try demo</b>. While a demo is running, <b>Try it on your car</b> on the <b>My Car</b> tab switches cars.</p>
+        <p class="fine-print">Closed that screen? Scroll down to <b>No adapter yet?</b>, pick your car and tap <b>Simulate my&nbsp;…</b> While a simulation is running, <b>Simulate your car</b> on the <b>My Car</b> tab switches cars.</p>
       </div>
       <div class="howto-card">
         <h3>On Android and Windows</h3>
         <ol>
           <li>Open Bell's OBD and go to <b>My Car</b>.</li>
           <li>Under <b>No adapter yet?</b>, choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>.</li>
-          <li>Tap <b>Try demo:&nbsp;…</b> The app connects to the simulated car and scans it.</li>
-          <li>Scroll down to <b>Best adapter for your&nbsp;…</b> to see which adapter to buy and why.</li>
-          <li>To try another car, tap <b>Disconnect</b>, pick it, and tap <b>Try demo</b> again.</li>
+          <li>Tap <b>Simulate my&nbsp;…</b> (called <b>Try demo</b> in beta&nbsp;19 and earlier). The app runs a simulated scan of that kind of car.</li>
+          <li>Scroll down to <b>Best adapter for your&nbsp;…</b> to see which adapter to buy for it and why.</li>
+          <li>To try another car, pick it under <b>Simulate your car</b> and tap <b>Simulate my&nbsp;…</b> again. (In beta&nbsp;19, tap <b>Disconnect</b> first.)</li>
         </ol>
       </div>
     </div>
     <div class="howto-learn">
       <div>
-        <h3>How the app acts on your car</h3>
-        <p>Older cars (mostly before 2008) use older networks. The demo shows what can be read on them: engine codes, live data and readiness checks. Newer cars show every system the app reaches, such as ABS, airbags, transmission and body modules.</p>
+        <h3>How the app acts on a car like yours</h3>
+        <p>Older cars (mostly before 2008) use older networks. The simulation shows what can be read on them: engine codes, live data and readiness checks. Newer cars show every system the app reaches, such as ABS, airbags, transmission and body modules.</p>
       </div>
       <div>
         <h3>Which adapter to buy</h3>
-        <p>The demo pretends a top-of-the-line OBDLink MX Wi-Fi is plugged in, so you see everything. The app then names the adapter your car needs. For most cars a budget adapter is enough; Ford and Mazda body modules need one that reaches their second network. <a href="adapter.html">See the adapter for your make →</a></p>
+        <p>The simulation pretends a top-of-the-line OBDLink MX Wi-Fi is plugged in, so you see everything. The app then names the adapter your car needs. For most cars a budget adapter is enough; Ford and Mazda body modules need one that reaches their second network. <a href="adapter.html">See the adapter for your make →</a></p>
       </div>
       <div>
-        <h3>Your results will differ</h3>
-        <p>The demo car's trouble codes are made up to show how the app explains them. Your own car's codes, mileage and sensor readings come from your car once you plug in an adapter.</p>
+        <h3>Your real results come from an adapter</h3>
+        <p>The simulated car's trouble codes, mileage and sensor readings are made up to show how the app explains them. Your own car's real ones appear only once an adapter is plugged into it and the app connects.</p>
       </div>
     </div>
   </div>
@@ -881,6 +892,7 @@
       <details><summary>Will it work on my car?</summary><p>It works with standard OBD-II, which covers virtually every car sold in the US from 1996 on. How deep it can go into things like ABS and airbags depends on your car and your adapter — and the app is upfront about what it can and can't reach instead of pretending. The exception is fully electric cars such as Teslas, which don't use OBD-II.</p></details>
       <details><summary>Does it work on a Tesla or other electric car?</summary><p>No. Fully electric cars are exempt from the emissions rules that require OBD-II, and Teslas don't use it at all: their diagnostics only work with Tesla's own tools, and there's no adapter that changes that. If the app reads a Tesla's VIN, it tells you so rather than suggesting an adapter. Hybrids and plug-in hybrids have a gas engine and a standard OBD-II port, so they work.</p></details>
       <details><summary>Do I need to buy anything else?</summary><p>Yes — an OBD-II adapter, a small plug for the port under your dashboard. Any standard ELM327 Wi-Fi or Bluetooth LE adapter works for the engine and emissions, including cheap ones. To unlock everything the demo shows (ABS, airbags, transmission and body modules), get a fully capable adapter like the OBDLink MX Wi-Fi. It's not included with the app.</p></details>
+      <details><summary>Does the demo read my car?</summary><p>No. When you pick your car in Demo Mode, the app shows a simulation: made-up results for that year, make and model, so you can see how the app works on a car like yours and which adapter to buy. It doesn't connect to your car. To read your actual car, plug an OBD-II adapter into the port under its dashboard and connect the app to it. <a href="#try-your-car">How to simulate your car</a></p></details>
       <details><summary>Is there an Android or PC version?</summary><p>Yes. The Android and Windows betas are free to download now, built on the same shared engine as the iPhone app, so they give the same plain-English answers. The iPhone app is in private beta; join the testers for early access.</p></details>
       <details><summary>Is my data private?</summary><p>Yes. There are no accounts, no ads and no tracking, and nothing about your car is sent to the developer. The recall check opens NHTSA's official site in your browser; the app itself sends nothing.</p></details>
       <details><summary>Can it really spot a shady used-car deal?</summary><p>It can flag a check engine light that looks like it was cleared recently — a common trick to hide a problem long enough to make a sale. Plug in at the lot and you'll know before you sign.</p></details>
