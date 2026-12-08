@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.0.0+21",
+      "latest": "1.2.0+22",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-21/BellsOBD-Beta-Update.apk",
-      "sha256": "ee92dbb90181c6a407d8d43d7e3859da3901e0220cfc82735a94d28e29081dc0",
-      "notes": "Beta 21: a new Send notes to the developer button (on My Car after a scan, and in Tools) writes an email for you with what worked, what didn't, and your car, adapter and last scan filled in."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-22/BellsOBD-Beta-Update.apk",
+      "sha256": "f4825e6273d4bc9edcbc387dda0a4d5163077a4639e342d06fad2fbd9001c726",
+      "notes": "Beta 22 (version 1.2 beta): every trouble code, including generic and maker-defined ones, now has a plain English answer, plain English fixes and a Most likely cause, read from the part named in the code. Blink-code answers were checked and corrected."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.0.0+21",
+      "latest": "1.2.0+22",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-21/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "86fb596957a3cfb0c27c1cd8687bd944bd164b94177bd830fb3c9dc207ea1972",
-      "notes": "Beta 21: a new Send notes to the developer button (on My Car after a scan, and in Tools) writes an email for you with what worked, what didn't, and your car, adapter and last scan filled in."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-22/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "7fb50080941e39a98288cd085124e581083bd8d76d154bdeb723e280add80148",
+      "notes": "Beta 22 (version 1.2 beta): every trouble code, including generic and maker-defined ones, now has a plain English answer, plain English fixes and a Most likely cause, read from the part named in the code. Blink-code answers were checked and corrected."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "1.0.0+21",
+      "latest": "1.2.0+22",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "Build 21 for iPhone testers: the same as the Android and Windows beta 21, including Send Notes to Developer. Email support@bellsobd.com for the newest file."
+      "notes": "Build 22 for iPhone testers (version 1.2 beta): the same as the Android and Windows beta 22, with plain English answers and a Most likely cause for every code. Email support@bellsobd.com for the newest file."
     }
   },
   "owner": {
