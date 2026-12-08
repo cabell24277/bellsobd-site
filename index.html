@@ -376,6 +376,8 @@
   .dkv:last-child{border-bottom:0}
   .dkv b{font-variant-numeric:tabular-nums;text-align:right}
   .dinput{width:100%;font:inherit;font-size:1.6rem;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);font-variant-numeric:tabular-nums;box-sizing:border-box}
+  .dnote{width:100%;font:inherit;font-size:.95rem;line-height:1.4;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);box-sizing:border-box;resize:vertical;min-height:64px;display:block;margin:6px 0 12px}
+  .dnote:focus{outline:2px solid var(--ia);outline-offset:0;border-color:transparent}
   .drec{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--ired)}
   .drec .ld{width:8px;height:8px;border-radius:50%;background:var(--ired);animation:dblink 1s steps(2) infinite}
   @keyframes dblink{50%{opacity:.2}}
@@ -963,6 +965,7 @@
     bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
     therm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z"/><circle cx="12" cy="17" r="1.4" fill="currentColor" stroke="none"/></svg>',
     shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 8.2-7 9.5-4-1.3-7-5.2-7-9.5v-5z"/><path d="M12 8v4" stroke-linecap="round"/><circle cx="12" cy="15.2" r=".9" fill="currentColor" stroke="none"/></svg>',
+    chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7.5L7 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5Z"/><path d="M8 10h8M8 13.2h5"/></svg>',
     share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M6 12v6a1.6 1.6 0 0 0 1.6 1.6h8.8A1.6 1.6 0 0 0 18 18v-6"/></svg>',
     oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>'
   };
@@ -1242,9 +1245,11 @@
       (CLEARED&&!totalFaults?'<div class="dcard"><div class="dtxt">Nothing has come back yet. Some problems take a drive or two to set their code again, so scan again in a few days.</div></div>':'')+
       '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each scan picks a different set of problems.</div>'+
       '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
-      (totalFaults?'<button class="dbtn softred" id="dClear">Clear Codes</button>':''),
+      (totalFaults?'<button class="dbtn softred" id="dClear">Clear Codes</button>':'')+
+      '<button class="dbtn soft" id="dNotes">'+ic('chat',20)+' Send Notes to Developer</button>',
       after:function(){
         on('dClear',clearCodes);
+        on('dNotes',function(){notes('My Car',results);});
         var q=screen.querySelectorAll('.dsq'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){openSystem(+this.getAttribute('data-i'));};}
         on('dAgain',function(){if(!CLEARED)rollFaults(CAR);scanning(results);});
@@ -1751,7 +1756,8 @@
     {icon:'bolt',c:'#d9a400',n:'Battery & Charging Test',s:'Battery, cranking and alternator',go:function(){battery();}},
     {icon:'shield',c:'var(--ired)',n:'Safety Recalls',s:'Free government recall check for this car',go:function(){recalls();}},
     {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'Save a file or print it for your mechanic',go:function(){shareReport();}},
-    {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield',go:function(){dashboard();}}
+    {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield',go:function(){dashboard();}},
+    {icon:'chat',c:'#5b6cf0',n:'Send Notes to Developer',s:'What worked, what didn\u2019t, what was confusing',go:function(){notes('Tools',tools);}}
   ];
   function tools(){
     var rows=TOOLS.map(function(t,i){
@@ -1763,6 +1769,50 @@
       after:function(){
         var q=screen.querySelectorAll('.dtool'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){TOOLS[+this.getAttribute('data-t')].go();};}
+      }
+    });
+  }
+  // "Send Notes to Developer", the same screen and email as the apps (feedback.dart / Feedback.swift).
+  var NOTES={w:'',d:'',c:''};
+  function notesDetails(){
+    return ['App: Website demo','Car: Demo Mode (simulated '+CAR.name+')',
+      'Last scan: '+CAR.modules+' module'+(CAR.modules===1?'':'s')+' answered, '+totalFaults+' code'+(totalFaults===1?'':'s')+' found'];
+  }
+  function notesEmail(){
+    function sec(t,v){v=v.trim();return t+'\n'+(v||'-')+'\n';}
+    return {subject:'Bell\u2019s OBD notes: Website demo \u00b7 Demo Mode',
+      body:[sec('What worked?',NOTES.w),sec('What didn\u2019t work?',NOTES.d),sec('Anything confusing or missing?',NOTES.c),'---'].concat(notesDetails()).join('\n')};
+  }
+  function notes(back,onBack){
+    function box(id,label,hint,v){return '<label class="dslbl" for="'+id+'" style="display:block">'+esc(label)+'</label><textarea class="dnote" id="'+id+'" rows="2" placeholder="'+esc(hint)+'">'+esc(v)+'</textarea>';}
+    render({title:'Send Notes',back:back,onBack:onBack,body:
+      '<div class="dcard"><div class="dtxt">Tell us how the app did on your car. Fill in whatever applies; you\u2019ll see the email before it goes, and it comes from your own email app.</div></div>'+
+      '<div class="dcard">'+box('dNw','What worked?','e.g. It read all 9 modules and the ABS code',NOTES.w)+
+        box('dNd','What didn\u2019t work?','e.g. Live data froze after a minute',NOTES.d)+
+        box('dNc','Anything confusing or missing?','e.g. I wasn\u2019t sure what \u201cpending\u201d meant',NOTES.c)+'</div>'+
+      '<div class="dseclbl">Added for you</div><div class="dcard">'+notesDetails().map(function(l){return '<div class="dssub" style="margin:2px 0">'+esc(l)+'</div>';}).join('')+'</div>'+
+      '<a class="dbtn" id="dNsend" href="#" aria-disabled="true" style="text-decoration:none;opacity:.45">Write the Email</a>'+
+      '<button class="dbtn soft" id="dNcopy" style="margin-top:8px">Copy the Email</button>'+
+      '<div class="dacthint" id="dNmsg">Goes to support@bellsobd.com</div>',
+      after:function(){
+        var send=document.getElementById('dNsend'),msg=document.getElementById('dNmsg');
+        function sync(){
+          NOTES.w=document.getElementById('dNw').value;NOTES.d=document.getElementById('dNd').value;NOTES.c=document.getElementById('dNc').value;
+          var empty=!(NOTES.w.trim()||NOTES.d.trim()||NOTES.c.trim()),e=notesEmail();
+          send.href='mailto:support@bellsobd.com?subject='+encodeURIComponent(e.subject)+'&body='+encodeURIComponent(e.body.replace(/\n/g,'\r\n'));
+          send.setAttribute('aria-disabled',empty?'true':'false');send.style.opacity=empty?'.45':'1';
+          return !empty;
+        }
+        ['dNw','dNd','dNc'].forEach(function(id){document.getElementById(id).oninput=function(){sync();msg.textContent='Goes to support@bellsobd.com';};});
+        sync();
+        send.onclick=function(ev){if(!sync()){ev.preventDefault();msg.textContent='Write a few words in at least one of the boxes first.';}};
+        on('dNcopy',function(){
+          if(!sync()){msg.textContent='Write a few words in at least one of the boxes first.';return;}
+          var e=notesEmail(),t='To: support@bellsobd.com\nSubject: '+e.subject+'\n\n'+e.body;
+          function ok(){msg.textContent='Copied. Paste it into a new email to support@bellsobd.com.';}
+          if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){msg.textContent='Couldn\u2019t copy here. Email your notes to support@bellsobd.com.';});
+          else msg.textContent='Email your notes to support@bellsobd.com.';
+        });
       }
     });
   }
