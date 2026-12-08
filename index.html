@@ -1219,14 +1219,14 @@
       '<div class="dgrid">'+tiles+'</div>'+
       (CLEARED&&totalFaults?'<div class="dcard" style="border:1px solid var(--iorg)"><div class="dtxt"><b>These codes came back after clearing.</b> The problems are still there, so they need a repair.</div></div>':'')+
       (CLEARED&&!totalFaults?'<div class="dcard"><div class="dtxt">Nothing has come back yet. Some problems take a drive or two to set their code again, so scan again in a few days.</div></div>':'')+
-      '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each new scan from My Car picks a different set of problems.</div>'+
+      '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each scan picks a different set of problems.</div>'+
       '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
       (totalFaults?'<button class="dbtn softred" id="dClear">Clear Codes</button>':''),
       after:function(){
         on('dClear',clearCodes);
         var q=screen.querySelectorAll('.dsq'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){openSystem(+this.getAttribute('data-i'));};}
-        on('dAgain',function(){scanning(results);});
+        on('dAgain',function(){if(!CLEARED)rollFaults(CAR);scanning(results);});
       }
     });
   }
@@ -1519,7 +1519,7 @@
           kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+kv('Distance since codes cleared','Not reported by a '+CAR.year)+'</div>'+
         '<div class="dcard"><div class="dtxt">Cars this old don’t report the distance since codes were cleared, so the monitors are the best clue. Clearing codes resets them to “not ready”, and getting them ready again takes days of driving.</div></div>'+
         '<button class="dbtn" id="dToScan">Scan My Car</button>',
-        after:function(){on('dToScan',function(){scanning(results);});}
+        after:function(){on('dToScan',function(){rollFaults(CAR);scanning(results);});}
       });
       return;
     }
@@ -1530,7 +1530,7 @@
         kv('Distance since codes cleared','1,284 mi')+kv('Warm-ups since cleared','87')+kv('Engine run time since cleared','41 h')+kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+'</div>'+
       '<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), these counters reset to zero and the monitors go back to “not ready”. Here they haven’t.</div></div>'+
       '<button class="dbtn" id="dToScan">Scan My Car</button>',
-      after:function(){on('dToScan',function(){scanning(results);});}
+      after:function(){on('dToScan',function(){rollFaults(CAR);scanning(results);});}
     });
   }
   var CLEARED=false;
