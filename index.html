@@ -2133,8 +2133,32 @@
     sel.innerHTML=list.map(function(x){return '<option'+(String(x)===String(cur)?' selected':'')+'>'+esc(x)+'</option>';}).join('');
     sel.value=String(cur);
   }
+  // 1981–1995 cars have no OBD-II port: picking one opens Blink Codes for its make instead of a simulated scan.
+  // [brand, blink_codes.json make id, first year the blink-code steps cover]
+  var OLDEST=1981,OLDCAT=[['Buick','gm',1981],['Cadillac','gm',1981],['Chevrolet','gm',1981],['GMC','gm',1981],['Oldsmobile','gm',1981],['Pontiac','gm',1981],
+    ['Chrysler','chrysler',1983],['Dodge','chrysler',1983],['Plymouth','chrysler',1983],['Eagle','chrysler',1988],['Jeep','chrysler',1991],
+    ['Ford','ford',1984],['Lincoln','ford',1984],['Mercury','ford',1984],['Toyota','toyota',1985],['Lexus','toyota',1990],['Honda','honda',1988],['Acura','honda',1988]];
+  var OLDY=0,OLDMK='';
+  function oldMakesFor(y){return OLDCAT.filter(function(x){return y>=x[2];}).map(function(x){return x[0];}).sort();}
+  function oldGroup(mk){for(var i=0;i<OLDCAT.length;i++)if(OLDCAT[i][0]===mk)return OLDCAT[i][1];return 'gm';}
+  function fillOld(){
+    opts(selMk,oldMakesFor(OLDY),OLDMK);opts(selMd,['All models'],'All models');selMd.disabled=true;
+    noteEl.textContent='Cars from before 1996 have no OBD-II port, so no adapter can read them. The demo has opened Blink Codes for your '+OLDMK+': follow the steps to make the Check Engine light flash its codes, then type them in. (The scan screens still show the last 1996-or-newer car you picked.)';
+    noteEl.hidden=false;
+    if(nameEl)nameEl.textContent=OLDY+' '+OLDMK;
+    var fit=document.getElementById('dcFit');
+    if(fit)fit.innerHTML='No adapter needed for a '+esc(OLDY+' '+OLDMK)+': you read its codes from the Check Engine light. <a href="#older-cars">More about blink codes →</a>';
+  }
+  function pickOld(y,mk){
+    var ms=oldMakesFor(y);
+    OLDY=y;OLDMK=ms.indexOf(mk)>=0?mk:(ms.indexOf('Ford')>=0?'Ford':'Chevrolet');
+    BLINKMAKE=oldGroup(OLDMK);BLINKRES=null;BLINKIN='';
+    fillPicker();tab='tools';blink('Tools',tools);
+  }
   function fillPicker(){
-    var ys=[];for(var y=LATEST;y>=FIRST;y--)ys.push(y);
+    var ys=[];for(var y=LATEST;y>=OLDEST;y--)ys.push(y);
+    if(OLDY){opts(selY,ys,OLDY);fillOld();return;}
+    selMd.disabled=false;
     opts(selY,ys,CAR.year);opts(selMk,makesFor(CAR.year),CAR.make);opts(selMd,modelsFor(CAR.year,CAR.make),CAR.model);
     var n=protoNote(CAR);noteEl.textContent=n;noteEl.hidden=!n;
     if(nameEl)nameEl.textContent=CAR.name;
@@ -2143,7 +2167,7 @@
   }
   function pickCar(y,make,model){
     var car=buildCar(y,make,model);
-    applyCar(car);fillPicker();tab='car';home();
+    OLDY=0;applyCar(car);fillPicker();tab='car';home();
     try{localStorage.setItem('bellsobd.demoCar',JSON.stringify({y:car.year,mk:car.make,md:car.model}));}catch(e){}
   }
   var saved=null;
@@ -2151,9 +2175,14 @@
   applyCar(saved?buildCar(saved.y,saved.mk,saved.md):buildCar(2025,'Ford','F-150'));
   if(selY&&selMk&&selMd){
     fillPicker();
-    selY.onchange=function(){pickCar(+selY.value,CAR.make,CAR.model);};
-    selMk.onchange=function(){var mk=selMk.value;pickCar(CAR.year,mk,modelsFor(CAR.year,mk)[0]);};
-    selMd.onchange=function(){pickCar(CAR.year,CAR.make,selMd.value);};
+    selY.onchange=function(){
+      var y=+selY.value;
+      if(y<FIRST){pickOld(y,OLDY?OLDMK:CAR.make);return;}
+      if(OLDY&&OLDMK!==CAR.make){var mk=makesFor(y).indexOf(OLDMK)>=0?OLDMK:CAR.make;pickCar(y,mk,mk===CAR.make?CAR.model:modelsFor(y,mk)[0]);return;}
+      pickCar(y,CAR.make,CAR.model);
+    };
+    selMk.onchange=function(){var mk=selMk.value;if(OLDY){pickOld(OLDY,mk);return;}pickCar(CAR.year,mk,modelsFor(CAR.year,mk)[0]);};
+    selMd.onchange=function(){if(OLDY)return;pickCar(CAR.year,CAR.make,selMd.value);};
     var rs=document.getElementById('dcReset');
     if(rs)rs.onclick=function(){pickCar(2025,'Ford','F-150');};
   }
