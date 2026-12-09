@@ -34,7 +34,7 @@ jobs:
               "|---:|---:|---:|---:|",
               "| \(([$rows[] | select(.n >= 19) | .w + .a] | add // 0) - 5) of 75 | \([$rows[].w] | add // 0) | \([$rows[].a] | add // 0) | \([$rows[].u] | add // 0) |",
               "",
-              "New testers leaves out 5 installer downloads of beta 25 and 26 that were the developer's own. The per-release counts below include them, along with 2 update downloads for each release from beta 19 to 26.",
+              "New testers leaves out 5 installer downloads of beta 25 and 26 that were the developer’s own. The per-release counts below include them, along with 2 update downloads for each release from beta 19 to 26.",
               "",
               "| Release | Published | Windows | Android | Updates |",
               "|---|---|---:|---:|---:|",
