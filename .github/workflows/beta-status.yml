@@ -33,11 +33,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           closed() { grep -q '<html lang="en" data-beta="closed">' index.html; }
+          # 5 installer downloads of beta 25 and 26 were the developer's own (checksum checks and a website test on 2026-12-09), not testers, so they don't count toward the 75.
+          OWN=5
           count() {
             gh api "repos/cabell24277/bellsobd-downloads/releases?per_page=100" --jq '
               [.[] | select(.tag_name|test("^beta-[0-9]+$")) | select((.tag_name|ltrimstr("beta-")|tonumber) >= 19)
                | .assets[] | select(.name|test("\\.(apk|exe)$";"i")) | select(.name|test("update";"i")|not)
-               | .download_count] | add // 0' 2>/dev/null || echo 0
+               | .download_count] | add // 0' 2>/dev/null || echo "$OWN"
           }
           close_beta() {
             # Start from the latest site, so edits made while this run watched don't block the push.
@@ -65,7 +67,7 @@ jobs:
 
           if closed; then echo "Already closed."; exit 0; fi
           for i in $(seq 1 10); do
-            total=$(count)
+            total=$(( $(count) - OWN ))
             echo "$(date -u +%H:%M) UTC: $total of 75 new beta testers."
             if [ "$total" -ge 75 ]; then
               echo "::notice title=New beta testers::$total of 75: closing the beta."

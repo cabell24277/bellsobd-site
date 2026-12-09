@@ -2197,7 +2197,8 @@
 // GitHub also writes data-beta="closed" into this page once that happens, so it
 // stays closed for good even when the count can't be read.
 (function(){
-  var LIMIT = 75, FIRST = 19, root = document.documentElement;
+  // OWN: 5 installer downloads of beta 25 and 26 were the developer's own (checksum checks and a website test on 2026-12-09), not testers.
+  var LIMIT = 75, FIRST = 19, OWN = 5, root = document.documentElement;
   function close(){ root.setAttribute('data-beta', 'closed'); }
   try { localStorage.removeItem('betaClosed'); if (localStorage.getItem('betaClosed19') === '1') close(); } catch (e) {}
   if (root.getAttribute('data-beta') === 'closed' || !window.fetch) return;
@@ -2215,7 +2216,7 @@
         if (/\.(apk|exe)$/i.test(n) && !/update/i.test(n)) total += +a.download_count || 0;
       });
     }); });
-    if (total >= LIMIT) { close(); try { localStorage.setItem('betaClosed19', '1'); } catch (e) {} }
+    if (total - OWN >= LIMIT) { close(); try { localStorage.setItem('betaClosed19', '1'); } catch (e) {} }
   }).catch(function(){});
 })();
 </script>
