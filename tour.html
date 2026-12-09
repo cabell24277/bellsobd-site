@@ -135,6 +135,28 @@
   .dtool .tn{font-weight:700;font-size:.95rem}
   .dtool .ts{font-size:.76rem;color:var(--imut);margin-top:2px;line-height:1.3}
   .dtool .tc{margin-left:auto;color:var(--imut);font-size:1.3rem;flex:none}
+  /* My Car actions (match HomeView.actionTile and the green outlined button) */
+  .dact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dact .t{min-height:92px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px;text-align:center;font-weight:700;font-size:.9rem;line-height:1.2}
+  .dact .t .ic{width:24px;height:24px}
+  .dact .t.f{background:var(--ia);color:#fff}
+  .dact .t.o{background:color-mix(in srgb,var(--ia) 12%,transparent);color:var(--ia)}
+  .dobtn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px;font-weight:700;font-size:.92rem;border:1.5px solid currentColor}
+  .dobtn .ic{width:18px;height:18px}
+  .dfbtn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px;font-weight:700;font-size:.92rem;background:var(--ia);color:#fff}
+  .dfbtn .ic{width:18px;height:18px}
+  .dbtn2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dbtn2 .dobtn{color:var(--ia);font-size:.8rem;padding:10px 6px}
+  .dverd{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--iorg)}
+  .dverd .sc{text-align:center;flex:none}
+  .dverd .sc b{display:block;font-size:2.4rem;line-height:1;font-weight:800;color:var(--iorg)}
+  .dverd .sc span{font-size:.68rem;color:var(--imut)}
+  .dverd .car{font-size:.7rem;font-weight:700;color:var(--imut)}
+  .dverd .vt{font-size:1.08rem;font-weight:800;color:var(--iorg);margin-top:2px}
+  .dverd .vs{font-size:.78rem;line-height:1.35;margin-top:3px}
+  .dq{display:flex;gap:9px;align-items:flex-start;font-size:.8rem;line-height:1.35;margin-top:9px}
+  .dq .ic{width:17px;height:17px;flex:none;margin-top:1px}
+  .dsec{font-size:.86rem;font-weight:700}
   /* splash */
   .splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:28px}
   .splash .logo{width:84px;height:84px}
@@ -181,7 +203,12 @@
     leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 14"/><path d="M5 19c0-4 2.8-7.4 7-9"/></svg>',
     bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
     share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M6 12v6a1.6 1.6 0 0 0 1.6 1.6h8.8A1.6 1.6 0 0 0 18 18v-6"/></svg>',
-    oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>'
+    oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>',
+    shield:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l8 3v6.2c0 4.9-3.4 8.9-8 9.8-4.6-.9-8-4.9-8-9.8V5.5z"/><path d="M8.2 12.2l2.6 2.6 5-5.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+    cycle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg>',
+    info:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
   };
   function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
   function stat(k,v){return '<div class="dst"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
@@ -314,27 +341,29 @@
     {chapter:"Bell's OBD",dur:3.2,caption:"Meet Bell's OBD — a pocket mechanic that turns your car's warning lights into plain English. Here's how it works.",
      html:'<div class="splash"><div class="logo">'+SVG.logo+'</div><div class="btitle">Bell’s OBD</div><div class="btag">Dealer-level answers in plain English.</div></div>'},
 
-    {chapter:"Plug it in",dur:6.4,kind:'illus',caption:"First, plug any inexpensive OBD-II adapter (about $20) into the port under your dash — driver's side, no tools needed. The light turns on when it has power.",
+    {chapter:"Plug it in",dur:6.4,kind:'illus',caption:"First, plug an inexpensive OBD-II adapter into the port under your dash — driver's side, no tools needed. The light turns on when it has power.",
      html:plugScene(),update:plugUpdate},
 
     {chapter:"Connect your phone",dur:6,kind:'illus',caption:"Turn the key, open the app, and it connects to the adapter over Bluetooth or Wi-Fi — no accounts, no setup.",
      html:connectScene(),update:connectUpdate},
 
-    {chapter:"Your exact car",dur:4.4,caption:"The app reads your vehicle automatically — year, make, model and VIN — so everything it shows is for your car, not a generic guess.",
+    {chapter:"Your exact car",dur:5.2,caption:"The app reads your car's VIN and make, so everything it shows is for your car. Then pick what you need: scan everything, check for erased codes, or inspect a car you're thinking of buying.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap">'+
-        '<div style="margin:0 2px"><span class="pill" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)"><span class="ddot" style="background:var(--igrn)"></span>Connected over Bluetooth</span></div>'+
         '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
           '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">Ford / Lincoln / Mercury</div>'+
           '<div class="dvin">VIN 1FTFW1EG9SFA12345</div>'+
-          '<div class="dsub"><span class="ddot" style="background:var(--igrn)"></span>2025 Ford F-150 · 14.1 V</div></div></div></div>'+
+          '<div class="dsub"><span class="ddot" style="background:var(--igrn)"></span>Wi-Fi · '+ic('bolt',11)+' 14.1 V</div></div></div></div>'+
         '<div class="dcard"><div class="drowh"><div style="color:var(--ia)">'+ic('steth',38)+'</div>'+
           '<div><div class="dstitle">Ready to scan</div><div class="dssub">Checks the engine, transmission, ABS, airbags and more. Takes about 30 seconds.</div></div></div></div>'+
+        '<div class="dact"><div class="t f">'+ic('search',24)+'Scan My Car</div><div class="t o">'+ic('eye',24)+'Check for Erased Codes</div></div>'+
+        '<div class="dobtn" style="color:var(--igrn)">'+ic('shield',18)+'Buying this car? Inspect it</div>'+
       '</div>'},
 
     {chapter:"One-tap scan",dur:4.4,caption:"Tap Scan My Car. In about 30 seconds it checks every computer — engine, transmission, ABS, airbags and more.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap"><div class="dctr">'+
         '<div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="pc">0%</div></div>'+
-        '<div class="dscan" id="sc">Starting scan…</div></div></div>',
+        '<div class="dscan" id="sc">Starting scan…</div>'+
+        '<div class="dobtn" style="color:var(--imut);width:100%;border-color:var(--iln)">Cancel</div></div></div>',
      update:function(p,el){
         var arc=el.querySelector('#arc'),pc=el.querySelector('#pc'),sc=el.querySelector('#sc');
         if(arc)arc.style.strokeDashoffset=(326.7*(1-p)).toFixed(1);
@@ -346,19 +375,32 @@
     {chapter:"Clear results",dur:4.4,caption:"You get a simple summary grouped by system — a red flag where there's a problem, a green check where everything's fine.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap">'+
         '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',40)+'</div>'+
-          '<div><div class="dstitle">7 problems found</div><div class="dssub">Scanned just now · 11 modules checked</div></div></div></div>'+
+          '<div><div class="dstitle">7 problems found</div><div class="dssub">Scanned 10:42 AM • 11 modules checked</div></div></div></div>'+
         '<div class="dseclbl">Systems</div><div class="dgrid">'+
           sysTile('engine','Engine','3 codes',true)+sysTile('gears','Transmission','1 code',true)+
           sysTile('brake','Brakes / ABS','2 codes',true)+sysTile('airbag','Airbags','OK',false)+
         '</div></div>'},
 
-    {chapter:"Plain English",dur:5.4,caption:"Open any problem for what it means, whether it's safe to keep driving, and the common fixes — with typical repair costs. No jargon.",
+    {chapter:"Plain English",dur:5.4,caption:"Open any code for what it means, how urgent it is, whether it's safe to keep driving, and the most likely cause. How to fix it lists the likely fixes and parts.",
      html:'<div class="dnav"><div class="dttl">P0300</div></div><div class="dwrap">'+
         '<div class="dcard"><div class="dbig">P0300</div><div class="dhl">The engine is misfiring: fuel isn’t burning properly, so it shakes or loses power.</div>'+
           '<div class="dcap2" style="background:var(--ired)">Get it checked right away</div></div>'+
-        '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">Drive gently to a shop. If the check-engine light is flashing, stop — the catalytic converter can overheat.</div></div>'+
-        '<div class="dcard"><div class="dslbl">Common fixes (most likely first)</div>'+
-          fixLine('Spark plug')+fixLine('Ignition coil')+fixLine('Fuel injector')+'</div>'+
+        '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.</div></div>'+
+        '<div class="dcard"><div class="dslbl">Most likely cause</div><div class="dln">'+ic('search',17)+'<div>A worn spark plug or a failing ignition coil</div></div></div>'+
+        '<div class="dcard"><div class="dln" style="margin:0;color:var(--ia);font-weight:600">'+ic('wrench',17)+'<div>How to fix it</div><span style="margin-left:auto;color:var(--imut)">›</span></div></div>'+
+      '</div>'},
+
+    {chapter:"Buying used?",dur:6.2,caption:"New in 1.5: tap “Buying this car? Inspect it.” In a minute or two you get a score, a verdict and questions for the seller, plus a PDF to save or send right at the lot.",
+     html:'<div class="dnav"><div class="dttl">Pre-Purchase Inspection</div></div><div class="dwrap">'+
+        '<div class="dcard dverd"><div class="sc"><b>72</b><span>of 100</span></div>'+
+          '<div><div class="car">2025 Ford F-150</div><div class="vt">Some things to ask about</div>'+
+          '<div class="vs">Ask the seller about the items below, and have a mechanic check them before you agree on a price.</div></div></div>'+
+        '<div class="dfbtn">'+ic('doc',18)+'Save PDF for the Seller</div>'+
+        '<div class="dbtn2"><div class="dobtn">Share as Text</div><div class="dobtn">'+ic('cycle',14)+'Inspect Again</div></div>'+
+        '<div class="dcard"><div class="dsec">Questions to ask the seller</div>'+
+          '<div class="dq"><span style="color:var(--iorg)">'+ic('tri',17)+'</span><div>Why were the codes cleared recently? Was the battery disconnected or the car repaired?</div></div>'+
+          '<div class="dq"><span style="color:var(--iorg)">'+ic('tri',17)+'</span><div>What is being done about the brakes / abs codes (C0035-13)? Can the price reflect the repair?</div></div>'+
+          '<div class="dq"><span style="color:var(--ia)">'+ic('info',17)+'</span><div>Have all safety recalls been done? (Check the VIN at nhtsa.gov/recalls.)</div></div></div>'+
       '</div>'},
 
     {chapter:"Fuel & Health",dur:5.2,caption:"The Fuel & Health tab tracks real gas mileage and Miles to Empty — tuned to match your dashboard — plus how well the engine's running.",
@@ -373,18 +415,19 @@
           '<div class="dnote">Counts down to a low-fuel reserve, so it reads like your car’s own warning.</div></div>'+
       '</div>'},
 
-    {chapter:"A full toolbox",dur:4.6,caption:"There's more: smog-check readiness, battery tests, service-light resets, and a report you can hand your mechanic.",
+    {chapter:"A full toolbox",dur:4.8,caption:"There's more in Tools: the pre-purchase inspection, a full health report, oil-light resets and relearns, smog-check readiness, and a report for your mechanic.",
      html:'<div class="dnav"><div class="dttl lg">Tools</div></div><div class="dwrap">'+
-        toolRow('steth','var(--ired)','Full Health Report','Every system, codes, parts, readiness')+
+        toolRow('shield','var(--igrn)','Pre-Purchase Inspection','Buying used? One tap checks for hidden problems, then save a PDF')+
+        toolRow('steth','var(--ired)','Full Health Report','One tap: every system, codes, parts, readiness')+
+        toolRow('oil','var(--iorg)','Oil / Service Light Reset','Step-by-step for your cars')+
+        toolRow('cycle','#1aa7a0','Relearns & Tests','TPMS, idle, steering, drive cycle, EVAP')+
         toolRow('leaf','var(--igrn)','Smog Check Readiness','Will it pass an emissions test?')+
-        toolRow('bolt','#d9a400','Battery & Charging Test','Battery, cranking and alternator')+
-        toolRow('oil','var(--iorg)','Service Light Reset','Step-by-step for your car')+
-        toolRow('share','#1aa7a0','Share or Print Report','PDF or print for your mechanic')+
+        toolRow('share','#1aa7a0','Share or Print Report','PDF, text or print for your mechanic')+
       '</div>'},
 
     {chapter:"Try it free",dur:4.6,caption:"Reading your car is always free. Try the live demo and join the beta at bellsobd.com.",
      html:'<div class="splash"><div class="logo">'+SVG.logo+'</div><div class="btitle">Bell’s OBD</div>'+
-        '<div class="burl">bellsobd.com</div><div class="bfoot">Reading your car is free · Pro unlocks resets &amp; tests</div></div>'}
+        '<div class="burl">bellsobd.com</div><div class="bfoot">Reading your car is always free</div></div>'}
   ];
   function sysTile(icon,name,st,bad){
     var col=bad?'var(--ired)':'var(--ia)';
