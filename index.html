@@ -313,6 +313,17 @@
   .dact.fill{background:var(--ia);color:#fff}
   .dact.ghost{background:color-mix(in srgb,var(--ia) 12%,transparent);color:var(--ia)}
   .dact:active{opacity:.82}
+  .dinsp{appearance:none;cursor:pointer;width:100%;min-height:50px;border-radius:15px;background:transparent;border:1.5px solid var(--igrn);color:var(--igrn);font-weight:600;font-size:.98rem;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 12px}
+  .dinsp .ic{width:21px;height:21px}
+  .dinsp:active{opacity:.82}
+  .dverdc{display:flex;gap:15px;align-items:flex-start}
+  .dverdc .sc{text-align:center;flex:none}
+  .dverdc .sc b{display:block;font-size:2.3rem;line-height:1;font-weight:700}
+  .dverdc .sc span{font-size:.72rem;color:var(--imut)}
+  .dfnd{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--iln);font-size:.87rem;line-height:1.38}
+  .dfnd:last-child{border-bottom:none;padding-bottom:0}
+  .dfnd .ic{width:19px;height:19px;flex:none;margin-top:1px}
+  .dfnd small{display:block;color:var(--imut);font-size:.79rem;margin-top:2px}
   .dacthint{font-size:.74rem;color:var(--imut);line-height:1.35}
   /* bottom tab bar — the app's 4 tabs */
   .dtabs{display:flex;background:var(--icard);border-top:1px solid var(--iln);padding:7px 2px 10px}
@@ -1277,12 +1288,14 @@
         '<button class="dact fill" id="dScan">'+ic('search',25)+'Scan My Car</button>'+
         '<button class="dact ghost" id="dErase">'+ic('eye',25)+'Check for Erased Codes</button>'+
       '</div>'+
+      '<button class="dinsp" id="dInspect">'+ic('shield',21)+'Buying this car? Inspect it</button>'+
       '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'+
       '<button class="dbtn soft" id="dBlinkHome" style="margin-top:4px">'+ic('bulb',20)+' Car from before 1996?</button>'
     });
     document.getElementById('dScan').onclick=function(){rollFaults(CAR);scanning(results);};
     document.getElementById('dErase').onclick=function(){scanning(erased,true);};
     on('dBlinkHome',function(){blink('My Car',home);});
+    on('dInspect',function(){inspectStart('My Car',home);});
   }
   function scanning(next,erase){
     render({title:'My Car',lg:true,body:
@@ -1636,6 +1649,145 @@
       after:function(){on('dToScan',function(){rollFaults(CAR);scanning(results);});}
     });
   }
+  // ---- Pre-Purchase Inspection (the same checks, wording and scoring as the apps) ----
+  var LV={good:{n:0,icon:'ok',col:'var(--igrn)',pts:0},info:{n:1,icon:'info',col:'var(--imut)',pts:0},watch:{n:2,icon:'eye',col:'#c98a00',pts:4},
+          concern:{n:3,icon:'tri',col:'var(--iorg)',pts:12},serious:{n:4,icon:'tri',col:'var(--ired)',pts:30}};
+  var ISECT=[['hidden','Hidden or cleared problems'],['mileage','Mileage'],['identity','Identity (VIN)'],['codes','Warning lights and codes'],
+             ['health','Engine and emissions health'],['electrical','Battery and charging'],['recalls','Safety recalls']];
+  var IVERD={good:['No red flags found','Nothing the car reported is a reason to walk away. Still have a mechanic look it over.','var(--igrn)'],
+             some:['Some things to ask about','Ask the seller about the items below, and have a mechanic check them before you agree on a price.','var(--iorg)'],
+             serious:['Serious concerns','Something here could be expensive or hidden. Get answers in writing and a mechanic’s inspection, or walk away.','var(--ired)']};
+  var ILIMITS='A scan only sees what the car’s computers report. It can’t see worn brakes, tires, suspension, rust, leaks, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.';
+  var INSP=null,INSP_BACK=null;
+  function lowerSys(s){return s.split(' ').map(function(w){var l=w.replace(/[^A-Za-z0-9]/g,'');return l.length>1&&/[A-Z]/.test(l)&&l===l.toUpperCase()?w:w.toLowerCase();}).join(' ');}
+  function inspect(){
+    var out=[],notChecked=[];
+    function add(sec,lv,t,detail,ask){out.push({sec:sec,lv:lv,t:t,d:detail||'',ask:ask||''});}
+    // Hidden or cleared problems
+    if(CAR.pid[0x31]){
+      if(CLEARED)add('hidden','info','Reset recently with this app','The last reset matches one you did with this app.');
+      else add('hidden','good','No sign of a recent reset','The car has been driven normally since its codes were last cleared.');
+    }
+    var mons=MONS.filter(function(m){return m[1]!=='na';}),n=mons.filter(function(m){return m[1]==='no';}).length;
+    add('hidden',n>=3?'concern':n===2?'watch':n===1?'info':'good',
+      n===0?'All '+mons.length+' emissions self-checks are complete':n+' of '+mons.length+' emissions self-checks not complete',
+      n===0?'The car has finished checking itself since the codes were last cleared.'
+        :n===1?'Self-checks restart whenever codes are cleared or the battery is disconnected. Most emissions tests follow EPA guidance and allow one unfinished self-check on 2001 and newer cars (two on 1996–2000 cars).'
+        :'Self-checks restart whenever codes are cleared or the battery is disconnected. Until they finish, some faults stay hidden and the car may not pass an emissions test.',
+      n>=2?'Has the battery been disconnected or the car been in for repairs recently?':'');
+    // Mileage and identity: only newer cars keep the mileage and VIN in several computers.
+    if(CAR.can){
+      add('mileage','good','The odometers in '+(CAR.modules>=8?3:2)+' computers agree');
+      add('identity','good','The '+Math.max(2,CAR.modules-2)+' computers that store a VIN all match');
+    }else notChecked.push('mileage (type in the dashboard odometer to compare)');
+    // Codes, grouped by system
+    var by={},order=[];
+    function put(sys,c){if(!by[sys]){by[sys]=[];order.push(sys);}if(by[sys].indexOf(c)<0)by[sys].push(c);}
+    SYS.forEach(function(s){s.codes.forEach(function(c){
+      put(s.name==='Body & Electrical'?(c.charAt(0)==='U'?'Network':'Body'):s.name,c);
+    });});
+    var NOTE={'Airbags':'An airbag fault turns on the airbag light, and the airbags may not work in a crash. Have it fixed before you drive the car.',
+      'Transmission':'Transmission repairs are among the most expensive. Have a shop check it before you buy.',
+      'Brakes / ABS':'Anti-lock brakes and stability control may be off.',
+      'Network':'Computers that couldn’t talk to each other. Often a low battery or a loose connector.'};
+    order.forEach(function(sys){
+      var codes=by[sys],k=codes.length,list=codes.join(', '),lv='watch';
+      if(sys==='Airbags')lv='serious';
+      else if(sys==='Engine'||sys==='Transmission'||sys==='Brakes / ABS')
+        lv=codes.some(function(c){return C[c].u==='high'||C[c].u==='stop';})?'serious':'concern';
+      add('codes',lv,sys+': '+k+' code'+(k===1?'':'s')+' ('+list+')',NOTE[sys],
+        LV[lv].n>=3?'What is being done about the '+lowerSys(sys)+' codes ('+list+')? Can the price reflect the repair?':'');
+    });
+    if(!order.length)add('codes','good','No trouble codes in '+(CAR.modules===1?'the engine computer':CAR.modules+' computers'));
+    if(milOn())add('codes','info','The check engine light is on','It’s on because of the engine codes listed here.');
+    // The engine's own self-test results (Mode 06)
+    var eng=SYS[0].codes,failed=[];
+    if(eng.indexOf('P0420')>=0)failed.push('Catalytic converter');
+    if(eng.some(function(c){return c==='P0455'||c==='P0456'||c==='P0442';}))failed.push('Fuel vapor (EVAP) leak tests');
+    if(eng.indexOf('P0135')>=0)failed.push('Oxygen sensor heaters');
+    if(failed.length){
+      var cat=failed[0]==='Catalytic converter',g=failed.join(', ');
+      add('health',cat?'serious':'concern',failed.length+' of the engine’s own self-tests failed ('+g+')',
+        cat?'The catalytic converter test failed. A new converter is one of the most expensive emissions repairs.':'The engine computer ran these tests itself and they did not pass.',
+        'Has the car passed its last emissions test? Any work on the '+lowerSys(g)+'?');
+    }else add('health','good','All '+(CAR.can?26:14)+' engine self-tests passed');
+    // Battery and charging, then recalls
+    add('electrical','good','Charging looks normal (14.1 V with the engine running)');
+    add('recalls','info','Check for open safety recalls','Enter VIN '+V.vin+' at nhtsa.gov/recalls. NHTSA shows only the recalls still open on this car; ones already repaired are not listed. Recall repairs are free at a dealer for the brand.',
+      'Have all safety recalls been done? (Check the VIN at nhtsa.gov/recalls.)');
+    var score=100,worst=0;
+    out.forEach(function(f){score-=LV[f.lv].pts;worst=Math.max(worst,LV[f.lv].n);});
+    return {f:out,score:Math.max(0,score),v:IVERD[worst===4?'serious':worst===3?'some':'good'],notChecked:notChecked};
+  }
+  function inspSorted(sec){return INSP.f.filter(function(f){return f.sec===sec;}).sort(function(a,b){return LV[b.lv].n-LV[a.lv].n;});}
+  function inspRow(lv,t,d){
+    return '<div class="dfnd"><span style="color:'+LV[lv].col+'">'+ic(LV[lv].icon,19)+'</span><div>'+esc(t)+(d?'<small>'+esc(d)+'</small>':'')+'</div></div>';
+  }
+  function inspectStart(back,onBack){
+    INSP_BACK={label:back,fn:onBack};
+    render({title:'Pre-Purchase Inspection',back:back,onBack:onBack,body:
+      '<div class="dcard"><div class="drowh" style="margin-bottom:11px"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('shield',24)+'</div>'+
+        '<div style="font-weight:700;font-size:1.02rem">Check a used car before you buy</div></div>'+
+        ['Compares the mileage stored in the car’s computers','Spots trouble codes that were erased recently to hide a problem','Checks the VIN stored in each computer',
+         'Finds past airbag, crash and transmission faults, and failing self-tests','Checks fuel trims and the battery and charging system']
+          .map(function(x){return '<div class="dln"><span style="color:var(--igrn)">'+ic('ok',17)+'</span><div>'+esc(x)+'</div></div>';}).join('')+
+        '<div class="dssub">Best with the engine running and warm, after a test drive. It takes a minute or two. When it’s done you can save a PDF to show the seller.</div></div>'+
+      '<button class="dbtn" id="dInspGo" style="background:var(--igrn)">Inspect This Car</button>',
+      after:function(){on('dInspGo',runInspection);}
+    });
+  }
+  function runInspection(){
+    if(!CLEARED)rollFaults(CAR);
+    var steps=['Checking when codes were last cleared…','Reading the odometer and engine readings…','Reading the engine’s self-test results…'];
+    SYS.forEach(function(s){if(!s.na)steps.push('Checking '+(s.name==='Body & Electrical'?'body modules':lowerSys(s.name))+'…');});
+    busy('Pre-Purchase Inspection',INSP_BACK.label,INSP_BACK.fn,steps,function(){INSP=inspect();inspectView();});
+  }
+  function inspectView(){
+    var r=INSP,qs=r.f.filter(function(f){return f.ask;});
+    var secs=ISECT.map(function(s){
+      var l=inspSorted(s[0]);if(!l.length)return '';
+      return '<div class="dcard"><div class="dslbl">'+esc(s[1])+'</div>'+l.map(function(f){return inspRow(f.lv,f.t,f.d);}).join('')+
+        (s[0]==='recalls'?'<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">The demo VIN isn’t a real car, so look up your own.</div>':'')+'</div>';
+    }).join('');
+    render({title:'Pre-Purchase Inspection',back:INSP_BACK.label,onBack:INSP_BACK.fn,body:
+      '<div class="dcard" style="border:1.5px solid '+r.v[2]+'"><div class="dverdc"><div class="sc"><b style="color:'+r.v[2]+'">'+r.score+'</b><span>of 100</span></div>'+
+        '<div style="min-width:0"><div class="dssub" style="margin:0 0 2px">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div>'+
+        '<div style="font-weight:700;font-size:1.12rem;color:'+r.v[2]+'">'+esc(r.v[0])+'</div><div class="dtxt" style="margin-top:4px">'+esc(r.v[1])+'</div></div></div></div>'+
+      '<button class="dbtn" id="dInspPdf">Save PDF for the Seller</button>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Inspect Again</button></div>'+
+      '<div class="dtoast" id="dInspMsg"></div>'+
+      (qs.length?'<div class="dcard"><div class="dslbl">Questions to ask the seller</div>'+qs.map(function(f){return inspRow(f.lv,f.ask);}).join('')+'</div>':'')+
+      secs+
+      '<div class="dcard"><div class="dslbl">What this check can’t see</div><div class="dssub" style="margin:0">'+esc(ILIMITS)+
+        (r.notChecked.length?'<br><br>Not checked on this car: '+esc(r.notChecked.join('; ')):'')+'</div></div>'+
+      '<div class="dacthint">Simulated results for a '+esc(CAR.name)+', not your car. Each inspection picks a different set of problems.</div>',
+      after:function(){
+        on('dInspAgain',runInspection);
+        on('dInspTxt',function(){if(saveFile('Pre-Purchase Inspection (demo).txt',inspText(),'text/plain'))document.getElementById('dInspMsg').textContent='Saved “Pre-Purchase Inspection (demo).txt”.';});
+        on('dInspPdf',function(){
+          var html='<!doctype html><meta charset="utf-8"><title>Pre-Purchase Inspection (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(inspText())+'<script>print()<\/script>';
+          var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+          var w=window.open(u,'_blank');if(!w)location.href=u;
+          document.getElementById('dInspMsg').textContent='Choose “Save as PDF” in the print window. In the app, the PDF is made for you.';
+        });
+      }
+    });
+  }
+  function inspText(){
+    var r=INSP,L=['Pre-Purchase Inspection: '+CAR.name+' (demo)','VIN (from the car): '+V.vin,'Result: '+r.v[0]+' (score '+r.score+' of 100)','',r.v[0]+'. '+r.v[1]];
+    var LBL={good:'Good',info:'Note',watch:'Watch',concern:'Concern',serious:'Serious'};
+    var qs=r.f.filter(function(f){return f.ask;});
+    if(qs.length){L.push('','QUESTIONS TO ASK THE SELLER');qs.forEach(function(f){L.push('  • '+f.ask);});}
+    ISECT.forEach(function(s){
+      var l=inspSorted(s[0]);if(!l.length)return;
+      L.push('',s[1].toUpperCase());
+      l.forEach(function(f){L.push('  ['+LBL[f.lv]+'] '+f.t+(f.d?' '+f.d:''));});
+    });
+    L.push('','WHAT THIS CHECK CAN’T SEE',ILIMITS);
+    if(r.notChecked.length)L.push('Not checked on this car: '+r.notChecked.join('; '));
+    L.push('','Simulated demo results, not a real car.','Made with Bell’s OBD · bellsobd.com');
+    return L.join('\n')+'\n';
+  }
   var CLEARED=false;
   function clearCodes(){
     render({title:'Clear Codes',back:'My Car',onBack:results,body:
@@ -1826,6 +1978,7 @@
 
   // ---- Tools tab ----
   var TOOLS=[
+    {icon:'shield',c:'var(--igrn)',n:'Pre-Purchase Inspection',s:'Buying used? Mileage, VIN, erased codes and a verdict',go:function(){inspectStart('Tools',tools);}},
     {icon:'steth',c:'var(--ired)',n:'Full Health Report',s:'One tap: every system, codes, parts, readiness',go:function(){report();}},
     {icon:'oil',c:'var(--iorg)',n:'Oil / Service Light Reset',s:'Step-by-step for your car',go:function(){oilReset();}},
     {icon:'leaf',c:'var(--igrn)',n:'Smog Check Readiness',s:'Will it pass an emissions test?',go:function(){readiness();}},
