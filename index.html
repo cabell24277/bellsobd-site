@@ -1693,7 +1693,7 @@
   function lowerSys(s){return s.split(' ').map(function(w){var l=w.replace(/[^A-Za-z0-9]/g,'');return l.length>1&&/[A-Z]/.test(l)&&l===l.toUpperCase()?w:w.toLowerCase();}).join(' ');}
   function inspect(){
     var out=[],notChecked=[];
-    function add(sec,lv,t,detail,ask){out.push({sec:sec,lv:lv,t:t,d:detail||'',ask:ask||''});}
+    function add(sec,lv,t,detail,ask,lines){out.push({sec:sec,lv:lv,t:t,d:detail||'',ask:ask||'',lines:lines||[]});}
     // Hidden or cleared problems
     if(CAR.pid[0x31]){
       if(CLEARED)add('hidden','info','Reset recently with this app','The last reset matches one you did with this app.');
@@ -1723,16 +1723,24 @@
       'Transmission':'Transmission repairs are among the most expensive. Have a shop check it before you buy.',
       'Brakes / ABS':'Anti-lock brakes and stability control may be off.',
       'Network':'Computers that couldn’t talk to each other. Often a low battery or a loose connector.'};
+    // Each code gets its own rating, as in the app; a system is as serious as its worst code.
+    var rated=[];
     order.forEach(function(sys){
-      var codes=by[sys],k=codes.length,list=codes.join(', '),lv='watch';
-      if(sys==='Airbags')lv='serious';
-      else if(sys==='Engine'||sys==='Transmission'||sys==='Brakes / ABS')
-        lv=codes.some(function(c){return C[c].u==='high'||C[c].u==='stop';})?'serious':'concern';
+      var codes=by[sys].map(function(c){return rateCode(c,sys);}).sort(function(a,b){return LV[b.lv].n-LV[a.lv].n;});
+      rated=rated.concat(codes);
+      var k=codes.length,list=codes.map(function(r){return r.c;}).join(', '),lv=codes[0].lv;
       add('codes',lv,sys+': '+k+' code'+(k===1?'':'s')+' ('+list+')',NOTE[sys],
-        LV[lv].n>=3?'What is being done about the '+lowerSys(sys)+' codes ('+list+')? Can the price reflect the repair?':'');
+        LV[lv].n>=3?'What is being done about the '+lowerSys(sys)+' codes ('+list+')? Can the price reflect the repair?':'',
+        codes.map(function(r){return r.line;}));
     });
-    if(!order.length)add('codes','good','No trouble codes in '+(CAR.modules===1?'the engine computer':CAR.modules+' computers'));
-    if(milOn())add('codes','info','The check engine light is on','It’s on because of the engine codes listed here.');
+    rated.sort(function(a,b){return LV[b.lv].n-LV[a.lv].n;});
+    var where=CAR.modules===1?'the engine computer':CAR.modules+' computers';
+    if(!order.length)add('codes','good','No trouble codes found in '+where,'None of the computers that answered reported a code.');
+    var codeSummary=rated.length?rated.length+' found: '+tally(rated):'None found (checked '+where+')';
+    if(milOn()){
+      if(by.Engine)add('codes','info','The check engine light is on','It’s on because of the engine codes listed here.');
+      else add('codes','concern','The check engine light is on','','Why is the check engine light on, and what would the repair cost?');
+    }
     // The engine's own self-test results (Mode 06)
     var eng=SYS[0].codes,failed=[];
     if(eng.indexOf('P0420')>=0)failed.push('Catalytic converter');
@@ -1751,11 +1759,33 @@
       'Have all safety recalls been done? (Check the VIN at nhtsa.gov/recalls.)');
     var score=100,worst=0;
     out.forEach(function(f){score-=LV[f.lv].pts;worst=Math.max(worst,LV[f.lv].n);});
-    return {f:out,score:Math.max(0,score),v:IVERD[worst===4?'serious':worst===3?'some':'good'],notChecked:notChecked};
+    return {f:out,score:Math.max(0,score),v:IVERD[worst===4?'serious':worst===3?'some':'good'],notChecked:notChecked,codes:codeSummary};
+  }
+  var ILBL={good:'Good',info:'Note',watch:'Watch',concern:'Concern',serious:'Serious'},LVN=['good','info','watch','concern','serious'];
+  var CATCODES=['P0420','P0421','P0422','P0423','P0424','P0430','P0431','P0432','P0433','P0434'];
+  // Rates one code for a buyer, like the app: how urgent the code is, raised for repairs
+  // known to be expensive, one step lower when it's only pending.
+  function rateCode(c,sys){
+    var e=C[c],pend=e.kind==='Pending',note='';
+    var lv=sys==='Airbags'||e.u==='high'||e.u==='stop'?'serious':e.u==='medium'?'concern':'watch';
+    if(sys!=='Airbags'){
+      if(CATCODES.indexOf(c)>=0&&LV[lv].n<3){lv='concern';note='Worth more than the driving advice says: a new catalytic converter is one of the most expensive emissions repairs.';}
+      else if(sys==='Transmission'&&LV[lv].n<3){lv='concern';note='Transmission repairs are among the most expensive.';}
+      if(sys==='Network'&&lv==='serious')lv='concern';
+      if(pend&&LV[lv].n>2)lv=LVN[LV[lv].n-1];
+    }
+    var h=e.h;
+    return {c:c,lv:lv,line:c+' · '+ILBL[lv]+(pend?' (pending)':'')+': '+h+(/[.…]$/.test(h)?'':'.')+' '+uLabel[e.u]+'.'+
+      (note?' '+note:'')+(pend?' Pending means the car saw this once and hasn’t confirmed it yet.':'')};
+  }
+  function tally(rs){
+    function n(lv,one,many){var k=rs.filter(function(r){return r.lv===lv;}).length;return k?k+' '+(k===1?one:many):'';}
+    return [n('serious','serious','serious'),n('concern','concern','concerns'),n('watch','to watch','to watch')].filter(Boolean).join(', ');
   }
   function inspSorted(sec){return INSP.f.filter(function(f){return f.sec===sec;}).sort(function(a,b){return LV[b.lv].n-LV[a.lv].n;});}
-  function inspRow(lv,t,d){
-    return '<div class="dfnd"><span style="color:'+LV[lv].col+'">'+ic(LV[lv].icon,19)+'</span><div>'+esc(t)+(d?'<small>'+esc(d)+'</small>':'')+'</div></div>';
+  function inspRow(lv,t,d,lines){
+    return '<div class="dfnd"><span style="color:'+LV[lv].col+'">'+ic(LV[lv].icon,19)+'</span><div>'+esc(t)+(d?'<small>'+esc(d)+'</small>':'')+
+      (lines||[]).map(function(x){return '<small>'+esc(x)+'</small>';}).join('')+'</div></div>';
   }
   function inspectStart(back,onBack){
     INSP_BACK={label:back,fn:onBack};
@@ -1780,13 +1810,14 @@
     var r=INSP,qs=r.f.filter(function(f){return f.ask;});
     var secs=ISECT.map(function(s){
       var l=inspSorted(s[0]);if(!l.length)return '';
-      return '<div class="dcard"><div class="dslbl">'+esc(s[1])+'</div>'+l.map(function(f){return inspRow(f.lv,f.t,f.d);}).join('')+
+      return '<div class="dcard"><div class="dslbl">'+esc(s[1])+'</div>'+l.map(function(f){return inspRow(f.lv,f.t,f.d,f.lines);}).join('')+
         (s[0]==='recalls'?'<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">The demo VIN isn’t a real car, so look up your own.</div>':'')+'</div>';
     }).join('');
     render({title:'Pre-Purchase Inspection',back:INSP_BACK.label,onBack:INSP_BACK.fn,body:
       '<div class="dcard" style="border:1.5px solid '+r.v[2]+'"><div class="dverdc"><div class="sc"><b style="color:'+r.v[2]+'">'+r.score+'</b><span>of 100</span></div>'+
         '<div style="min-width:0"><div class="dssub" style="margin:0 0 2px">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div>'+
-        '<div style="font-weight:700;font-size:1.12rem;color:'+r.v[2]+'">'+esc(r.v[0])+'</div><div class="dtxt" style="margin-top:4px">'+esc(r.v[1])+'</div></div></div></div>'+
+        '<div style="font-weight:700;font-size:1.12rem;color:'+r.v[2]+'">'+esc(r.v[0])+'</div><div class="dtxt" style="margin-top:4px">'+esc(r.v[1])+'</div>'+
+        '<div class="dssub" style="margin:6px 0 0;font-weight:600">Trouble codes: '+esc(r.codes)+'</div></div></div></div>'+
       '<button class="dbtn" id="dInspPdf">Save PDF for the Seller</button>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Inspect Again</button></div>'+
       '<div class="dtoast" id="dInspMsg"></div>'+
@@ -1808,14 +1839,13 @@
     });
   }
   function inspText(){
-    var r=INSP,L=['Pre-Purchase Inspection: '+CAR.name+' (demo)','VIN (from the car): '+V.vin,'Result: '+r.v[0]+' (score '+r.score+' of 100)','',r.v[0]+'. '+r.v[1]];
-    var LBL={good:'Good',info:'Note',watch:'Watch',concern:'Concern',serious:'Serious'};
+    var r=INSP,L=['Pre-Purchase Inspection: '+CAR.name+' (demo)','VIN (from the car): '+V.vin,'Result: '+r.v[0]+' (score '+r.score+' of 100)','Trouble codes: '+r.codes,'',r.v[0]+'. '+r.v[1]];
     var qs=r.f.filter(function(f){return f.ask;});
     if(qs.length){L.push('','QUESTIONS TO ASK THE SELLER');qs.forEach(function(f){L.push('  • '+f.ask);});}
     ISECT.forEach(function(s){
       var l=inspSorted(s[0]);if(!l.length)return;
       L.push('',s[1].toUpperCase());
-      l.forEach(function(f){L.push('  ['+LBL[f.lv]+'] '+f.t+(f.d?' '+f.d:''));});
+      l.forEach(function(f){L.push('  ['+ILBL[f.lv]+'] '+f.t+(f.d?' '+f.d:''));f.lines.forEach(function(x){L.push('      '+x);});});
     });
     L.push('','WHAT THIS CHECK CAN’T SEE',ILIMITS);
     if(r.notChecked.length)L.push('Not checked on this car: '+r.notChecked.join('; '));
