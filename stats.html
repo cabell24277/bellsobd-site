@@ -72,14 +72,14 @@
   var out = document.getElementById('out'), when = document.getElementById('when');
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // "-Update" copies are what the apps' updater downloads; the rest are people installing from the website.
-  function kind(name){ return !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? 'Update' : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
+  function kind(name){ return !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? (/\.apk$/i.test(name) ? 'UpdateA' : 'UpdateW') : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
   var FIRST = 19, LIMIT = 150;
   // Downloads by the developer (checksum checks before the release notes carried
   // checksums, and one website test click), left out of every count here.
   // Keep in step with own in .github/workflows/download-stats.yml.
   var OWN = {'beta-10': {w: 1, a: 1}, 'beta-11': {w: 1, a: 1}, 'beta-12': {w: 1, a: 1}, 'beta-16': {w: 1, a: 1},
-             'beta-19': {u: 2}, 'beta-20': {u: 2}, 'beta-21': {u: 2}, 'beta-22': {u: 2}, 'beta-23': {u: 2}, 'beta-24': {u: 2},
-             'beta-25': {w: 1, a: 2, u: 2}, 'beta-26': {w: 1, a: 1, u: 2}};
+             'beta-19': {uw: 1, ua: 1}, 'beta-20': {uw: 1, ua: 1}, 'beta-21': {uw: 1, ua: 1}, 'beta-22': {uw: 1, ua: 1}, 'beta-23': {uw: 1, ua: 1}, 'beta-24': {uw: 1, ua: 1},
+             'beta-25': {w: 1, a: 2, uw: 1, ua: 1}, 'beta-26': {w: 1, a: 1, uw: 1, ua: 1}};
   function less(n, m){ return Math.max(0, n - (m || 0)); }
   function tile(n, label, extra){ var t = el('div', 'tile' + (extra ? ' ' + extra : '')); t.appendChild(el('div', 'n', String(n))); t.appendChild(el('div', 'l', label)); return t; }
   function load(){
@@ -94,17 +94,17 @@
       .then(function(lists){
         var releases = [].concat.apply([], lists).filter(function(r){ return r && Array.isArray(r.assets); });
         releases.sort(function(a, b){ return String(b.published_at || '').localeCompare(String(a.published_at || '')); });
-        var totals = {Windows: 0, Android: 0, Update: 0}, rows = [], fresh = 0;
+        var totals = {Windows: 0, Android: 0, UpdateW: 0, UpdateA: 0}, rows = [], fresh = 0;
         releases.forEach(function(rel){
           var tag = String(rel.tag_name || ''), o = Object.prototype.hasOwnProperty.call(OWN, tag) ? OWN[tag] : {};
-          var w = 0, a = 0, u = 0, m = /^beta-(\d+)$/.exec(tag), counted = !!m && +m[1] >= FIRST;
-          (rel.assets || []).forEach(function(as){ var k = kind(as.name), n = +as.download_count || 0; if (k === 'Windows') w += n; else if (k === 'Android') a += n; else if (k === 'Update') u += n; });
-          w = less(w, o.w); a = less(a, o.a); u = less(u, o.u);
-          totals.Windows += w; totals.Android += a; totals.Update += u;
+          var w = 0, a = 0, uw = 0, ua = 0, m = /^beta-(\d+)$/.exec(tag), counted = !!m && +m[1] >= FIRST;
+          (rel.assets || []).forEach(function(as){ var k = kind(as.name), n = +as.download_count || 0; if (k === 'Windows') w += n; else if (k === 'Android') a += n; else if (k === 'UpdateW') uw += n; else if (k === 'UpdateA') ua += n; });
+          w = less(w, o.w); a = less(a, o.a); uw = less(uw, o.uw); ua = less(ua, o.ua);
+          totals.Windows += w; totals.Android += a; totals.UpdateW += uw; totals.UpdateA += ua;
           if (counted) fresh += w + a;
           var mine = [];
-          if (o.w) mine.push(o.w + ' Windows'); if (o.a) mine.push(o.a + ' Android'); if (o.u) mine.push(o.u + ' updates');
-          rows.push({tag: tag, date: rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '', w: w, a: a, u: u, mine: mine.join(', ')});
+          if (o.w) mine.push(o.w + ' Windows'); if (o.a) mine.push(o.a + ' Android'); if (o.uw) mine.push(o.uw + ' Windows update'); if (o.ua) mine.push(o.ua + ' Android update');
+          rows.push({tag: tag, date: rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '', w: w, a: a, uw: uw, ua: ua, mine: mine.join(', ')});
         });
         out.replaceChildren();
         if (!releases.length) { out.appendChild(el('div', 'err', 'No public downloads have been published yet.')); when.textContent = 'Updated ' + new Date().toLocaleTimeString(); return; }
@@ -112,14 +112,15 @@
         tiles.appendChild(tile(fresh + ' of ' + LIMIT, 'New testers (beta closes at ' + LIMIT + ')', 'total'));
         tiles.appendChild(tile(totals.Windows, 'Windows (website)'));
         tiles.appendChild(tile(totals.Android, 'Android (website)'));
-        tiles.appendChild(tile(totals.Update, 'App updates'));
+        tiles.appendChild(tile(totals.UpdateW, 'Windows updates'));
+        tiles.appendChild(tile(totals.UpdateA, 'Android updates'));
         out.appendChild(tiles);
         out.appendChild(el('h2', null, 'By release'));
         var box = el('div', 'tablebox'), table = el('table'), head = el('tr');
-        ['Release', 'Published', 'Windows', 'Android', 'Updates', 'Left out (developer)'].forEach(function(h, i){ var th = el('th', null, h); if (i > 1 && i < 5) th.style.textAlign = 'right'; head.appendChild(th); });
+        ['Release', 'Published', 'Windows', 'Android', 'Windows updates', 'Android updates', 'Left out (developer)'].forEach(function(h, i){ var th = el('th', null, h); if (i > 1 && i < 6) th.style.textAlign = 'right'; head.appendChild(th); });
         var thead = el('thead'); thead.appendChild(head); table.appendChild(thead);
         var tbody = el('tbody');
-        rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', null, r.tag)); tr.appendChild(el('td', null, r.date)); tr.appendChild(el('td', 'num', String(r.w))); tr.appendChild(el('td', 'num', String(r.a))); tr.appendChild(el('td', 'num', String(r.u))); tr.appendChild(el('td', 'mine', r.mine)); tbody.appendChild(tr); });
+        rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', null, r.tag)); tr.appendChild(el('td', null, r.date)); tr.appendChild(el('td', 'num', String(r.w))); tr.appendChild(el('td', 'num', String(r.a))); tr.appendChild(el('td', 'num', String(r.uw))); tr.appendChild(el('td', 'num', String(r.ua))); tr.appendChild(el('td', 'mine', r.mine)); tbody.appendChild(tr); });
         table.appendChild(tbody); box.appendChild(table); out.appendChild(box);
         when.textContent = 'Updated ' + new Date().toLocaleTimeString();
       })
