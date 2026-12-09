@@ -594,6 +594,7 @@
         <h3>What it checks</h3>
         <ul class="ticks">
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Codes wiped before the sale.</strong> How far the car has been driven since the codes were last cleared, and which smog self-tests haven't finished yet.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Test drive it first.</strong> Many sensors and self-checks only report once the engine is warm and the car has been driven, so the report starts by saying so. When self-checks haven&#8217;t finished, it tells you how much more driving they need (usually a few days of normal city and highway driving, 20 to 40 miles on a car that&#8217;s working) so you can ask the seller to drive it and inspect again.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Mileage the computers remember.</strong> On cars that store it, the odometer in the engine computer (and on Fords, the cluster and body module), so you can compare it with the dash and the title.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>The VIN in each computer.</strong> A swapped engine or transmission computer can carry a different VIN than the car.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Past faults, not just current ones.</strong> History codes in the airbag, ABS, transmission and body modules, including codes that mean the airbag computer recorded a crash.</span></li>
@@ -649,7 +650,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
-      <p>This is the app's built-in Demo Mode, running right in your browser. It's a simulation: pick your car's year, make and model below to see how the app works on a car like it. It starts as a 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX&nbsp;Wi-Fi</strong> adapter plugged in, so you can see everything the app can do. Scan it and dig into a code (every scan makes up a different set of problems), then switch tabs for live sensor data, gas mileage and Miles to Empty. No adapter needed to try the simulation; reading your actual car needs one.</p>
+      <p>This is the app's built-in Demo Mode, running right in your browser. It's a simulation: pick your car's year, make and model below to see how the app works on a car like it. It starts as a 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX&nbsp;Wi-Fi</strong> adapter plugged in, so you can see everything the app can do. Scan it and dig into a code (every scan makes up a different set of problems), then switch tabs for live sensor data, gas mileage and Miles to Empty. Pick a heavy-duty pickup (an F-250 Super Duty, Silverado or Sierra 2500HD, or a Ram 2500 or 3500 from 2011 on) to see it as a diesel, with particulate filter and DEF codes, the DEF tank level and exhaust temperature. No adapter needed to try the simulation; reading your actual car needs one.</p>
       <p style="font-size:.9rem">On your own car, you get every feature shown here as long as your adapter can do it. A capable adapter like the MX&nbsp;Wi-Fi reaches ABS, airbags, transmission and body modules; a basic ELM327 covers the engine and emissions. The app tests your adapter and tells you which you have. <a href="#adapter">Which adapter should I buy?</a> · <a href="#try-your-car">Simulate your car in the app</a></p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
@@ -958,11 +959,12 @@
     <div class="prereq prereq-sm whatsnew" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3Z"/></svg>
       <div>
-        <p><strong>New features in 2.0 beta (Android and Windows build 30, iPhone build 30):</strong></p>
+        <p><strong>New features in 2.0 beta (Android and Windows build 32, iPhone build 32):</strong></p>
         <p style="margin:4px 0 8px">Released early, on a Wednesday instead of a Monday, because it corrects the plain-English answers for several trouble codes. It also brings everything else that was ready.</p>
         <ul>
           <li><strong>Corrected code answers.</strong> P0093 and P0094 were described as a loose gas cap; they mean fuel may be leaking from the high-pressure fuel system, so they&#8217;re now rated high. P2002 and P2003 said the particulate filter was clogged; they mean it&#8217;s letting soot through. NOx sensor codes now point to the sensor first, and Ford 7.3 L and 6.0 L Power Stroke injector control pressure codes now explain the high-pressure oil system instead of blaming an injector.</li>
           <li><strong>Diesel support for every make.</strong> New plain-English answers for particulate filter codes (clogged, ash, limited power, cleaning too often), DEF level and quality, SCR efficiency, NOx exceedance, EGR cooler and glow plug module codes. Live data adds fuel rail pressure, injection timing, exhaust gas temperature, engine hours, torque and DEF level on vehicles that report them.</li>
+          <li><strong>Test drive first.</strong> The pre-purchase inspection now tells you, at the top of the report and the PDF, to test drive the car until the engine is fully warm before you trust the results, and how much more driving it needs when its emissions self-checks haven&#8217;t finished (usually a few days of normal driving, 20 to 40 miles on a car that&#8217;s working). It also says so when the engine was off or still cold during the inspection.</li>
           <li><strong>A stronger pre-purchase inspection.</strong> A Diesel systems section, diesel codes rated for what they cost, engine hours compared with the miles, a check that the car&#8217;s VIN is valid, and a warning when the VIN you typed has a typo.</li>
           <li><strong>Tells you what it&#8217;s for.</strong> The About screen explains what Bell&#8217;s OBD does, why we built it, and why tester emails matter, with a button to send yours.</li>
           <li><strong>Safer unlock codes.</strong> Wrong unlock codes now make you wait longer after each try, so a code can&#8217;t be guessed.</li>
@@ -1152,6 +1154,10 @@
     car.ms=((car.group==='ford'||car.group==='mazda')&&car.year<=2019||car.group==='jaguarLandRover'&&car.year<=2016)&&car.can;
     car.sw=car.group==='gm'&&car.can&&car.year<=2016;
     car.turbo=car.name==='2025 Ford F-150';
+    // Heavy-duty pickups run as diesels in the demo, so the diesel checks can be tried.
+    car.diesel=car.can&&car.year>=2011&&/^(F-250 Super Duty|Silverado 2500HD|Sierra 2500HD|2500|3500)$/.test(car.model);
+    if(car.diesel)car.noun='diesel truck';
+    car.miles=Math.max(1,new Date().getFullYear()+1-car.year)*11800;
     var g=car.group,awd=body==='t'||body==='s',y2=car.year,n;
     // How many modules answer a full scan (the same list the apps' demo adapter answers from).
     if(!car.can)n=car.proto==='kwp'?3:1;
@@ -1166,10 +1172,18 @@
     if(y2>=2005||car.can)[0x2F,0x30,0x31,0x33,0x3C,0x42,0x46].forEach(function(x){pid[x]=1;});
     if(car.can)pid[0x4E]=1;
     if(y2>=2015)pid[0x5C]=1;
+    if(car.can&&y2>=2015)pid[0x7F]=1;
+    // Diesels don't report fuel trims, timing advance or downstream oxygen sensors; they add
+    // fuel rail pressure, exhaust temperature, engine hours and the DEF level.
+    if(car.diesel){[0x06,0x07,0x0E,0x15,0x3C].forEach(function(x){delete pid[x];});[0x23,0x78,0x7F,0x85].forEach(function(x){pid[x]=1;});}
     car.pid=pid;
     return car;
   }
   function protoNote(car){
+    var d=car.diesel?'Simulated with a diesel engine, so you can try the diesel checks: particulate filter, DEF and exhaust temperature. ':'';
+    return (d+protoNote2(car)).trim();
+  }
+  function protoNote2(car){
     if(!car.can)return 'A '+car.year+' uses an older network ('+PNAME[car.proto]+'). You’ll see what the app can read on it: engine codes, live data and readiness'+(car.proto==='kwp'?', plus ABS and airbag':'')+'.';
     if(car.ms)return 'Its body modules (climate, doors, radio) are on a separate MS-CAN bus; the demo adapter reaches them.';
     if(car.sw)return 'Its radio, climate and keyless entry are on GM’s single-wire CAN bus; the demo adapter reaches them.';
@@ -1215,21 +1229,31 @@
   C.U0100={kind:'Stored',u:'medium',h:"A module lost contact with the engine computer for a moment.",a:["Gauges or warning lights may act up","Features that need engine data may switch off"],d:"Usually safe to drive. If the engine also stalls or won't start, get it checked right away.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","Engine computer power or ground"]};
   C.U0140={kind:'Stored',u:'medium',h:"A module lost contact with the body control module.",a:["Lights, locks or wipers may act up"],d:"Usually safe to drive. Check the other codes: they often point to the real cause.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","Body control module"]};
 
+  // Diesel exhaust codes (only on the diesel demo trucks). dx: grouped as "Diesel exhaust" in the
+  // inspection; cost: why the inspection rates it higher than the driving advice.
+  var DPF_COST='Worth more than the driving advice says: a new particulate filter is one of the most expensive diesel repairs.';
+  C.P2463={kind:'Stored',u:'medium',dx:1,cost:DPF_COST,h:"The diesel particulate filter (it traps soot from the exhaust) is clogged, or its sensors aren't reading right.",a:["Power: the engine may go into limp mode","Emissions"],d:"A long drive at highway speed often lets it clean itself. If the light stays on, get it checked soon.",f:["Filter full of soot after lots of short trips: needs a highway drive or a forced cleaning","Something making extra soot: a leaking injector, an EGR fault or a boost leak","Pressure sensor or its hoses","Exhaust temperature sensor"]};
+  C.P2459={kind:'Stored',u:'medium',dx:1,cost:DPF_COST,h:"The diesel particulate filter is cleaning itself too often, or a cleaning is taking too long.",a:["Fuel economy","The filter can clog if cleanings keep failing"],d:"A long drive at highway speed often helps. If the light stays on, get it checked soon.",f:["Lots of short trips that stop cleanings part-way","Something making extra soot: a leaking injector, an EGR fault or a boost leak","Exhaust temperature or pressure sensor"]};
+  C.P20EE={kind:'Stored',u:'medium',dx:1,cost:'Worth more than the driving advice says: DEF and SCR catalyst repairs can be expensive, and the truck can limit its speed until they are done.',h:"The DEF (SCR) system isn't cleaning enough pollution out of the exhaust.",a:["Emissions","The vehicle may limit speed when the DEF warning countdown runs out"],d:"Fix it soon: the dashboard countdown shows how long until it limits speed.",f:["Old, diluted or wrong fluid in the DEF tank","A NOx sensor reading wrong","DEF injector clogged with crystals","Worn SCR catalyst (expensive)"]};
+  C.P203F={kind:'Stored',u:'medium',dx:1,h:"The diesel exhaust fluid (DEF) tank is low or empty.",a:["The vehicle will limit speed, or may not restart, if the tank runs empty"],d:"Fill the DEF tank (the blue cap) with fresh DEF soon.",f:["The DEF tank needs filling","DEF level sensor"]};
+
   // Most likely cause for each code: the same answers the apps give (shared plain-English rules).
-  var LIKELY={"P0420":"A worn-out catalytic converter","P0299":"A leaking boost hose or clamp, or a faulty boost control solenoid","P0171":"A vacuum leak, such as a cracked hose","P0300":"A worn spark plug or a failing ignition coil","P0715":"Transmission speed sensor or its wiring","C0035":"Wheel speed sensor or its wiring","C0040":"Wheel speed sensor or its wiring","C0045":"Wheel speed sensor or its wiring","C0050":"Wheel speed sensor or its wiring","U0121":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","P0301":"A worn spark plug or a failing ignition coil","P0302":"A worn spark plug or a failing ignition coil","P0303":"A worn spark plug or a failing ignition coil","P0304":"A worn spark plug or a failing ignition coil","P0174":"A vacuum leak, such as a cracked hose","P0128":"A thermostat stuck open","P0135":"A failed heater inside the oxygen sensor (the sensor is replaced)","P0455":"A loose, worn or missing gas cap","P0456":"A loose or worn gas cap, or a cracked vapor hose","P0442":"A loose or worn gas cap, or a cracked vapor hose","P0700":"Low or dirty transmission fluid, or a shift solenoid","P0741":"Low or worn fluid, or a faulty lockup solenoid","P0730":"Low or worn-out transmission fluid","U0100":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","U0140":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","B1318":"A weak battery or a loose or corroded battery cable","B1249":"A failed actuator, sensor or switch for that feature; for A/C codes, low refrigerant","P1741":"Low or worn fluid, or a faulty lockup solenoid","P1711":"Transmission fluid temperature sensor","P1814":"Low or worn fluid, or a faulty lockup solenoid","P1740":"Low or worn fluid, or a faulty lockup solenoid","P1765":"Transmission solenoid or its wiring","P1703":"Transmission solenoid or its wiring","P1656":"Low or dirty transmission fluid, or a shift solenoid","P1788":"Transmission solenoid or its wiring","P1743":"Low or worn fluid, or a faulty lockup solenoid","P1813":"Transmission solenoid or its wiring","P1734":"Transmission solenoid or its wiring","P1781":"Low or dirty transmission fluid, or a shift solenoid","P1750":"Low or dirty transmission fluid, or a shift solenoid","P1731":"Low or worn-out transmission fluid","P1715":"Transmission range sensor or its wiring"};
+  var LIKELY={"P0420":"A worn-out catalytic converter","P0299":"A leaking boost hose or clamp, or a faulty boost control solenoid","P0171":"A vacuum leak, such as a cracked hose","P0300":"A worn spark plug or a failing ignition coil","P0715":"Transmission speed sensor or its wiring","C0035":"Wheel speed sensor or its wiring","C0040":"Wheel speed sensor or its wiring","C0045":"Wheel speed sensor or its wiring","C0050":"Wheel speed sensor or its wiring","U0121":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","P0301":"A worn spark plug or a failing ignition coil","P0302":"A worn spark plug or a failing ignition coil","P0303":"A worn spark plug or a failing ignition coil","P0304":"A worn spark plug or a failing ignition coil","P0174":"A vacuum leak, such as a cracked hose","P0128":"A thermostat stuck open","P0135":"A failed heater inside the oxygen sensor (the sensor is replaced)","P0455":"A loose, worn or missing gas cap","P0456":"A loose or worn gas cap, or a cracked vapor hose","P0442":"A loose or worn gas cap, or a cracked vapor hose","P0700":"Low or dirty transmission fluid, or a shift solenoid","P0741":"Low or worn fluid, or a faulty lockup solenoid","P0730":"Low or worn-out transmission fluid","U0100":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","U0140":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","B1318":"A weak battery or a loose or corroded battery cable","B1249":"A failed actuator, sensor or switch for that feature; for A/C codes, low refrigerant","P1741":"Low or worn fluid, or a faulty lockup solenoid","P1711":"Transmission fluid temperature sensor","P1814":"Low or worn fluid, or a faulty lockup solenoid","P1740":"Low or worn fluid, or a faulty lockup solenoid","P1765":"Transmission solenoid or its wiring","P1703":"Transmission solenoid or its wiring","P1656":"Low or dirty transmission fluid, or a shift solenoid","P1788":"Transmission solenoid or its wiring","P1743":"Low or worn fluid, or a faulty lockup solenoid","P1813":"Transmission solenoid or its wiring","P1734":"Transmission solenoid or its wiring","P1781":"Low or dirty transmission fluid, or a shift solenoid","P1750":"Low or dirty transmission fluid, or a shift solenoid","P1731":"Low or worn-out transmission fluid","P1715":"Transmission range sensor or its wiring","P2463":"Filter full of soot from lots of short trips","P2459":"Short trips, or the engine making extra soot","P20EE":"Poor DEF, a NOx sensor, or a clogged DEF injector","P203F":"The DEF tank needs filling"};
 
   function pick(a){return a[Math.floor(Math.random()*a.length)];}
   function chance(p){return Math.random()<p;}
   // The engine "story" behind a simulated scan. Each one keeps the codes, the Fuel & Health checks,
   // the freeze frame and the smog monitors in agreement, and a new one is picked for every scan.
   var STORIES=[
-    {id:'classic',w:2},{id:'cyl',w:2},{id:'lean',w:1.5},{id:'evap',w:2},{id:'thermo',w:1},{id:'o2',w:1},{id:'clean',w:1.5}
+    {id:'classic',w:2,gas:1},{id:'cyl',w:2,gas:1},{id:'lean',w:1.5,gas:1},{id:'evap',w:2,gas:1},{id:'thermo',w:1,gas:1},{id:'o2',w:1,gas:1},{id:'clean',w:1.5},
+    {id:'dpf',w:2,diesel:1},{id:'scr',w:2,diesel:1}
   ];
   var ENG;  // the current engine story
   function rollFaults(car){
-    var tot=0,r,i;STORIES.forEach(function(x){tot+=x.w;});
-    r=Math.random()*tot;for(i=0;i<STORIES.length;i++){r-=STORIES[i].w;if(r<0)break;}
-    ENG=story(STORIES[Math.min(i,STORIES.length-1)].id,car);
+    var list=STORIES.filter(function(x){return car.diesel?!x.gas:!x.diesel;});
+    var tot=0,r,i;list.forEach(function(x){tot+=x.w;});
+    r=Math.random()*tot;for(i=0;i<list.length;i++){r-=list[i].w;if(r<0)break;}
+    ENG=story(list[Math.min(i,list.length-1)].id,car);
     var kwp=car.proto==='kwp',oem=OEM_TRANS[car.group],trans=[],abs=[],body=[];
     if(car.can&&chance(.35))trans=oem&&chance(.3)?['P0700',oem[0]]:[pick(['P0715','P0700','P0741','P0730'].concat(oem?[oem[0]]:[]))];
     if((car.can||kwp)&&chance(.35)){abs=[pick(['C0035','C0040','C0045','C0050'])];if(car.can&&chance(.5))abs.push('U0121');}
@@ -1258,6 +1282,15 @@
     SENSORS[2].v=ENG.id==='thermo'?'162°F':'197°F';
     SENSORS[8].v=ENG.lean?'+4%':'+1%';
     SENSORS[9].v=ENG.lean?'+7%':'+2%';
+    // Engine hours: a normal mix of driving, or (on some diesels) a work truck that idled a lot.
+    car.avgMph=car.diesel&&chance(.35)?pick([8,10,11]):pick([24,27,31]);
+    car.hours=Math.round(car.miles/car.avgMph);
+    SENSORS.forEach(function(x){
+      if(x.p===0x7F)x.v=car.hours.toLocaleString('en-US')+' h';
+      if(x.p===0x85)x.v=ENG.def+'%';
+    });
+    MONS.length=0;(car.diesel?DMONS:GMONS).forEach(function(m){MONS.push(m.slice());});
+    if(ENG.deleted)MONS.forEach(function(m){if(m[0]==='PM filter')m[1]='na';});
     MONS.forEach(function(m){if(m[1]!=='na')m[1]=ENG.notReady.indexOf(m[0])>=0?'no':'ok';});
     CLEARED=false;HIST={};BASE={};
   }
@@ -1268,7 +1301,9 @@
     FUEL={tank:F[0],mpg:F[1],now:F[2],gal:Math.round(F[0]*6.2)/10,reserve:Math.round(F[0]*0.6)/10,adj:1,matched:false};
     OIL=9;PAUSED=false;REC=null;SAVED='';
     rollFaults(car);
-    SEL=[];for(var i=0;i<SENSORS.length&&SEL.length<6;i++)if(hasSensor(i))SEL.push(i);
+    SEL=[];
+    if(car.diesel)[0x0C,0x0D,0x05,0x23,0x78,0x85].forEach(function(p){for(var j=0;j<SENSORS.length;j++)if(SENSORS[j].p===p)SEL.push(j);});
+    for(var i=0;i<SENSORS.length&&SEL.length<6;i++)if(hasSensor(i)&&SEL.indexOf(i)<0)SEL.push(i);
   }
   function hasSensor(i){return !!CAR.pid[SENSORS[i].p];}
 
@@ -1463,7 +1498,9 @@
   var FF_LEAN={code:'P0171',rows:[['Vehicle speed','0 mph'],['Engine RPM','742'],['Engine load','21%'],['Manifold pressure','4.6 psi'],['Throttle','12%'],['Coolant temp','195°F'],['Intake air temp','84°F'],['Short-term fuel trim','+9%'],['Long-term fuel trim','+17%'],['Fuel system','Closed loop']],
     text:'It happened at idle, fully warmed up, with both fuel trims high. Extra air that shows up most at idle points to a vacuum leak rather than a weak fuel pump.'};
   function story(id,car){
-    var noun=car.noun,e={id:id,codes:[],items:[],notReady:[],rough:false,lean:false,ff:null,tip:null,fix:''};
+    var noun=car.noun,e={id:id,codes:[],items:[],notReady:[],rough:false,lean:false,ff:null,tip:null,fix:'',diesel:!!car.diesel,def:pick([58,64,71])};
+    // Now and then a diesel demo truck has had its particulate filter removed (a "delete").
+    if(id==='clean'&&car.diesel&&car.year>=2013&&chance(.35))e.deleted=true;
     if(id==='classic'){
       var turbo=car.turbo;
       e.codes=['P0420',turbo?'P0299':'P0171','P0300'];e.rough=true;e.lean=true;e.notReady=['Catalyst','EVAP system'];
@@ -1519,6 +1556,28 @@
         text:'It was set after 20 minutes of highway driving on a cold day, with the engine still only at 158°F. That points to a thermostat stuck open.'};
       e.tip={i:'therm',t:'Replace the thermostat',d:'A cold engine runs rich and wastes fuel. Fixing a stuck-open thermostat could win back 1–2 mpg.'};
       e.fix='Replace the thermostat, then clear the code.';
+    }else if(id==='dpf'){
+      var also=chance(.5);
+      e.codes=also?['P2463','P2459']:['P2463'];e.notReady=['PM filter'];
+      e.items=[{icon:'shield',st:'bad',t:'Particulate filter',d:'Clogged with soot (P2463'+(also?', and cleaning itself too often, P2459':'')+'). A long highway drive often lets it clean itself.',v:'Clogged',code:'P2463',
+        m:'The particulate filter traps soot from the exhaust and burns it off now and then (a cleaning, or “regeneration”). The pressure across it is higher than it should be, so it’s full of soot.',
+        s:['Take a long drive at steady highway speed so the filter can clean itself.','If the light stays on, a shop can run a forced cleaning with a scan tool.','Lots of short trips are the usual cause. A leaking injector, an EGR fault or a boost leak can also make extra soot.'],
+        mech:'P2463 particulate filter restriction, soot accumulation'+(also?', with P2459 regeneration frequency':'')+'. Mostly short trips.',urg:'Get it checked soon'}];
+      e.ff={code:'P2463',rows:[['Vehicle speed','24 mph'],['Engine RPM','1,180'],['Engine load','31%'],['Coolant temp','188°F'],['Exhaust gas temp bank 1','482°F'],['Fuel rail pressure','5,900 psi']],
+        text:'It was set in slow town driving, with the exhaust too cool for the filter to clean itself.'};
+      e.tip={i:'engine',t:'Let the particulate filter clean itself',d:'A clogged filter makes the engine work harder and burn more fuel. A long highway drive often clears it.'};
+      e.fix='Let the particulate filter clean itself (a long highway drive), then clear the codes.';
+    }else if(id==='scr'){
+      var low=chance(.5);
+      e.codes=low?['P20EE','P203F']:['P20EE'];e.notReady=['NOx/SCR'];e.def=low?6:62;
+      e.items=[{icon:'shield',st:'bad',t:'DEF (SCR) system',d:'Not cleaning enough pollution out of the exhaust (P20EE)'+(low?', and the DEF tank is nearly empty (P203F).':'.'),v:'Low efficiency',code:'P20EE',
+        m:'Diesel exhaust fluid (DEF) is sprayed into the exhaust so the SCR catalyst can turn NOx pollution into nitrogen and water. The NOx sensors show it isn’t cleaning enough out.',
+        s:[low?'Fill the DEF tank (the blue cap) with fresh DEF first.':'Check the DEF is fresh: old, diluted or wrong fluid is a common cause.','Have the NOx sensors and the DEF injector checked (crystals can clog it).','Watch the dashboard countdown: the truck limits its speed when it runs out.'],
+        mech:'P20EE SCR NOx catalyst efficiency below threshold, bank 1'+(low?'; P203F reductant level too low (DEF at 6%)':'')+'.',urg:'Get it checked soon'}];
+      e.ff={code:'P20EE',rows:[['Vehicle speed','63 mph'],['Engine RPM','1,650'],['Engine load','44%'],['Coolant temp','194°F'],['Exhaust gas temp bank 1','662°F'],['DEF level',e.def+'%']],
+        text:'It was set at steady highway speed with the exhaust fully hot, when the computer compares the NOx sensors before and after the SCR catalyst.'};
+      e.tip={i:'fuel',t:'Keep the DEF topped up',d:'Use fresh DEF from a sealed container. Never add water or anything else to the DEF tank.'};
+      e.fix='Fix the DEF system codes, then clear them.';
     }else if(id==='o2'){
       e.codes=['P0135'];e.notReady=['O2 sensor heater'];
       e.items=[{icon:'gauge',st:'warn',t:'Oxygen sensor heater',d:'The front oxygen sensor’s heater has failed (P0135), so it’s slow after a cold start.',v:'Not heating',code:'P0135',
@@ -1534,7 +1593,7 @@
   // The checks every engine story shows, in good or bad shape to match it.
   function baseItems(e){
     var out=[];
-    out.push(e.lean?{icon:'fuel',st:'warn',t:'Fuel mixture',d:'Running a little lean: the computer is adding fuel to make up for extra air, which fits a '+(e.leak||'vacuum')+' leak.',v:'+11%',
+    if(!e.diesel)out.push(e.lean?{icon:'fuel',st:'warn',t:'Fuel mixture',d:'Running a little lean: the computer is adding fuel to make up for extra air, which fits a '+(e.leak||'vacuum')+' leak.',v:'+11%',
         m:'Fuel trim is how much the computer adjusts the fuel. +11% total means it’s adding fuel to make up for air the sensors didn’t measure.',
         s:['A leak after the air flow sensor is the usual cause. It fits the '+(e.leak==='boost'?'boost problem':'lean code')+'.','A dirty mass air flow sensor can also do this. Cleaner spray costs about $10.','Under +10% is normal. Over +25% sets a lean code.'],
         mech:'Short-term +4%, long-term +7% (total +11%) at idle, warm.',urg:'Keep an eye on it'}
@@ -1708,11 +1767,15 @@
   var LV={good:{n:0,icon:'ok',col:'var(--igrn)',pts:0},info:{n:1,icon:'info',col:'var(--imut)',pts:0},watch:{n:2,icon:'eye',col:'#c98a00',pts:4},
           concern:{n:3,icon:'tri',col:'var(--iorg)',pts:12},serious:{n:4,icon:'tri',col:'var(--ired)',pts:30}};
   var ISECT=[['hidden','Hidden or cleared problems'],['mileage','Mileage'],['identity','Identity (VIN)'],['codes','Warning lights and codes'],
-             ['health','Engine and emissions health'],['electrical','Battery and charging'],['recalls','Safety recalls']];
+             ['health','Engine and emissions health'],['diesel','Diesel systems'],['electrical','Battery and charging'],['recalls','Safety recalls']];
   var IVERD={good:['No red flags found','Nothing the car reported is a reason to walk away. Still have a mechanic look it over.','var(--igrn)'],
              some:['Some things to ask about','Ask the seller about the items below, and have a mechanic check them before you agree on a price.','var(--iorg)'],
              serious:['Serious concerns','Something here could be expensive or hidden. Get answers in writing and a mechanic’s inspection, or walk away.','var(--ired)']};
   var ILIMITS='A scan only sees what the car’s computers report. It can’t see worn brakes, tires, suspension, rust, leaks, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.';
+  // The same test-drive advice as the apps (the driving figures come from state emissions programs).
+  var IDRIVEMORE='They usually finish after a few days of normal city and highway driving, with the car turned off and started cold between trips: within 20 to 40 miles (30 to 65 km) on a car that is working. If they still aren’t done after about 100 miles (160 km), something is likely wrong.';
+  var ITDT='Test drive the car before you trust this report';
+  var ITD='Drive it with some city and some highway driving until the temperature gauge reads normal, then run the inspection with the engine still running. Many sensors and self-checks only report once the engine is warm and the car has been driven. If any emissions self-checks are not complete, the car needs more driving. '+IDRIVEMORE;
   var INSP=null,INSP_BACK=null;
   function lowerSys(s){return s.split(' ').map(function(w){var l=w.replace(/[^A-Za-z0-9]/g,'');return l.length>1&&/[A-Z]/.test(l)&&l===l.toUpperCase()?w:w.toLowerCase();}).join(' ');}
   function inspect(){
@@ -1729,24 +1792,34 @@
     add('hidden',n>=3?'concern':n===2?'watch':n===1?'info':'good',
       n===0?'All '+mons.length+' emissions self-checks are complete':n+' of '+mons.length+' emissions self-checks not complete',
       n===0?'The car has finished checking itself since the codes were last cleared.'
+        :n===1&&CAR.diesel?'Self-checks restart whenever codes are cleared or the battery is disconnected. Emissions test rules for diesels vary by state.'
         :n===1?'Self-checks restart whenever codes are cleared or the battery is disconnected. Most emissions tests follow EPA guidance and allow one unfinished self-check on 2001 and newer cars (two on 1996–2000 cars).'
         :'Self-checks restart whenever codes are cleared or the battery is disconnected. Until they finish, some faults stay hidden and the car may not pass an emissions test.',
-      n>=2?'Has the battery been disconnected or the car been in for repairs recently?':'');
+      n>=2?'Has the battery been disconnected or the car been in for repairs recently? Can you drive it for a few days so its self-checks finish, and let me inspect it again?':'',
+      n?[IDRIVEMORE+' Then inspect it again.']:[]);
     // Mileage and identity: only newer cars keep the mileage and VIN in several computers.
     if(CAR.can){
       add('mileage','good','The odometers in '+(CAR.modules>=8?3:2)+' computers agree');
       add('identity','good','The '+Math.max(2,CAR.modules-2)+' computers that store a VIN all match');
+      if(CAR.pid[0x7F]){
+        var hrs=CAR.hours.toLocaleString('en-US'),mi=CAR.miles.toLocaleString('en-US')+' miles';
+        if(CAR.avgMph<12.4&&CAR.hours>=500)add('mileage','watch','Lots of engine hours for the mileage: '+hrs+' hours over '+mi+' (about '+CAR.avgMph+' mph on average)',
+          'Mixed driving usually averages 20 to 35 mph. This low an average means a lot of idling or slow driving, like a work truck, police car, delivery or fleet vehicle. Idling still wears the engine, so the hours matter as much as the miles.',
+          'Was it used as a work, fleet or police vehicle? Did it spend a lot of time idling?');
+        else add('mileage','good','Engine hours fit the mileage: '+hrs+' hours over '+mi+' (about '+CAR.avgMph+' mph on average)');
+      }
     }else notChecked.push('mileage (type in the dashboard odometer to compare)');
     // Codes, grouped by system
     var by={},order=[];
     function put(sys,c){if(!by[sys]){by[sys]=[];order.push(sys);}if(by[sys].indexOf(c)<0)by[sys].push(c);}
     SYS.forEach(function(s){s.codes.concat(permOnly(s)).forEach(function(c){
-      put(s.name==='Body & Electrical'?(c.charAt(0)==='U'?'Network':'Body'):s.name,c);
+      put(s.name==='Body & Electrical'?(c.charAt(0)==='U'?'Network':'Body'):s.name==='Engine'&&C[c].dx?'Diesel exhaust':s.name,c);
     });});
     var NOTE={'Airbags':'An airbag fault turns on the airbag light, and the airbags may not work in a crash. Have it fixed before you drive the car.',
       'Transmission':'Transmission repairs are among the most expensive. Have a shop check it before you buy.',
       'Brakes / ABS':'Anti-lock brakes and stability control may be off.',
-      'Network':'Computers that couldn’t talk to each other. Often a low battery or a loose connector.'};
+      'Network':'Computers that couldn’t talk to each other. Often a low battery or a loose connector.',
+      'Diesel exhaust':'The particulate filter, DEF (SCR) system and their sensors. Problems here can make the truck limit its power or speed until they are fixed.'};
     // Each code gets its own rating, as in the app; a system is as serious as its worst code.
     var rated=[];
     order.forEach(function(sys){
@@ -1762,7 +1835,7 @@
     if(!order.length)add('codes','good','No trouble codes found in '+where,'None of the computers that answered reported a code.');
     var codeSummary=rated.length?rated.length+' found: '+tally(rated):'None found (checked '+where+')';
     if(milOn()){
-      if(by.Engine)add('codes','info','The check engine light is on','It’s on because of the engine codes listed here.');
+      if(by.Engine||by['Diesel exhaust'])add('codes','info','The check engine light is on','It’s on because of the engine codes listed here.');
       else add('codes','concern','The check engine light is on','','Why is the check engine light on, and what would the repair cost?');
     }
     // The engine's own self-test results (Mode 06)
@@ -1777,6 +1850,14 @@
         cat?'The catalytic converter test failed. A new converter is one of the most expensive emissions repairs.':'The engine computer ran these tests itself and they did not pass.',
         'Has the car passed its last emissions test? Any work on the '+lowerSys(g)+'?');
     }else add('health','good','All '+(CAR.can?26:14)+' engine self-tests passed');
+    // Diesel systems
+    if(CAR.diesel){
+      if(ENG.def<10)add('diesel','watch','The DEF tank is nearly empty ('+ENG.def+'%)','If diesel exhaust fluid runs out, the truck limits its speed until the tank is filled. Fill it with fresh DEF (the blue cap).');
+      else add('diesel','good','The DEF tank is '+ENG.def+'% full');
+      if(ENG.deleted)add('diesel','watch','This diesel doesn’t report a particulate filter self-check',
+        'Most 2013 and newer diesels sold in North America report one. Some models just don’t, but it can also mean the filter was removed (a ‘delete’) and the engine computer reprogrammed. That’s illegal for road use in the US and can fail inspection. Have a mechanic look under the truck.',
+        'Has any emissions equipment (particulate filter, DEF/SCR or EGR) been removed, or the engine computer tuned or reprogrammed?');
+    }
     // Battery and charging, then recalls
     add('electrical','good','Charging looks normal (14.1 V with the engine running)');
     add('recalls','info','Check for open safety recalls','Enter VIN '+V.vin+' at nhtsa.gov/recalls. NHTSA shows only the recalls still open on this car; ones already repaired are not listed. Recall repairs are free at a dealer for the brand.',
@@ -1795,6 +1876,7 @@
     if(sys!=='Airbags'){
       if(CATCODES.indexOf(c)>=0&&LV[lv].n<3){lv='concern';note='Worth more than the driving advice says: a new catalytic converter is one of the most expensive emissions repairs.';}
       else if(sys==='Transmission'&&LV[lv].n<3){lv='concern';note='Transmission repairs are among the most expensive.';}
+      else if(e.cost){if(LV[lv].n<3)lv='concern';note=e.cost;}
       if(sys==='Network'&&lv==='serious')lv='concern';
       if(pend&&LV[lv].n>2)lv=LVN[LV[lv].n-1];
     }
@@ -1819,7 +1901,7 @@
         ['Compares the mileage stored in the car’s computers','Spots trouble codes that were erased recently to hide a problem','Checks the VIN stored in each computer',
          'Finds past airbag, crash and transmission faults, and failing self-tests','Checks fuel trims and the battery and charging system']
           .map(function(x){return '<div class="dln"><span style="color:var(--igrn)">'+ic('ok',17)+'</span><div>'+esc(x)+'</div></div>';}).join('')+
-        '<div class="dssub">Best with the engine running and warm, after a test drive. It takes a minute or two. When it’s done you can save a PDF to show the seller.</div></div>'+
+        '<div class="dssub">Test drive it first, with some city and some highway driving, until the temperature gauge reads normal. Then inspect it with the engine still running, so the sensors and self-checks have a chance to report. It takes a minute or two. When it’s done you can save a PDF to show the seller.</div></div>'+
       '<button class="dbtn" id="dInspGo" style="background:var(--igrn)">Inspect This Car</button>',
       after:function(){on('dInspGo',runInspection);}
     });
@@ -1845,6 +1927,7 @@
       '<button class="dbtn" id="dInspPdf">Save PDF for the Seller</button>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Inspect Again</button></div>'+
       '<div class="dtoast" id="dInspMsg"></div>'+
+      '<div class="dcard"><div class="drowh" style="margin-bottom:6px"><span style="color:var(--ia)">'+ic('car',20)+'</span><div style="font-weight:700">'+esc(ITDT)+'</div></div><div class="dtxt">'+esc(ITD)+'</div></div>'+
       (qs.length?'<div class="dcard"><div class="dslbl">Questions to ask the seller</div>'+qs.map(function(f){return inspRow(f.lv,f.ask);}).join('')+'</div>':'')+
       secs+
       '<div class="dcard"><div class="dslbl">What this check can’t see</div><div class="dssub" style="margin:0">'+esc(ILIMITS)+
@@ -1865,6 +1948,7 @@
   function inspText(){
     var r=INSP,L=['Pre-Purchase Inspection: '+CAR.name+' (demo)','VIN (from the car): '+V.vin,'Result: '+r.v[0]+' (score '+r.score+' of 100)','Trouble codes: '+r.codes,'',r.v[0]+'. '+r.v[1]];
     var qs=r.f.filter(function(f){return f.ask;});
+    L.push('',ITDT.toUpperCase(),ITD);
     if(qs.length){L.push('','QUESTIONS TO ASK THE SELLER');qs.forEach(function(f){L.push('  • '+f.ask);});}
     ISECT.forEach(function(s){
       var l=inspSorted(s[0]);if(!l.length)return;
@@ -1936,7 +2020,11 @@
     {p:0x33,n:'Barometric pressure',v:'14.6 psi',k:'flat'},
     {p:0x46,n:'Outside air temp',v:'54°F',k:'flat'},
     {p:0x1F,n:'Run time',v:'14 min',k:'rise'},
-    {p:0x31,n:'Distance since codes cleared',v:'1,284 mi',k:'flat'}
+    {p:0x31,n:'Distance since codes cleared',v:'1,284 mi',k:'flat'},
+    {p:0x23,n:'Fuel rail pressure',v:'5,210 psi',k:'noisy'},
+    {p:0x78,n:'Exhaust gas temp bank 1',v:'392°F',k:'rise'},
+    {p:0x85,n:'DEF level (NOx reagent system)',v:'64%',k:'steady'},
+    {p:0x7F,n:'Engine hours',v:'2,140 h',k:'flat'}
   ];
   var SEL=[0,1,2,3,4,5]; // reset for each demo car in applyCar()
   var MAXSEL=12;
@@ -2320,6 +2408,8 @@
       });});}
     });
   }
+  var GMONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','ok'],['EVAP system','ok'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
+  var DMONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['NMHC catalyst','ok'],['NOx/SCR','ok'],['Boost pressure','ok'],['Exhaust gas sensor','ok'],['PM filter','ok'],['EGR / VVT','ok']];
   var MONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','no'],['EVAP system','no'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
   function readiness(){
     var lbl={ok:['Ready','var(--igrn)','ok'],no:['Not ready','var(--ired)','tri'],na:['Not on this '+CAR.noun,'var(--imut)','info']};
