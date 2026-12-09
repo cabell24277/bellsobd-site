@@ -429,26 +429,6 @@
   .beta-note{color:var(--muted);font-size:.85rem;max-width:36ch}
   .beta-dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:20px 22px}
   /* Beta sign-up step before the download */
-  .su{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--surface);color:var(--fg);width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
-  .su::backdrop{background:rgba(10,12,15,.55)}
-  .su form,.su .su-step{padding:22px 22px 20px}
-  .su h2{font-family:var(--display);font-size:1.3rem;line-height:1.2;margin:0 0 6px}
-  .su p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
-  .su .su-row{display:grid;grid-template-columns:1fr 96px;gap:10px}
-  .su label{display:block;font-size:.85rem;font-weight:600;margin:0 0 12px;min-width:0}
-  .su input{display:block;width:100%;min-width:0;margin-top:5px;font:inherit;font-size:1rem;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 11px}
-  .su input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-  .su .su-hint{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:4px}
-  .su .su-err{color:var(--danger);font-size:.88rem;min-height:1.2em;margin:-4px 0 10px}
-  .su .su-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
-  .su button,.su .su-btn{font:inherit;font-weight:600;font-size:.98rem;border-radius:12px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--surface-2);color:var(--fg)}
-  .su .su-go{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-  .su .su-go[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
-  .su .su-x{background:none;border:0;color:var(--muted);padding:8px 6px;font-weight:500}
-  .su .su-mail{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
-  .su .su-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:.8rem;font-weight:700;margin-right:8px;flex:none}
-  .su h3{display:flex;align-items:center;font-size:1rem;margin:16px 0 8px}
-  @media (max-width:420px){.su .su-row{grid-template-columns:1fr 80px}}
   .beta-dl>div{flex:1 1 320px;min-width:0}
   .beta-dl h3{font-size:1.1rem}
   .beta-dl p{margin-top:6px}
@@ -950,12 +930,13 @@
     <div class="prereq prereq-sm whatsnew" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3Z"/></svg>
       <div>
-        <p><strong>New in 1.5 beta (Android and Windows build 25, iPhone build 25):</strong></p>
+        <p><strong>New in 1.6 beta (Android and Windows build 26, iPhone build 26):</strong></p>
         <ul>
-          <li><strong>One-tap pre-purchase inspection.</strong> Tap <strong>Inspect this car</strong> after you plug in. It checks for codes wiped before the sale, the mileage stored in the car's computers, the VIN in each computer, past airbag, ABS and transmission faults, and how the engine is running. You get a score, a verdict and questions for the seller. <a href="#inspection">More</a></li>
-          <li><strong>Save PDF for the seller.</strong> Save or send the inspection report right at the lot, with the dash mileage, title VIN and asking price if you add them.</li>
-          <li><strong>Recalls go straight to NHTSA.</strong> On Android and Windows, the recall check now opens NHTSA's official lookup with your VIN copied, the same as on iPhone. It shows only recalls still open on your car.</li>
-          <li><strong>From 1.4:</strong> GM single-wire and Jaguar/Land Rover body modules in the full scan, 122 Volvo and 17 more GM codes, and sharper answers.</li>
+          <li><strong>Fairer inspection scores.</strong> The pre-purchase inspection no longer counts the same problem twice (the check engine light and the code that turned it on, or a code and its permanent copy), lists each code once, and keeps ABS, AWD and EVAP in capitals.</li>
+          <li><strong>Emissions self-checks explained.</strong> One unfinished self-check is now just a note: most emissions tests allow one on 2001 and newer cars (two on 1996&#8211;2000 cars).</li>
+          <li><strong>Ford battery monitor reset.</strong> After a new battery, the app now gives Ford&#8217;s documented method: lock the car and leave it parked for 8 hours.</li>
+          <li><strong>Say hello to the developer.</strong> On Android and Windows, the app asks once which car and adapter you&#8217;re testing on and writes the email for you, instead of the website asking before you download.</li>
+          <li><strong>From 1.5:</strong> the one-tap pre-purchase inspection with a PDF for the seller, and recalls that open NHTSA&#8217;s VIN lookup.</li>
         </ul>
       </div>
     </div>
@@ -2239,80 +2220,6 @@
 })();
 </script>
 
-<dialog class="su" id="betaSignup" aria-labelledby="suTitle">
-  <form id="suForm" novalidate>
-    <h2 id="suTitle">Before you download</h2>
-    <p>Beta testers send us a quick email so we know which cars and adapters the app is being tested on. Fill this in and we'll write it for you.</p>
-    <div class="su-row">
-      <label>First name<input id="suFirst" name="first" autocomplete="given-name" maxlength="30" required></label>
-      <label>Last initial<input id="suInitial" name="initial" maxlength="1" required autocapitalize="characters"></label>
-    </div>
-    <label>Vehicle you'll test on<input id="suCar" name="car" maxlength="80" required placeholder="2015 Ford F-150"><span class="su-hint">Year, make and model. More than one? List them all.</span></label>
-    <label>Adapter you plan to use<input id="suAdapter" name="adapter" maxlength="80" required placeholder="Veepeak OBDCheck BLE+"><span class="su-hint">Brand and model. Not sure yet? Write “not sure”.</span></label>
-    <div class="su-err" id="suErr" role="alert"></div>
-    <div class="su-btns"><button type="submit" class="su-go">Next</button><button type="button" class="su-x" data-close>Cancel</button></div>
-  </form>
-  <div class="su-step" id="suSend" hidden>
-    <h2>Send the email, then download</h2>
-    <h3><span class="su-n">1</span>Send this to support@bellsobd.com</h3>
-    <div class="su-mail" id="suText"></div>
-    <div class="su-btns"><a class="su-btn" id="suOpen" href="#">Open in my email app</a><button type="button" id="suCopy">Copy text</button></div>
-    <p class="su-hint" id="suCopied" style="margin-top:8px">Use Gmail or another email website? Copy the text and send it to <strong>support@bellsobd.com</strong>.</p>
-    <h3><span class="su-n">2</span>Download the beta</h3>
-    <div class="su-btns"><a class="su-btn su-go" id="suDl" href="#" aria-disabled="true">Download</a><button type="button" class="su-x" data-close>Close</button></div>
-  </div>
-</dialog>
-<script>
-// Beta testers email us their first name, last initial, vehicle and adapter before the
-// Android/Windows download. The site never sends or stores what they type: it only builds
-// an email for them to send from their own email app, and remembers in this browser that
-// they've done this step. Once the beta is full, downloads go straight through.
-(function(){
-  var dlg=document.getElementById('betaSignup');
-  if(!dlg||typeof dlg.showModal!=='function')return;
-  var form=document.getElementById('suForm'),send=document.getElementById('suSend'),err=document.getElementById('suErr');
-  var open=document.getElementById('suOpen'),dl=document.getElementById('suDl'),copied=document.getElementById('suCopied');
-  var KEY='bellsobd.betaSignup',platform='',url='',text='';
-  function done(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
-  function closed(){return document.documentElement.getAttribute('data-beta')==='closed';}
-  function val(id){return document.getElementById(id).value.replace(/\s+/g,' ').trim();}
-  function unlock(){dl.removeAttribute('aria-disabled');try{localStorage.setItem(KEY,'1');}catch(e){}}
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[data-dl]');
-    if(!a||closed()||done())return;
-    e.preventDefault();
-    platform=a.getAttribute('data-dl');url=a.href;
-    form.hidden=false;send.hidden=true;err.textContent='';
-    dlg.showModal();
-    document.getElementById('suFirst').focus();
-  });
-  dlg.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')||e.target===dlg)dlg.close();});
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var first=val('suFirst'),ini=val('suInitial').toUpperCase(),car=val('suCar'),ad=val('suAdapter');
-    if(!/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' .-]{0,29}$/.test(first))return void(err.textContent='Please enter your first name.');
-    if(!/^[A-ZÀ-Þ]$/.test(ini))return void(err.textContent='Please enter the first letter of your last name.');
-    if(car.length<4)return void(err.textContent='Please enter the year, make and model you\u2019ll test on.');
-    if(ad.length<2)return void(err.textContent='Please enter the adapter you plan to use (or \u201cnot sure\u201d).');
-    var who=first+' '+ini+'.';
-    text='Name: '+who+'\nVehicle: '+car+'\nAdapter: '+ad+'\nTesting on: '+platform+'\n\nI\u2019m downloading the '+platform+' beta from bellsobd.com.';
-    var subject='Beta tester: '+who+' ('+platform+')';
-    open.href='mailto:support@bellsobd.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));
-    document.getElementById('suText').textContent='Subject: '+subject+'\n\n'+text;
-    dl.href=url;dl.textContent='Download for '+(platform==='Windows'?'Windows':'Android');
-    dl.setAttribute('aria-disabled','true');
-    form.hidden=true;send.hidden=false;open.focus();
-  });
-  open.addEventListener('click',function(){unlock();});
-  document.getElementById('suCopy').addEventListener('click',function(){
-    var full='To: support@bellsobd.com\nSubject: '+document.getElementById('suText').textContent.replace(/^Subject: /,'');
-    function ok(){copied.textContent='Copied. Paste it into a new email to support@bellsobd.com and send it.';unlock();}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(full).then(ok,function(){sel();});}else sel();
-    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('suText'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);copied.textContent='Text selected: copy it and send it to support@bellsobd.com.';unlock();}
-  });
-  dl.addEventListener('click',function(e){if(dl.getAttribute('aria-disabled')==='true'){e.preventDefault();return;}setTimeout(function(){dlg.close();},300);});
-})();
-</script>
 <script>
 // Show the newest Android/Windows beta build next to the "check for updates" notice,
 // read from the same update feed the apps use. Stays hidden if anything goes wrong.
