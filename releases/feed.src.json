@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.9.0+29",
+      "latest": "2.0.0+33",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-29/BellsOBD-Beta-Update.apk",
-      "sha256": "2a3f45806ff803aaa9384db82a570d29e0436552b514728b6d2bbbf3085047cf",
-      "notes": "please update. 1.9 beta rates every trouble code on its own in the pre-purchase inspection (Watch, Concern or Serious, with what it means), and the report now says clearly when no codes were found or they couldn't be read. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-33/BellsOBD-Beta-Update.apk",
+      "sha256": "7bd63facb74f891222cd6bf13eccbfe025f7728d03f5710a71dbf85e54cdcbb3",
+      "notes": "please update. 2.0 beta corrects the plain-English meaning of 437 trouble codes (for example Ford P1000 now says the emissions self-checks haven't finished, not a battery problem), tells you to test drive a car before trusting a pre-purchase inspection, and adds diesel checks and engine hours. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.9.0+29",
+      "latest": "2.0.0+33",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-29/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "ee59629c601b2277dc10b9ba9cbe8e0b01bec9b4ca0b90f4158b96a0acdc0d37",
-      "notes": "please update. 1.9 beta rates every trouble code on its own in the pre-purchase inspection (Watch, Concern or Serious, with what it means), and the report now says clearly when no codes were found or they couldn't be read. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-33/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "0ef08c31030b688d943b35768f109f750ae8eaf0e96ccde75ff07091c19c72f9",
+      "notes": "please update. 2.0 beta corrects the plain-English meaning of 437 trouble codes (for example Ford P1000 now says the emissions self-checks haven't finished, not a battery problem), tells you to test drive a car before trusting a pre-purchase inspection, and adds diesel checks and engine hours. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "1.9.0+29",
+      "latest": "2.0.0+33",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 29 (1.9 beta) rates every trouble code on its own in the pre-purchase inspection and says clearly when no codes were found. Email support@bellsobd.com for the new file and install it over the old one."
+      "notes": "please update. Build 33 (2.0 beta) corrects the plain-English meaning of 437 trouble codes, tells you to test drive a car before trusting a pre-purchase inspection, and adds diesel checks. Email support@bellsobd.com for the new file and install it over the old one."
     }
   },
   "owner": {
@@ -48,7 +48,7 @@
   },
   "beta": {
     "unlimited": true,
-    "message": "Thanks for testing Bell's OBD! Please update to 1.9 beta so you're testing the newest fixes. New builds come out on Mondays."
+    "message": "Thanks for testing Bell's OBD! Please update to 2.0 beta so you're testing the newest fixes. New builds come out on Mondays."
   },
   "issued": null
 }
