@@ -5,12 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bell's OBD — Plain-English OBD-II scanner for iPhone, Android and PC</title>
-<meta name="description" content="Bell's OBD turns a cheap ELM327 adapter into a full car scanner that explains every trouble code in plain English. Scanning your car and finding out what every code means are free; repair guides, live monitoring, exporting and clearing codes are Pro.">
+<title>Bell's OBD — Plain-English car scanner and used-car check</title>
+<meta name="description" content="Find out what your check engine light means in plain English, and check a used car before you buy: wiped codes, the mileage its computers remember, past faults and a PDF to negotiate with. Free to scan on Android, Windows PC and iPhone with an inexpensive OBD-II adapter. No account, no ads.">
 <meta name="theme-color" content="#cf7718">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bell's OBD">
-<meta property="og:description" content="Dealer-level answers in plain English — an OBD-II scanner for iPhone, Android and PC.">
+<meta property="og:description" content="Know what your car is really telling you, and check a used car before you buy. Free to scan, in plain English.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   /* Layout: single-column landing page; full-width color bands, each with an inner .wrap that holds the gutter. */
@@ -97,8 +97,8 @@
   .code{font-family:var(--mono);font-weight:700;font-size:1.5rem;margin-top:14px;letter-spacing:-.01em}
   .code-title{font-weight:600;margin-top:2px}
   .plain{color:var(--muted);font-size:.92rem;margin-top:10px}
-  .cost{display:flex;justify-content:space-between;font-size:.86rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-  .cost b{font-variant-numeric:tabular-nums}
+  .cost{display:flex;flex-direction:column;gap:2px;font-size:.86rem;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .cost span{color:var(--muted)}
   .example-tag{text-align:center;font-size:.72rem;color:var(--muted);margin-top:12px;letter-spacing:.04em}
 
   /* generic section */
@@ -485,9 +485,9 @@
   <div class="wrap">
     <div>
       <span class="eyebrow">OBD-II scanner for iPhone, Android and PC</span>
-      <h1>Dealer-level answers in plain English.</h1>
-      <p class="lede">For the price of a cheap adapter, find out what your car is really telling you — no jargon, no guesswork.</p>
-      <p class="sub">Shopping for a used car? Plug in at the lot, tap <strong>Inspect this car</strong>, and in minutes see whether the codes were wiped before the sale, the mileage the car's computers remember, and what to ask the seller, with a PDF you can show the dealer on the spot. Worried about your own car? It tells you what's actually wrong and what it usually takes to fix.</p>
+      <h1>Know what your car is really telling you.</h1>
+      <p class="lede">Plain-English answers for every warning light, free to scan, for the price of an inexpensive adapter. No jargon, no guesswork.</p>
+      <p class="sub"><strong>Buying a used car?</strong> Plug in at the lot and tap <strong>Inspect this car</strong>. In a minute or two you'll see whether codes were wiped before the sale, whether the mileage in the car's computers matches the dash, and what to ask the seller, with a PDF to negotiate with. <strong>Check engine light on?</strong> Find out what's wrong, how urgent it is, whether it's safe to keep driving, and the most likely cause.</p>
       <div class="prereq" role="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7zM12 16v5"/></svg>
         <p><strong>You'll need an adapter.</strong> The app reads your car through a small plug for the OBD-II port under the dashboard. It isn't included, so get one before you download. <a href="#adapter">Which one to buy →</a></p>
@@ -506,8 +506,8 @@
           <span><span class="l1">Download the free beta for</span><span class="l2">Windows PC</span></span>
         </a>
       </div>
-      <p class="platforms-note"><strong>Version 1.8 beta for Android and Windows is out now</strong> (free downloads). iPhone version by email request for now. <a href="#download">How to install</a></p>
-      <p class="platforms-note"><strong>In 1.8 beta: one-tap pre-purchase inspection.</strong> Plug in, tap once, and save a PDF to negotiate with. <a href="#inspection">What it checks</a></p>
+      <p class="platforms-note"><strong>Free for Android and Windows PC</strong> (version 1.8 beta). No account, no ads, no tracking. iPhone version by email request for now. <a href="#download">How to install</a></p>
+      <p class="platforms-note"><strong>New: one-tap pre-purchase inspection.</strong> Plug in, tap once, and save a PDF to negotiate with. <a href="#inspection">What it checks</a></p>
       <p class="platforms-note"><strong>Cars from 1981–1995, too.</strong> No port? The app reads the Check Engine light's blink codes for GM, Ford, Chrysler, Toyota and Honda. <a href="#older-cars">How it works</a></p>
     </div>
 
@@ -517,7 +517,7 @@
         <div class="code">P0420</div>
         <div class="code-title">Catalytic converter efficiency below threshold</div>
         <p class="plain">Your catalytic converter isn't cleaning the exhaust as well as it should. Often it's an aging converter or a worn oxygen sensor — not usually something that will strand you, but it will fail an emissions test.</p>
-        <div class="cost"><span>Typical repair</span><b>$250 – $2,000</b></div>
+        <div class="cost"><span>Most likely cause</span><b>A worn-out catalytic converter</b></div>
       </div>
       <p class="example-tag">EXAMPLE RESULT</p>
     </div>
@@ -584,7 +584,7 @@
 <section id="inspection">
   <div class="wrap">
     <div class="sec-head" style="max-width:56ch">
-      <span class="eyebrow">In 1.8 beta · Buying a used car</span>
+      <span class="eyebrow">New · Buying a used car</span>
       <h2>One tap at the lot. A report you can negotiate with.</h2>
       <p>Plug your adapter in, tap <strong>Inspect this car</strong>, and the app does the rest: a full scan of every computer plus the checks a dealer hopes you skip. It finishes with a score, a plain-English verdict and the questions to ask the seller.</p>
     </div>
@@ -768,7 +768,7 @@
       <p>Straightforward enough for someone who's never plugged in a scanner, honest enough that it never pretends to know more than it does.</p>
     </div>
     <div class="grid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg></div><h3>Plain-English codes</h3><p>No cryptic P-codes left to decode. Every code comes with what it means, what it risks, and what it usually costs.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg></div><h3>Plain-English codes</h3><p>No cryptic P-codes left to decode. Every code comes with what it means, what it affects, whether it's safe to drive, and the most likely cause.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Every module</h3><p>Reads OEM and generic codes across the whole car, not just the engine light a basic scanner sees, including the second body network on Ford, Mazda, Jaguar, Land Rover and GM.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1 1 2-2M4 11.5l1 1 2-2M4 17.5l1 1 2-2"/></svg></div><h3>Easy Check</h3><p>A guided walkthrough does the work one step at a time — plug in, and it tells you if anything's wrong.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Pre-purchase inspection</h3><p>One tap checks for wiped codes, the mileage the computers remember and past faults, then gives you a PDF to negotiate with. <a href="#inspection">More</a></p></div>
@@ -994,7 +994,7 @@
       <details><summary>Is there an Android or PC version?</summary><p>Yes. The Android and Windows betas are free to download now, built on the same shared engine as the iPhone app, so they give the same plain-English answers. The iPhone app isn't on the App Store yet; <a href="#iphone">email us for it</a>.</p></details>
       <details><summary>How do I get the iPhone version?</summary><p>Email <a href="mailto:support@bellsobd.com?subject=iPhone%20version%20request&amp;body=I%27d%20like%20the%20iPhone%20version%20of%20Bell%27s%20OBD.%0D%0A%0D%0AFirst%20name%20and%20last%20initial%3A%0D%0AiPhone%20model%20and%20iOS%20version%3A%0D%0AVehicle(s)%20(year%2C%20make%2C%20model)%3A%0D%0AAdapter%20(brand%2Fmodel%2C%20Wi-Fi%20or%20Bluetooth)%3A%0D%0A%0D%0AThanks!">support@bellsobd.com</a> and we'll send you the app file for iPhones with iOS 16 or newer. You'll install it with Sideloadly, a free program for Windows or Mac that pushes the app to your phone over a cable; <a href="iphone.html">here are the steps</a>. Putting it on the App Store costs money every year, so we're first seeing how many people want it. Every request counts toward that.</p></details>
       <details><summary>Is my data private?</summary><p>Yes. There are no accounts, no ads and no tracking, and nothing about your car is sent to the developer. The recall check opens NHTSA's official site in your browser; the app itself sends nothing.</p></details>
-      <details><summary>Can it really spot a shady used-car deal?</summary><p>It can flag a check engine light that looks like it was cleared recently — a common trick to hide a problem long enough to make a sale. Plug in at the lot and you'll know before you sign.</p></details>
+      <details><summary>Can it really spot a shady used-car deal?</summary><p>It looks for the tricks that hide problems: codes cleared shortly before the sale, emissions self-checks that haven't finished yet, a computer that remembers more miles than the dashboard shows (on cars that store it), a computer carrying another car's VIN, and past faults the airbag, ABS and transmission modules still remember. Every code it finds is rated by how serious it is, and the report says plainly when it found none. It can't see rust, frame or flood damage, so still have a mechanic look the car over before you sign.</p></details>
     </div>
   </div>
 </section>
