@@ -33,7 +33,8 @@ jobs:
             def kind: if (test("\\.(apk|exe)$";"i")|not) then "Other"
                       elif test("update";"i") then (if test("\\.apk$";"i") then "UpdateA" else "UpdateW" end)
                       elif test("\\.apk$";"i") then "Android" else "Windows" end;
-            [.[][]] | sort_by(.published_at) | reverse
+            ([.[][] | select(.tag_name == "visits") | .assets[] | select(.name == "v.gif") | .download_count] | add // 0) as $visits
+            | [.[][] | select(.tag_name != "visits")] | sort_by(.published_at) | reverse
             | map((own[.tag_name] // {}) as $o | {tag: .tag_name, date: (.published_at // "" | .[0:10]),
                    n: ((.tag_name | capture("^beta-(?<n>[0-9]+)$") | .n | tonumber) // 0),
                    w: less([.assets[] | select(.name|kind=="Windows") | .download_count] | add // 0; $o.w),
@@ -44,9 +45,9 @@ jobs:
                            (if $o.uw then "\($o.uw) Windows update" else empty end), (if $o.ua then "\($o.ua) Android update" else empty end)] | join(", "))}) as $rows
             | "## Download stats",
               "",
-              "| New testers (beta closes at 150) | Windows (website) | Android (website) | Windows updates | Android updates |",
-              "|---:|---:|---:|---:|---:|",
-              "| \([$rows[] | select(.n >= 19) | .w + .a] | add // 0) of 150 | \([$rows[].w] | add // 0) | \([$rows[].a] | add // 0) | \([$rows[].uw] | add // 0) | \([$rows[].ua] | add // 0) |",
+              "| New testers (beta closes at 150) | Windows (website) | Android (website) | Windows updates | Android updates | Home page visits |",
+              "|---:|---:|---:|---:|---:|---:|",
+              "| \([$rows[] | select(.n >= 19) | .w + .a] | add // 0) of 150 | \([$rows[].w] | add // 0) | \([$rows[].a] | add // 0) | \([$rows[].uw] | add // 0) | \([$rows[].ua] | add // 0) | \($visits) |",
               "",
               "Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), shown in the last column.",
               "",
