@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "2.0.0+33",
+      "latest": "2.0.0+35",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-33/BellsOBD-Beta-Update.apk",
-      "sha256": "7bd63facb74f891222cd6bf13eccbfe025f7728d03f5710a71dbf85e54cdcbb3",
-      "notes": "please update. 2.0 beta corrects the plain-English meaning of 437 trouble codes (for example Ford P1000 now says the emissions self-checks haven't finished, not a battery problem), tells you to test drive a car before trusting a pre-purchase inspection, and adds diesel checks and engine hours. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-35/BellsOBD-Beta-Update.apk",
+      "sha256": "c1f95beb3c906124454da0b00a5eea97db9260872ee092c88047aae8a1fbad5c",
+      "notes": "please update. 2.0 beta corrects the plain-English meaning of 437 trouble codes and gives 92 more codes a specific answer, each checked against published sources. It also tells you to test drive a car before trusting a pre-purchase inspection, and adds diesel checks and engine hours. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "2.0.0+33",
+      "latest": "2.0.0+35",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-33/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "0ef08c31030b688d943b35768f109f750ae8eaf0e96ccde75ff07091c19c72f9",
-      "notes": "please update. 2.0 beta corrects the plain-English meaning of 437 trouble codes (for example Ford P1000 now says the emissions self-checks haven't finished, not a battery problem), tells you to test drive a car before trusting a pre-purchase inspection, and adds diesel checks and engine hours. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-35/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "99131a05f1ac15fe61ec982c740542533b8c1a07b81f35d011f50adac6cdb3c8",
+      "notes": "please update. 2.0 beta corrects the plain-English meaning of 437 trouble codes and gives 92 more codes a specific answer, each checked against published sources. It also tells you to test drive a car before trusting a pre-purchase inspection, and adds diesel checks and engine hours. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "2.0.0+33",
+      "latest": "2.0.0+35",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 33 (2.0 beta) corrects the plain-English meaning of 437 trouble codes, tells you to test drive a car before trusting a pre-purchase inspection, and adds diesel checks. Email support@bellsobd.com for the new file and install it over the old one."
+      "notes": "please update. Build 35 (2.0 beta) corrects the plain-English meaning of 437 trouble codes, gives 92 more codes a specific answer, and tells you to test drive a car before trusting a pre-purchase inspection. Email support@bellsobd.com for the new file and install it over the old one."
     }
   },
   "owner": {
