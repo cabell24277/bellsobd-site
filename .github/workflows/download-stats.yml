@@ -20,13 +20,15 @@ jobs:
             done
           } | jq -rs '
             # Downloads by the developer (checksum checks before the release
-            # notes carried checksums, and one website test click), left out of
+            # notes carried checksums, one website test click, and the
+            # developer’s PC updating to build 35), left out of
             # every count below. Keep in step with OWN in stats.html.
             def own: {"beta-10": {w: 1, a: 1}, "beta-11": {w: 1, a: 1}, "beta-12": {w: 1, a: 1},
                       "beta-16": {w: 1, a: 1},
                       "beta-19": {uw: 1, ua: 1}, "beta-20": {uw: 1, ua: 1}, "beta-21": {uw: 1, ua: 1}, "beta-22": {uw: 1, ua: 1},
                       "beta-23": {uw: 1, ua: 1}, "beta-24": {uw: 1, ua: 1},
-                      "beta-25": {w: 1, a: 2, uw: 1, ua: 1}, "beta-26": {w: 1, a: 1, uw: 1, ua: 1}};
+                      "beta-25": {w: 1, a: 2, uw: 1, ua: 1}, "beta-26": {w: 1, a: 1, uw: 1, ua: 1},
+                      "beta-35": {uw: 1}};
             def less($n; $m): if $n > ($m // 0) then $n - ($m // 0) else 0 end;
             def kind: if (test("\\.(apk|exe)$";"i")|not) then "Other"
                       elif test("update";"i") then (if test("\\.apk$";"i") then "UpdateA" else "UpdateW" end)
@@ -46,7 +48,7 @@ jobs:
               "|---:|---:|---:|---:|---:|",
               "| \([$rows[] | select(.n >= 19) | .w + .a] | add // 0) of 150 | \([$rows[].w] | add // 0) | \([$rows[].a] | add // 0) | \([$rows[].uw] | add // 0) | \([$rows[].ua] | add // 0) |",
               "",
-              "Every number leaves out the developer’s own downloads (checksum checks and one website test click), shown in the last column.",
+              "Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), shown in the last column.",
               "",
               "| Release | Published | Windows | Android | Windows updates | Android updates | Left out (developer) |",
               "|---|---|---:|---:|---:|---:|---|",

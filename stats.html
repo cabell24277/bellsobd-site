@@ -62,7 +62,7 @@
   <p class="sub">Live counts of the beta app downloads, read from GitHub's release counters.</p>
   <div class="bar"><button id="refresh" type="button">Refresh</button><span id="when">Loading…</span></div>
   <div id="out"></div>
-  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 150. Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks and one website test click), listed in the last column. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
+  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 150. Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
 </div></main>
 <script>
 (function(){
@@ -75,11 +75,13 @@
   function kind(name){ return !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? (/\.apk$/i.test(name) ? 'UpdateA' : 'UpdateW') : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
   var FIRST = 19, LIMIT = 150;
   // Downloads by the developer (checksum checks before the release notes carried
-  // checksums, and one website test click), left out of every count here.
+  // checksums, one website test click, and the developer’s PC
+  // updating to build 35), left out of every count here.
   // Keep in step with own in .github/workflows/download-stats.yml.
   var OWN = {'beta-10': {w: 1, a: 1}, 'beta-11': {w: 1, a: 1}, 'beta-12': {w: 1, a: 1}, 'beta-16': {w: 1, a: 1},
              'beta-19': {uw: 1, ua: 1}, 'beta-20': {uw: 1, ua: 1}, 'beta-21': {uw: 1, ua: 1}, 'beta-22': {uw: 1, ua: 1}, 'beta-23': {uw: 1, ua: 1}, 'beta-24': {uw: 1, ua: 1},
-             'beta-25': {w: 1, a: 2, uw: 1, ua: 1}, 'beta-26': {w: 1, a: 1, uw: 1, ua: 1}};
+             'beta-25': {w: 1, a: 2, uw: 1, ua: 1}, 'beta-26': {w: 1, a: 1, uw: 1, ua: 1},
+             'beta-35': {uw: 1}};
   function less(n, m){ return Math.max(0, n - (m || 0)); }
   function tile(n, label, extra){ var t = el('div', 'tile' + (extra ? ' ' + extra : '')); t.appendChild(el('div', 'n', String(n))); t.appendChild(el('div', 'l', label)); return t; }
   function load(){
