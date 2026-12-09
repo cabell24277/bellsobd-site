@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.8.0+28",
+      "latest": "1.9.0+29",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-28/BellsOBD-Beta-Update.apk",
-      "sha256": "dedb82eaa7a30fab909c5cf95b2da82329c36e5059bb27c1f6131bdd8d4b4bee",
-      "notes": "please update. 1.8 beta is a security update: one of the tools used to build the Android app had a known security problem (CVE-2026-53914), and this version is built with the fixed tools. The app works the same as 1.7."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-29/BellsOBD-Beta-Update.apk",
+      "sha256": "2a3f45806ff803aaa9384db82a570d29e0436552b514728b6d2bbbf3085047cf",
+      "notes": "please update. 1.9 beta rates every trouble code on its own in the pre-purchase inspection (Watch, Concern or Serious, with what it means), and the report now says clearly when no codes were found or they couldn't be read."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.8.0+28",
+      "latest": "1.9.0+29",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-28/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "4edca19559214c5c2da53ec3a25540a7e3351c450a2bccf57e7ade25c781e0c0",
-      "notes": "please update. 1.8 beta is a security update: one of the tools used to build the Android app had a known security problem (CVE-2026-53914), and this version is built with the fixed tools. The app works the same as 1.7."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-29/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "ee59629c601b2277dc10b9ba9cbe8e0b01bec9b4ca0b90f4158b96a0acdc0d37",
+      "notes": "please update. 1.9 beta rates every trouble code on its own in the pre-purchase inspection (Watch, Concern or Serious, with what it means), and the report now says clearly when no codes were found or they couldn't be read."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "1.8.0+28",
+      "latest": "1.9.0+29",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "Build 28 for iPhone testers (version 1.8 beta): a version bump to match the Android and Windows security update. It works the same as 1.7, including the clearer code clearing (codes that came straight back, permanent codes, engine-running refusals)."
+      "notes": "Build 29 for iPhone testers (version 1.9 beta): the pre-purchase inspection rates every trouble code on its own and says clearly when no codes were found."
     }
   },
   "owner": {
