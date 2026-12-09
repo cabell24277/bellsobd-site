@@ -61,6 +61,7 @@
   <h1>Download stats</h1>
   <p class="sub">Live counts of the beta app downloads, read from GitHub's release counters.</p>
   <div class="bar"><button id="refresh" type="button">Refresh</button><span id="when">Loading…</span></div>
+  <div class="bar"><button id="nocount" type="button">Don't count my visits on this device</button><span id="nocountState"></span></div>
   <div id="out"></div>
   <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 150. Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column. Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice), and includes your own visits. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
 </div></main>
@@ -136,6 +137,22 @@
       .catch(function(e){ out.replaceChildren(el('div', 'err', 'Couldn’t load the counts. ' + (e && e.message ? e.message : ''))); when.textContent = ''; });
   }
   document.getElementById('refresh').addEventListener('click', load);
+  // "Don't count me": the home page skips its visit-counter image in this browser.
+  var nc = document.getElementById('nocount'), ncState = document.getElementById('nocountState');
+  function ncShow(){
+    var off = false;
+    try { off = localStorage.getItem('bellsobd.noCount') === '1'; } catch (e) { ncState.textContent = 'This browser can’t remember the setting (private window?).'; nc.disabled = true; return; }
+    nc.textContent = off ? 'Count my visits again' : 'Don’t count my visits on this device';
+    ncState.textContent = off ? 'Your visits to the home page aren’t counted in this browser.' : 'Your visits to the home page are counted.';
+  }
+  nc.addEventListener('click', function(){
+    try {
+      if (localStorage.getItem('bellsobd.noCount') === '1') localStorage.removeItem('bellsobd.noCount');
+      else localStorage.setItem('bellsobd.noCount', '1');
+    } catch (e) {}
+    ncShow();
+  });
+  ncShow();
   load();
 })();
 </script>

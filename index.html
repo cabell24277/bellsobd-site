@@ -2578,7 +2578,24 @@
   }).catch(function(){});
 })();
 </script>
-<!-- Visit counter: GitHub counts each download of this 1x1 image (see privacy.html and stats.html). -->
-<img src="https://github.com/cabell24277/bellsobd-site/releases/download/visits/v.gif" alt="" width="1" height="1" referrerpolicy="no-referrer" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none">
+<!-- Visit counter: GitHub counts each download of this 1x1 image (see privacy.html and stats.html).
+     Skipped in browsers where "Don't count my visits" was turned on (stats.html, or ?nocount). -->
+<script>
+(function(){
+  var off = false;
+  try {
+    if (/[?&]nocount(=|&|$)/.test(location.search)) localStorage.setItem('bellsobd.noCount', '1');
+    off = localStorage.getItem('bellsobd.noCount') === '1';
+  } catch (e) {}
+  if (off) return;
+  var img = new Image(1, 1);
+  img.alt = '';
+  img.referrerPolicy = 'no-referrer';
+  img.setAttribute('aria-hidden', 'true');
+  img.style.cssText = 'position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  img.src = 'https://github.com/cabell24277/bellsobd-site/releases/download/visits/v.gif';
+  document.body.appendChild(img);
+})();
+</script>
 </body>
 </html>
