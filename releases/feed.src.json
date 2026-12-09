@@ -12,7 +12,7 @@
       "minSupported": "1.0.0",
       "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-29/BellsOBD-Beta-Update.apk",
       "sha256": "2a3f45806ff803aaa9384db82a570d29e0436552b514728b6d2bbbf3085047cf",
-      "notes": "please update. 1.9 beta rates every trouble code on its own in the pre-purchase inspection (Watch, Concern or Serious, with what it means), and the report now says clearly when no codes were found or they couldn't be read."
+      "notes": "please update. 1.9 beta rates every trouble code on its own in the pre-purchase inspection (Watch, Concern or Serious, with what it means), and the report now says clearly when no codes were found or they couldn't be read. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -25,7 +25,7 @@
       "minSupported": "1.0.0",
       "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-29/BellsOBD-Beta-Update-Setup.exe",
       "sha256": "ee59629c601b2277dc10b9ba9cbe8e0b01bec9b4ca0b90f4158b96a0acdc0d37",
-      "notes": "please update. 1.9 beta rates every trouble code on its own in the pre-purchase inspection (Watch, Concern or Serious, with what it means), and the report now says clearly when no codes were found or they couldn't be read."
+      "notes": "please update. 1.9 beta rates every trouble code on its own in the pre-purchase inspection (Watch, Concern or Serious, with what it means), and the report now says clearly when no codes were found or they couldn't be read. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -37,7 +37,7 @@
       "latest": "1.9.0+29",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "Build 29 for iPhone testers (version 1.9 beta): the pre-purchase inspection rates every trouble code on its own and says clearly when no codes were found."
+      "notes": "please update. Build 29 (1.9 beta) rates every trouble code on its own in the pre-purchase inspection and says clearly when no codes were found. Email support@bellsobd.com for the new file and install it over the old one."
     }
   },
   "owner": {
@@ -48,7 +48,7 @@
   },
   "beta": {
     "unlimited": true,
-    "message": "Thanks for testing Bell's OBD! Please update whenever the app offers a new beta, so you're always testing the newest fixes."
+    "message": "Thanks for testing Bell's OBD! Please update to 1.9 beta so you're testing the newest fixes. New builds come out on Mondays."
   },
   "issued": null
 }
