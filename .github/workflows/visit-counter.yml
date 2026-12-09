@@ -1,0 +1,32 @@
+name: Set up visit counter
+
+# Run once from the Actions tab (Run workflow). It creates the "visits" release
+# holding v.gif, the 1x1 transparent image the home page loads. GitHub's download
+# count of v.gif is the number of times the home page was opened; stats.html and
+# the "Download stats" action show it. Running it again changes nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create the visits release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view visits --repo "$REPO" >/dev/null 2>&1; then
+            echo "The visit counter already exists." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          printf 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' | base64 -d > v.gif
+          gh release create visits --repo "$REPO" --target "$GITHUB_SHA" --latest=false \
+            --title "Website visit counter" \
+            --notes "A 1x1 transparent image the bellsobd.com home page loads. The download count of v.gif is the number of times the home page was opened. Not an app release." \
+            v.gif
+          echo "Visit counter created." | tee -a "$GITHUB_STEP_SUMMARY"
