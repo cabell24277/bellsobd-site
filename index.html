@@ -85,10 +85,8 @@
   .whatsnew li{margin:4px 0}
   .platforms-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
   .platforms-note strong{color:var(--fg);font-weight:600}
-  .plat-tag{display:inline-block;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink)}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plat-tag{color:var(--accent)}}
   :root[data-theme="dark"] .plat-tag{color:var(--accent)}
-  .plat-tag.live{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
 
   /* phone demo */
   .phone{justify-self:center;width:min(290px,80vw);background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:16px;box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
@@ -235,20 +233,12 @@
   .cp-note{margin:10px 0 0;font-size:.82rem;color:var(--muted);line-height:1.45}
   .cp-fit{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.45}
   .cp-fit b{font-weight:600}
-  .sim-note{display:flex;gap:12px;align-items:flex-start;margin-top:22px;max-width:62ch;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;color:var(--fg);line-height:1.5}
-  .sim-note svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--accent-ink)}
-  .sim-note p{margin:0}
-  .sim-note p+p{margin-top:6px;color:var(--muted);font-size:.93rem}
   .howto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:26px}
   .howto-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
   .howto-card h3{font-family:var(--display);font-size:1.1rem;font-weight:600;margin:0 0 10px}
   .howto-card ol{margin:0;padding-left:1.25em;display:grid;gap:8px}
   .howto-card li{line-height:1.5}
   .howto-card .fine-print{margin:12px 0 0;font-size:.85rem;color:var(--muted);line-height:1.45}
-  .howto-learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
-  .howto-learn div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
-  .howto-learn h3{font-family:var(--display);font-size:1rem;font-weight:600;margin:0 0 6px}
-  .howto-learn p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
   @media (max-width:520px){.cp-row{grid-template-columns:96px minmax(0,1fr)}.cp-m{grid-column:1 / -1}}
   .demo-phone{--ia:#165cbe;--ibg:#f1f1f6;--icard:#fff;--ifg:#11131a;--imut:#70707a;--iln:#e3e3ea;--ired:#e5402f;--igrn:#28a745;--iorg:#f08a16;
     width:min(332px,92vw);background:#0b0c0f;border:10px solid #0b0c0f;border-radius:44px;box-shadow:0 28px 66px -30px rgba(0,0,0,.6);overflow:hidden}
@@ -430,7 +420,6 @@
   .beta-closed{display:none}
   html[data-beta="closed"] .beta-recruit{display:none}
   html[data-beta="closed"] .beta-closed{display:block}
-  .beta-goal{margin-top:20px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--accent);border-radius:12px;padding:16px 18px;font-size:1rem}
   .beta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
   @media (max-width:720px){.beta-grid{grid-template-columns:1fr}}
   .beta-col{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
@@ -487,11 +476,11 @@
     <div>
       <span class="eyebrow">OBD-II scanner for iPhone, Android and PC</span>
       <h1>Know what your car is really telling you.</h1>
-      <p class="lede">Plain-English answers for every warning light, free to scan, for the price of an inexpensive adapter. No jargon, no guesswork.</p>
-      <p class="sub"><strong>Buying a used car?</strong> Plug in at the lot and tap <strong>Inspect this car</strong>. In a minute or two you'll see whether codes were wiped before the sale, whether the mileage in the car's computers matches the dash, and what to ask the seller, with a PDF to negotiate with. <strong>Check engine light on?</strong> Find out what's wrong, how urgent it is, whether it's safe to keep driving, and the most likely cause.</p>
+      <p class="lede">Plain-English answers for every warning light. Free to scan.</p>
+      <p class="sub"><strong>Check engine light on?</strong> See what's wrong, how urgent it is and whether it's safe to drive. <strong>Buying a used car?</strong> One tap shows whether codes were wiped before the sale.</p>
       <div class="prereq" role="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7zM12 16v5"/></svg>
-        <p><strong>You'll need an adapter.</strong> The app reads your car through a small plug for the OBD-II port under the dashboard. It isn't included, so get one before you download. <a href="#adapter">Which one to buy →</a></p>
+        <p><strong>You'll need an adapter</strong>, a small plug for the port under the dashboard. It isn't included. <a href="#adapter">Which one to buy →</a></p>
       </div>
       <div class="cta-row">
         <a class="store-badge" href="#iphone" aria-label="iPhone version: email us for it">
@@ -507,9 +496,7 @@
           <span><span class="l1">Download the free beta for</span><span class="l2">Windows PC</span></span>
         </a>
       </div>
-      <p class="platforms-note"><strong>Free for Android and Windows PC</strong> (version 2.1 beta). No account, no ads, no tracking. New builds come out on Mondays. iPhone version by email request for now. <a href="#download">How to install</a></p>
-      <p class="platforms-note"><strong>New: one-tap pre-purchase inspection.</strong> Plug in, tap once, and save a PDF to negotiate with. <a href="#inspection">What it checks</a></p>
-      <p class="platforms-note"><strong>Cars from 1981–1995, too.</strong> No port? The app reads the Check Engine light's blink codes for GM, Ford, Chrysler, Toyota and Honda. <a href="#older-cars">How it works</a></p>
+      <p class="platforms-note">Free 2.1 beta for Android and Windows. iPhone by email for now. No account, no ads, no tracking.</p>
     </div>
 
     <div class="phone" aria-hidden="false">
@@ -528,30 +515,29 @@
 <section id="adapter" class="adapter">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Read this first</span>
-      <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;margin-top:10px">You'll need an adapter.</h2>
-      <p style="color:var(--muted);margin-top:12px;max-width:46ch">It's a small plug for the OBD-II port under your dashboard. The app can't read your car without one, and it isn't included. Most Wi-Fi or Bluetooth&nbsp;LE adapters work, and they're inexpensive.</p>
+      <span class="eyebrow">The adapter</span>
+      <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;margin-top:10px">Which one to buy.</h2>
     </div>
     <div class="buyguide">
-      <h3>Which one should I buy?</h3>
+      <h3>Our picks</h3>
       <p class="bgsub">Get <strong>Wi-Fi</strong> or <strong>Bluetooth&nbsp;LE</strong>: they work on iPhone, Android and PC. "Classic Bluetooth" ones work on Android and PC only.</p>
       <div class="picklist">
         <div class="pick">
           <div class="pick-top"><span class="pick-name">OBDLink MX Wi-Fi</span><span class="pick-tag">Wi-Fi</span><span class="pick-tag">Top pick</span></div>
           <div class="pick-meta"><span class="pick-tier">Premium</span></div>
-          <div class="pick-note">The one plugged into the demo below. Works with every version of the app (iPhone, Android and PC) and reaches ABS, airbag, transmission and body modules, including Ford's MS-CAN and GM's single-wire bus, so it unlocks every feature.</div>
+          <div class="pick-note">Unlocks every feature: reaches ABS, airbag, transmission and body modules, including Ford's MS-CAN and GM's single-wire bus. The one in the demo below.</div>
           <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+MX+WiFi&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
         <div class="pick">
           <div class="pick-top"><span class="pick-name">OBDLink CX</span><span class="pick-tag">Bluetooth LE</span></div>
           <div class="pick-meta"><span class="pick-tier">Mid-range</span></div>
-          <div class="pick-note">Our pick for most cars: faster and more reliable than the budget picks, on iPhone, Android and PC. It doesn't reach the second body bus on Ford/Mazda, 2005–2016 GM or Ford-era Jaguar/Land Rover.</div>
+          <div class="pick-note">Best for most cars: faster and more reliable than the budget picks. Doesn't reach the second body bus on Ford/Mazda, 2005–2016 GM or Ford-era Jaguar/Land Rover.</div>
           <a class="pick-link" href="https://www.amazon.com/s?k=OBDLink+CX&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
         <div class="pick">
           <div class="pick-top"><span class="pick-name">Veepeak OBDCheck BLE</span><span class="pick-tag">Bluetooth LE</span></div>
           <div class="pick-meta"><span class="pick-tier">Budget</span></div>
-          <div class="pick-note">The budget favorite, on iPhone, Android and PC. Reads codes and live data; standard diagnostics.</div>
+          <div class="pick-note">Budget favorite. Reads codes and live data.</div>
           <a class="pick-link" href="https://www.amazon.com/s?k=Veepeak+OBDCheck+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
         <div class="pick">
@@ -561,8 +547,8 @@
           <a class="pick-link" href="https://www.amazon.com/s?k=Vgate+iCar+Pro+BLE&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a>
         </div>
       </div>
-      <p style="margin-top:16px;font-weight:600"><a href="adapter.html">Not sure which? See the best adapter for your make →</a></p>
-      <p class="fine">Check the current Amazon listing for price and details. Links open an Amazon search; we're not affiliated with these brands. As an Amazon Associate, Bell's OBD earns from qualifying purchases, at no extra cost to you.</p>
+      <p style="margin-top:16px;font-weight:600"><a href="adapter.html">Best adapter for your make →</a></p>
+      <p class="fine">Links open an Amazon search; check the listing for price. We're not affiliated with these brands. As an Amazon Associate, Bell's OBD earns from qualifying purchases, at no extra cost to you.</p>
     </div>
   </div>
 </section>
@@ -575,8 +561,8 @@
     </div>
     <div class="story">
       <p class="lead">I built Bell's OBD after watching friends and family get ripped off buying used cars.</p>
-      <p>A dealer would let the battery go dead, or clear the trouble codes with another scanner, so the warning lights stayed off just long enough to close the sale. My friends and family would drive home happy — and a week later the check engine light was back, with problems that were there all along. More than once, someone I care about ended up with a car that was junk.</p>
-      <p>So I made the tool I wished they'd had: plug in at the lot, and in minutes you can see whether the codes were recently wiped and what the car is really telling you. No jargon, no dealer games. This app aims to change that — for everyone.</p>
+      <p>A seller would clear the trouble codes so the warning lights stayed off just long enough to close the sale. A week later the check engine light was back, with problems that were there all along.</p>
+      <p>So I made the tool I wished they'd had: plug in at the lot and see whether the codes were wiped and what the car is really telling you.</p>
     </div>
     <p class="sig">— Christopher A Bell<span>Founder &amp; developer, Bell's OBD</span></p>
   </div>
@@ -585,33 +571,32 @@
 <section id="inspection">
   <div class="wrap">
     <div class="sec-head" style="max-width:56ch">
-      <span class="eyebrow">New · Buying a used car</span>
+      <span class="eyebrow">Buying a used car</span>
       <h2>One tap at the lot. A report you can negotiate with.</h2>
-      <p>Plug your adapter in, tap <strong>Inspect this car</strong>, and the app does the rest: a full scan of every computer plus the checks a dealer hopes you skip. It finishes with a score, a plain-English verdict and the questions to ask the seller.</p>
+      <p>Tap <strong>Inspect this car</strong>. The app scans every computer and runs the checks a dealer hopes you skip.</p>
     </div>
     <div class="split">
       <div class="col">
         <h3>What it checks</h3>
         <ul class="ticks">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Codes wiped before the sale.</strong> How far the car has been driven since the codes were last cleared, and which smog self-tests haven't finished yet.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Test drive it first.</strong> Many sensors and self-checks only report once the engine is warm and the car has been driven, so the report starts by saying so. When self-checks haven&#8217;t finished, it tells you how much more driving they need (usually a few days of normal city and highway driving, 20 to 40 miles on a car that&#8217;s working) so you can ask the seller to drive it and inspect again.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Mileage the computers remember.</strong> On cars that store it, the odometer in the engine computer (and on Fords, the cluster and body module), so you can compare it with the dash and the title.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Codes wiped before the sale.</strong> Miles driven since the codes were cleared, and unfinished smog self-tests.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Test drive it first.</strong> Many self-checks only report after the car has been driven. If they haven&#8217;t finished, the report says how much more driving they need (usually a few days of normal driving, 20 to 40 miles).</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Mileage the computers remember</strong>, on cars that store it, to compare with the dash and title.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>The VIN in each computer.</strong> A swapped engine or transmission computer can carry a different VIN than the car.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Past faults, not just current ones.</strong> History codes in the airbag, ABS, transmission and body modules, including codes that mean the airbag computer recorded a crash.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>How the engine is running.</strong> Fuel trims, coolant temperature, failed on-board self-tests and charging voltage.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Engine hours against the miles.</strong> On cars that report engine hours, a truck that idled for thousands of hours (a work, fleet or police vehicle) shows up even when the miles look low.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Diesels.</strong> Particulate filter, DEF and NOx codes rated for what they cost to fix, the DEF tank level, and a question to ask when a newer diesel doesn&#8217;t report a particulate filter check (which can mean the filter was removed).</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Past faults.</strong> History codes in the airbag, ABS, transmission and body modules, including codes for a recorded crash.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>How the engine is running.</strong> Fuel trims, coolant temperature, self-tests and charging voltage.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Engine hours against the miles.</strong> On cars that report them, spots a fleet or police vehicle that idled for thousands of hours.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Diesels.</strong> Particulate filter, DEF and NOx codes, the DEF level, and a flag when a newer diesel may have had its filter removed.</span></li>
         </ul>
       </div>
       <div class="col">
         <h3>What you walk away with</h3>
         <ul class="ticks">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A verdict and a score</strong>, with each finding in plain English and why it matters.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Questions to ask the seller</strong>, written for the problems it actually found.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Save PDF for the seller.</strong> Show or send the report right there at the lot. Add the dash mileage, title VIN and asking price, and they go in the PDF too.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Open recalls.</strong> One button takes the VIN to NHTSA's official recall lookup.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A verdict and a score</strong>, each finding in plain English.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Questions to ask the seller</strong> about what it found.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A PDF to negotiate with</strong>, with the dash mileage, title VIN and asking price.</span></li>
         </ul>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">What the car's computers store depends on the make and model, and the report lists anything it couldn't check. It can't see brakes, tires, rust, frame or flood damage, so still have a mechanic look the car over. The inspection is free; saving the PDF is part of exporting, free for your first 6 checks and then Pro.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">It can't see brakes, tires, rust, frame or flood damage, so still have a mechanic look. The report lists anything it couldn't check. The inspection is free; the PDF is free for your first 6 checks, then Pro.</p>
       </div>
     </div>
   </div>
@@ -622,7 +607,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">Watch how it works</span>
       <h2>A one-minute tour.</h2>
-      <p>See what Bell's OBD does, how it works, and exactly what you need to get started — then try the live demo just below.</p>
+      
     </div>
     <div class="tourwrap">
       <iframe id="tourFrame" class="tourframe" src="tour.html" title="How Bell's OBD works — animated walkthrough" loading="lazy" scrolling="no" style="height:1120px"></iframe>
@@ -650,8 +635,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
-      <p>This is the app's built-in Demo Mode, running right in your browser. It's a simulation: pick your car's year, make and model below to see how the app works on a car like it. It starts as a 2025 Ford F-150, America's best-selling vehicle, with a fully capable <strong>OBDLink&nbsp;MX&nbsp;Wi-Fi</strong> adapter plugged in, so you can see everything the app can do. Scan it and dig into a code (every scan makes up a different set of problems), then switch tabs for live sensor data, gas mileage and Miles to Empty. Pick a heavy-duty pickup (an F-250 Super Duty, Silverado or Sierra 2500HD, or a Ram 2500 or 3500 from 2011 on) to see it as a diesel, with particulate filter and DEF codes, the DEF tank level and exhaust temperature. No adapter needed to try the simulation; reading your actual car needs one.</p>
-      <p style="font-size:.9rem">On your own car, you get every feature shown here as long as your adapter can do it. A capable adapter like the MX&nbsp;Wi-Fi reaches ABS, airbags, transmission and body modules; a basic ELM327 covers the engine and emissions. The app tests your adapter and tells you which you have. <a href="#adapter">Which adapter should I buy?</a> · <a href="#try-your-car">Simulate your car in the app</a></p>
+      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Scan and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see a diesel.</p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -661,7 +645,7 @@
         <label class="cp-f cp-m"><span>Model</span><select id="dcModel"></select></label>
       </div>
       <p class="cp-note" id="dcNote" hidden></p>
-      <p class="cp-note">A simulation with made-up results: it doesn't connect to your car. Fully electric cars, such as Teslas, aren't listed: they don't use OBD-II.</p>
+      <p class="cp-note">Made-up results; it doesn't connect to your car. Fully electric cars aren't listed (no OBD-II).</p>
       <p class="cp-fit" id="dcFit"></p>
     </form>
     <div class="demo-stage">
@@ -676,15 +660,8 @@
   <div class="wrap">
     <div class="sec-head" style="max-width:56ch">
       <span class="eyebrow">Before you buy an adapter</span>
-      <h2>See a simulation of your car.</h2>
-      <p>The app's Demo Mode lets you pick your car's year, make and model, then shows a simulation of what Bell's OBD would find on a car like it. You'll see how the app behaves on that kind of car, and which adapter to buy for it.</p>
-    </div>
-    <div class="sim-note" role="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
-      <div>
-        <p><strong>It's a simulation, not your car.</strong> Picking your car in Demo Mode shows made-up results for that year, make and model. The app doesn't connect to your car.</p>
-        <p>To read your actual car, you need an OBD-II adapter plugged into the port under its dashboard. Bell's OBD can't connect to a car without one. <a href="#adapter">Which adapter to buy →</a></p>
-      </div>
+      <h2>Simulate your car in the app.</h2>
+      <p>Pick your car's year, make and model to see what the app would find on a car like it, and which adapter to buy for it.</p>
     </div>
     <div class="howto-grid">
       <div class="howto-card">
@@ -692,35 +669,19 @@
         <ol>
           <li>Open Bell's OBD. On <b>Let's check your car</b>, tap <b>Just looking? See a simulation of your car</b>.</li>
           <li>Choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>, then tap <b>Simulate my&nbsp;…</b></li>
-          <li>The app runs a simulated scan. The results are made up for that kind of car (a different set of problems each time), to show what the app finds and how it explains it.</li>
-          <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy for it and why.</li>
+          <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy.</li>
           <li>Tap <b>Try a different car</b> to compare another one.</li>
         </ol>
-        <p class="fine-print">Closed that screen? Scroll down to <b>No adapter yet?</b>, pick your car and tap <b>Simulate my&nbsp;…</b> While a simulation is running, <b>Simulate your car</b> on the <b>My Car</b> tab switches cars.</p>
+        <p class="fine-print">Closed that screen? Use <b>No adapter yet?</b> on the <b>My Car</b> tab.</p>
       </div>
       <div class="howto-card">
         <h3>On Android and Windows</h3>
         <ol>
           <li>Open Bell's OBD and go to <b>My Car</b>.</li>
           <li>Under <b>No adapter yet?</b>, choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>.</li>
-          <li>Tap <b>Simulate my&nbsp;…</b> (called <b>Try demo</b> in beta&nbsp;19 and earlier). The app runs a simulated scan of that kind of car, with a different made-up set of problems each time.</li>
-          <li>Scroll down to <b>Best adapter for your&nbsp;…</b> to see which adapter to buy for it and why.</li>
-          <li>To try another car, pick it under <b>Simulate your car</b> and tap <b>Simulate my&nbsp;…</b> again. (In beta&nbsp;19, tap <b>Disconnect</b> first.)</li>
+          <li>Tap <b>Simulate my&nbsp;…</b></li>
+          <li>Under <b>Best adapter for your&nbsp;…</b>, see which adapter to buy.</li>
         </ol>
-      </div>
-    </div>
-    <div class="howto-learn">
-      <div>
-        <h3>How the app acts on a car like yours</h3>
-        <p>Older cars (mostly before 2008) use older networks. The simulation shows what can be read on them: engine codes, live data and readiness checks. Newer cars show every system the app reaches, such as ABS, airbags, transmission and body modules.</p>
-      </div>
-      <div>
-        <h3>Which adapter to buy</h3>
-        <p>The simulation pretends a top-of-the-line OBDLink MX Wi-Fi is plugged in, so you see everything. The app then names the adapter that unlocks the most on your car. For most cars that's the OBDLink CX (a budget adapter reads the same systems, more slowly); Ford and Mazda, 2005–2016 GM and Ford-era Jaguar/Land Rover body modules need one that reaches their second network. <a href="adapter.html">See the adapter for your make →</a></p>
-      </div>
-      <div>
-        <h3>Your real results come from an adapter</h3>
-        <p>The simulated car's trouble codes, mileage and sensor readings are made up to show how the app explains them. Your own car's real ones appear only once an adapter is plugged into it and the app connects.</p>
       </div>
     </div>
   </div>
@@ -731,8 +692,7 @@
     <div class="sec-head">
       <span class="eyebrow">Fair by design</span>
       <h2>Scanning your car is free. Pro is the fixes.</h2>
-      <p>Scanning your car and finding out what every code means is free, forever. The repair guides, live monitoring and exporting are free for your first 6 checks. After that they're Pro, along with anything that writes to the car.</p>
-    </div>
+      </div>
     <div class="split">
       <div class="col">
         <h3><span class="tag free">Free</span> Scan &amp; read, forever</h3>
@@ -740,10 +700,10 @@
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Scan every module — engine, transmission, ABS, airbags, body, cluster</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span>Manufacturer (OEM) codes <em>and</em> generic codes, each with its code number and name</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Smog-check readiness monitors and battery voltage</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> One-tap pre-purchase inspection: wiped codes, stored mileage, past faults and questions for the seller</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> The one-tap pre-purchase inspection</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Every code explained in plain English: what it means, how urgent it is and whether you can keep driving</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> A health summary for every system</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Try the repair guides, live monitoring and exporting free for your first 6 checks</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Repair guides, live monitoring and exporting for your first 6 checks</li>
         </ul>
       </div>
       <div class="col pro">
@@ -758,7 +718,7 @@
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Adapter terminal for custom commands</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> New Pro features as they're added</li>
         </ul>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">Writing to ABS, airbag and other control modules needs a capable adapter. A basic or cloned ELM327 can clear engine codes, but often can't reach those modules. The app tests your adapter and tells you what it can and can't do before you buy Pro.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">Clearing ABS, airbag and other module codes needs a capable adapter; a basic ELM327 often can't reach them. The app tells you before you buy Pro.</p>
       </div>
     </div>
   </div>
@@ -769,15 +729,15 @@
     <div class="sec-head">
       <span class="eyebrow">What it does</span>
       <h2>Built so anyone can use it.</h2>
-      <p>Straightforward enough for someone who's never plugged in a scanner, honest enough that it never pretends to know more than it does.</p>
+      
     </div>
     <div class="grid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg></div><h3>Plain-English codes</h3><p>No cryptic P-codes left to decode. Every code comes with what it means, what it affects, whether it's safe to drive, and the most likely cause.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Every module</h3><p>Reads OEM and generic codes across the whole car, not just the engine light a basic scanner sees, including the second body network on Ford, Mazda, Jaguar, Land Rover and GM.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1 1 2-2M4 11.5l1 1 2-2M4 17.5l1 1 2-2"/></svg></div><h3>Easy Check</h3><p>A guided walkthrough does the work one step at a time — plug in, and it checks your car in the background while you use the app, then tells you if anything's wrong.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Pre-purchase inspection</h3><p>One tap checks for wiped codes, the mileage the computers remember and past faults, then gives you a PDF to negotiate with. <a href="#inspection">More</a></p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><h3>Live data</h3><p>Watch RPM, temperature, fuel trims and more update in real time, with graphs you can record to a file.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></div><h3>Safety recalls</h3><p>Hands your VIN to NHTSA's official by-VIN check — the only source that knows which recalls are still open on your exact car.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg></div><h3>Plain-English codes</h3><p>What each code means, whether it's safe to drive, and the most likely cause.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Every module</h3><p>OEM and generic codes across the whole car, not just the engine, including the second body network on Ford, Mazda, Jaguar, Land Rover and GM.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1 1 2-2M4 11.5l1 1 2-2M4 17.5l1 1 2-2"/></svg></div><h3>Easy Check</h3><p>Plug in and it checks your car in the background while you use the app, then tells you if anything's wrong.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg></div><h3>Clear codes, then check</h3><p>After clearing (Pro), it shows which codes came straight back and which are permanent codes no scan tool can erase.</p></div>
+<div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><h3>Live data</h3><p>RPM, temperature, fuel trims and more, live, with graphs you can record.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></div><h3>Safety recalls</h3><p>Opens NHTSA's official check for open recalls on your VIN.</p></div>
     </div>
   </div>
 </section>
@@ -785,13 +745,13 @@
 <section id="older-cars">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">New · Cars from 1981 to 1995</span>
+      <span class="eyebrow">Cars from 1981 to 1995</span>
       <h2>Older cars, too.</h2>
-      <p>Cars from before 1996 don't have an OBD-II port, so no plug-in scanner can read them. But most of them can flash their trouble codes on the Check Engine light. Bell's OBD shows you how to make the light flash on your car, how to count the flashes, and what each code means, in the same plain English as everything else. No adapter needed.</p>
+      <p>No OBD-II port before 1996, but most of these cars flash their codes on the Check Engine light. The app shows you how, and what each code means. No adapter needed.</p>
     </div>
     <div class="grid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Step by step for your make</h3><p>Where the test plug is, which two terminals to connect with a paperclip (or which way to turn the key), and how to read the flashes.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></div><h3>Type in what you counted</h3><p>Enter the codes and get what each one means, how urgent it is, whether it's OK to drive, and the usual fixes.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Step by step for your make</h3><p>Where the test plug is, what to connect, and how to read the flashes.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></div><h3>Type in what you counted</h3><p>Get what each code means, how urgent it is and the usual fixes.</p></div>
       <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6h-11L5 17Z"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><path d="M7.5 11l1.5-4h6l1.5 4"/></svg></div><h3>Five makes to start</h3><p>GM (Chevrolet, GMC, Pontiac, Buick, Oldsmobile, Cadillac), Ford (and Lincoln, Mercury), Chrysler (Dodge, Plymouth, Eagle, and Jeep from about 1991), Toyota (and Lexus) and Honda (and Acura).</p></div>
     </div>
     <div class="beta-cta">
@@ -826,26 +786,26 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Pricing</span>
-      <h2>Free to scan. Cheap to unlock.</h2>
-      <p>Pick whichever suits you — both unlock everything. No card, no account and no free trial that quietly turns into a subscription: you only pay if you choose Pro. Purchases are handled by Apple, in the app. <a href="#compare">How we compare to paid apps →</a></p>
+      <h2>What Pro costs.</h2>
+      <p>Both Pro options unlock everything. You only pay if you choose Pro, through Apple in the app. <a href="#compare">How we compare →</a></p>
     </div>
     <div class="prices">
       <div class="price">
         <span class="eyebrow">Free</span>
         <div class="amt">$0</div>
-        <p class="who">Scan your car and see what every code means, forever. No account, no ads, no tracking.</p>
-        <p class="note">Plus the repair guides, live monitoring and exporting free for your first 6 checks. Nothing is charged when they run out.</p>
+        <p class="who">Everything in the Free list, forever.</p>
+        <p class="note">Nothing is charged when the 6 free checks run out.</p>
       </div>
       <div class="price feature">
         <span class="eyebrow">Pro · Yearly</span>
         <div class="amt">$4.49<span> / year</span></div>
-        <p class="who">Unlimited repair guides, live monitoring and exporting — plus clearing codes and resets. Cancel anytime.</p>
+        <p class="who">Everything in the Pro list. Cancel anytime.</p>
         <p class="note">Auto-renewing subscription via your Apple ID.</p>
       </div>
       <div class="price">
         <span class="eyebrow">Pro · Lifetime</span>
         <div class="amt">$25<span> once</span></div>
-        <p class="who">Pay one time, keep Pro for good. Never renews.</p>
+        <p class="who">Pay once, keep Pro. Never renews.</p>
         <p class="note">One-time purchase via your Apple ID.</p>
       </div>
     </div>
@@ -857,7 +817,7 @@
     <div class="sec-head">
       <span class="eyebrow">How we compare</span>
       <h2>More free than the paid apps.</h2>
-      <p>Most scanner apps let you plug in for free, then charge to tell you what's actually wrong. Here's what you get with Bell's OBD next to the three kinds of paid scanner apps you'll find in the app stores.</p>
+      <p>Most scanner apps charge to tell you what's actually wrong.</p>
     </div>
     <div class="cmpwrap" role="region" aria-label="Comparison with other scanner apps" tabindex="0">
       <table class="cmp">
@@ -874,35 +834,7 @@
       </table>
     </div>
     <p class="cmpnote"><strong>Where others are still ahead:</strong> some read more of each brand's own data, run more of the car's built-in tests or can change car settings (coding). Bell's OBD doesn't do those yet, and we'd rather tell you now than after you've paid.</p>
-    <p class="cmpnote">Typical features and prices of popular paid OBD-II scanner apps in the App Store and Google Play, checked December 2026. Apps change their features and prices, so check each app's listing. All of these need an OBD-II adapter plugged into the car. Bell's OBD isn't affiliated with any other app or company.</p>
-  </div>
-</section>
-
-<section id="platforms">
-  <div class="wrap">
-    <div class="sec-head" style="max-width:54ch">
-      <span class="eyebrow">One app, every device</span>
-      <h2>iPhone, Android and Windows.</h2>
-      <p>The same plain-English scanner, built on one shared engine, for iPhone, Android phones and Windows PCs, so you get the same honest answers whatever you reach for. The Android and Windows betas are free to download now.</p>
-    </div>
-    <div class="grid">
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M16.3 12.7c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.5-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.4 2 1 0 1.3-.6 2.5-.6s1.5.6 2.6.6 1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3 0 0-1.9-.8-2-2.8ZM14.4 6.3c.5-.7.9-1.6.8-2.6-.8 0-1.8.5-2.4 1.2-.5.6-1 1.6-.8 2.5.9.1 1.8-.4 2.4-1.1Z"/></svg></div>
-        <h3>iPhone <span class="plat-tag">By request</span></h3>
-        <p>Not on the App Store yet. Email us and we'll send you the app; you install it with the free Sideloadly program. <a href="#iphone">How to get it</a></p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M3 20.5V3.5c0-.6.6-1 1.1-.7l14.8 8.5c.5.3.5 1 0 1.3L4.1 21.2c-.5.3-1.1-.1-1.1-.7Z"/></svg></div>
-        <h3>Android <span class="plat-tag live">Beta</span></h3>
-        <p>It even works with the cheap classic-Bluetooth adapters an iPhone can't use — plus Wi-Fi and USB. <a href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk" data-dl="Android">Download the Android beta</a> (Android 7 or newer).</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M3 5l8-1.1v7.1H3V5Zm9-1.2L21 3v8H12V3.8ZM3 12h8v7.1L3 18v-6Zm9 0h9v8l-9-1.2V12Z"/></svg></div>
-        <h3>Windows PC <span class="plat-tag live">Beta</span></h3>
-        <p>A desktop version for home mechanics — connect over Wi-Fi or a USB adapter and read the whole car on the big screen. <a href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" data-dl="Windows">Download the Windows beta</a> (Windows 10 or 11, 64-bit).</p>
-      </div>
-    </div>
-    <p class="fine" style="margin-top:20px">The Android and Windows betas are free to download now. <a href="#download">How to install</a></p>
+    <p class="cmpnote">Typical paid OBD-II apps in the App Store and Google Play, checked December 2026; check each app's listing. Bell's OBD isn't affiliated with any other app or company.</p>
   </div>
 </section>
 
@@ -916,9 +848,8 @@
     <div class="sec-head beta-recruit" style="max-width:54ch">
       <span class="eyebrow">Help wanted · Early access</span>
       <h2>Wanted: beta testers.</h2>
-      <p>Bell's OBD is brand new, and so far it's been tested on only a handful of vehicles. Every make, model and year talks to the OBD-II port a little differently — so the surest way to make it rock-solid is to try it on real cars out in the world. That's where you come in.</p>
+      <p>Every make, model and year talks to the OBD-II port a little differently, so we need testers with as many different cars as possible, domestic and import.</p>
     </div>
-    <p class="beta-goal beta-recruit">Ideally, we want testers who drive <strong>everything there is on the road</strong>. At a minimum, we're after at least one tester for every kind of car on the road — domestic or import, the more makes, models and model years we cover, the better the app works for everybody.</p>
     <div class="beta-grid beta-recruit">
       <div class="beta-col">
         <h3>What you get</h3>
@@ -931,7 +862,7 @@
       <div class="beta-col">
         <h3>What we're asking</h3>
         <ul class="ticks">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> An Android phone, Windows PC or iPhone, and an OBD-II adapter that works with it (<a href="#adapter">which one?</a>)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span>An Android phone, Windows PC or iPhone, and an OBD-II adapter that works with it (<a href="#adapter">which one?</a>)</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Scan your own car(s) and tell us what worked and what didn't</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> A quick note on your vehicle (year, make, model) and adapter</li>
         </ul>
@@ -940,43 +871,36 @@
     <div class="prereq prereq-sm" id="beta-privacy" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
       <div class="prereq-body">
-      <p><strong>Your tester email is how Bell&#8217;s OBD gets to the App Store and Google Play.</strong> Before a full launch in the stores, we want to see that the app works on real cars for real drivers. Every tester email is proof of that, and it shows which cars and adapters the app has been tried on. When you open the beta, it asks for just four things: your first name, last initial, the car you&#8217;re testing on and your adapter. It writes the email for you, and you tap Send in your own email app. It takes under a minute.</p>
-      <p><strong>Your information stays private.</strong> We use it only for beta testing. We don&#8217;t sell or share it, there&#8217;s no mailing list, and we don&#8217;t keep it: beta emails are deleted when the beta ends. The app never sends anything on its own, there&#8217;s no account, no ads and no tracking, and your full VIN is never included. Questions? Email support@bellsobd.com. <a href="privacy.html">Privacy Policy</a></p>
+      <p><strong>Your tester email helps get the app into the App Store and Google Play.</strong> It shows the app works on real cars. The beta asks for your first name, last initial, car and adapter, writes the email, and you tap Send. Under a minute.</p>
+      <p><strong>Private.</strong> Used only for beta testing, never sold or shared, no mailing list, and deleted when the beta ends. The app never sends anything on its own, and your full VIN is never included. <a href="privacy.html">Privacy Policy</a></p>
       </div>
     </div>
     <div class="prereq prereq-sm" id="build-checks" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       <div class="prereq-body">
-      <p><strong>Every build is checked before it&#8217;s posted.</strong> Before an Android or Windows build can reach this page, it has to pass every one of the app&#8217;s automated tests (more than 300) and an automatic scan of every outside software package it uses against the OSV database of known security vulnerabilities, which includes GitHub&#8217;s security advisories. If anything fails, the build isn&#8217;t posted. The iPhone app uses no outside packages, and its build runs all of its tests before the file is made.</p>
-      <p>The app only installs an update after checking it against a release list we sign with our own private key, and every download&#8217;s SHA-256 checksum has to match before it&#8217;s opened.</p>
+      <p><strong>Every build is checked.</strong> Android and Windows builds are posted only after passing all of the app&#8217;s automated tests (more than 300) and a scan of every outside package against the OSV database of known vulnerabilities. The iPhone app uses no outside packages and runs all its tests too. Updates install only if they match a release list we sign and their SHA-256 checksum matches.</p>
       </div>
     </div>
-    <p class="prereq prereq-sm" id="download" role="note"><span><strong>Have your adapter ready.</strong> The app needs an OBD-II adapter to read your car. <a href="#adapter">Which one to buy →</a></span></p>
-    <div class="prereq prereq-sm beta-fresh" role="note">
+    <div class="prereq prereq-sm beta-fresh" id="download" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
-      <p><strong>Beta testers: please update to 2.1 beta.</strong> If you downloaded an earlier beta, open the app and tap <strong>Update now</strong> in the bar at the bottom of the screen, or download it again below and install it over the old one. <strong>New builds come out on Mondays.</strong> When there&#8217;s something new that week, the build starts at 8:00 a.m. Eastern, the download buttons below get it by about 8:45 a.m. Eastern, and the app offers the update a little later that morning. Weeks with no changes have no new build. An urgent fix, like a corrected trouble-code answer, can come out sooner, and the box below says why. Always make sure you have the latest one before you test, and before you report a problem, since it may already be fixed. The app checks on its own every few hours. To check right now, tap the <strong>&#9432;</strong> button at the top of the app, then <strong>Check for updates</strong>. On iPhone, email us for the newest file and install it over the old one (<a href="iphone.html#getting-new-versions">how</a>).<span id="latestBeta" hidden></span></p>
+      <p><strong>Beta testers: please update to 2.1 beta</strong> before you test or report a problem. In the app, tap <strong>Update now</strong> at the bottom, or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. New builds come out Mondays when something changed, on the download buttons by about 8:45 a.m. Eastern; urgent fixes can come sooner. On iPhone, email us for the newest file (<a href="iphone.html#getting-new-versions">how</a>).<span id="latestBeta" hidden></span></p>
     </div>
     <div class="prereq prereq-sm whatsnew" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3Z"/></svg>
       <div>
-        <p><strong>New features in 2.1 beta (Android and Windows build 36, iPhone build 36):</strong></p>
-        <p style="margin:4px 0 8px">Released early, on a Wednesday instead of a Monday, because the car check held up the rest of the app: on iPhone you had to wait for it or skip it, and on Android and Windows every button was greyed out until a scan finished. Now the check runs in the background and every feature works while it does. Build 36 also brings the corrected trouble-code answers from builds 33 and 35.</p>
+        <p><strong>New features in 2.1 beta (build 36 on Android, Windows and iPhone):</strong></p>
+        <p style="margin:4px 0 8px">Released early, on a Wednesday, because the car check held up the rest of the app. It also brings the corrected trouble-code answers from builds 33 and 35.</p>
         <ul>
-          <li><strong>Use the app while it checks.</strong> On iPhone, the Easy Check closes as soon as it&#8217;s connected and keeps checking in the background; a bar at the top shows how far it&#8217;s got, then gives you the answer. On Android and Windows, scans run in the background too. You can start live data, clear codes, scan again or open any tool at any time, and it starts straight away: the check only reads from the car, so stopping it part-way is safe. When that stops the check, the app says so and offers to run it again.</li>
-          <li><strong>A more reliable start.</strong> On iPhone, the Easy Check now waits for the connection to finish setting up before it starts checking.</li>
-          <li><strong>From 2.0:</strong> corrected plain-English answers for 437 trouble codes that pointed to the wrong part of the car, specific answers for 92 codes that only had a general one, diesel support for every make, a reminder to test drive the car before you trust a pre-purchase inspection, a stronger inspection (diesel checks, engine hours, VIN checks), safer unlock codes, and an About screen that explains what the app is for.</li>
-          <li><strong>From 1.9:</strong> every trouble code gets its own rating in the pre-purchase inspection, and the report says so when no codes are found.</li>
-          <li><strong>From 1.8:</strong> a security update to the tools used to build the Android app.</li>
-          <li><strong>From 1.7:</strong> after you clear codes, the app tells you which ones came straight back, labels permanent codes that no scan tool can erase, warns you when the engine is running and the car won&#8217;t clear, and on iPhone Clear All Codes reaches every module.</li>
-          <li><strong>From 1.6:</strong> fairer pre-purchase inspection scores, Ford&#8217;s documented battery monitor reset, and the app asks once which car and adapter you&#8217;re testing on.</li>
-          <li><strong>From 1.5:</strong> the one-tap pre-purchase inspection with a PDF for the seller, and recalls that open NHTSA&#8217;s VIN lookup.</li>
+          <li><strong>Use the app while it checks.</strong> The check runs in the background, and every feature works meanwhile. Starting something else stops the check safely (it only reads), and the app offers to run it again.</li>
+          <li><strong>A more reliable start</strong> for the iPhone Easy Check.</li>
+          <li><strong>From 2.0:</strong> corrected answers for 437 trouble codes that pointed to the wrong part of the car, specific answers for 92 more, diesel support for every make, and a stronger pre-purchase inspection.</li>
         </ul>
       </div>
     </div>
     <div class="beta-dl">
       <div>
         <h3>Windows beta: download now</h3>
-        <p>Free for Windows 10 and 11 (64-bit). Installs in a few seconds, no administrator password needed, and keeps itself up to date.</p>
+        <p>Windows 10 and 11 (64-bit). No administrator password needed; keeps itself up to date.</p>
         <p class="beta-note" style="max-width:none">Windows may say <em>“Windows protected your PC”</em> because the app is new. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
       </div>
       <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" data-dl="Windows">Download for Windows</a>
@@ -984,16 +908,16 @@
     <div class="beta-dl">
       <div>
         <h3>Android beta: download now</h3>
-        <p>Free for Android 7 and newer. Open this page on your phone, tap the button, then open the downloaded file to install.</p>
-        <p class="beta-note" style="max-width:none">Android will ask to allow installs from your browser the first time. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back and tap <strong>Install</strong>. If Google Play Protect warns that the app is new, tap <strong>Install anyway</strong>. New betas install over the old one.</p>
+        <p>Android 7 and newer. Tap the button on your phone, then open the downloaded file.</p>
+        <p class="beta-note" style="max-width:none">The first time, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then <strong>Install</strong>. If Play Protect warns, tap <strong>Install anyway</strong>.</p>
       </div>
       <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk" data-dl="Android">Download for Android</a>
     </div>
     <div class="beta-dl" id="iphone">
       <div>
         <h3>iPhone: email us for it</h3>
-        <p>The iPhone version isn't on the App Store yet. Putting it there costs money every year, so first we're seeing how many people want it. If you do, email us and we'll send you the app. You'll download Sideloadly, a free program for Windows or Mac, and use it to push the app to your iPhone. <a href="iphone.html">See the install steps</a></p>
-        <p class="beta-note" style="max-width:none">For iPhones with iOS 16 or newer. Email <strong>support@bellsobd.com</strong> with your iPhone model and the car and adapter you'll use. Every request counts toward bringing it to the App Store.</p>
+        <p>Not on the App Store yet; every request helps get it there. We email you the app and you install it with Sideloadly, free for Windows or Mac. <a href="iphone.html">Install steps</a></p>
+        <p class="beta-note" style="max-width:none">iOS 16 or newer. Email <strong>support@bellsobd.com</strong> with your iPhone model, car and adapter.</p>
       </div>
       <a class="btn-primary" href="mailto:support@bellsobd.com?subject=iPhone%20version%20request&amp;body=I%27d%20like%20the%20iPhone%20version%20of%20Bell%27s%20OBD.%0D%0A%0D%0AFirst%20name%20and%20last%20initial%3A%0D%0AiPhone%20model%20and%20iOS%20version%3A%0D%0AVehicle(s)%20(year%2C%20make%2C%20model)%3A%0D%0AAdapter%20(brand%2Fmodel%2C%20Wi-Fi%20or%20Bluetooth)%3A%0D%0A%0D%0AThanks!">Email for the iPhone app</a>
     </div>
@@ -1007,17 +931,9 @@
       <h2>Good to know.</h2>
     </div>
     <div class="faq">
-      <details open><summary>What's free, and what's Pro?</summary><p>Scanning your car and finding out what's wrong is free forever: all modules, OEM and generic codes with their names, what every code means in plain English, how urgent it is and whether you can keep driving, the health summary, readiness monitors and battery voltage, with no account and no ads. The repair guides (how to fix it), live monitoring and exporting are free for your first 6 checks; after that they're part of Pro, along with anything that writes to the car: clearing codes, service resets and on-board tests.</p></details>
-      <details><summary>Will I be charged when the free checks run out?</summary><p>No. There's no free trial that turns into a subscription, and the app never asks for a card or an account. When your 6 free checks are used, the repair guides, live monitoring and exporting lock; scanning and the meaning of every code stay free. You're only charged if you choose to buy Pro.</p></details>
-      <details><summary>Will it work on my car?</summary><p>It works with standard OBD-II, which covers virtually every car sold in the US from 1996 on. How deep it can go into things like ABS and airbags depends on your car and your adapter — and the app is upfront about what it can and can't reach instead of pretending. The exception is fully electric cars such as Teslas, which don't use OBD-II.</p></details>
-      <details><summary>What about cars from before 1996?</summary><p>Those cars (often called OBD-I) have no OBD-II port, so no adapter can read them. For GM, Ford, Chrysler, Toyota and Honda cars from about 1981 to 1995, the app's Blink Codes tool shows how to make the Check Engine light flash its codes, then explains each code in plain English. <a href="#older-cars">More about blink codes</a></p></details>
-      <details><summary>Does it work on a Tesla or other electric car?</summary><p>No. Fully electric cars are exempt from the emissions rules that require OBD-II, and Teslas don't use it at all: their diagnostics only work with Tesla's own tools, and there's no adapter that changes that. If the app reads a Tesla's VIN, it tells you so rather than suggesting an adapter. Hybrids and plug-in hybrids have a gas engine and a standard OBD-II port, so they work.</p></details>
-      <details><summary>Do I need to buy anything else?</summary><p>Yes — an OBD-II adapter, a small plug for the port under your dashboard. Any standard ELM327 Wi-Fi or Bluetooth LE adapter works for the engine and emissions, including cheap ones. To unlock everything the demo shows (ABS, airbags, transmission and body modules), get a fully capable adapter like the OBDLink MX Wi-Fi. It's not included with the app.</p></details>
-      <details><summary>Does the demo read my car?</summary><p>No. When you pick your car in Demo Mode, the app shows a simulation: made-up results for that year, make and model, so you can see how the app works on a car like yours and which adapter to buy. It doesn't connect to your car. To read your actual car, plug an OBD-II adapter into the port under its dashboard and connect the app to it. <a href="#try-your-car">How to simulate your car</a></p></details>
-      <details><summary>Is there an Android or PC version?</summary><p>Yes. The Android and Windows betas are free to download now, built on the same shared engine as the iPhone app, so they give the same plain-English answers. The iPhone app isn't on the App Store yet; <a href="#iphone">email us for it</a>.</p></details>
-      <details><summary>How do I get the iPhone version?</summary><p>Email <a href="mailto:support@bellsobd.com?subject=iPhone%20version%20request&amp;body=I%27d%20like%20the%20iPhone%20version%20of%20Bell%27s%20OBD.%0D%0A%0D%0AFirst%20name%20and%20last%20initial%3A%0D%0AiPhone%20model%20and%20iOS%20version%3A%0D%0AVehicle(s)%20(year%2C%20make%2C%20model)%3A%0D%0AAdapter%20(brand%2Fmodel%2C%20Wi-Fi%20or%20Bluetooth)%3A%0D%0A%0D%0AThanks!">support@bellsobd.com</a> and we'll send you the app file for iPhones with iOS 16 or newer. You'll install it with Sideloadly, a free program for Windows or Mac that pushes the app to your phone over a cable; <a href="iphone.html">here are the steps</a>. Putting it on the App Store costs money every year, so we're first seeing how many people want it. Every request counts toward that.</p></details>
-      <details><summary>Is my data private?</summary><p>Yes. There are no accounts, no ads and no tracking, and nothing about your car is sent to the developer. The recall check opens NHTSA's official site in your browser; the app itself sends nothing.</p></details>
-      <details><summary>Can it really spot a shady used-car deal?</summary><p>It looks for the tricks that hide problems: codes cleared shortly before the sale, emissions self-checks that haven't finished yet, a computer that remembers more miles than the dashboard shows (on cars that store it), a computer carrying another car's VIN, and past faults the airbag, ABS and transmission modules still remember. Every code it finds is rated by how serious it is, and the report says plainly when it found none. It can't see rust, frame or flood damage, so still have a mechanic look the car over before you sign.</p></details>
+      <details open><summary>Will it work on my car?</summary><p>Yes, if it has OBD-II: virtually every car sold in the US from 1996 on. How far it reaches into ABS and airbags depends on your car and adapter, and the app tells you what it can't reach. For 1981–1995 cars, see <a href="#older-cars">blink codes</a>.</p></details>
+      <details><summary>Does it work on a Tesla or other electric car?</summary><p>No. Fully electric cars don't use OBD-II, and Teslas need Tesla's own tools. Hybrids and plug-in hybrids have a standard port, so they work.</p></details>
+      <details><summary>Is my data private?</summary><p>Yes. Nothing about your car is sent to us. The recall check opens NHTSA's site in your browser.</p></details>
     </div>
   </div>
 </section>
