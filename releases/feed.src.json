@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.4.0+24",
+      "latest": "1.5.0+25",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-24/BellsOBD-Beta-Update.apk",
-      "sha256": "9bbfcc53afd208aabc0287c4a178bc43279b51511346200eb36c39a79efddb8e",
-      "notes": "Beta 24 (version 1.4 beta): the full scan now reads GM's single-wire body bus (2016 and older, needs an OBDLink MX+ or MX Wi-Fi) and Jaguar/Land Rover body modules on MS-CAN, automatically when your adapter can switch networks. Plain English answers for 122 Volvo engine codes and 17 more GM and Corvette codes, sharper answers for engine computer, cooling fan, leak-detection pump and relay codes, and better adapter advice for GM, Jaguar, Land Rover and Volvo."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-25/BellsOBD-Beta-Update.apk",
+      "sha256": "3083fd9d0386fb8b8b1716f09308fc05980d4794f5a79be3071b38c5e2dff2fd",
+      "notes": "Beta 25 (version 1.5 beta): one-tap pre-purchase inspection. After you plug in, tap Inspect this car to check a used car for codes wiped before the sale, the mileage stored in its computers, the VIN in each computer, past airbag, ABS and transmission faults, and how the engine is running. You get a score, a verdict, questions for the seller and a PDF to save or send right at the lot. The recall check now opens NHTSA's official lookup with your VIN copied."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.4.0+24",
+      "latest": "1.5.0+25",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-24/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "519adf3de0eab023fe92dbc15093c358ab42e174852e0db343a8af38aa57229c",
-      "notes": "Beta 24 (version 1.4 beta): the full scan now reads GM's single-wire body bus (2016 and older, needs an OBDLink MX+ or MX Wi-Fi) and Jaguar/Land Rover body modules on MS-CAN, automatically when your adapter can switch networks. Plain English answers for 122 Volvo engine codes and 17 more GM and Corvette codes, sharper answers for engine computer, cooling fan, leak-detection pump and relay codes, and better adapter advice for GM, Jaguar, Land Rover and Volvo."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-25/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "89e065a6dd304b1838b21a729ad7ce060848e246e845312e2151872d8ba219fa",
+      "notes": "Beta 25 (version 1.5 beta): one-tap pre-purchase inspection. After you plug in, tap Inspect this car to check a used car for codes wiped before the sale, the mileage stored in its computers, the VIN in each computer, past airbag, ABS and transmission faults, and how the engine is running. You get a score, a verdict, questions for the seller and a PDF to save or send right at the lot. The recall check now opens NHTSA's official lookup with your VIN copied."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "1.4.0+24",
+      "latest": "1.5.0+25",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "Build 24 for iPhone testers (version 1.4 beta): the same as the Android and Windows beta 24, with GM single-wire and Jaguar/Land Rover body modules, Volvo and Corvette codes and better adapter advice. Email support@bellsobd.com for the newest file."
+      "notes": "Build 25 for iPhone testers (version 1.5 beta): the one-tap pre-purchase inspection, with a score, questions for the seller and a PDF to save or send at the lot. Email support@bellsobd.com for the newest file."
     }
   },
   "owner": {
