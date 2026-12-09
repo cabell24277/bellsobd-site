@@ -635,7 +635,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h2>Try the scanner, right here.</h2>
-      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Scan and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see a diesel.</p>
+      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Simulate, then Scan, and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see a diesel.</p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -1223,7 +1223,8 @@
 
   // The app's four tabs, mirrored at the bottom of the screen.
   var tab='car';
-  var TABS=[{id:'car',label:'My Car',icon:'car',go:home},
+  var LINKED=false;
+  var TABS=[{id:'car',label:'My Car',icon:'car',go:function(){LINKED?home():start();}},
             {id:'live',label:'Live Data',icon:'gauge',go:liveData},
             {id:'fuel',label:'Fuel',icon:'fuel',go:fuel},
             {id:'tools',label:'Tools',icon:'wrench',go:tools}];
@@ -1247,7 +1248,20 @@
     for(k=0;k<tb.length;k++){tb[k].onclick=function(){var id=this.getAttribute('data-tab');tab=id;for(var j=0;j<TABS.length;j++){if(TABS[j].id===id){TABS[j].go();break;}}};}
     if(o.after)o.after();
   }
+  // The first screen, as in the apps: the 1996 link comes before any adapter steps.
+  function start(){
+    LINKED=false;
+    render({title:'My Car',lg:true,body:
+      '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996? It has no port for an adapter. Read its Check Engine light instead</span></button>'+
+      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
+      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
+      '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'
+    });
+    on('dBlinkStart',function(){blink('My Car',start);});
+    on('dSim',home);
+  }
   function home(){
+    LINKED=true;
     render({title:'My Car',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
         '<div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
@@ -1265,11 +1279,11 @@
       '</div>'+
       '<button class="dinsp" id="dInspect">'+ic('shield',21)+'Buying this car? Inspect it</button>'+
       '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'+
-      '<button class="dbtn soft" id="dBlinkHome" style="margin-top:4px">'+ic('bulb',20)+' Car from before 1996?</button>'
+      '<button class="dbtn soft" id="dUnlink" style="margin-top:4px">Disconnect</button>'
     });
     document.getElementById('dScan').onclick=function(){rollFaults(CAR);scanning(results);};
     document.getElementById('dErase').onclick=function(){scanning(erased,true);};
-    on('dBlinkHome',function(){blink('My Car',home);});
+    on('dUnlink',start);
     on('dInspect',function(){inspectStart('My Car',home);});
   }
   function scanning(next,erase){
@@ -2178,7 +2192,7 @@
   // Links on the page ("Try it in the demo") open this screen.
   (function(){
     var q=document.querySelectorAll('[data-demo-blink]'),k;
-    for(k=0;k<q.length;k++)q[k].addEventListener('click',function(){tab='tools';blink('Tools',tools);});
+    for(k=0;k<q.length;k++)q[k].addEventListener('click',function(){tab='car';blink('My Car',start);});
   })();
   // "Send Notes to Developer", the same screen and email as the apps (feedback.dart / Feedback.swift).
   var NOTES={w:'',d:'',c:''};
@@ -2429,7 +2443,7 @@
   }
   function pickCar(y,make,model){
     var car=buildCar(y,make,model);
-    applyCar(car);fillPicker();tab='car';home();
+    applyCar(car);fillPicker();tab='car';LINKED?home():start();
     try{localStorage.setItem('bellsobd.demoCar',JSON.stringify({y:car.year,mk:car.make,md:car.model}));}catch(e){}
   }
   var saved=null;
@@ -2443,7 +2457,7 @@
     var rs=document.getElementById('dcReset');
     if(rs)rs.onclick=function(){pickCar(2025,'Ford','F-150');};
   }
-  home();
+  start();
 })();
 </script>
 
