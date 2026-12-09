@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "1.7.0+27",
+      "latest": "1.8.0+28",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-27/BellsOBD-Beta-Update.apk",
-      "sha256": "7b4e571fec49b5e7df54d8626766b6196952aafba83c19bd282f9c8865be2b68",
-      "notes": "please update. 1.7 beta explains clearing codes: it tells you which codes came straight back because the problem is still there, labels permanent codes the car keeps until it confirms a repair, and says when the car won't clear with the engine running. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-28/BellsOBD-Beta-Update.apk",
+      "sha256": "dedb82eaa7a30fab909c5cf95b2da82329c36e5059bb27c1f6131bdd8d4b4bee",
+      "notes": "please update. 1.8 beta is a security update: one of the tools used to build the Android app had a known security problem (CVE-2026-53914), and this version is built with the fixed tools. The app works the same as 1.7."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "1.7.0+27",
+      "latest": "1.8.0+28",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-27/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "e9ebf6a89eae72005dd28b2558d97523c9dbab72adf870db7c16d106492fa737",
-      "notes": "please update. 1.7 beta explains clearing codes: it tells you which codes came straight back because the problem is still there, labels permanent codes the car keeps until it confirms a repair, and says when the car won't clear with the engine running. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-28/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "4edca19559214c5c2da53ec3a25540a7e3351c450a2bccf57e7ade25c781e0c0",
+      "notes": "please update. 1.8 beta is a security update: one of the tools used to build the Android app had a known security problem (CVE-2026-53914), and this version is built with the fixed tools. The app works the same as 1.7."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "1.7.0+27",
+      "latest": "1.8.0+28",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "Build 27 for iPhone testers (version 1.7 beta): clearing codes explained (codes that came straight back, permanent codes, engine-running refusals), and Clear All Codes now reaches MS-CAN and single-wire body modules. Email support@bellsobd.com for the newest file."
+      "notes": "Build 28 for iPhone testers (version 1.8 beta): a version bump to match the Android and Windows security update. It works the same as 1.7, including the clearer code clearing (codes that came straight back, permanent codes, engine-running refusals)."
     }
   },
   "owner": {
