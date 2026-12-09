@@ -78,6 +78,7 @@
   .prereq svg{width:24px;height:24px;flex:none;color:var(--accent-ink);margin-top:1px}
   .prereq p{margin:0;font-size:.95rem;line-height:1.5}
   .prereq a{color:var(--accent-ink);font-weight:600;white-space:nowrap}
+  .prereq-body{min-width:0}.prereq-body p+p{margin-top:8px}
   .prereq-sm{max-width:none;margin:16px 0;font-size:.92rem;line-height:1.5}
   .beta-fresh #latestBeta{display:block;margin-top:6px;font-weight:600}
   .whatsnew ul{margin:6px 0 0;padding-left:1.2em}
@@ -935,7 +936,10 @@
     </div>
     <div class="prereq prereq-sm" id="beta-privacy" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-      <p><strong>Please send us your tester email. It&#8217;s safe, and it helps more than anything.</strong> When you open the beta, it asks for just four things: your first name, last initial, the car you&#8217;re testing on and your adapter. Then it writes the email for you, and you tap Send in your own email app. That one short email tells us which cars and adapters the app really works with, so we can fix what doesn&#8217;t. We use it only for beta testing. We don&#8217;t sell or share it, there&#8217;s no mailing list, and we don&#8217;t keep it: beta emails are deleted when the beta ends. The app never sends anything on its own, there&#8217;s no account, no ads and no tracking, and your full VIN is never included. Questions? Email support@bellsobd.com. <a href="privacy.html">Privacy Policy</a></p>
+      <div class="prereq-body">
+      <p><strong>Your tester email is how Bell&#8217;s OBD gets to the App Store and Google Play.</strong> Before a full launch in the stores, we want to see that the app works on real cars for real drivers. Every tester email is proof of that, and it shows which cars and adapters the app has been tried on. When you open the beta, it asks for just four things: your first name, last initial, the car you&#8217;re testing on and your adapter. It writes the email for you, and you tap Send in your own email app. It takes under a minute.</p>
+      <p><strong>Your information stays private.</strong> We use it only for beta testing. We don&#8217;t sell or share it, there&#8217;s no mailing list, and we don&#8217;t keep it: beta emails are deleted when the beta ends. The app never sends anything on its own, there&#8217;s no account, no ads and no tracking, and your full VIN is never included. Questions? Email support@bellsobd.com. <a href="privacy.html">Privacy Policy</a></p>
+      </div>
     </div>
     <p class="prereq prereq-sm" id="download" role="note"><span><strong>Have your adapter ready.</strong> The app needs an OBD-II adapter to read your car. <a href="#adapter">Which one to buy →</a></span></p>
     <div class="prereq prereq-sm beta-fresh" role="note">
