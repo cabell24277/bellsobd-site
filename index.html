@@ -2422,7 +2422,7 @@
 </script>
 
 <script>
-// The "Wanted: beta testers" section closes after 75 new testers: downloads of
+// The "Wanted: beta testers" section closes after 150 new testers: downloads of
 // the installers from this site (GitHub's public download counts). The apps'
 // updater downloads separate "-Update" copies, so updates aren't counted. Older
 // releases mixed the two, so counting starts with beta 19. A scheduled job on
@@ -2430,7 +2430,7 @@
 // stays closed for good even when the count can't be read.
 (function(){
   // OWN: 5 installer downloads of beta 25 and 26 were the developer's own (checksum checks and a website test on 2026-12-09), not testers.
-  var LIMIT = 75, FIRST = 19, OWN = 5, root = document.documentElement;
+  var LIMIT = 150, FIRST = 19, OWN = 5, root = document.documentElement;
   function close(){ root.setAttribute('data-beta', 'closed'); }
   try { localStorage.removeItem('betaClosed'); if (localStorage.getItem('betaClosed19') === '1') close(); } catch (e) {}
   if (root.getAttribute('data-beta') === 'closed' || !window.fetch) return;
