@@ -12,7 +12,7 @@
       "minSupported": "1.0.0",
       "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-26/BellsOBD-Beta-Update.apk",
       "sha256": "8b7c0ccdb38aee7d559e18041c9c97741a74cc11c6c800e6811d4952e524c38d",
-      "notes": "Beta 26 (version 1.6 beta): fairer pre-purchase inspection scores. The same problem is no longer counted twice, each code is listed once, and one unfinished emissions self-check is just a note. The Ford battery monitor guide now gives Ford's documented 8-hour method. The app asks once which car and adapter you're testing on and writes the email to the developer for you."
+      "notes": "please update. 1.6 beta has fairer pre-purchase inspection scores and Ford's documented battery monitor reset, and it asks once which car and adapter you're testing on, so the developer knows what to check. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -25,7 +25,7 @@
       "minSupported": "1.0.0",
       "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-26/BellsOBD-Beta-Update-Setup.exe",
       "sha256": "b2cc456bbe4413c8799722072cf722833e6a5970bf8000c7c42e8f187799fa90",
-      "notes": "Beta 26 (version 1.6 beta): fairer pre-purchase inspection scores. The same problem is no longer counted twice, each code is listed once, and one unfinished emissions self-check is just a note. The Ford battery monitor guide now gives Ford's documented 8-hour method. The app asks once which car and adapter you're testing on and writes the email to the developer for you."
+      "notes": "please update. 1.6 beta has fairer pre-purchase inspection scores and Ford's documented battery monitor reset, and it asks once which car and adapter you're testing on, so the developer knows what to check. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -48,7 +48,7 @@
   },
   "beta": {
     "unlimited": true,
-    "message": "Thanks for testing Bell's OBD!"
+    "message": "Thanks for testing Bell's OBD! Please update whenever the app offers a new beta, so you're always testing the newest fixes."
   },
   "issued": null
 }
