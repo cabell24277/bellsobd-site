@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "2.4.0+40",
+      "latest": "2.5.0+41",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-40/BellsOBD-Beta-Update.apk",
-      "sha256": "0574adbf35a589acf6727adf16c0db2cade3eeb294a10aa0c0f0c2383822de65",
-      "notes": "please update. 2.4 beta has security fixes and, after a scan, asks once whether everything worked. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-41/BellsOBD-Beta-Update.apk",
+      "sha256": "1474f8c5e70d8863036111b06eb71ec7f6f2dd5378fc42b0d5cc1511607d5dd6",
+      "notes": "please update. 2.5 beta is a security update: before changing anything on the car, it checks that the same adapter and the same car are still connected. It also keeps a much longer diagnostic log. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "2.4.0+40",
+      "latest": "2.5.0+41",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-40/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "952b1c33926123fd96b07fa88def07fd9e54ef12153f37c1a1c84eb221a1d6e6",
-      "notes": "please update. 2.4 beta has security fixes and, after a scan, asks once whether everything worked. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-41/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "ed2fe78043538a5559ac4a060958c9566d74bc276c675651b87ac1cd2dc402e5",
+      "notes": "please update. 2.5 beta is a security update: before changing anything on the car, it checks that the same adapter and the same car are still connected. It also keeps a much longer diagnostic log. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "2.4.0+39",
+      "latest": "2.5.0+41",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 39 (2.4 beta) has security fixes and, after a scan, asks once whether everything worked."
+      "notes": "please update. Build 41 (2.5 beta) is a security update: before changing anything on the car, it checks that the same adapter and the same car are still connected. It also keeps a much longer diagnostic log."
     }
   },
   "owner": {
