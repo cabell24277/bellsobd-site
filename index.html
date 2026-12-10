@@ -900,7 +900,7 @@
     </div>
     <div class="prereq prereq-sm beta-fresh" id="download" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
-      <p><strong>Beta testers: please update to 2.3 beta</strong> before you test or report a problem. In the app, tap <strong>Update now</strong> at the bottom, or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. New beta builds typically come out on Mondays at 8 a.m. Eastern (on the download buttons by about 8:45). When we find a fault in the code, we push a fix right away. On iPhone, email us for the newest file (<a href="iphone.html#getting-new-versions">how</a>).<span id="latestBeta" hidden></span></p>
+      <p><strong>Beta testers: please update to 2.4 beta</strong> before you test or report a problem. In the app, tap <strong>Update now</strong> at the bottom, or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. New beta builds typically come out on Mondays at 8 a.m. Eastern (on the download buttons by about 8:45). When we find a fault in the code, we push a fix right away. On iPhone, email us for the newest file (<a href="iphone.html#getting-new-versions">how</a>).<span id="latestBeta" hidden></span></p>
     </div>
     <div class="prereq prereq-sm" id="beta-feedback" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
@@ -909,14 +909,12 @@
     <div class="prereq prereq-sm whatsnew" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3Z"/></svg>
       <div>
-        <p><strong>New features in 2.3 beta (build 39 on Android and Windows, build 38 on iPhone):</strong></p>
+        <p><strong>New features in 2.4 beta (build 40 on Android and Windows, build 39 on iPhone):</strong></p>
         <ul>
-          <li><strong>Bidirectional tests</strong> (Tools). Switch a part on for a few seconds to check it works, such as a fan, pump or light. Carmakers don&#8217;t publish their test commands, so you add a test from your car&#8217;s service manual. A test starts only with the wheels stopped, ends at its time limit (60 seconds at most) and always hands control back. Needs a CAN car (most from 2008 on).</li>
-          <li><strong>Which modules have tests:</strong> asks each module whether it has output tests, without starting anything.</li>
-          <li><strong>Gauge look</strong> (Live Data): dial, bar, big number or number with a graph, in three sizes and nine colors.</li>
-          <li><strong>HUD colors:</strong> choose the reading and label colors, a dark background and the brightness for night driving.</li>
-          <li><strong>Fixed:</strong> on Android and Windows, the HUD&#8217;s RPM and fuel readings could be cut off on short landscape screens.</li>
-          <li><strong>From 2.2:</strong> corrected maker trouble-code answers, and Send feedback on every main screen.</li>
+          <li><strong>&#8220;Did everything work?&#8221;</strong> (My Car). After you scan a real car, one tap tells us whether the app worked with your adapter. The app writes the email with your car and adapter filled in; you just tap Send. It asks once for each adapter and car.</li>
+          <li><strong>Security:</strong> commands you type for bidirectional tests and custom module commands can only contain hex digits, so a hidden line break can&#8217;t slip a second command to the adapter. On iPhone, custom commands now block the programming session (10 02), as Android and Windows already did.</li>
+          <li><strong>HUD on Android and Windows:</strong> green readings by default, with labels to match, as on iPhone. Colors you already picked stay.</li>
+          <li><strong>From 2.3:</strong> bidirectional tests, gauge looks and HUD colors.</li>
         </ul>
       </div>
     </div>
