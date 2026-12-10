@@ -404,8 +404,24 @@
   .dhg .hv{font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
   .dhg .hu{font-size:.72rem;color:var(--imut);font-weight:600;margin-top:4px}
   .dhud.on{transform:scaleX(-1)}
-  .dhud.on .dhg{background:#000;color:#3dff7a}
-  .dhud.on .dhg .hu{color:#2bb35a}
+  .dhud.on .dhg{background:#000;color:#00e676}
+  .dhud.on .dhg .hu{color:#00e676;opacity:.7}
+  .dgc.g-dial{text-align:center}
+  .dgc svg.gdial{display:block;width:84%;max-width:170px;height:auto;margin:4px auto 0}
+  .dgc .gdv{margin-top:-1.7em;font-size:1.05rem}
+  .dgg.gsm .gv{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dgg.gsm .gbig{font-size:1.15rem}
+  .dgg.gsm .gdv{font-size:.85rem}
+  .dgc .gbig{font-size:1.9rem;line-height:1.1;margin-top:6px}
+  .gbar{height:8px;border-radius:4px;background:var(--iln);margin-top:9px;overflow:hidden}
+  .gbar i{display:block;height:100%;border-radius:4px;transition:width .4s}
+  .dsw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .dswb{appearance:none;width:34px;height:34px;border-radius:50%;border:2px solid transparent;padding:3px;background:none;cursor:pointer}
+  .dswb span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+  .dswb.on{border-color:var(--ifg)}
+  .dslider{width:100%;accent-color:var(--ia);margin-top:6px}
+  .dck{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:.88rem;line-height:1.35}
+  .dck input{margin-top:3px;flex:none;accent-color:var(--ia)}
   .dmon{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--iln);font-size:.86rem}
   .dmon:last-child{border-bottom:0}
   .dmon .ms{margin-left:auto;font-weight:700;font-size:.78rem;text-align:right}
@@ -981,6 +997,7 @@
     leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 14"/><path d="M5 19c0-4 2.8-7.4 7-9"/></svg>',
     road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4.5 20M17 4l2.5 16M12 5v2.5M12 11v2.5M12 16.5V19"/></svg>',
     bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
+    toggle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.6" fill="currentColor"/></svg>',
     therm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z"/><circle cx="12" cy="17" r="1.4" fill="currentColor" stroke="none"/></svg>',
     shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 8.2-7 9.5-4-1.3-7-5.2-7-9.5v-5z"/><path d="M12 8v4" stroke-linecap="round"/><circle cx="12" cy="15.2" r=".9" fill="currentColor" stroke="none"/></svg>',
     bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>',
@@ -2008,6 +2025,7 @@
     for(k=0;k<q.length;k++){var i=+q[k].getAttribute('data-live');q[k].textContent=val(i);}
     q=screen.querySelectorAll('[data-spark]');
     for(k=0;k<q.length;k++){var j=+q[k].getAttribute('data-spark'),n=+q[k].getAttribute('data-n'),hh=+q[k].getAttribute('data-h');q[k].setAttribute('points',spark(j,n,hh));}
+    gaugeTick();
     if(REC){
       var t=(Date.now()-REC.t0)/1000;
       REC.rows.push([t.toFixed(2)].concat(REC.sel.map(function(i){var n=num(i);return n==null?'':n.toFixed(2);})));
@@ -2031,11 +2049,7 @@
     liveData();
   }
   function liveData(){
-    var cards=SEL.map(function(i){
-      var g=SENSORS[i];
-      return '<button class="dgc" data-s="'+i+'"><div class="gn">'+esc(g.n)+'</div><div class="gv" data-live="'+i+'">'+esc(val(i))+'</div>'+
-        '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline data-spark="'+i+'" data-n="14" data-h="30" points="'+spark(i,14,30)+'" fill="none" stroke="var(--ia)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></button>';
-    }).join('');
+    var gc=gColor(),cards=SEL.map(function(i){return gaugeCard(i,gc);}).join('');
     var status=REC?'<span class="drec"><span class="ld"></span>Recording <span id="dRecT">0:00</span></span>'
       :(PAUSED?'<span class="dlive paused"><span class="ld"></span>Paused</span>':'<span class="dlive"><span class="ld"></span>Live · demo '+esc(CAR.noun)+'</span>');
     render({title:'Live Data',lg:true,body:
@@ -2045,11 +2059,12 @@
         (REC?'<button class="dbtn red sm" id="dRec">Stop & Save</button>':'<button class="dbtn softred sm" id="dRec">● Record</button>')+
       '</div>'+
       (SAVED?'<div class="dtoast">'+esc(SAVED)+'</div>':'')+
-      '<div class="dgg">'+cards+'</div>'+
+      '<div class="dgg'+(gCols()===3?' gsm':'')+'" style="grid-template-columns:repeat('+gCols()+',minmax(0,1fr))">'+cards+'</div>'+
       '<button class="dbtn soft" id="dPick"'+(REC?' disabled style="opacity:.5"':'')+'>Choose Sensors ('+SEL.length+')</button>'+
+      '<button class="dbtn soft" id="dLook"'+(REC?' disabled style="opacity:.5"':'')+'>Gauge Look</button>'+
       '<div class="dacthint">Tap any sensor for a full-screen graph. Record saves every selected sensor to a spreadsheet file.</div>',
       after:function(){
-        if(!REC)on('dPick',pickSensors);
+        if(!REC){on('dPick',pickSensors);on('dLook',gaugeLook);}
         on('dPause',function(){PAUSED=!PAUSED;liveData();});
         on('dRec',function(){if(REC){stopRec();}else{SAVED='';PAUSED=false;REC={t0:Date.now(),rows:[],sel:SEL.slice()};liveData();}});
         var q=screen.querySelectorAll('.dgc'),k;
@@ -2095,6 +2110,187 @@
     });
   }
 
+  // ---- Gauge look (Live Data) and HUD colors: the same choices as the apps (Looks.swift / looks.dart) ----
+  var GCOLORS=[['App color',''],['Blue','#1E88E5'],['Green','#43A047'],['Amber','#FFB300'],['Orange','#FB8C00'],['Red','#E53935'],['Purple','#8E24AA'],['Teal','#00897B'],['Pink','#D81B60']];
+  var GSTYLES=[['card','Number + graph'],['dial','Dial'],['bar','Bar'],['number','Big number']];
+  var GSIZES=[['small','Small',3],['medium','Medium',2],['large','Large',1]];
+  var HREAD=[['Green','#00E676'],['Amber','#FFB300'],['Cyan','#00E5FF'],['White','#FFFFFF'],['Yellow','#FFEA00'],['Red','#FF5252'],['Blue','#448AFF'],['Pink','#FF4081'],['Purple','#E040FB']];
+  var HLABEL=[['Like readings',''],['Dim white','rgba(255,255,255,.54)']].concat(HREAD);
+  var HBG=[['Black','#000000'],['Dark gray','#121212'],['Dark blue','#0A1428']];
+  var GL={style:'card',size:'medium',color:0},HL={reading:0,label:0,bg:0,bright:100};
+  try{var gl=JSON.parse(localStorage.getItem('bellsobd.demoLooks')||'null');if(gl&&gl.g&&gl.h){GL=gl.g;HL=gl.h;}}catch(e){}
+  function saveLooks(){try{localStorage.setItem('bellsobd.demoLooks',JSON.stringify({g:GL,h:HL}));}catch(e){}}
+  function gpick(l,i){return l[i]||l[0];}
+  function gColor(){return gpick(GCOLORS,GL.color)[1]||'var(--ia)';}
+  function gCols(){for(var i=0;i<GSIZES.length;i++)if(GSIZES[i][0]===GL.size)return GSIZES[i][2];return 2;}
+  // Where a reading sits on its dial or bar, 0–1, on the scale a dashboard gauge would use.
+  var GRANGE={0x0C:[0,8000],0x0D:[0,150],0x05:[32,266],0x5C:[32,302],0x0F:[-40,176],0x46:[-40,140],0x10:[0,250],0x42:[0,16],
+              0x04:[0,100],0x11:[0,100],0x2F:[0,100],0x85:[0,100],0x06:[-100,100],0x07:[-100,100]};
+  function frac(i){
+    var n=num(i);if(n==null)return 0;
+    var r=GRANGE[SENSORS[i].p]||[0,Math.max(1,parseV(SENSORS[i].v).n*2)];
+    return Math.max(0,Math.min(1,(n-r[0])/(r[1]-r[0])));
+  }
+  var ARC='M15.4 70 A40 40 0 1 1 84.6 70';
+  function gaugeCard(i,c){
+    var g=SENSORS[i],f=(frac(i)*100).toFixed(1),s=GL.style,body;
+    if(s==='dial')body='<svg class="gdial" viewBox="0 0 100 80"><path d="'+ARC+'" fill="none" stroke="var(--iln)" stroke-width="9" stroke-linecap="round"/>'+
+      '<path data-dial="'+i+'" d="'+ARC+'" pathLength="100" stroke-dasharray="'+f+' 100" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round"/></svg>'+
+      '<div class="gv gdv" data-live="'+i+'">'+esc(val(i))+'</div>';
+    else if(s==='bar')body='<div class="gv" data-live="'+i+'">'+esc(val(i))+'</div><div class="gbar"><i data-bar="'+i+'" style="width:'+f+'%;background:'+c+'"></i></div>';
+    else if(s==='number')body='<div class="gv gbig" data-live="'+i+'" style="color:'+c+'">'+esc(val(i))+'</div>';
+    else body='<div class="gv" data-live="'+i+'">'+esc(val(i))+'</div>'+
+      '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline data-spark="'+i+'" data-n="14" data-h="30" points="'+spark(i,14,30)+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+    return '<button class="dgc g-'+s+'" data-s="'+i+'"><div class="gn">'+esc(g.n)+'</div>'+body+'</button>';
+  }
+  function gaugeTick(){
+    var q=screen.querySelectorAll('[data-dial]'),k;
+    for(k=0;k<q.length;k++)q[k].setAttribute('stroke-dasharray',(frac(+q[k].getAttribute('data-dial'))*100).toFixed(1)+' 100');
+    q=screen.querySelectorAll('[data-bar]');
+    for(k=0;k<q.length;k++)q[k].style.width=(frac(+q[k].getAttribute('data-bar'))*100).toFixed(1)+'%';
+  }
+  function chipRow(list,cur,attr){
+    return '<div class="dchips">'+list.map(function(x){var on=x[0]===cur;return '<button class="dchip'+(on?' on':'')+'" '+attr+'="'+x[0]+'" aria-pressed="'+on+'">'+esc(x[1])+'</button>';}).join('')+'</div>';
+  }
+  function swatches(list,cur,attr,fallback){
+    return '<div class="dsw">'+list.map(function(x,i){var on=i===cur;return '<button class="dswb'+(on?' on':'')+'" '+attr+'="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(x[0])+'" title="'+esc(x[0])+'">'+
+      '<span style="background:'+(x[1]||fallback)+'"></span></button>';}).join('')+'</div>';
+  }
+  function bindAll(sel,f){var q=screen.querySelectorAll(sel),k;for(k=0;k<q.length;k++)q[k].onclick=f;}
+  function gaugeLook(){
+    var c=gColor(),pv=[0,1];
+    render({title:'Gauge Look',back:'Live Data',onBack:liveData,body:
+      '<div class="dcard"><div class="dslbl">Style</div>'+chipRow(GSTYLES,GL.style,'data-gs')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Size</div>'+chipRow(GSIZES,GL.size,'data-gz')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Color · '+esc(gpick(GCOLORS,GL.color)[0])+'</div>'+swatches(GCOLORS,GL.color,'data-gc','var(--ia)')+'</div>'+
+      '<div class="dslbl" style="margin:4px 2px 0">Preview</div>'+
+      '<div class="dgg'+(gCols()===3?' gsm':'')+'" style="grid-template-columns:repeat('+gCols()+',minmax(0,1fr))">'+pv.map(function(i){return gaugeCard(i,c);}).join('')+'</div>'+
+      '<button class="dbtn soft" id="dGlReset">Back to default</button>',
+      after:function(){
+        bindAll('[data-gs]',function(){GL.style=this.getAttribute('data-gs');saveLooks();gaugeLook();});
+        bindAll('[data-gz]',function(){GL.size=this.getAttribute('data-gz');saveLooks();gaugeLook();});
+        bindAll('[data-gc]',function(){GL.color=+this.getAttribute('data-gc');saveLooks();gaugeLook();});
+        on('dGlReset',function(){GL={style:'card',size:'medium',color:0};saveLooks();gaugeLook();});
+        TICK=setInterval(function(){liveTick();gaugeTick();},500);
+      }
+    });
+  }
+  function hudStyle(){
+    var r=gpick(HREAD,HL.reading)[1],l=gpick(HLABEL,HL.label)[1];
+    return {bg:gpick(HBG,HL.bg)[1],r:r,l:l||r,dim:!l,f:'brightness('+(HL.bright/100)+')'};
+  }
+  function hudColors(){
+    var BR=[30,40,50,60,70,80,90,100];
+    render({title:'HUD Colors',back:'Dashboard',onBack:dashboard,body:
+      '<div class="dcard"><div class="dslbl">Readings · '+esc(gpick(HREAD,HL.reading)[0])+'</div>'+swatches(HREAD,HL.reading,'data-hr','')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Labels · '+esc(gpick(HLABEL,HL.label)[0])+'</div>'+swatches(HLABEL,HL.label,'data-hl',gpick(HREAD,HL.reading)[1])+'</div>'+
+      '<div class="dcard"><div class="dslbl">Background · '+esc(gpick(HBG,HL.bg)[0])+'</div>'+swatches(HBG,HL.bg,'data-hb','')+'</div>'+
+      '<div class="dcard"><label class="dslbl" for="dHbr" style="display:block">Screen brightness · '+HL.bright+'%</label>'+
+        '<input type="range" id="dHbr" class="dslider" min="30" max="100" step="10" value="'+HL.bright+'" aria-valuetext="'+HL.bright+'%"></div>'+
+      hudGrid(true)+
+      '<button class="dbtn soft" id="dHlReset">Back to default</button>'+
+      '<div class="dacthint">Dark backgrounds only: a bright one washes out the reflection.</div>',
+      after:function(){
+        bindAll('[data-hr]',function(){HL.reading=+this.getAttribute('data-hr');saveLooks();hudColors();});
+        bindAll('[data-hl]',function(){HL.label=+this.getAttribute('data-hl');saveLooks();hudColors();});
+        bindAll('[data-hb]',function(){HL.bg=+this.getAttribute('data-hb');saveLooks();hudColors();});
+        var br=document.getElementById('dHbr');
+        br.oninput=function(){HL.bright=+br.value;saveLooks();var l=br.previousElementSibling||screen.querySelector('label[for=dHbr]');
+          if(l)l.textContent='Screen brightness · '+HL.bright+'%';br.setAttribute('aria-valuetext',HL.bright+'%');var g=screen.querySelector('.dhud');if(g)g.style.filter=hudStyle().f;};
+        on('dHlReset',function(){HL={reading:0,label:0,bg:0,bright:100};saveLooks();hudColors();});
+        TICK=setInterval(hudTick,500);
+      }
+    });
+  }
+  function hudGrid(on){
+    var G=[[1,'Speed'],[0,'RPM'],[2,'Coolant'],[5,'Battery']],h=hudStyle();
+    var cells=G.map(function(g){var p=parseV(SENSORS[g[0]].v);
+      return '<div class="dhg"'+(on?' style="background:'+h.bg+'"':'')+'><div class="hv" data-gauge="'+g[0]+'"'+(on?' style="color:'+h.r+'"':'')+'>'+esc(gaugeVal(g[0]))+'</div>'+
+        '<div class="hu"'+(on?' style="color:'+h.l+(h.dim?';opacity:.7':'')+'"':'')+'>'+esc(g[1]+(p&&p.u.trim()?' ('+p.u.trim()+')':''))+'</div></div>';}).join('');
+    return '<div class="dhud'+(on?' on':'')+'"'+(on?' style="filter:'+h.f+'"':'')+'>'+cells+'</div>';
+  }
+  function hudTick(){stepAll();var q=screen.querySelectorAll('[data-gauge]'),k;for(k=0;k<q.length;k++)q[k].textContent=gaugeVal(+q[k].getAttribute('data-gauge'));}
+
+  // ---- Bidirectional tests: the same screen and safety steps as the apps (BidirectionalView / bidirectional_page) ----
+  // The example test uses made-up IDs: carmakers keep the real ones in their service manuals.
+  var BIDI={checked:null,run:null,log:null,confirm:false};
+  var BIDI_TEST={name:'Example output (made up)',req:'7E0',secs:5,start:['10 03','2F 01 02 03 FF'],stop:['2F 01 02 00','10 01']};
+  function bidiModules(){
+    return SYS.filter(function(s){return !s.na;}).map(function(s,i){
+      var id=['7E0','7E1','760','737','726'][SYS.indexOf(s)]||'7E0';
+      if(CAR.ms&&s.name==='Body & Electrical')return {n:s.name,id:id,note:'Not checked: on the slower body bus.'};
+      var o=i<2?'Yes':(i===2?'Yes, locked (needs the maker’s unlock)':'No'),r=i===0?'Yes':(i===2?'Yes, locked (needs the maker’s unlock)':'No');
+      return {n:s.name,id:id,o:o,r:r,any:o!=='No'||r!=='No'};
+    });
+  }
+  function bidi(){
+    var can=CAR.can,run=BIDI.run;
+    var mods=BIDI.checked?BIDI.checked.map(function(m){
+      return '<div class="dbrow"><b style="color:'+(m.any?'var(--igrn)':'var(--imut)')+'">'+(m.any?'✓':'–')+'</b><span><b>'+esc(m.n+' ('+m.id+')')+'</b><br>'+
+        esc(m.note||('Output tests: '+m.o+' · Routines: '+m.r))+'</span></div>';}).join(''):'';
+    var log=BIDI.log?'<div class="dcard"><div class="dslbl">Last run</div>'+BIDI.log.map(function(s){return '<div class="dbrow"><b style="color:var(--igrn)">✓</b><span>'+esc(s)+'</span></div>';}).join('')+
+      (run?'':'<div class="dssub" style="margin-top:6px">Control handed back to the car.</div>')+'</div>':'';
+    render({title:'Bidirectional Tests',back:'Tools',onBack:function(){stopBidi();tools();},body:
+      '<div class="dcard"><div class="dtxt">Switch a part on for a few seconds to see if it works: a fan, a pump, a light. A test only starts with the wheels stopped, ends at its time limit, and always hands control back to the car.</div>'+
+        '<div class="dmeta" style="margin-top:9px"><span>Module tests</span><b>'+(can?'Yes (CAN car)':'No: needs a CAN car (most from 2008 on)')+'</b></div></div>'+
+      (run?'<div class="dcard" style="border:2px solid var(--iorg)"><div style="font-weight:700">'+esc(BIDI_TEST.name)+'</div><div id="dBdLeft" style="font-size:1.25rem;font-weight:700;margin:6px 0 10px;font-variant-numeric:tabular-nums">On for '+run.left+' more second'+(run.left===1?'':'s')+'</div>'+
+        '<button class="dbtn red" id="dBdStop">Stop Now</button></div>':'')+
+      '<div class="dcard"><div class="dslbl">Standard test (every carmaker)</div><div style="font-weight:700;margin-top:4px">EVAP leak test</div><div class="dtxt">The engine computer seals the fuel vapor system so it can be checked for leaks. Few cars offer it; the app asks first.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Which modules have tests</div>'+
+        (!LINKED?'<div class="dtxt">Scan the car first, from the My Car tab.</div>':
+          (can?'<button class="dbtn soft sm" id="dBdCheck">'+(BIDI.checked?'Check again':'Check modules')+'</button>'+mods:'<div class="dtxt">Not checked: this car isn’t on CAN.</div>'))+
+        '<div class="dssub" style="margin-top:8px">Asks each module, without starting anything. “Yes” means the module has the service; each test still needs its ID from the service manual.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Your tests</div>'+
+        '<div class="dbrow"><span><b>'+esc(BIDI_TEST.name)+'</b><br>'+esc(BIDI_TEST.req+' · '+BIDI_TEST.secs+' s · Key on, engine off')+'<br><span style="font-family:ui-monospace,Menlo,monospace">'+esc(BIDI_TEST.start.join(', '))+'</span></span></div>'+
+        '<button class="dbtn sm" id="dBdRun"'+(run||!can||!LINKED?' disabled style="opacity:.5"':'')+'>Run</button>'+
+        '<div class="dssub" style="margin-top:8px">Carmakers keep their test IDs to themselves, so add a test from the service manual for your car: the module, the request that switches the part on, and a time limit.</div></div>'+
+      log+
+      '<div class="dacthint">Running tests is part of Pro. The example’s IDs are made up for the demo.</div>',
+      after:function(){
+        on('dBdCheck',function(){BIDI.checked=bidiModules();bidi();});
+        on('dBdRun',bidiConfirm);
+        on('dBdStop',function(){finishBidi(true);});
+      }
+    });
+  }
+  function bidiConfirm(){
+    var items=['The car is parked with the wheels stopped.','Key on, engine off.','Hands, hair, clothes and tools are clear of fans, belts and moving parts. Nobody is under or in front of the car.',
+      'I copied these requests from service information for this exact car.'];
+    render({title:'Run '+BIDI_TEST.name+'?',back:'Cancel',onBack:bidi,body:
+      '<div class="dcard"><div class="dtxt">This switches a part on at module '+esc(BIDI_TEST.req)+' for up to '+BIDI_TEST.secs+' seconds, then hands control back. Tap Stop Now to end it sooner.</div></div>'+
+      '<div class="dcard">'+items.map(function(t,i){return '<label class="dck"><input type="checkbox" data-ck="'+i+'"> <span>'+esc(t)+'</span></label>';}).join('')+'</div>'+
+      '<button class="dbtn" id="dBdGo" disabled style="opacity:.5">Start Test</button>',
+      after:function(){
+        var q=screen.querySelectorAll('[data-ck]'),go=document.getElementById('dBdGo'),k;
+        function upd(){var all=true;for(var j=0;j<q.length;j++)all=all&&q[j].checked;go.disabled=!all;go.style.opacity=all?'':'.5';}
+        for(k=0;k<q.length;k++)q[k].onchange=upd;
+        go.onclick=function(){if(!go.disabled)startBidi();};
+      }
+    });
+  }
+  var BTIMER=null;
+  function stopBidi(){if(BTIMER){clearInterval(BTIMER);BTIMER=null;}if(BIDI.run)finishBidi(false);}
+  function startBidi(){
+    BIDI.log=['Wheels stopped (0 mph)','Module '+BIDI_TEST.req+' selected'].concat(BIDI_TEST.start);
+    BIDI.run={left:BIDI_TEST.secs,t:0};
+    bidi();
+    BTIMER=setInterval(function(){
+      if(!BIDI.run)return;
+      BIDI.run.left--;BIDI.run.t++;
+      if(BIDI.run.left<=0){finishBidi(true);return;}
+      var e=document.getElementById('dBdLeft');if(e)e.textContent='On for '+BIDI.run.left+' more second'+(BIDI.run.left===1?'':'s');
+    },1000);
+  }
+  function finishBidi(show){
+    if(BTIMER){clearInterval(BTIMER);BTIMER=null;}
+    if(!BIDI.run)return;
+    if(BIDI.run.t>=2)BIDI.log.push('3E 00 (keep-alive, every 2 seconds)');
+    BIDI.run=null;
+    BIDI.log=BIDI.log.concat(BIDI_TEST.stop);
+    // Redraw only while the test screen is open (the test still ends if you leave it).
+    if(show&&document.getElementById('dBdStop'))bidi();
+  }
+
   // ---- Tools tab ----
   var TOOLS=[
     {icon:'shield',c:'var(--igrn)',n:'Pre-Purchase Inspection',s:'Buying used? Mileage, VIN, erased codes and a verdict',go:function(){inspectStart('Tools',tools);}},
@@ -2103,6 +2299,7 @@
     {icon:'leaf',c:'var(--igrn)',n:'Smog Check Readiness',s:'Will it pass an emissions test?',go:function(){readiness();}},
     {icon:'eye',c:'#8e5cff',n:'Freeze Frame',s:'Sensor snapshot from when a code was set',go:function(){freezeFrame();}},
     {icon:'bolt',c:'#d9a400',n:'Battery & Charging Test',s:'Battery, cranking and alternator',go:function(){battery();}},
+    {icon:'toggle',c:'#e0592a',n:'Bidirectional Tests',s:'Switch a fan, pump or light on to check it',go:function(){bidi();}},
     {icon:'shield',c:'var(--ired)',n:'Safety Recalls',s:'Free government recall check for this car',go:function(){recalls();}},
     {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'Save a file or print it for your mechanic',go:function(){shareReport();}},
     {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield',go:function(){dashboard();}},
@@ -2402,15 +2599,15 @@
   }
   var HUD=false;
   function dashboard(){
-    var G=[[1,'Speed'],[0,'RPM'],[2,'Coolant'],[5,'Battery']];
-    var cells=G.map(function(g){var p=parseV(SENSORS[g[0]].v);return '<div class="dhg"><div class="hv" data-gauge="'+g[0]+'">'+esc(gaugeVal(g[0]))+'</div><div class="hu">'+esc(g[1]+(p&&p.u.trim()?' ('+p.u.trim()+')':''))+'</div></div>';}).join('');
     render({title:'Dashboard',back:'Tools',onBack:tools,body:
-      '<div class="dhud'+(HUD?' on':'')+'">'+cells+'</div>'+
+      hudGrid(HUD)+
       '<button class="dbtn'+(HUD?'':' soft')+'" id="dHud">'+(HUD?'Turn Off HUD Mode':'HUD Mode (Windshield)')+'</button>'+
+      (HUD?'<button class="dbtn soft" id="dHudCol">HUD Colors</button>':'')+
       '<div class="dacthint">HUD mode mirrors the gauges, so with the phone flat on the dash they read correctly as a reflection in the windshield at night.</div>',
       after:function(){
         on('dHud',function(){HUD=!HUD;dashboard();});
-        TICK=setInterval(function(){stepAll();var q=screen.querySelectorAll('[data-gauge]'),k;for(k=0;k<q.length;k++)q[k].textContent=gaugeVal(+q[k].getAttribute('data-gauge'));},500);
+        on('dHudCol',hudColors);
+        TICK=setInterval(hudTick,500);
       }
     });
   }
