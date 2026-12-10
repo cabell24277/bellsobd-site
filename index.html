@@ -405,7 +405,7 @@
   .dhg .hu{font-size:.72rem;color:var(--imut);font-weight:600;margin-top:4px}
   .dhud.on{transform:scaleX(-1)}
   .dhud.on .dhg{background:#000;color:#00e676}
-  .dhud.on .dhg .hu{color:#00e676;opacity:.7}
+  .dhud.on .dhg .hu{color:#00e676;opacity:.8}
   .dgc.g-dial{text-align:center}
   .dgc svg.gdial{display:block;width:84%;max-width:170px;height:auto;margin:4px auto 0}
   .dgc .gdv{margin-top:-1.7em;font-size:1.05rem}
@@ -2118,7 +2118,17 @@
   var HLABEL=[['Like readings',''],['Dim white','rgba(255,255,255,.54)']].concat(HREAD);
   var HBG=[['Black','#000000'],['Dark gray','#121212'],['Dark blue','#0A1428']];
   var GL={style:'card',size:'medium',color:0},HL={reading:0,label:0,bg:0,bright:100};
-  try{var gl=JSON.parse(localStorage.getItem('bellsobd.demoLooks')||'null');if(gl&&gl.g&&gl.h){GL=gl.g;HL=gl.h;}}catch(e){}
+  // Saved in this browser only; every value is checked before use, so a bad entry falls back to the default.
+  function oneOf(v,l){for(var i=0;i<l.length;i++)if(l[i][0]===v)return v;return l[0][0];}
+  function idx(v,l){return v===(v|0)&&v>=0&&v<l.length?v:0;}
+  try{
+    var gl=JSON.parse(localStorage.getItem('bellsobd.demoLooks')||'null');
+    if(gl&&gl.g&&gl.h){
+      GL={style:oneOf(gl.g.style,GSTYLES),size:oneOf(gl.g.size,GSIZES),color:idx(gl.g.color,GCOLORS)};
+      var br=gl.h.bright;
+      HL={reading:idx(gl.h.reading,HREAD),label:idx(gl.h.label,HLABEL),bg:idx(gl.h.bg,HBG),bright:br===(br|0)&&br>=30&&br<=100?br:100};
+    }
+  }catch(e){}
   function saveLooks(){try{localStorage.setItem('bellsobd.demoLooks',JSON.stringify({g:GL,h:HL}));}catch(e){}}
   function gpick(l,i){return l[i]||l[0];}
   function gColor(){return gpick(GCOLORS,GL.color)[1]||'var(--ia)';}
@@ -2206,7 +2216,7 @@
     var G=[[1,'Speed'],[0,'RPM'],[2,'Coolant'],[5,'Battery']],h=hudStyle();
     var cells=G.map(function(g){var p=parseV(SENSORS[g[0]].v);
       return '<div class="dhg"'+(on?' style="background:'+h.bg+'"':'')+'><div class="hv" data-gauge="'+g[0]+'"'+(on?' style="color:'+h.r+'"':'')+'>'+esc(gaugeVal(g[0]))+'</div>'+
-        '<div class="hu"'+(on?' style="color:'+h.l+(h.dim?';opacity:.7':'')+'"':'')+'>'+esc(g[1]+(p&&p.u.trim()?' ('+p.u.trim()+')':''))+'</div></div>';}).join('');
+        '<div class="hu"'+(on?' style="color:'+h.l+(h.dim?';opacity:.8':'')+'"':'')+'>'+esc(g[1]+(p&&p.u.trim()?' ('+p.u.trim()+')':''))+'</div></div>';}).join('');
     return '<div class="dhud'+(on?' on':'')+'"'+(on?' style="filter:'+h.f+'"':'')+'>'+cells+'</div>';
   }
   function hudTick(){stepAll();var q=screen.querySelectorAll('[data-gauge]'),k;for(k=0;k<q.length;k++)q[k].textContent=gaugeVal(+q[k].getAttribute('data-gauge'));}
