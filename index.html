@@ -888,7 +888,7 @@
     <div class="prereq prereq-sm" id="beta-privacy" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
       <div class="prereq-body">
-      <p><strong>Your tester email helps get the app into the App Store and Google Play.</strong> It shows the app works on real cars. The beta asks for your first name, last initial, car and adapter, writes the email, and you tap Send. Under a minute.</p>
+      <p><strong>Your tester email helps get the app into the App Store and Google Play.</strong> It shows the app works on real cars. The beta asks for your car and adapter (your first name and last initial are optional), writes the email, and you tap Send. Under a minute.</p>
       <p><strong>Private.</strong> Used only for beta testing, never sold or shared, no mailing list, and deleted when the beta ends. The app never sends anything on its own, and your full VIN is never included. <a href="privacy.html">Privacy Policy</a></p>
       </div>
     </div>
@@ -900,7 +900,7 @@
     </div>
     <div class="prereq prereq-sm beta-fresh" id="download" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
-      <p><strong>Beta testers: please update to 2.4 beta</strong> before you test or report a problem. In the app, tap <strong>Update now</strong> at the bottom, or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. New beta builds typically come out on Mondays at 8 a.m. Eastern (on the download buttons by about 8:45). When we find a fault in the code, we push a fix right away. On iPhone, email us for the newest file (<a href="iphone.html#getting-new-versions">how</a>).<span id="latestBeta" hidden></span></p>
+      <p><strong>Beta testers: please update to 2.5 beta</strong> before you test or report a problem. In the app, tap <strong>Update now</strong> at the bottom, or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. New beta builds typically come out on Mondays at 8 a.m. Eastern (on the download buttons by about 8:45). When we find a fault in the code, we push a fix right away. On iPhone, email us for the newest file (<a href="iphone.html#getting-new-versions">how</a>).<span id="latestBeta" hidden></span></p>
     </div>
     <div class="prereq prereq-sm" id="beta-feedback" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
@@ -909,12 +909,13 @@
     <div class="prereq prereq-sm whatsnew" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3Z"/></svg>
       <div>
-        <p><strong>New features in 2.4 beta (build 40 on Android and Windows, build 39 on iPhone):</strong></p>
+        <p><strong>New features in 2.5 beta (build 41 on Android, Windows and iPhone):</strong></p>
         <ul>
-          <li><strong>&#8220;Did everything work?&#8221;</strong> (My Car). After you scan a real car, one tap tells us whether the app worked with your adapter. The app writes the email with your car and adapter filled in; you just tap Send. It asks once for each adapter and car.</li>
-          <li><strong>Security:</strong> commands you type for bidirectional tests and custom module commands can only contain hex digits, so a hidden line break can&#8217;t slip a second command to the adapter. On iPhone, custom commands now block the programming session (10 02), as Android and Windows already did.</li>
-          <li><strong>HUD on Android and Windows:</strong> green readings by default, with labels to match, as on iPhone. Colors you already picked stay.</li>
-          <li><strong>From 2.3:</strong> bidirectional tests, gauge looks and HUD colors.</li>
+          <li><strong>Security:</strong> before clearing codes or running a test, reset or custom command, the app checks that the same adapter and the same car you scanned are still there. If either changed, it stops and sends nothing to the car.</li>
+          <li><strong>Diagnostic log:</strong> keeps every command and reply of a session, over three hours of live data, so a problem is still in the log when you send it.</li>
+          <li><strong>Tester email (Android and Windows):</strong> your name is optional; your car and adapter are enough.</li>
+          <li><strong>iPhone:</strong> beta testers keep everything free for good, as on Android and Windows.</li>
+          <li><strong>From 2.4:</strong> &#8220;Did everything work?&#8221; after a scan, and typed commands limited to hex digits.</li>
         </ul>
       </div>
     </div>
