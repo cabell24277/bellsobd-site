@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "2.5.0+41",
+      "latest": "2.6.0+42",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-41/BellsOBD-Beta-Update.apk",
-      "sha256": "1474f8c5e70d8863036111b06eb71ec7f6f2dd5378fc42b0d5cc1511607d5dd6",
-      "notes": "please update. 2.5 beta is a security update: before changing anything on the car, it checks that the same adapter and the same car are still connected. It also keeps a much longer diagnostic log. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-42/BellsOBD-Beta-Update.apk",
+      "sha256": "cdf3c0666c5593020cd451b1dceaab2d485a7f13a8dc5141a74dd9cceb45642e",
+      "notes": "please update. 2.6 beta is a safety update: the adapter check names your exact adapter, shows what it can and can't do on your car, and stops commands that change the car if the adapter garbles its replies. It also adds 26 more manufacturer codes. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "2.5.0+41",
+      "latest": "2.6.0+42",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-41/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "ed2fe78043538a5559ac4a060958c9566d74bc276c675651b87ac1cd2dc402e5",
-      "notes": "please update. 2.5 beta is a security update: before changing anything on the car, it checks that the same adapter and the same car are still connected. It also keeps a much longer diagnostic log. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-42/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "80801312788201270a9b1ba8c23ff4ee3a81f02fbe36b8b27ee311ff80d4ae36",
+      "notes": "please update. 2.6 beta is a safety update: the adapter check names your exact adapter, shows what it can and can't do on your car, and stops commands that change the car if the adapter garbles its replies. It also adds 26 more manufacturer codes. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "2.5.0+41",
+      "latest": "2.6.0+42",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 41 (2.5 beta) is a security update: before changing anything on the car, it checks that the same adapter and the same car are still connected. It also keeps a much longer diagnostic log."
+      "notes": "please update. Build 42 (2.6 beta) is a safety update: the adapter check names your exact adapter, shows what it can and can't do on your car, and stops commands that change the car if the adapter garbles its replies. It also adds 26 more manufacturer codes."
     }
   },
   "owner": {
@@ -48,7 +48,7 @@
   },
   "beta": {
     "unlimited": true,
-    "message": "Thanks for testing Bell's OBD! Please update to 2.5 beta so you're testing the newest fixes. New builds come out on Mondays."
+    "message": "Thanks for testing Bell's OBD! Please update to 2.6 beta so you're testing the newest fixes. New builds come out on Mondays."
   },
   "issued": null
 }
