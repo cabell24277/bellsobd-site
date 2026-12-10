@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "2.2.0+37",
+      "latest": "2.3.0+39",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-37/BellsOBD-Beta-Update.apk",
-      "sha256": "fd6eaead6a0afb5ca952469b537bda11728f136d16379f2b57277763249e77c1",
-      "notes": "please update. 2.2 beta corrects maker trouble-code answers and adds a Send feedback button. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-39/BellsOBD-Beta-Update.apk",
+      "sha256": "ef6a62288e68c3c37af7e2dc94862ab0d1f15b2c2e4a06829f5244466c7e4980",
+      "notes": "please update. 2.3 beta adds bidirectional tests (switch a fan, pump or light on to check it), a choice of gauge looks in Live Data, and HUD colors. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "2.2.0+37",
+      "latest": "2.3.0+39",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-37/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "f594dc59ec1cdb32ebe48ec06762f93565cc0b07a1f25f43f6afbb1e1197dd77",
-      "notes": "please update. 2.2 beta corrects maker trouble-code answers and adds a Send feedback button. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-39/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "4b5a90fa3e78208b6f8b4bff9b679aabed82783878a3e4063eea05c2e89d4a30",
+      "notes": "please update. 2.3 beta adds bidirectional tests (switch a fan, pump or light on to check it), a choice of gauge looks in Live Data, and HUD colors. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "2.2.0+37",
+      "latest": "2.3.0+38",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 37 (2.2 beta) corrects maker trouble-code answers and adds a Send feedback button."
+      "notes": "please update. Build 38 (2.3 beta) adds bidirectional tests, a choice of gauge looks in Live Data, and HUD colors."
     }
   },
   "owner": {
