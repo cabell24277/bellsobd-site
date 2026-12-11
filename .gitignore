@@ -1,0 +1,11 @@
+# Never commit keys, passwords or local settings.
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+.env
+.env.*
+*.private.*
+feed-signing*
