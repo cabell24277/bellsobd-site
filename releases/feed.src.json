@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "2.6.0+42",
+      "latest": "2.7.0+43",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-42/BellsOBD-Beta-Update.apk",
-      "sha256": "cdf3c0666c5593020cd451b1dceaab2d485a7f13a8dc5141a74dd9cceb45642e",
-      "notes": "please update. 2.6 beta is a safety update: the adapter check names your exact adapter, shows what it can and can't do on your car, and stops commands that change the car if the adapter garbles its replies. It also adds 26 more manufacturer codes. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-43/BellsOBD-Beta-Update.apk",
+      "sha256": "36eb73f48d0999e2174917f5cc1a3bc62f117fb16e0e56c53aa37217dbb18e1e",
+      "notes": "please update. 2.7 beta lets you enter the iCar Pro giveaway: tap Enter on the card at the top of My Car, add a few words about the app, and send. One tester wins a new Vgate iCar Pro adapter (U.S., 18+, by January 31). It also includes the 2.6 safety update. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "2.6.0+42",
+      "latest": "2.7.0+43",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-42/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "80801312788201270a9b1ba8c23ff4ee3a81f02fbe36b8b27ee311ff80d4ae36",
-      "notes": "please update. 2.6 beta is a safety update: the adapter check names your exact adapter, shows what it can and can't do on your car, and stops commands that change the car if the adapter garbles its replies. It also adds 26 more manufacturer codes. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-43/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "034a8532a63be3b47ae5cd8049e8460b536d3ead4ef88576e362e7de08f83ad0",
+      "notes": "please update. 2.7 beta lets you enter the iCar Pro giveaway: tap Enter on the card at the top of My Car, add a few words about the app, and send. One tester wins a new Vgate iCar Pro adapter (U.S., 18+, by January 31). It also includes the 2.6 safety update. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "2.6.0+42",
+      "latest": "2.7.0+43",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 42 (2.6 beta) is a safety update: the adapter check names your exact adapter, shows what it can and can't do on your car, and stops commands that change the car if the adapter garbles its replies. It also adds 26 more manufacturer codes."
+      "notes": "please update. Build 43 (2.7 beta) lets you enter the iCar Pro giveaway: tap Enter on the card at the top of the screen, add a few words about the app, and send. One tester wins a new Vgate iCar Pro adapter (U.S., 18+, by January 31). It also includes the 2.6 safety update."
     }
   },
   "owner": {
@@ -48,7 +48,7 @@
   },
   "beta": {
     "unlimited": true,
-    "message": "Thanks for testing Bell's OBD! Please update to 2.6 beta so you're testing the newest fixes. New builds come out on Mondays."
+    "message": "Thanks for testing Bell's OBD! Please update to 2.7 beta and enter the iCar Pro giveaway. New builds come out on Mondays."
   },
   "issued": null
 }
