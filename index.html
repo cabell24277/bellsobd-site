@@ -57,6 +57,35 @@
   header.site nav a:hover{color:var(--fg)}
   @media (max-width:620px){header.site nav{display:none}}
 
+  /* iCar Pro prize: strip under the header and its section */
+  .vg-strip{background:var(--accent);color:#191b1e}
+  .vg-strip .wrap{display:flex;align-items:center;gap:12px;padding-block:11px;flex-wrap:wrap}
+  .vg-strip svg{width:24px;height:24px;flex:none}
+  .vg-strip p{flex:1 1 260px;min-width:0;font-size:.98rem;line-height:1.4}
+  .vg-strip a{flex:none;background:#191b1e;color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:8px 14px;font-size:.92rem}
+  .vg-strip a:hover{background:#000}
+  #vgate{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 78%,#ffd28a));color:#191b1e;border:0}
+  #vgate .eyebrow{color:#191b1e;opacity:.85}
+  #vgate .sec-head{max-width:none}
+  #vgate .sec-head h2{font-size:clamp(2rem,5.4vw,3.1rem);margin-top:8px}
+  #vgate .sec-head p{color:#191b1e}
+  .vg-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,5vw,56px);align-items:center}
+  @media (max-width:800px){.vg-grid{grid-template-columns:1fr}}
+  .vg-grid>*{min-width:0}
+  .vg-art{width:clamp(84px,12vw,116px);height:auto;display:block;margin-bottom:14px}
+  .vg-card{background:#fffdf8;color:#191b1e;border-radius:18px;padding:clamp(18px,3vw,26px);box-shadow:0 12px 32px rgba(60,30,0,.22)}
+  .vg-card h3{font-size:1.2rem;margin-bottom:16px}
+  .vg-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+  .vg-steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+  .vg-steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:#191b1e;color:#fff;font-weight:700;display:grid;place-items:center;font-family:var(--display)}
+  .vg-steps li>div{min-width:0;padding-top:4px}
+  .vg-steps a,.vg-card .vg-fine a{color:#8a4b08;font-weight:600}
+  .vg-go{display:inline-flex;margin-top:18px;background:#191b1e;color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 20px}
+  .vg-go:hover{background:#000}
+  .vg-fine{font-size:.9rem;margin-top:16px;color:#3a3226}
+  #vgate .sec-head .vg-fine{color:#2a2218}
+  .vg-fine a{color:#191b1e;font-weight:700}
+
   /* hero */
   .hero{background:linear-gradient(170deg,var(--surface-2),var(--bg) 70%);border-bottom:1px solid var(--line)}
   .hero .wrap{padding-block:clamp(40px,8vw,76px);display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
@@ -475,6 +504,7 @@
       Bell's OBD
     </span>
     <nav>
+      <a href="#vgate">Win an iCar Pro</a>
       <a href="#adapter">Adapter</a>
       <a href="#why">Story</a>
       <a href="#demo">Demo</a>
@@ -486,6 +516,14 @@
     </nav>
   </div>
 </header>
+
+<div class="vg-strip" role="note">
+  <div class="wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+    <p><strong>Win a new Vgate iCar Pro adapter.</strong> Try the free beta and tell us what you think. Ends January 31.</p>
+    <a href="#vgate">How to enter</a>
+  </div>
+</div>
 
 <section class="hero">
   <div class="wrap">
@@ -524,6 +562,28 @@
         <div class="cost"><span>Most likely cause</span><b>A worn-out catalytic converter</b></div>
       </div>
       <p class="example-tag">EXAMPLE RESULT</p>
+    </div>
+  </div>
+</section>
+
+<section id="vgate" class="alt">
+  <div class="wrap vg-grid">
+    <div class="sec-head">
+      <svg class="vg-art" viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="50" width="88" height="62" rx="8" fill="#fffdf8"/><rect x="10" y="36" width="100" height="22" rx="6" fill="#191b1e"/><rect x="53" y="36" width="14" height="76" fill="#191b1e"/><rect x="53" y="50" width="14" height="62" fill="#c4413a"/><rect x="10" y="36" width="100" height="22" rx="6" fill="none"/><rect x="53" y="36" width="14" height="22" fill="#c4413a"/><path d="M60 36c-6-14-26-22-30-12-3 8 12 12 30 12zM60 36c6-14 26-22 30-12 3 8-12 12-30 12z" fill="#c4413a" stroke="#191b1e" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="66" width="20" height="30" rx="4" fill="#191b1e"/><rect x="30" y="70" width="12" height="7" rx="1.5" fill="#fffdf8"/><rect x="74" y="66" width="20" height="30" rx="4" fill="#191b1e" opacity=".14"/></svg>
+      <span class="eyebrow">Beta tester giveaway</span>
+      <h2>Win a new Vgate iCar Pro.</h2>
+      <p>Vgate, maker of the iCar Pro and vLinker, is sending us two free iCar Pro adapters. We&#8217;ll test one on real cars so the app&#8217;s adapter check recognizes it by name. The other stays sealed in its box, and one tester wins it.</p>
+      <p class="vg-fine">No purchase necessary. U.S. residents 18 and older, one entry each, by January 31, 2027 at 11:59 p.m. Eastern. Winner drawn at random around February 7. Prize provided by Vgate, which doesn&#8217;t run or sponsor the giveaway, pay us or decide what we recommend. <a href="giveaway.html">Official rules</a></p>
+    </div>
+    <div class="vg-card">
+      <h3>How to enter</h3>
+      <ol class="vg-steps">
+        <li><div><strong>Get the free beta</strong> for <a href="#download">Android, Windows</a> or <a href="#iphone">iPhone</a>.</div></li>
+        <li><div><strong>Try it</strong> on your car, or tap <strong>Simulate</strong> to try it with a demo car if you don&#8217;t have an adapter yet.</div></li>
+        <li><div><strong>Tap Enter on the giveaway card</strong> at the top of the app (2.7 beta). It fills in your car and adapter; add your first name, last initial and a few words on what you like, what you&#8217;d change and what didn&#8217;t work, then tap Send.</div></li>
+      </ol>
+      <p class="vg-fine">Good or bad, every answer counts the same. Rather write it yourself? Email <strong>support@bellsobd.com</strong> with the same details.</p>
+      <a class="vg-go" href="#download">Get the free beta</a>
     </div>
   </div>
 </section>
@@ -905,10 +965,6 @@
     <div class="prereq prereq-sm" id="beta-feedback" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
       <p><strong>Please send us a note.</strong> Feedback from testers is what keeps the beta free, and a line or two is plenty. Tap <strong>Send feedback</strong> in the app, or email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>. If we don&#8217;t start hearing back, we may need to turn on the paywall for new downloads. If that happens and you&#8217;d still like the free beta we promised, just email us and we&#8217;ll send you an unlock code. Thank you for helping!</p>
-    </div>
-    <div class="prereq prereq-sm" id="vgate" role="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0V7z"/><path d="M12 17v4"/></svg>
-      <p><strong>Win a new Vgate iCar Pro adapter.</strong> The prize is provided by Vgate, maker of the iCar Pro and vLinker, which is sending us two free iCar Pros. We&#8217;ll test one on real cars so the app&#8217;s adapter check recognizes it by name. The other stays sealed, and one tester wins it. <strong>To enter, tap Enter on the giveaway card in the app</strong> (2.7 beta), or send us a note (above) with your first name and last initial, your car&#8217;s make and model, your adapter (if you have one), and what you like, what you&#8217;d change and what didn&#8217;t work. Good or bad, every email counts the same. No purchase necessary. U.S., 18+, one entry each, by January 31, 2027. <a href="giveaway.html">Official rules</a>. Vgate doesn&#8217;t pay us or decide what we recommend.</p>
     </div>
     <div class="prereq prereq-sm whatsnew" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3Z"/></svg>
