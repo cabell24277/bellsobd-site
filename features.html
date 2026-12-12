@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Features — Bell's OBD</title>
+<meta name="description" content="Everything Bell's OBD does: plain-English codes from every system, the used-car inspection, live data, older cars from 1981 to 1995, and how to simulate your own car.">
+<meta name="theme-color" content="#cf7718">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Features — Bell's OBD">
+<meta property="og:description" content="Know what your car is really telling you, and check a used car before you buy. Free to scan, in plain English.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
+        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
+        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
+      </svg>
+      Bell's OBD
+    </a>
+    <nav>
+      <a href="index.html#demo">Demo</a>
+      <a href="index.html#inspection">Used-car check</a>
+      <a href="index.html#adapter">Adapter</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="features.html">Features</a>
+      <a href="beta.html">Beta &amp; updates</a>
+      <a href="index.html#download">Download</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="pagehead">
+  <div class="wrap">
+    <span class="eyebrow">Features</span>
+    <h1>Everything Bell's OBD does.</h1>
+    <p class="lede">A one-minute tour, the full list, and what the used-car inspection checks. <a href="index.html#demo">Or try it in the demo →</a></p>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:52ch">
+      <span class="eyebrow">Watch how it works</span>
+      <h2>A one-minute tour.</h2>
+      
+    </div>
+    <div class="tourwrap">
+      <iframe id="tourFrame" class="tourframe" src="tour.html" title="How Bell's OBD works — animated walkthrough" loading="lazy" scrolling="no" style="height:1120px"></iframe>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('tourFrame');
+  if(!f)return;
+  window.addEventListener('message',function(e){
+    if(!e||e.source!==f.contentWindow)return;   // only our own walkthrough frame
+    var d=e.data;
+    if(d&&d.__bellsTour&&d.t==='h'&&typeof d.h==='number'&&d.h>200){ f.style.height=Math.ceil(d.h)+'px'; }
+  });
+  function cmd(t){ try{ f.contentWindow.postMessage({__bellsTourCmd:true,t:t},location.origin==='null'?'*':location.origin); }catch(_){} }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(en){ cmd(en.isIntersecting?'play':'pause'); }); },{threshold:0.35}).observe(f);
+  } else { cmd('play'); }
+})();
+</script>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What it does</span>
+      <h2>Built so anyone can use it.</h2>
+      
+    </div>
+    <div class="grid">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg></div><h3>Plain-English codes</h3><p>What each code means, whether it's safe to drive, and the most likely cause. If a maker's code isn't in our list yet, it says so.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Beyond the engine</h3><p>Manufacturer and generic codes from ABS, airbags, transmission, body and more, including the second body network on Ford, Mazda, Jaguar, Land Rover and GM.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1 1 2-2M4 11.5l1 1 2-2M4 17.5l1 1 2-2"/></svg></div><h3>Checks in the background</h3><p>Plug in and the app checks your car while you use it, then tells you if anything's wrong.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg></div><h3>Clear codes, then check</h3><p>After clearing (Pro), it shows which codes came straight back and which are permanent codes no scan tool can erase.</p></div>
+<div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg></div><h3>Live data</h3><p>RPM, temperature, fuel trims and more, live, with graphs you can record.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/></svg></div><h3>Safety recalls</h3><p>Opens NHTSA's official check for open recalls on your VIN.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="inspection">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:56ch">
+      <span class="eyebrow">The pre-purchase inspection</span>
+      <h2>Everything the inspection checks.</h2>
+      <p>Tap <strong>Inspect this car</strong>. The app scans every computer and runs the checks a dealer hopes you skip.</p>
+    </div>
+    <div class="split">
+      <div class="col">
+        <h3>What it checks</h3>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Codes wiped before the sale.</strong> Miles driven since the codes were cleared, and unfinished smog self-tests.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Test drive it first.</strong> Many self-checks only report after the car has been driven. If they haven&#8217;t finished, the report says how much more driving they need (usually a few days of normal driving, 20 to 40 miles).</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Mileage the computers remember</strong>, on cars that store it, to compare with the dash and title.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>The VIN in each computer.</strong> A swapped engine or transmission computer can carry a different VIN than the car.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Past faults.</strong> History codes in the airbag, ABS, transmission and body modules, including codes for a recorded crash.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>How the engine is running.</strong> Fuel trims, coolant temperature, self-tests, misfires by cylinder and charging voltage.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Engine hours against the miles.</strong> On cars that report them, spots a fleet or police vehicle that idled for thousands of hours.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Diesels.</strong> Particulate filter, DEF and NOx codes, the DEF level, and a flag when a newer diesel may have had its filter removed.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Your own walk-around.</strong> A checklist for what a scan can&#8217;t see: the title, flood signs, body, tires, leaks, a cold start, the warning lights and the test drive. If you saw the check engine light go out but the engine computer says it&#8217;s on, the report flags it as hidden.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>What you walk away with</h3>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A verdict and a score</strong>, with what matters most at the top and each finding in plain English.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Questions to ask the seller</strong> about what it found.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A PDF to negotiate with</strong>, with the dash mileage, title VIN and asking price.</span></li>
+        </ul>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">The scan can't see brakes, tires, rust, frame or flood damage; the checklist walks you through them. Still have a mechanic look. The report lists anything it couldn't check. The inspection is free; the PDF is free for your first 6 checks, then Pro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="try-your-car">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:56ch">
+      <span class="eyebrow">Before you buy an adapter</span>
+      <h2>Simulate your car in the app.</h2>
+      <p>Pick your car's year, make and model to see what the app would find on a car like it, and which adapter to buy for it.</p>
+    </div>
+    <div class="howto-grid">
+      <div class="howto-card">
+        <h3>On iPhone</h3>
+        <ol>
+          <li>Open Bell's OBD. On <b>Let's check your car</b>, tap <b>Just looking? See a simulation of your car</b>.</li>
+          <li>Choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>, then tap <b>Simulate my&nbsp;…</b></li>
+          <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy.</li>
+          <li>Tap <b>Try a different car</b> to compare another one.</li>
+        </ol>
+        <p class="fine-print">Closed that screen? Use <b>No adapter yet?</b> on the <b>My Car</b> tab.</p>
+      </div>
+      <div class="howto-card">
+        <h3>On Android and Windows</h3>
+        <ol>
+          <li>Open Bell's OBD and go to <b>My Car</b>.</li>
+          <li>Under <b>No adapter yet?</b>, choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>.</li>
+          <li>Tap <b>Simulate my&nbsp;…</b></li>
+          <li>Under <b>Best adapter for your&nbsp;…</b>, see which adapter to buy.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="older-cars">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Cars from 1981 to 1995</span>
+      <h2>Older cars, too.</h2>
+      <p>No OBD-II port before 1996, but most of these cars flash their codes on the Check Engine light. The app shows you how, and what each code means. No adapter needed.</p>
+    </div>
+    <div class="grid">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></div><h3>Step by step for your make</h3><p>Where the test plug is, what to connect, and how to read the flashes.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></div><h3>Type in what you counted</h3><p>Get what each code means, how urgent it is and the usual fixes.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6h-11L5 17Z"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><path d="M7.5 11l1.5-4h6l1.5 4"/></svg></div><h3>Five makes to start</h3><p>GM (Chevrolet, GMC, Pontiac, Buick, Oldsmobile, Cadillac), Ford (and Lincoln, Mercury), Chrysler (Dodge, Plymouth, Eagle, and Jeep from about 1991), Toyota (and Lexus) and Honda (and Acura).</p></div>
+    </div>
+    <div class="beta-cta">
+      <a class="btn-primary" href="index.html#demo" data-demo-blink>Try it in the demo</a>
+      <span class="beta-note">In the iPhone, Android and Windows apps: tap <strong>Car from before 1996?</strong> on the first screen, or find <strong>Blink Codes</strong> in Tools.</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="fcol">
+      <div class="brand">Bell's OBD</div>
+      <p class="legal">The honest, plain-English OBD-II scanner. An OBD-II adapter is required and sold separately.</p>
+    </div>
+    <nav>
+      <a href="features.html">Features</a>
+      <a href="adapter.html">Adapter guide</a>
+      <a href="beta.html">Beta &amp; updates</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:support@bellsobd.com">Support</a>
+    </nav>
+    <p class="built">© 2026 Christopher A Bell. Designed, directed and tested by Christopher A Bell, and built with the help of Claude (Anthropic), an AI coding assistant. Not affiliated with Apple or NHTSA. Vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534, Bluetooth, Windows and Android are trademarks of their owners, named only to show compatibility; Bell's OBD isn't affiliated with or endorsed by them.</p>
+  </div>
+</footer>
+
+</body>
+</html>
