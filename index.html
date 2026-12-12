@@ -1272,17 +1272,39 @@
     {id:'dpf',w:2,diesel:1},{id:'scr',w:2,diesel:1}
   ];
   var ENG;  // the current engine story
+  // The all-clear bell: the same four tones the iPhone app plays, made in the browser (no sound
+  // file). A browser only allows sound after a tap, so it is switched on when a scan is started.
+  var BELL=null,RING=false;
+  function armBell(){
+    try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!BELL)BELL=new A();if(BELL.state==='suspended')BELL.resume();}catch(e){}
+  }
+  function bell(){
+    try{
+      if(!BELL||BELL.state!=='running')return;
+      var t=BELL.currentTime+0.02,out=BELL.createGain();out.gain.value=0.5;out.connect(BELL.destination);
+      [[1,1,3],[2,.6,3.6],[2.76,.4,4.5],[5.4,.22,6]].forEach(function(p){
+        var o=BELL.createOscillator(),g=BELL.createGain();
+        o.type='sine';o.frequency.value=880*p[0];
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p[1]/4,t+0.005);g.gain.setTargetAtTime(0,t+0.005,1/p[2]);
+        o.connect(g);g.connect(out);o.start(t);o.stop(t+1.4);
+      });
+    }catch(e){}
+  }
   function rollFaults(car){
+    // About one scan in four finds nothing wrong anywhere, so the all-clear screen (and its bell) turns up.
+    var allClear=chance(.25);
     var list=STORIES.filter(function(x){return car.diesel?!x.gas:!x.diesel;});
     var tot=0,r,i;list.forEach(function(x){tot+=x.w;});
     r=Math.random()*tot;for(i=0;i<list.length;i++){r-=list[i].w;if(r<0)break;}
-    ENG=story(list[Math.min(i,list.length-1)].id,car);
+    if(allClear){do{ENG=story('clean',car);}while(ENG.deleted);}
+    else ENG=story(list[Math.min(i,list.length-1)].id,car);
     var kwp=car.proto==='kwp',oem=OEM_TRANS[car.group],trans=[],abs=[],body=[];
     if(car.can&&chance(.35))trans=oem&&chance(.3)?['P0700',oem[0]]:[pick(['P0715','P0700','P0741','P0730'].concat(oem?[oem[0]]:[]))];
     if((car.can||kwp)&&chance(.35)){abs=[pick(['C0035','C0040','C0045','C0050'])];if(car.can&&chance(.5))abs.push('U0121');}
     if(car.ms){if(chance(.4))body=['B1249'];}
     else if(car.can&&car.group==='ford'){if(chance(.35))body=['B1318'];}
     else if(car.can&&chance(.2))body=[pick(['U0100','U0140'])];
+    if(allClear){trans=[];abs=[];body=[];}
     SYS=[
       {name:'Engine',icon:'engine',codes:ENG.codes},
       {name:'Transmission',icon:'gears',codes:trans,na:!car.can},
@@ -1396,6 +1418,7 @@
     on('dInspect',function(){inspectStart('My Car',home);});
   }
   function scanning(next,erase){
+    armBell();RING=!erase&&(!next||next===results);
     render({title:'My Car',lg:true,body:
       '<div class="dctr">'+
         '<div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="dArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="dPc">0%</div></div>'+
@@ -1441,11 +1464,13 @@
       (CLEARMSG?'<div class="dcard"'+(/came straight back/.test(CLEARMSG)?' style="border:1px solid var(--iorg)"':'')+'><div class="dln" style="margin:0">'+
         '<span style="color:'+(/came straight back/.test(CLEARMSG)?'var(--iorg)':/permanent code/.test(CLEARMSG)?'var(--imut)':'var(--igrn)')+'">'+ic(/came straight back/.test(CLEARMSG)?'tri':/permanent code/.test(CLEARMSG)?'info':'ok',18)+'</span><div>'+esc(CLEARMSG)+'</div></div></div>':'')+
       (!CLEARMSG&&perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--imut)">'+ic('info',18)+'</span><div class="dssub" style="margin:0">'+esc(permNote(perms))+'</div></div></div>':'')+
+      (!totalFaults&&!perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div class="dssub" style="margin:0"><strong style="color:var(--igrn)">If you hear the ding, it&#8217;s in the green.</strong> The iPhone app rings this bell when a scan finds no problems.</div></div></div>':'')+
       '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each scan picks a different set of problems.</div>'+
       '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
       (totalFaults?'<button class="dbtn softred" id="dClear">Clear Codes</button>':'')+
       '<button class="dbtn soft" id="dNotes">'+ic('chat',20)+' Send Notes to Developer</button>',
       after:function(){
+        if(RING){RING=false;if(!totalFaults&&!perms.length)bell();}
         on('dClear',clearCodes);
         on('dNotes',function(){notes('My Car',results);});
         var q=screen.querySelectorAll('.dsq'),k;
