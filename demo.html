@@ -1,0 +1,1891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try the scanner in your browser — Bell's OBD</title>
+<meta name="description" content="Pick a car like yours and run a made-up scan to see how Bell's OBD explains trouble codes in plain English. Nothing to install.">
+<meta name="theme-color" content="#cf7718">
+<link rel="canonical" href="https://bellsobd.com/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try the scanner in your browser — Bell's OBD">
+<meta property="og:description" content="Pick a car like yours and run a made-up scan to see how Bell's OBD explains trouble codes in plain English. Nothing to install.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
+        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
+        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
+      </svg>
+      Bell's OBD
+    </a>
+    <nav class="top" aria-label="Main">
+      <a href="demo.html" aria-current="page">Demo</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="features.html">Features</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="download.html">Download</a>
+      <a href="updates.html">What's new</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All pages">
+      <a href="index.html">Home</a>
+      <a href="demo.html" aria-current="page">Demo</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="features.html">Features</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="compare.html">How we compare</a>
+      <a href="download.html">Download</a>
+      <a href="updates.html">What's new</a>
+      <a href="beta.html">Help test the beta</a>
+      <a href="older-cars.html">1981 to 1995 cars</a>
+      <a href="faq.html">Questions</a>
+      <a href="about.html">Why I built this</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:52ch">
+      <span class="eyebrow">See it in action</span>
+      <h1>Try the scanner, right here.</h1>
+      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Simulate, then Scan, and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see a diesel.</p>
+    </div>
+    <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
+      <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
+      <div class="cp-row">
+        <label class="cp-f cp-y"><span>Year</span><select id="dcYear"></select></label>
+        <label class="cp-f"><span>Make</span><select id="dcMake"></select></label>
+        <label class="cp-f cp-m"><span>Model</span><select id="dcModel"></select></label>
+      </div>
+      <p class="cp-note" id="dcNote" hidden></p>
+      <p class="cp-note">Made-up results; it doesn't connect to your car. Fully electric cars aren't listed (no OBD-II).</p>
+      <p class="cp-fit" id="dcFit"></p>
+    </form>
+    <div class="demo-stage">
+      <div class="demo-phone">
+        <div class="demo-screen" id="demoScreen"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="in-the-app" class="alt">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:56ch">
+      <span class="eyebrow">Before you buy an adapter</span>
+      <h2>The same thing in the app.</h2>
+      <p>The app's Demo Mode also names the adapter to buy for the car you pick.</p>
+    </div>
+    <div class="howto-grid">
+      <div class="howto-card">
+        <h3>On iPhone</h3>
+        <ol>
+          <li>Open Bell's OBD. On <b>Let's check your car</b>, tap <b>Just looking? See a simulation of your car</b>.</li>
+          <li>Choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>, then tap <b>Simulate my&nbsp;…</b></li>
+          <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy.</li>
+          <li>Tap <b>Try a different car</b> to compare another one.</li>
+        </ol>
+        <p class="fine-print">Closed that screen? Use <b>No adapter yet?</b> on the <b>My Car</b> tab.</p>
+      </div>
+      <div class="howto-card">
+        <h3>On Android and Windows</h3>
+        <ol>
+          <li>Open Bell's OBD and go to <b>My Car</b>.</li>
+          <li>Under <b>No adapter yet?</b>, choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>.</li>
+          <li>Tap <b>Simulate my&nbsp;…</b></li>
+          <li>Under <b>Best adapter for your&nbsp;…</b>, see which adapter to buy.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next" aria-label="Where to go next">
+  <div class="wrap">
+    <div class="more-grid">
+      <a class="more" href="download.html"><strong>Get the free beta</strong><span>Android and Windows now; iPhone by email.</span></a>
+      <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>The right one for your make.</span></a>
+      <a class="more" href="inspection.html"><strong>Buying a used car?</strong><span>See the one-tap inspection and a sample report.</span></a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="fcol">
+      <div class="brand">Bell's OBD</div>
+      <p class="legal">The honest, plain-English OBD-II scanner. An OBD-II adapter is required and sold separately.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="demo.html" aria-current="page">Demo</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="features.html">Features</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="compare.html">How we compare</a>
+      <a href="download.html">Download</a>
+      <a href="updates.html">What's new</a>
+      <a href="beta.html">Help test the beta</a>
+      <a href="older-cars.html">1981 to 1995 cars</a>
+      <a href="faq.html">Questions</a>
+      <a href="about.html">Why I built this</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:support@bellsobd.com">Support</a>
+    </nav>
+    <p class="built">© 2026 Christopher A Bell. Designed, directed and tested by Christopher A Bell, and built with the help of Claude (Anthropic), an AI coding assistant. Not affiliated with Apple or NHTSA. Vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534, Bluetooth, Windows and Android are trademarks of their owners, named only to show compatibility; Bell's OBD isn't affiliated with or endorsed by them.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var screen=document.getElementById('demoScreen');
+  if(!screen)return;
+  var SVG={
+    car:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.4-4.2A2 2 0 0 1 8.3 5.4h7.4a2 2 0 0 1 1.9 1.4L19 11h.4a1.6 1.6 0 0 1 1.6 1.6V17a1 1 0 0 1-1 1h-1.1v.9a1.05 1.05 0 0 1-2.1 0V18H7.3v.9a1.05 1.05 0 0 1-2.1 0V18H4a1 1 0 0 1-1-1v-4.4A1.6 1.6 0 0 1 4.6 11H5zm2.4-.5h9.2l-1-3H8.4l-1 3zM7 15.6a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm10 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z"/></svg>',
+    steth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a5 5 0 0 0 10 0V3"/><path d="M11 13.3a5.5 5.5 0 0 0 5.5 5.5"/><circle cx="18.9" cy="16.3" r="2.3"/><circle cx="6" cy="3" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="3" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    tri:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l9 15.6a1 1 0 0 1-.87 1.5H3.87a1 1 0 0 1-.87-1.5z"/><path d="M12 9.5v4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.4" r=".95" fill="#fff"/></svg>',
+    ok:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M7.3 12.3l3 3 6.3-6.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    engine:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h3l1.5-2H13v2h3l2 2v4H8v-2H4z"/><path d="M18 12h2v4h-1.5"/><path d="M10 6h4"/></svg>',
+    gears:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="9.5" cy="9.5" r="2.7"/><path d="M9.5 3.7v1.6M9.5 13.7v1.6M3.7 9.5h1.6M13.7 9.5h1.6M5.4 5.4l1.1 1.1M12.5 12.5l1.1 1.1M13.6 5.4l-1.1 1.1M6.5 12.5l-1.1 1.1"/><circle cx="16" cy="15.6" r="1.9"/><path d="M16 11.6v1M16 18.6v1M11.9 15.6h1M19.1 15.6h1"/></svg>',
+    brake:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 9.2v3"/><path d="M4.6 7a9 9 0 0 0 0 10M19.4 7a9 9 0 0 1 0 10"/><circle cx="12" cy="14.7" r=".85" fill="currentColor" stroke="none"/></svg>',
+    airbag:'<svg viewBox="0 0 24 24"><path d="M12 3L5 5.5v5c0 4.2 2.9 7.7 7 9V3z" fill="currentColor"/><path d="M12 3l7 2.5v5c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9v-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    carside:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l1.4-4.3A2 2 0 0 1 6.3 8.4h8.1a2 2 0 0 1 1.5.7L19 12l1.7.6a2 2 0 0 1 1.3 1.9V16a1 1 0 0 1-1 1h-1.2"/><path d="M8.8 17H15"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17" cy="17.2" r="1.9"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.3-4.3"/></svg>',
+    eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 8l4 4-4 4"/></svg>',
+    wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 4.3a3.9 3.9 0 0 0-5.1 4.9l-6.1 6.1 2.7 2.7 6.1-6.1a3.9 3.9 0 0 0 4.9-5.1l-2.6 2.6-1.9-.5-.5-1.9z"/></svg>',
+    info:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.15" fill="#fff"/><path d="M12 11.3v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+    circ:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.3" r="1.1" fill="#fff"/></svg>',
+    gauge:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 14l4-3.4"/><circle cx="12" cy="14" r="1.3" fill="currentColor" stroke="none"/></svg>',
+    fuel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5.6A1.6 1.6 0 0 1 6.6 4h4.8A1.6 1.6 0 0 1 13 5.6V20"/><path d="M3.6 20h10.8"/><path d="M6.5 11h5"/><path d="M13 8.5l2.6 2.6a1.6 1.6 0 0 1 .5 1.2V16a1.45 1.45 0 0 0 2.9 0V8.4L16.6 6"/></svg>',
+    leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 14"/><path d="M5 19c0-4 2.8-7.4 7-9"/></svg>',
+    road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4.5 20M17 4l2.5 16M12 5v2.5M12 11v2.5M12 16.5V19"/></svg>',
+    bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
+    toggle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.6" fill="currentColor"/></svg>',
+    therm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z"/><circle cx="12" cy="17" r="1.4" fill="currentColor" stroke="none"/></svg>',
+    shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 8.2-7 9.5-4-1.3-7-5.2-7-9.5v-5z"/><path d="M12 8v4" stroke-linecap="round"/><circle cx="12" cy="15.2" r=".9" fill="currentColor" stroke="none"/></svg>',
+    bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>',
+    chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7.5L7 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5Z"/><path d="M8 10h8M8 13.2h5"/></svg>',
+    share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8.5 7.5L12 4l3.5 3.5"/><path d="M6 12v6a1.6 1.6 0 0 0 1.6 1.6h8.8A1.6 1.6 0 0 0 18 18v-6"/></svg>',
+    oil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7l3-2h6v5a2 2 0 0 1-2 2H6l-3-3z"/><path d="M10 10V7h4"/><path d="M19 10V6l2-1"/></svg>'
+  };
+  function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;';});}
+
+  // The app's built-in Demo Mode, with an OBDLink MX Wi-Fi plugged in. Pick a year, make and
+  // model like in the apps: the catalog, the network each car uses, the modules that answer,
+  // and the VIN follow the same rules as the apps' demo (demo_vehicle.dart). Like the apps, each scan
+  // picks a fresh, made-up set of fault codes.
+  // Model names are the makers' trademarks, used only to identify cars.
+  var CAT=[["Acura","honda",["19U","5J8","5J8","5J8"],[["Integra",1996,2001,"c"],["Integra",2023,0,"c"],["TL",1996,2014,"c"],["TLX",2015,0,"c"],["RSX",2002,2006,"c"],["TSX",2004,2014,"c"],["RL",1996,2012,"c"],["RLX",2014,2020,"c"],["ILX",2013,2022,"c"],["NSX",2017,2022,"c"],["MDX",2001,0,"s"],["RDX",2007,0,"s"],["ZDX",2010,2013,"s"]]],["Alfa Romeo","chrysler",["ZAR","ZAS"],[["Giulia",2017,0,"c"],["Stelvio",2018,0,"s"],["Tonale",2024,0,"s"]]],["Audi","vw",["WAU","WA1"],[["A3",2006,0,"c"],["A4",1996,0,"c"],["A5",2008,0,"c"],["A6",1996,0,"c"],["A8",1997,0,"c"],["TT",2000,2023,"c"],["Q3",2015,0,"s"],["Q5",2009,0,"s"],["Q7",2007,0,"s"],["Q8",2019,0,"s"]]],["BMW","bmw",["WBA","5UX"],[["2 Series",2014,0,"c"],["3 Series",1996,0,"c"],["4 Series",2014,0,"c"],["5 Series",1996,0,"c"],["7 Series",1996,0,"c"],["Z4",2003,2026,"c"],["X1",2012,0,"s"],["X3",2004,0,"s"],["X5",2000,0,"s"],["X7",2019,0,"s"]]],["Buick","gm",["1G4","5GA","5GA","5GA"],[["Century",1997,2005,"c"],["LeSabre",1996,2005,"c"],["Park Avenue",1997,2005,"c"],["Regal",1997,2004,"c"],["Regal",2011,2020,"c"],["LaCrosse",2005,2019,"c"],["Lucerne",2006,2011,"c"],["Verano",2012,2017,"c"],["Rendezvous",2002,2007,"s"],["Rainier",2004,2007,"s"],["Enclave",2008,0,"s"],["Encore",2013,2022,"s"],["Encore GX",2020,0,"s"],["Envision",2016,0,"s"],["Envista",2024,0,"s"]]],["Cadillac","gm",["1G6","1GY","1GY","1GY"],[["DeVille",1996,2005,"c"],["DTS",2006,2011,"c"],["CTS",2003,2019,"c"],["ATS",2013,2019,"c"],["CT4",2020,0,"c"],["CT5",2020,0,"c"],["Escalade",1999,0,"s"],["SRX",2004,2016,"s"],["XT4",2019,0,"s"],["XT5",2017,0,"s"],["XT6",2020,2025,"s"]]],["Chevrolet","gm",["1G1","1GN","1GC","1GC"],[["Avalanche",2002,2013,"t"],["Blazer",1996,2005,"s"],["Blazer",2019,0,"s"],["Camaro",1996,2002,"c"],["Camaro",2010,2024,"c"],["Cavalier",1996,2005,"c"],["Cobalt",2005,2010,"c"],["Colorado",2004,2012,"t"],["Colorado",2015,0,"t"],["Corvette",1997,0,"c"],["Cruze",2011,2019,"c"],["Equinox",2005,0,"s"],["Express",1996,0,"v"],["HHR",2006,2011,"s"],["Impala",2000,2020,"c"],["Malibu",1997,2025,"c"],["Monte Carlo",1996,2007,"c"],["S-10",1996,2004,"t"],["Silverado 1500",1999,0,"t"],["Silverado 2500HD",2001,0,"t"],["Sonic",2012,2020,"c"],["Spark",2013,2022,"c"],["Suburban",1996,0,"s"],["Tahoe",1996,0,"s"],["Trailblazer",2002,2009,"s"],["Trailblazer",2021,0,"s"],["Traverse",2009,0,"s"],["Trax",2015,0,"s"],["Volt",2011,2019,"c"]]],["Chrysler","chrysler",["2C3","1C4","1C4","2C4"],[["200",2011,2017,"c"],["300",2005,2023,"c"],["300M",1999,2004,"c"],["Concorde",1996,2004,"c"],["PT Cruiser",2001,2010,"c"],["Sebring",1996,2010,"c"],["Pacifica",2004,2008,"s"],["Pacifica",2017,0,"v"],["Town & Country",1996,2016,"v"]]],["Dodge","chrysler",["2C3","1C4","1D7","2C4"],[["Avenger",2008,2014,"c"],["Caliber",2007,2012,"c"],["Challenger",2008,2023,"c"],["Charger",2006,2023,"c"],["Charger",2025,0,"c"],["Dakota",1996,2011,"t"],["Dart",2013,2016,"c"],["Durango",1998,2009,"s"],["Durango",2011,0,"s"],["Grand Caravan",1996,2020,"v"],["Intrepid",1996,2004,"c"],["Journey",2009,2020,"s"],["Neon",1996,2005,"c"],["Ram 1500",1996,2010,"t"],["Ram 2500",1996,2010,"t"],["Stratus",1996,2006,"c"],["Viper",1996,2017,"c"]]],["Fiat","chrysler",["3C3","ZFB"],[["500",2012,2019,"c"],["500X",2016,2023,"s"]]],["Ford","ford",["1FA","1FM","1FT","1FT"],[["Bronco",2021,0,"s"],["Bronco Sport",2021,0,"s"],["Crown Victoria",1996,2011,"c"],["E-Series",1996,2014,"v"],["EcoSport",2018,2022,"s"],["Edge",2007,2024,"s"],["Escape",2001,0,"s"],["Escort",1996,2003,"c"],["Excursion",2000,2005,"s"],["Expedition",1997,0,"s"],["Explorer",1996,0,"s"],["F-150",1996,0,"t"],["F-250 Super Duty",1999,0,"t"],["Fiesta",2011,2019,"c"],["Five Hundred",2005,2007,"c"],["Flex",2009,2019,"s"],["Focus",2000,2018,"c"],["Freestar",2004,2007,"v"],["Freestyle",2005,2007,"s"],["Fusion",2006,2020,"c"],["Maverick",2022,0,"t"],["Mustang",1996,0,"c"],["Ranger",1996,2011,"t"],["Ranger",2019,0,"t"],["Taurus",1996,2019,"c"],["Transit",2015,0,"v"],["Windstar",1996,2003,"v"]]],["Genesis","hyundaiKia",["KMT","KMU"],[["G70",2019,0,"c"],["G80",2017,0,"c"],["G90",2017,0,"c"],["GV70",2022,0,"s"],["GV80",2021,0,"s"]]],["GMC","gm",["1GT","1GK","1GT","1GT"],[["Acadia",2007,0,"s"],["Canyon",2004,2012,"t"],["Canyon",2015,0,"t"],["Envoy",2002,2009,"s"],["Jimmy",1996,2005,"s"],["Savana",1996,0,"v"],["Sierra 1500",1999,0,"t"],["Sierra 2500HD",2001,0,"t"],["Sonoma",1996,2004,"t"],["Terrain",2010,0,"s"],["Yukon",1996,0,"s"],["Yukon XL",2000,0,"s"]]],["Honda","honda",["1HG","5J6","5FP","5FN"],[["Accord",1996,0,"c"],["Civic",1996,0,"c"],["CR-V",1997,0,"s"],["Crosstour",2010,2015,"s"],["Element",2003,2011,"s"],["Fit",2007,2020,"c"],["HR-V",2016,0,"s"],["Insight",2000,2006,"c"],["Insight",2010,2014,"c"],["Insight",2019,2022,"c"],["Odyssey",1996,0,"v"],["Passport",1996,2002,"s"],["Passport",2019,0,"s"],["Pilot",2003,0,"s"],["Prelude",1997,2001,"c"],["Prelude",2026,0,"c"],["Ridgeline",2006,2014,"t"],["Ridgeline",2017,0,"t"],["S2000",2000,2009,"c"]]],["Hummer","gm",["5GR","5GR","5GT"],[["H2",2003,2009,"s"],["H3",2006,2010,"s"]]],["Hyundai","hyundaiKia",["KMH","KM8","5NT","KMH"],[["Accent",1996,2022,"c"],["Azera",2006,2017,"c"],["Elantra",1996,0,"c"],["Genesis Coupe",2010,2016,"c"],["Kona",2018,0,"s"],["Palisade",2020,0,"s"],["Santa Cruz",2022,0,"t"],["Santa Fe",2001,0,"s"],["Sonata",1996,0,"c"],["Tiburon",1997,2008,"c"],["Tucson",2005,0,"s"],["Veloster",2012,2022,"c"],["Venue",2020,0,"s"]]],["Infiniti","nissan",["JN1","JN8"],[["FX35",2003,2012,"s"],["G35",2003,2008,"c"],["G37",2008,2013,"c"],["I30",1996,2001,"c"],["M35",2006,2010,"c"],["Q50",2014,0,"c"],["Q60",2014,2022,"c"],["QX50",2014,0,"s"],["QX56",2004,2013,"s"],["QX60",2013,0,"s"],["QX80",2014,0,"s"]]],["Jaguar","jaguarLandRover",["SAJ","SAD"],[["F-Pace",2017,0,"s"],["S-Type",2000,2008,"c"],["X-Type",2002,2008,"c"],["XF",2009,2024,"c"],["XJ",1996,2019,"c"]]],["Jeep","chrysler",["1C4","1C4","1C6"],[["Cherokee",1996,2001,"s"],["Cherokee",2014,2023,"s"],["Commander",2006,2010,"s"],["Compass",2007,0,"s"],["Gladiator",2020,0,"t"],["Grand Cherokee",1996,0,"s"],["Grand Wagoneer",2022,0,"s"],["Liberty",2002,2012,"s"],["Patriot",2007,2017,"s"],["Renegade",2015,2023,"s"],["Wagoneer",2022,0,"s"],["Wrangler",1997,0,"s"]]],["Kia","hyundaiKia",["KNA","5XY","KNA","KNM"],[["Carnival",2022,0,"v"],["Forte",2010,2024,"c"],["K4",2025,0,"c"],["K5",2021,0,"c"],["Optima",2001,2020,"c"],["Rio",2001,2023,"c"],["Sedona",2002,2021,"v"],["Seltos",2021,0,"s"],["Sorento",2003,0,"s"],["Soul",2010,0,"s"],["Spectra",2000,2009,"c"],["Sportage",1996,2002,"s"],["Sportage",2005,0,"s"],["Stinger",2018,2023,"c"],["Telluride",2020,0,"s"]]],["Land Rover","jaguarLandRover",["SAL","SAL"],[["Defender",2020,0,"s"],["Discovery",1996,2004,"s"],["Discovery",2017,0,"s"],["LR4",2010,2016,"s"],["Range Rover",1996,0,"s"],["Range Rover Evoque",2012,0,"s"],["Range Rover Sport",2006,0,"s"]]],["Lexus","toyota",["JTH","JTJ"],[["ES",1996,0,"c"],["GS",1996,2020,"c"],["IS",2001,0,"c"],["LS",1996,0,"c"],["RC",2015,0,"c"],["SC",1996,2010,"c"],["GX",2003,0,"s"],["LX",1996,0,"s"],["NX",2015,0,"s"],["RX",1999,0,"s"],["UX",2019,0,"s"]]],["Lincoln","ford",["1LN","5LM","5LT"],[["Aviator",2003,2005,"s"],["Aviator",2020,0,"s"],["Continental",1996,2002,"c"],["Continental",2017,2020,"c"],["Corsair",2020,0,"s"],["LS",2000,2006,"c"],["Mark LT",2006,2008,"t"],["MKC",2015,2019,"s"],["MKS",2009,2016,"c"],["MKT",2010,2019,"s"],["MKX",2007,2018,"s"],["MKZ",2007,2020,"c"],["Nautilus",2019,0,"s"],["Navigator",1998,0,"s"],["Town Car",1996,2011,"c"]]],["Mazda","mazda",["JM1","JM3","4F4","JM1"],[["626",1996,2002,"c"],["B-Series",1996,2009,"t"],["CX-3",2016,2021,"s"],["CX-30",2020,0,"s"],["CX-5",2013,0,"s"],["CX-50",2023,0,"s"],["CX-9",2007,2023,"s"],["CX-90",2024,0,"s"],["Mazda3",2004,0,"c"],["Mazda5",2006,2015,"v"],["Mazda6",2003,2021,"c"],["Millenia",1996,2002,"c"],["MPV",1996,2006,"v"],["MX-5 Miata",1996,0,"c"],["Protege",1996,2003,"c"],["RX-8",2004,2011,"c"],["Tribute",2001,2011,"s"]]],["Mercedes-Benz","mercedes",["WDD","4JG","WDD","W1Y"],[["C-Class",1996,0,"c"],["CLA",2014,0,"c"],["E-Class",1996,0,"c"],["S-Class",1996,0,"c"],["GL-Class",2007,2016,"s"],["GLA",2015,0,"s"],["GLC",2016,0,"s"],["GLE",2016,0,"s"],["GLS",2017,0,"s"],["M-Class",1998,2015,"s"],["Sprinter",2010,0,"v"]]],["Mercury","ford",["1ME","4M2","1ME","2MR"],[["Cougar",1999,2002,"c"],["Grand Marquis",1996,2011,"c"],["Mariner",2005,2011,"s"],["Milan",2006,2011,"c"],["Monterey",2004,2007,"v"],["Mountaineer",1997,2010,"s"],["Sable",1996,2005,"c"],["Sable",2008,2009,"c"],["Villager",1996,2002,"v"]]],["MINI","bmw",["WMW","WMZ"],[["Cooper",2002,0,"c"],["Countryman",2011,0,"s"]]],["Mitsubishi","mitsubishi",["JA3","JA4"],[["Eclipse",1996,2012,"c"],["Eclipse Cross",2018,0,"s"],["Endeavor",2004,2011,"s"],["Galant",1996,2012,"c"],["Lancer",2002,2017,"c"],["Mirage",1997,2002,"c"],["Mirage",2014,2024,"c"],["Montero",1996,2006,"s"],["Outlander",2003,0,"s"],["Outlander Sport",2011,0,"s"]]],["Nissan","nissan",["1N4","5N1","1N6","5N1"],[["350Z",2003,2009,"c"],["370Z",2009,2020,"c"],["Altima",1996,0,"c"],["Armada",2004,0,"s"],["Frontier",1998,0,"t"],["Juke",2011,2017,"s"],["Kicks",2018,0,"s"],["Maxima",1996,2023,"c"],["Murano",2003,0,"s"],["Pathfinder",1996,0,"s"],["Quest",1996,2017,"v"],["Rogue",2008,0,"s"],["Sentra",1996,0,"c"],["Titan",2004,2024,"t"],["Versa",2007,0,"c"],["Xterra",2000,2015,"s"],["Z",2023,0,"c"]]],["Pontiac","gm",["1G2","5GM","1G2","1GM"],[["Aztek",2001,2005,"s"],["Bonneville",1996,2005,"c"],["Firebird",1996,2002,"c"],["G6",2005,2010,"c"],["G8",2008,2009,"c"],["Grand Am",1996,2005,"c"],["Grand Prix",1996,2008,"c"],["Montana",1999,2006,"v"],["Solstice",2006,2009,"c"],["Sunfire",1996,2005,"c"],["Torrent",2006,2009,"s"]]],["Porsche","vw",["WP0","WP1"],[["911",1996,0,"c"],["Boxster",1997,0,"c"],["Cayenne",2003,0,"s"],["Macan",2015,2025,"s"],["Panamera",2010,0,"c"]]],["Ram","chrysler",["1C6","1C6","1C6","3C6"],[["1500",2011,0,"t"],["2500",2011,0,"t"],["3500",2011,0,"t"],["ProMaster",2014,0,"v"]]],["Saturn","gm",["1G8","5GZ"],[["Aura",2007,2009,"c"],["Ion",2003,2007,"c"],["L-Series",2000,2005,"c"],["Outlook",2007,2010,"s"],["S-Series",1996,2002,"c"],["Sky",2007,2009,"c"],["Vue",2002,2010,"s"]]],["Scion","toyota",["JTK","JTL"],[["FR-S",2013,2016,"c"],["tC",2005,2016,"c"],["xA",2004,2006,"c"],["xB",2004,2015,"c"],["xD",2008,2014,"c"]]],["Subaru","subaru",["JF1","JF2","JF1"],[["Ascent",2019,0,"s"],["Baja",2003,2006,"t"],["BRZ",2013,0,"c"],["Crosstrek",2013,0,"s"],["Forester",1998,0,"s"],["Impreza",1996,0,"c"],["Legacy",1996,2025,"c"],["Outback",1996,0,"s"],["Tribeca",2006,2014,"s"],["WRX",2002,0,"c"]]],["Suzuki","suzuki",["JS2","JS3"],[["Forenza",2004,2008,"c"],["Grand Vitara",1999,2013,"s"],["SX4",2007,2013,"c"]]],["Toyota","toyota",["4T1","2T3","5TF","5TD"],[["4Runner",1996,0,"s"],["86",2017,0,"c"],["Avalon",1996,2022,"c"],["C-HR",2018,2022,"s"],["Camry",1996,0,"c"],["Celica",1996,2005,"c"],["Corolla",1996,0,"c"],["Corolla Cross",2022,0,"s"],["Echo",2000,2005,"c"],["FJ Cruiser",2007,2014,"s"],["Grand Highlander",2024,0,"s"],["Highlander",2001,0,"s"],["Land Cruiser",1996,2021,"s"],["Land Cruiser",2024,0,"s"],["Matrix",2003,2013,"c"],["Prius",2001,0,"c"],["RAV4",1996,0,"s"],["Sequoia",2001,0,"s"],["Sienna",1998,0,"v"],["Solara",1999,2008,"c"],["Supra",2020,0,"c"],["Tacoma",1996,0,"t"],["Tundra",2000,0,"t"],["Venza",2009,2015,"s"],["Venza",2021,2024,"s"],["Yaris",2007,2020,"c"]]],["Volkswagen","vw",["3VW","1V2","3VW","WV2"],[["Atlas",2018,0,"s"],["Atlas Cross Sport",2020,0,"s"],["Beetle",1998,2019,"c"],["CC",2009,2017,"c"],["Eos",2007,2016,"c"],["Golf",1996,2021,"c"],["GTI",1996,0,"c"],["Jetta",1996,0,"c"],["Passat",1996,2022,"c"],["Routan",2009,2014,"v"],["Taos",2022,0,"s"],["Tiguan",2009,0,"s"],["Touareg",2004,2017,"s"]]],["Volvo","volvo",["YV1","YV4"],[["850",1996,1997,"c"],["S60",2001,0,"c"],["S70",1998,2000,"c"],["S80",1999,2016,"c"],["S90",2017,0,"c"],["V60",2015,0,"c"],["V70",1998,2010,"c"],["XC40",2019,0,"s"],["XC60",2010,0,"s"],["XC70",2003,2016,"s"],["XC90",2003,0,"s"]]]];
+  var FIRST=1996,LATEST=2027;
+  function findMake(name){for(var i=0;i<CAT.length;i++)if(CAT[i][0]===name)return CAT[i];return null;}
+  function sold(m,y){return y>=m[1]&&y<=(m[2]||LATEST);}
+  function makesFor(y){var r=[];CAT.forEach(function(m){if(m[3].some(function(x){return sold(x,y);}))r.push(m[0]);});return r.sort();}
+  function modelsFor(y,make){var m=findMake(make),s={};if(!m)return [];m[3].forEach(function(x){if(sold(x,y))s[x[0]]=1;});return Object.keys(s).sort();}
+  function validCar(y,make,model){
+    y=Math.max(FIRST,Math.min(LATEST,y|0));
+    var ms=makesFor(y),mk=ms.indexOf(make)>=0?make:(ms.indexOf('Ford')>=0?'Ford':ms[0]);
+    var mds=modelsFor(y,mk);
+    return {year:y,make:mk,model:mds.indexOf(model)>=0?model:mds[0]};
+  }
+  var PNAME={pwm:'SAE J1850 PWM',vpw:'SAE J1850 VPW',iso:'ISO 9141-2 (K-line)',kwp:'ISO 14230 KWP2000',can:'CAN'};
+  var GROUPNAME={ford:'Ford',mazda:'Mazda',gm:'GM',chrysler:'Chrysler',toyota:'Toyota',subaru:'Subaru',honda:'Honda',nissan:'Nissan',hyundaiKia:'Hyundai / Kia',vw:'Volkswagen',bmw:'BMW',mercedes:'Mercedes-Benz',mitsubishi:'Mitsubishi',jaguarLandRover:'Jaguar / Land Rover',suzuki:'Suzuki',volvo:'Volvo'};
+  function protocolFor(y,g){
+    if(y>=2008)return 'can';
+    var canFrom=2006,kwpFrom=2002,legacy='iso';
+    if(g==='ford'){legacy='pwm';canFrom=2005;kwpFrom=9999;}
+    else if(g==='mazda'){legacy='pwm';canFrom=2004;kwpFrom=9999;}
+    else if(g==='gm'){legacy='vpw';canFrom=2007;kwpFrom=9999;}
+    else if(g==='chrysler'){legacy='vpw';canFrom=2005;kwpFrom=9999;}
+    else if(g==='toyota'||g==='subaru'){kwpFrom=2003;canFrom=2005;}
+    else if(g==='honda'||g==='nissan'){kwpFrom=2003;canFrom=2006;}
+    else if(g==='hyundaiKia'||g==='mitsubishi'){kwpFrom=2003;canFrom=2007;}
+    else if(g==='bmw'){kwpFrom=2002;canFrom=2007;}
+    if(y>=canFrom)return 'can';
+    if(y>=kwpFrom)return 'kwp';
+    return legacy;
+  }
+  // A real factory transmission code for each maker group, from the app's code database.
+  var OEM_TRANS={ford:['P1741','Torque converter clutch control error',"The torque converter clutch isn't locking up the way the transmission asked."],
+    mazda:['P1711','Transmission fluid temperature sensor circuit out of self test range',"The transmission fluid temperature sensor gave a reading its self-test didn't expect."],
+    gm:['P1814','Torque converter overstressed',"The torque converter has been working too hard, usually from heavy loads or slipping."],
+    chrysler:['P1740','TCC or OD solenoid performance',"The torque converter clutch or overdrive solenoid isn't doing its job properly."],
+    toyota:['P1765','Linear shift solenoid circuit fault',"One of the transmission's shift solenoids has a circuit problem."],
+    subaru:['P1703','Low clutch timing control solenoid valve circuit malfunction',"The solenoid that times the low clutch has a circuit problem."],
+    honda:['P1656','Automatic transmission system malfunction',"The automatic transmission's control system reported a fault."],
+    nissan:['P1760','Overrun clutch solenoid valve circuit',"The circuit for the transmission's overrun clutch solenoid valve has a fault."],
+    hyundaiKia:['P1743','Torque converter clutch solenoid valve open or short',"The torque converter clutch solenoid's wiring is open or shorted."],
+    vw:['P1813','Pressure control solenoid 1 electrical',"Transmission pressure control solenoid 1 has an electrical fault."],
+    bmw:['P1734','Pressure control solenoid B electrical',"Transmission pressure control solenoid B has an electrical fault."],
+    mercedes:['P1781','Upshift delay switchover valve',"The valve that delays upshifts while the engine warms up isn't working right."],
+    mitsubishi:['P1750','Solenoid assembly',"The transmission's solenoid assembly has a fault."],
+    jaguarLandRover:['P1731','Inconsistent gear ratio',"The gear ratio the transmission measured doesn't match the gear it's in, which often means slipping."],
+    suzuki:['P1715','PNP switch circuit fault',"The park/neutral position switch circuit has a fault, so the computer may not know which gear is selected."]};
+  // VIN in the maker's format, with the right model-year character and check digit.
+  var YC='ABCDEFGHJKLMNPRSTVWXY123456789',VC='0123456789ABCDEFGHJKLMNPRSTUVWXYZ',LT='ABCDEFGHJKLMNPRSTUVWXYZ';
+  var VV={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};
+  var VW=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+  function checkDigit(v){var s=0;for(var i=0;i<17;i++){var c=v.charAt(i);s+=(/[0-9]/.test(c)?+c:(VV[c]||0))*VW[i];}var r=s%11;return r===10?'X':String(r);}
+  function makeVin(car,wmi){
+    if(car.name==='2025 Ford F-150')return '1FTFW1EG9SFA12345';
+    var h=0x811C9DC5,key=car.make+'|'+car.model,i;
+    for(i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),0x01000193)&0x7FFFFFFF;
+    function next(n){h=(Math.imul(h,1103515245)+12345)&0x7FFFFFFF;return (h>>8)%n;}
+    var vds='';
+    for(i=0;i<5;i++)vds+=i===3?(car.year>=2010?LT.charAt(next(LT.length)):String(next(10))):VC.charAt(next(VC.length));
+    var plant=LT.charAt(next(LT.length)),serial=String(100000+next(900000));
+    var d=wmi+vds+'0'+YC.charAt((car.year-1980)%30)+plant+serial;
+    return d.slice(0,8)+checkDigit(d)+d.slice(9);
+  }
+  function buildCar(y,make,model){
+    var p=validCar(y,make,model),m=findMake(p.make),info=null;
+    m[3].forEach(function(x){if(!info&&x[0]===p.model&&sold(x,p.year))info=x;});
+    m[3].forEach(function(x){if(!info&&x[0]===p.model)info=x;});
+    var body=info[3],bi={c:0,s:1,t:2,v:3}[body],w=m[2][bi<m[2].length?bi:0];
+    var car={year:p.year,make:p.make,model:p.model,group:m[1],body:body,name:p.year+' '+p.make+' '+p.model};
+    car.noun={c:'car',s:'SUV',t:'truck',v:'van'}[body];
+    car.vin=makeVin(car,w);
+    car.proto=protocolFor(car.year,car.group);
+    car.can=car.proto==='can';
+    car.ms=((car.group==='ford'||car.group==='mazda')&&car.year<=2019||car.group==='jaguarLandRover'&&car.year<=2016)&&car.can;
+    car.sw=car.group==='gm'&&car.can&&car.year<=2016;
+    car.turbo=car.name==='2025 Ford F-150';
+    // Heavy-duty pickups run as diesels in the demo, so the diesel checks can be tried.
+    car.diesel=car.can&&car.year>=2011&&/^(F-250 Super Duty|Silverado 2500HD|Sierra 2500HD|2500|3500)$/.test(car.model);
+    if(car.diesel)car.noun='diesel truck';
+    car.miles=Math.max(1,new Date().getFullYear()+1-car.year)*11800;
+    var g=car.group,awd=body==='t'||body==='s',y2=car.year,n;
+    // How many modules answer a full scan (the same list the apps' demo adapter answers from).
+    if(!car.can)n=car.proto==='kwp'?3:1;
+    else if(g==='ford'||g==='mazda')n=car.ms?(8+(y2>=2010)+(y2>=2011)*3+(y2>=2008)+(awd||body==='v')):(9+awd);
+    else if(car.sw)n=9;
+    else if(g==='jaguarLandRover'&&car.ms)n=8;
+    else n={gm:8,chrysler:7,toyota:9,subaru:7,honda:7,nissan:7,hyundaiKia:7,vw:8,bmw:7}[g]||6;
+    car.modules=n;
+    var pid={};
+    [0x04,0x05,0x06,0x07,0x0B,0x0C,0x0D,0x0E,0x0F,0x10,0x11,0x15].forEach(function(x){pid[x]=1;});
+    if(y2>=2001)pid[0x1F]=1;
+    if(y2>=2005||car.can)[0x2F,0x30,0x31,0x33,0x3C,0x42,0x46].forEach(function(x){pid[x]=1;});
+    if(car.can)pid[0x4E]=1;
+    if(y2>=2015)pid[0x5C]=1;
+    if(car.can&&y2>=2015)pid[0x7F]=1;
+    // Diesels don't report fuel trims, timing advance or downstream oxygen sensors; they add
+    // fuel rail pressure, exhaust temperature, engine hours and the DEF level.
+    if(car.diesel){[0x06,0x07,0x0E,0x15,0x3C].forEach(function(x){delete pid[x];});[0x23,0x78,0x7F,0x85].forEach(function(x){pid[x]=1;});}
+    car.pid=pid;
+    return car;
+  }
+  function protoNote(car){
+    var d=car.diesel?'Simulated with a diesel engine, so you can try the diesel checks: particulate filter, DEF and exhaust temperature. ':'';
+    return (d+protoNote2(car)).trim();
+  }
+  function protoNote2(car){
+    if(!car.can)return 'A '+car.year+' uses an older network ('+PNAME[car.proto]+'). You’ll see what the app can read on it: engine codes, live data and readiness'+(car.proto==='kwp'?', plus ABS and airbag':'')+'.';
+    if(car.ms)return 'Its body modules (climate, doors, radio) are on a separate MS-CAN bus; the demo adapter reaches them.';
+    if(car.sw)return 'Its radio, climate and keyless entry are on GM’s single-wire CAN bus; the demo adapter reaches them.';
+    return '';
+  }
+
+  var CAR,V,SYS,totalFaults;
+  var uLabel={low:'Fix when convenient',medium:'Get it checked soon',high:'Get it checked right away',stop:'Stop driving'};
+  var uColor={low:'var(--ia)',medium:'var(--iorg)',high:'var(--ired)',stop:'var(--ired)'};
+  var uIcon={low:'info',medium:'circ',high:'tri',stop:'tri'};
+  var C={
+    'P0420':{kind:'Stored',u:'low',h:"The catalytic converter isn't cleaning the exhaust as well as it should.",a:["Emissions test: the car will fail","Sometimes a rotten-egg smell"],d:"Safe to drive. Fix before your next emissions test.",f:["Check for exhaust leaks and oxygen sensor problems first","Fix any misfires (they cause this)","Replace the catalytic converter"]},
+    'P0299':{kind:'Stored',u:'medium',h:"The turbocharger isn't making as much boost as the engine asked for.",a:["Power, especially when towing or passing","Gas mileage"],d:"Safe to drive gently. Get it checked soon, and avoid heavy towing until it's fixed.",f:["Leaking intercooler hose or boot (most common)","Wastegate actuator or its vacuum line","Boost pressure sensor","Turbocharger"]},
+    'P0171':{kind:'Stored',u:'medium',h:"The engine is running lean: more air is getting in than the computer can match with fuel.",a:["Smooth idle and power","Gas mileage","Can lead to misfires if it gets worse"],d:"Safe to drive. Get it checked soon.",f:["Vacuum leak: a cracked hose or intake gasket (most common)","Dirty mass air flow sensor","Leaking PCV valve or hose","Weak fuel pump or clogged fuel filter"]},
+    'P0300':{kind:'Pending',u:'high',h:"The engine is misfiring: fuel isn't burning properly, so it shakes or loses power.",a:["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],d:"Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",f:["Spark plug","Ignition coil","Fuel injector","Vacuum leak"],note:"Pending: seen once but not confirmed. If it happens again, the warning light will come on."},
+    'P0715':{kind:'Stored',u:'medium',h:"A speed sensor inside the transmission isn't reading right.",a:["Shifting: it may shift harshly or stay in one gear","Sometimes the speedometer"],d:"Drive gently. Get it checked soon.",f:["The speed sensor","Wiring or connector at the transmission","Metal debris on the sensor (from transmission wear)"]},
+    'C0035':{kind:'Stored',u:'medium',h:"The ABS / traction control system has a problem.",a:["Anti-lock brakes (switched off)","Traction and stability control (switched off)","Sometimes the speedometer and cruise control"],d:"Your normal brakes still work. Leave extra stopping distance, especially in rain or snow.",f:["Wheel speed sensor or its wiring (most common)","Dirty or cracked tone ring","ABS module"]},
+    'U0121':{kind:'Stored',u:'medium',h:"Two of the car's computers can't talk to each other.",a:["Features run by the ABS control module may not work."],d:"Usually safe to drive. Check the other codes: they often point to the real cause.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","The module that stopped responding"]},
+    'B1318':{kind:'Stored',u:'low',h:"The body control module saw the battery voltage drop too low at some point.",a:["Some electrical features may switch off to save the battery"],d:"Safe to drive. Have the battery and charging tested if it keeps happening.",f:["Test the battery (Battery & Charging Test in Tools)","Clean and tighten the battery terminals","Look for something draining the battery while parked"],note:"Factory code: Battery voltage low. Manufacturer codes like this are read free, alongside the generic ones."},
+    'B1249':{kind:'Stored',u:'low',h:"The climate control's blend door isn't moving where it was told, so air may come out too hot or too cold.",a:["Heating and air conditioning temperature","Defrost"],d:"Safe to drive. Fix it before you need the defroster.",f:["Blend door actuator, a small motor behind the dash (most common)","Broken blend door","Wiring to the actuator"],note:"Factory code: Blend door failure. It comes from a body module on the MS-CAN network, which a fully capable adapter like the MX Wi-Fi can reach."}
+  };
+  Object.keys(OEM_TRANS).forEach(function(g){
+    var o=OEM_TRANS[g];
+    C[o[0]]={kind:'Stored',u:'medium',h:o[2],a:["Shifting may be harsh, late or slipping","The transmission may go into limp mode"],d:"Drive gently and get it checked soon.",f:["Check the transmission fluid level and condition first","Wiring and connector at the transmission","The part named in the code","Transmission control module (rare)"],note:'Factory code ('+GROUPNAME[g]+'): '+o[1]+'. Manufacturer codes like this are read free, alongside the generic ones.'};
+  });
+  // More codes the simulation can pick from (plain-language, like the app).
+  var WHEEL={C0035:'left-front',C0040:'right-front',C0045:'left-rear',C0050:'right-rear'};
+  Object.keys(WHEEL).forEach(function(k){
+    C[k]={kind:'Stored',u:'medium',h:"The ABS / traction control system has a problem with the "+WHEEL[k]+" wheel speed sensor.",a:C.C0035.a,d:C.C0035.d,f:["The "+WHEEL[k]+" wheel speed sensor or its wiring (most common)","Dirty or cracked tone ring","ABS module"]};
+  });
+  [1,2,3,4].forEach(function(n){
+    C['P030'+n]={kind:'Stored',u:'high',h:"Cylinder "+n+" is misfiring: the fuel in it isn't burning properly, so the engine shakes or loses power.",a:["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],d:"Drive gently and get it checked soon. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",f:["Ignition coil on cylinder "+n+" (swap it with a neighboring one to test)","Spark plug","Fuel injector","Low compression (rare)"]};
+  });
+  C.P0174={kind:'Stored',u:'medium',h:"The other side of the engine (bank 2) is running lean too: more air is getting in than the computer can match with fuel.",a:C.P0171.a,d:C.P0171.d,f:["Vacuum leak that affects both sides, such as the intake gasket (most common)","Dirty mass air flow sensor","Weak fuel pump or clogged fuel filter"],note:"Lean codes on both banks together point to something both sides share, like a vacuum leak or the air flow sensor."};
+  C.P0128={kind:'Stored',u:'low',h:"The engine is taking too long to warm up, usually because the thermostat is stuck open.",a:["Heater output (lukewarm in winter)","Gas mileage"],d:"Safe to drive. Replace the thermostat when convenient.",f:["Thermostat stuck open (most common)","Coolant temperature sensor","Low coolant level"]};
+  C.P0135={kind:'Stored',u:'low',h:"The heater in the front oxygen sensor isn't working, so the sensor is slow to start reading after a cold start.",a:["Gas mileage and emissions right after a cold start","Emissions test (the monitor won't finish)"],d:"Safe to drive. Fix it before your next emissions test.",f:["Oxygen sensor (bank 1, sensor 1) with a failed heater (most common)","Blown fuse for the sensor heater","Wiring or connector to the sensor"]};
+  C.P0455={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a large leak, often just a loose or missing gas cap.",a:["Sometimes a fuel smell","Emissions test: the car will fail"],d:"Safe to drive. Check the gas cap first: tighten it until it clicks.",f:["Loose, missing or worn gas cap (most common)","Cracked EVAP hose","Purge or vent valve stuck open"]};
+  C.P0456={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a very small leak.",a:["Emissions test: the car will fail"],d:"Safe to drive. Fix it before your next emissions test.",f:["Worn gas cap seal (try a new cap first, it's cheap)","Small crack in an EVAP hose","Leaking purge or vent valve"]};
+  C.P0442={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a small leak.",a:["Sometimes a fuel smell","Emissions test: the car will fail"],d:"Safe to drive. Check the gas cap first.",f:["Loose or worn gas cap (most common)","Cracked EVAP hose","Leaking purge or vent valve"]};
+  C.P0700={kind:'Stored',u:'medium',h:"The transmission computer found a problem and turned on the check engine light.",a:["Shifting may be harsh or late","The transmission may go into limp mode"],d:"Drive gently and get it checked soon.",f:["Read the transmission computer's own code (a full scan shows it)","Check the transmission fluid level and condition","Wiring to the transmission"]};
+  C.P0741={kind:'Stored',u:'medium',h:"The torque converter clutch isn't locking up, so the transmission slips a little at highway speed.",a:["Gas mileage on the highway","Transmission temperature"],d:"Safe to drive gently. Get it checked soon.",f:["Check the transmission fluid level and condition first","Torque converter clutch solenoid","Worn torque converter"]};
+  C.P0730={kind:'Stored',u:'high',h:"The transmission is slipping: the gear it's in doesn't match the speed of the car.",a:["Shifting and acceleration","Can damage the transmission if ignored"],d:"Drive gently and only as far as needed. Get it checked right away.",f:["Check the transmission fluid level and condition first","Shift solenoid","Worn clutches inside the transmission"]};
+  C.U0100={kind:'Stored',u:'medium',h:"A module lost contact with the engine computer for a moment.",a:["Gauges or warning lights may act up","Features that need engine data may switch off"],d:"Usually safe to drive. If the engine also stalls or won't start, get it checked right away.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","Engine computer power or ground"]};
+  C.U0140={kind:'Stored',u:'medium',h:"A module lost contact with the body control module.",a:["Lights, locks or wipers may act up"],d:"Usually safe to drive. Check the other codes: they often point to the real cause.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","Body control module"]};
+
+  // Diesel exhaust codes (only on the diesel demo trucks). dx: grouped as "Diesel exhaust" in the
+  // inspection; cost: why the inspection rates it higher than the driving advice.
+  var DPF_COST='Worth more than the driving advice says: a new particulate filter is one of the most expensive diesel repairs.';
+  C.P2463={kind:'Stored',u:'medium',dx:1,cost:DPF_COST,h:"The diesel particulate filter (it traps soot from the exhaust) is clogged, or its sensors aren't reading right.",a:["Power: the engine may go into limp mode","Emissions"],d:"A long drive at highway speed often lets it clean itself. If the light stays on, get it checked soon.",f:["Filter full of soot after lots of short trips: needs a highway drive or a forced cleaning","Something making extra soot: a leaking injector, an EGR fault or a boost leak","Pressure sensor or its hoses","Exhaust temperature sensor"]};
+  C.P2459={kind:'Stored',u:'medium',dx:1,cost:DPF_COST,h:"The diesel particulate filter is cleaning itself too often, or a cleaning is taking too long.",a:["Fuel economy","The filter can clog if cleanings keep failing"],d:"A long drive at highway speed often helps. If the light stays on, get it checked soon.",f:["Lots of short trips that stop cleanings part-way","Something making extra soot: a leaking injector, an EGR fault or a boost leak","Exhaust temperature or pressure sensor"]};
+  C.P20EE={kind:'Stored',u:'medium',dx:1,cost:'Worth more than the driving advice says: DEF and SCR catalyst repairs can be expensive, and the truck can limit its speed until they are done.',h:"The DEF (SCR) system isn't cleaning enough pollution out of the exhaust.",a:["Emissions","The vehicle may limit speed when the DEF warning countdown runs out"],d:"Fix it soon: the dashboard countdown shows how long until it limits speed.",f:["Old, diluted or wrong fluid in the DEF tank","A NOx sensor reading wrong","DEF injector clogged with crystals","Worn SCR catalyst (expensive)"]};
+  C.P203F={kind:'Stored',u:'medium',dx:1,h:"The diesel exhaust fluid (DEF) tank is low or empty.",a:["The vehicle will limit speed, or may not restart, if the tank runs empty"],d:"Fill the DEF tank (the blue cap) with fresh DEF soon.",f:["The DEF tank needs filling","DEF level sensor"]};
+
+  // Most likely cause for each code: the same answers the apps give (shared plain-English rules).
+  var LIKELY={"P0420":"A worn-out catalytic converter","P0299":"A leaking boost hose or clamp, or a faulty boost control solenoid","P0171":"A vacuum leak, such as a cracked hose","P0300":"A worn spark plug or a failing ignition coil","P0715":"Transmission speed sensor or its wiring","C0035":"Wheel speed sensor or its wiring","C0040":"Wheel speed sensor or its wiring","C0045":"Wheel speed sensor or its wiring","C0050":"Wheel speed sensor or its wiring","U0121":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","P0301":"A worn spark plug or a failing ignition coil","P0302":"A worn spark plug or a failing ignition coil","P0303":"A worn spark plug or a failing ignition coil","P0304":"A worn spark plug or a failing ignition coil","P0174":"A vacuum leak, such as a cracked hose","P0128":"A thermostat stuck open","P0135":"A failed heater inside the oxygen sensor (the sensor is replaced)","P0455":"A loose, worn or missing gas cap","P0456":"A loose or worn gas cap, or a cracked vapor hose","P0442":"A loose or worn gas cap, or a cracked vapor hose","P0700":"Low or dirty transmission fluid, or a shift solenoid","P0741":"Low or worn fluid, or a faulty lockup solenoid","P0730":"Low or worn-out transmission fluid","U0100":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","U0140":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","B1318":"A weak battery or a loose or corroded battery cable","B1249":"A failed actuator, sensor or switch for that feature; for A/C codes, low refrigerant","P1741":"Low or worn fluid, or a faulty lockup solenoid","P1711":"Transmission fluid temperature sensor","P1814":"Low or worn fluid, or a faulty lockup solenoid","P1740":"Low or worn fluid, or a faulty lockup solenoid","P1765":"Transmission solenoid or its wiring","P1703":"Transmission solenoid or its wiring","P1656":"Low or dirty transmission fluid, or a shift solenoid","P1760":"Transmission solenoid or its wiring","P1743":"Low or worn fluid, or a faulty lockup solenoid","P1813":"Transmission solenoid or its wiring","P1734":"Transmission solenoid or its wiring","P1781":"Low or dirty transmission fluid, or a shift solenoid","P1750":"Low or dirty transmission fluid, or a shift solenoid","P1731":"Low or worn-out transmission fluid","P1715":"Transmission range sensor or its wiring","P2463":"Filter full of soot from lots of short trips","P2459":"Short trips, or the engine making extra soot","P20EE":"Poor DEF, a NOx sensor, or a clogged DEF injector","P203F":"The DEF tank needs filling"};
+
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function chance(p){return Math.random()<p;}
+  // The engine "story" behind a simulated scan. Each one keeps the codes, the Fuel & Health checks,
+  // the freeze frame and the smog monitors in agreement, and a new one is picked for every scan.
+  var STORIES=[
+    {id:'classic',w:2,gas:1},{id:'cyl',w:2,gas:1},{id:'lean',w:1.5,gas:1},{id:'evap',w:2,gas:1},{id:'thermo',w:1,gas:1},{id:'o2',w:1,gas:1},{id:'clean',w:1.5},
+    {id:'dpf',w:2,diesel:1},{id:'scr',w:2,diesel:1}
+  ];
+  var ENG;  // the current engine story
+  // The all-clear bell: the same four tones the iPhone app plays, made in the browser (no sound
+  // file). A browser only allows sound after a tap, so it is switched on when a scan is started.
+  var BELL=null,RING=false;
+  function armBell(){
+    try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!BELL)BELL=new A();if(BELL.state==='suspended')BELL.resume();}catch(e){}
+  }
+  function bell(){
+    try{
+      if(!BELL||BELL.state!=='running')return;
+      var t=BELL.currentTime+0.02,out=BELL.createGain();out.gain.value=0.5;out.connect(BELL.destination);
+      [[1,1,3],[2,.6,3.6],[2.76,.4,4.5],[5.4,.22,6]].forEach(function(p){
+        var o=BELL.createOscillator(),g=BELL.createGain();
+        o.type='sine';o.frequency.value=880*p[0];
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p[1]/4,t+0.005);g.gain.setTargetAtTime(0,t+0.005,1/p[2]);
+        o.connect(g);g.connect(out);o.start(t);o.stop(t+1.4);
+      });
+    }catch(e){}
+  }
+  function rollFaults(car){
+    // About one scan in four finds nothing wrong anywhere, so the all-clear screen (and its bell) turns up.
+    var allClear=chance(.25);
+    var list=STORIES.filter(function(x){return car.diesel?!x.gas:!x.diesel;});
+    var tot=0,r,i;list.forEach(function(x){tot+=x.w;});
+    r=Math.random()*tot;for(i=0;i<list.length;i++){r-=list[i].w;if(r<0)break;}
+    if(allClear){do{ENG=story('clean',car);}while(ENG.deleted);}
+    else ENG=story(list[Math.min(i,list.length-1)].id,car);
+    var kwp=car.proto==='kwp',oem=OEM_TRANS[car.group],trans=[],abs=[],body=[];
+    if(car.can&&chance(.35))trans=oem&&chance(.3)?['P0700',oem[0]]:[pick(['P0715','P0700','P0741','P0730'].concat(oem?[oem[0]]:[]))];
+    if((car.can||kwp)&&chance(.35)){abs=[pick(['C0035','C0040','C0045','C0050'])];if(car.can&&chance(.5))abs.push('U0121');}
+    if(car.ms){if(chance(.4))body=['B1249'];}
+    else if(car.can&&car.group==='ford'){if(chance(.35))body=['B1318'];}
+    else if(car.can&&chance(.2))body=[pick(['U0100','U0140'])];
+    if(allClear){trans=[];abs=[];body=[];}
+    SYS=[
+      {name:'Engine',icon:'engine',codes:ENG.codes},
+      {name:'Transmission',icon:'gears',codes:trans,na:!car.can},
+      {name:'Brakes / ABS',icon:'brake',codes:abs,na:!car.can&&!kwp},
+      {name:'Airbags',icon:'airbag',codes:[],na:!car.can&&!kwp},
+      {name:'Body & Electrical',icon:'carside',codes:body,na:!car.can}
+    ];
+    SYS.forEach(function(s){
+      if(s.na)s.codes=[];
+      // After Clear Codes, a module fault that is failing right now sets its code again as soon as the
+      // module re-checks, like the apps. Engine codes can't: their self-checks need a drive first.
+      s.back=s.name==='Engine'?[]:s.codes.filter(function(c){return C[c].kind!=='Pending'&&chance(.6);});
+      s.perm=[];
+    });
+    CLEARMSG='';
+    totalFaults=SYS.reduce(function(n,s){return n+s.codes.length;},0);
+    HEALTH=ENG.items.concat(baseItems(ENG));
+    TIPS[0]=ENG.tip||{i:'engine',t:'Keep up with maintenance',d:'No engine faults right now. A clean air filter, fresh spark plugs and the right oil keep the mileage where it should be.'};
+    SENSORS[0].v=ENG.rough?'812':'752';
+    SENSORS[2].v=ENG.id==='thermo'?'162°F':'197°F';
+    SENSORS[8].v=ENG.lean?'+4%':'+1%';
+    SENSORS[9].v=ENG.lean?'+7%':'+2%';
+    // Engine hours: a normal mix of driving, or (on some diesels) a work truck that idled a lot.
+    car.avgMph=car.diesel&&chance(.35)?pick([8,10,11]):pick([24,27,31]);
+    car.hours=Math.round(car.miles/car.avgMph);
+    SENSORS.forEach(function(x){
+      if(x.p===0x7F)x.v=car.hours.toLocaleString('en-US')+' h';
+      if(x.p===0x85)x.v=ENG.def+'%';
+    });
+    MONS.length=0;(car.diesel?DMONS:GMONS).forEach(function(m){MONS.push(m.slice());});
+    if(ENG.deleted)MONS.forEach(function(m){if(m[0]==='PM filter')m[1]='na';});
+    MONS.forEach(function(m){if(m[1]!=='na')m[1]=ENG.notReady.indexOf(m[0])>=0?'no':'ok';});
+    CLEARED=false;HIST={};BASE={};
+  }
+  function applyCar(car){
+    CAR=car;
+    V={make:car.name,vin:car.vin,volts:'14.1 V',adapter:'OBDLink MX Wi-Fi'};
+    var F={t:[26,19.8,21.4],s:[18.5,24.6,26.1],c:[14.5,31.2,33],v:[19.5,21.7,23.2]}[car.body];
+    FUEL={tank:F[0],mpg:F[1],now:F[2],gal:Math.round(F[0]*6.2)/10,reserve:Math.round(F[0]*0.6)/10,adj:1,matched:false};
+    OIL=9;PAUSED=false;REC=null;SAVED='';
+    rollFaults(car);
+    SEL=[];
+    if(car.diesel)[0x0C,0x0D,0x05,0x23,0x78,0x85].forEach(function(p){for(var j=0;j<SENSORS.length;j++)if(SENSORS[j].p===p)SEL.push(j);});
+    for(var i=0;i<SENSORS.length&&SEL.length<6;i++)if(hasSensor(i)&&SEL.indexOf(i)<0)SEL.push(i);
+  }
+  function hasSensor(i){return !!CAR.pid[SENSORS[i].p];}
+
+  // The app's four tabs, mirrored at the bottom of the screen.
+  var tab='car';
+  var LINKED=false;
+  var TABS=[{id:'car',label:'My Car',icon:'car',go:function(){LINKED?home():start();}},
+            {id:'live',label:'Live Data',icon:'gauge',go:liveData},
+            {id:'fuel',label:'Fuel',icon:'fuel',go:fuel},
+            {id:'tools',label:'Tools',icon:'wrench',go:tools}];
+  function tabbar(){
+    return '<div class="dtabs">'+TABS.map(function(t){
+      return '<button class="dtabb'+(t.id===tab?' on':'')+'" data-tab="'+t.id+'">'+ic(t.icon,23)+'<span class="tl">'+esc(t.label)+'</span></button>';
+    }).join('')+'</div>';
+  }
+  var TICK=null;
+  function stopTick(){if(TICK){clearInterval(TICK);TICK=null;}}
+  function on(id,f){var e=document.getElementById(id);if(e)e.onclick=f;}
+  // Anonymous demo counts (privacy.html): one tiny image per page load for "demo started" and "scan
+  // finished". Skipped in browsers where "Don't count my visits" is on.
+  var COUNTED={};
+  function count(name){
+    if(COUNTED[name])return;COUNTED[name]=1;
+    try{if(localStorage.getItem('bellsobd.noCount')==='1')return;}catch(e){}
+    var i=new Image(1,1);i.referrerPolicy='no-referrer';
+    i.src='https://github.com/cabell24277/bellsobd-site/releases/download/usage/'+name+'.gif';
+  }
+  function render(o){
+    stopTick();
+    var h='<div class="dnav">'+
+      (o.back?'<button class="dback" id="dBack">‹ '+esc(o.back)+'</button>':'')+
+      '<div class="dttl'+(o.lg?' lg':'')+'">'+esc(o.title)+'</div>'+
+      (o.back?'<div class="dsp"></div>':'')+'</div>';
+    screen.innerHTML=h+'<div class="dwrap">'+o.body+'</div>'+tabbar();
+    if(o.back){var b=document.getElementById('dBack');if(b)b.onclick=o.onBack;}
+    var tb=screen.querySelectorAll('.dtabb'),k;
+    for(k=0;k<tb.length;k++){tb[k].onclick=function(){var id=this.getAttribute('data-tab');tab=id;for(var j=0;j<TABS.length;j++){if(TABS[j].id===id){TABS[j].go();break;}}};}
+    if(o.after)o.after();
+  }
+  // The first screen, as in the apps: the 1996 link comes before any adapter steps.
+  function start(){
+    LINKED=false;
+    render({title:'My Car',lg:true,body:
+      '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996? It has no port for an adapter. Read its Check Engine light instead</span></button>'+
+      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
+      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
+      '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'
+    });
+    on('dBlinkStart',function(){blink('My Car',start);});
+    on('dSim',function(){count('web-demo-start');home();});
+  }
+  function home(){
+    LINKED=true;
+    render({title:'My Car',lg:true,body:
+      '<div class="dcard"><div class="drowh">'+
+        '<div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
+        '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">'+esc(V.make)+'</div>'+
+          '<div class="dvin">VIN '+esc(V.vin)+'</div>'+
+          '<div class="dsub"><span class="ddot" style="background:var(--iorg)"></span>Demo '+esc(CAR.noun)+' (simulated) · '+esc(V.adapter)+' · '+esc(V.volts)+'</div></div>'+
+      '</div></div>'+
+      '<div class="dcard"><div class="drowh">'+
+        '<div style="color:var(--ia)">'+ic('steth',38)+'</div>'+
+        '<div><div class="dstitle">Ready to scan</div><div class="dssub">Checks the engine, transmission, ABS, airbags and more. Takes about 30 seconds.</div></div>'+
+      '</div></div>'+
+      '<div class="dacts">'+
+        '<button class="dact fill" id="dScan">'+ic('search',25)+'Scan My Car</button>'+
+        '<button class="dact ghost" id="dErase">'+ic('eye',25)+'Check for Erased Codes</button>'+
+      '</div>'+
+      '<button class="dinsp" id="dInspect">'+ic('shield',21)+'Buying this car? Inspect it</button>'+
+      '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'+
+      '<button class="dbtn soft" id="dUnlink" style="margin-top:4px">Disconnect</button>'
+    });
+    document.getElementById('dScan').onclick=function(){rollFaults(CAR);scanning(results);};
+    document.getElementById('dErase').onclick=function(){scanning(erased,true);};
+    on('dUnlink',start);
+    on('dInspect',function(){inspectStart('My Car',home);});
+  }
+  function scanning(next,erase){
+    armBell();RING=!erase&&(!next||next===results);
+    render({title:'My Car',lg:true,body:
+      '<div class="dctr">'+
+        '<div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="dArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="dPc">0%</div></div>'+
+        '<div class="dscan" id="dSc">Starting scan…</div>'+
+      '</div>'
+    });
+    var steps=erase?['Reading the engine computer…','Reading distance since codes were cleared…','Counting warm-ups…','Checking readiness monitors…']:['Reading the engine computer…','Checking the transmission…','Checking ABS / brakes…','Checking the airbags…','Checking body modules…','Reading trouble codes…'];
+    var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc'),i=0,n=steps.length;
+    (function go(){
+      i++;
+      var p=i/n;
+      if(arc)arc.style.strokeDashoffset=(326.7*(1-p)).toFixed(1);
+      if(pc)pc.textContent=Math.round(p*100)+'%';
+      if(sc&&steps[i-1])sc.textContent=steps[i-1];
+      if(i>=n){setTimeout(function(){if(document.getElementById('dArc'))(next||results)();},520);}else{setTimeout(go,520);}
+    })();
+  }
+  // Permanent engine codes with no stored code left: the car keeps them until it confirms the repair.
+  function permOnly(s){return (s.perm||[]).filter(function(c){return s.codes.indexOf(c)<0;});}
+  function allPerm(){var o=[];SYS.forEach(function(s){permOnly(s).forEach(function(c){o.push(c);});});return o;}
+  function permNote(codes){
+    var n=codes.length;
+    return codes.join(', ')+(n===1?' is a permanent code':' are permanent codes')+'. A scan tool can’t erase '+(n===1?'a permanent code':'permanent codes')+
+      '; the car removes '+(n===1?'it':'them')+' by itself once it re-tests that problem and it passes, which takes some normal driving. If the problem isn’t fixed, the code comes back as a stored code and the check engine light turns on again.';
+  }
+  function results(){
+    count('web-demo-done');
+    var tiles=SYS.map(function(s,idx){
+      var faults=s.codes.length>0, perm=!faults&&permOnly(s).length>0, col=s.na?'var(--imut)':faults?'var(--ired)':perm?'var(--iorg)':'var(--ia)';
+      var badge=s.na?'<span style="color:var(--imut)">'+ic('info',21)+'</span>':faults?'<span style="color:var(--ired)">'+ic('tri',21)+'</span>':perm?'<span style="color:var(--iorg)">'+ic('tri',21)+'</span>':'<span style="color:var(--igrn)">'+ic('ok',21)+'</span>';
+      var np=permOnly(s).length;
+      var st=s.na?'Not reachable':faults?(s.codes.length+' code'+(s.codes.length===1?'':'s')):perm?(np+' permanent code'+(np===1?'':'s')):'OK';
+      return '<button class="dsq" data-i="'+idx+'"><div class="sr"><div class="stile" style="background:color-mix(in srgb,'+col+' 14%,transparent);color:'+col+'">'+ic(s.icon,19)+'</div>'+badge+'</div>'+
+        '<div class="snm">'+esc(s.name)+'</div><div class="sst'+(faults?' bad':'')+'"'+(perm?' style="color:var(--iorg)"':'')+'>'+st+'</div></button>';
+    }).join('');
+    var perms=allPerm();
+    render({title:'My Car',lg:true,body:
+      '<div class="dcard"><div class="drowh">'+
+        (totalFaults?'<div style="color:var(--ired)">'+ic('tri',40)+'</div>':perms.length?'<div style="color:var(--iorg)">'+ic('info',40)+'</div>':'<div style="color:var(--igrn)">'+ic('ok',40)+'</div>')+
+        '<div><div class="dstitle">'+(totalFaults?(totalFaults+perms.length)+' problem'+(totalFaults+perms.length===1?'':'s')+' found':perms.length?perms.length+' permanent code'+(perms.length===1?'':'s'):'No problems found')+'</div><div class="dssub">Scanned just now · '+CAR.modules+' module'+(CAR.modules===1?'':'s')+' checked</div></div>'+
+      '</div></div>'+
+      '<div class="dseclbl">Systems</div>'+
+      '<div class="dgrid">'+tiles+'</div>'+
+      (CLEARMSG?'<div class="dcard"'+(/came straight back/.test(CLEARMSG)?' style="border:1px solid var(--iorg)"':'')+'><div class="dln" style="margin:0">'+
+        '<span style="color:'+(/came straight back/.test(CLEARMSG)?'var(--iorg)':/permanent code/.test(CLEARMSG)?'var(--imut)':'var(--igrn)')+'">'+ic(/came straight back/.test(CLEARMSG)?'tri':/permanent code/.test(CLEARMSG)?'info':'ok',18)+'</span><div>'+esc(CLEARMSG)+'</div></div></div>':'')+
+      (!CLEARMSG&&perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--imut)">'+ic('info',18)+'</span><div class="dssub" style="margin:0">'+esc(permNote(perms))+'</div></div></div>':'')+
+      (!totalFaults&&!perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div class="dssub" style="margin:0"><strong style="color:var(--igrn)">If you hear the ding, it&#8217;s in the green.</strong> The app rings this bell when a scan finds no problems (Android and Windows from 2.9 beta).</div></div></div>':'')+
+      '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each scan picks a different set of problems.</div>'+
+      '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
+      (totalFaults?'<button class="dbtn softred" id="dClear">Clear Codes</button>':'')+
+      '<button class="dbtn soft" id="dNotes">'+ic('chat',20)+' Send Notes to Developer</button>',
+      after:function(){
+        if(RING){RING=false;if(!totalFaults&&!perms.length)bell();}
+        on('dClear',clearCodes);
+        on('dNotes',function(){notes('My Car',results);});
+        var q=screen.querySelectorAll('.dsq'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){openSystem(+this.getAttribute('data-i'));};}
+        on('dAgain',function(){CLEARMSG='';if(!CLEARED)rollFaults(CAR);scanning(results);});
+      }
+    });
+  }
+  function openSystem(idx){
+    var s=SYS[idx];
+    if(s.na){
+      render({title:s.name,back:'My Car',onBack:results,body:
+        '<div class="dcard"><div class="drowh">'+
+          '<div class="dtile" style="background:color-mix(in srgb,var(--imut) 15%,transparent);color:var(--imut)">'+ic('info',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">Not reachable on this '+esc(CAR.noun)+'</div><div class="dssub">'+esc(CAR.name)+' · '+esc(PNAME[CAR.proto])+'</div></div>'+
+        '</div></div>'+
+        '<div class="dcard"><div class="dtxt">Cars from before about 2008 use an older diagnostic network. On a '+esc(CAR.year)+' '+esc(CAR.make)+', an OBD-II adapter can reach the engine computer'+(CAR.proto==='kwp'?', the ABS and the airbags':'')+', but not this system. The app tells you exactly what your car allows.</div></div>'
+      });
+      return;
+    }
+    if(s.codes.length===0&&!permOnly(s).length){
+      render({title:s.name,back:'My Car',onBack:results,body:
+        '<div class="dcard"><div class="drowh">'+
+          '<div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">No problems</div><div class="dssub">All modules in this system reported no stored faults.</div></div>'+
+        '</div></div>'
+      });
+      return;
+    }
+    var rows=s.codes.map(function(code){
+      var c=C[code], pend=c.kind==='Pending';
+      var bg=pend?'color-mix(in srgb,var(--iorg) 16%,transparent)':'color-mix(in srgb,var(--ired) 16%,transparent)';
+      var fg=pend?'var(--iorg)':'var(--ired)';
+      return '<button class="dcc" data-code="'+code+'"><div style="flex:1;min-width:0">'+
+        '<div><span class="ccode">'+esc(code)+'</span><span class="dpill" style="background:'+bg+';color:'+fg+'">'+c.kind.toUpperCase()+'</span></div>'+
+        '<div class="cpl">'+esc(c.h)+'</div>'+
+        '<div class="curg" style="color:'+uColor[c.u]+'">'+ic(uIcon[c.u],14)+' '+esc(uLabel[c.u])+'</div></div>'+
+        '<span class="dchev">›</span></button>';
+    }).join('')+permOnly(s).map(function(code){
+      return '<button class="dcc" data-code="'+code+'"><div style="flex:1;min-width:0">'+
+        '<div><span class="ccode">'+esc(code)+'</span><span class="dpill" style="background:color-mix(in srgb,var(--imut) 16%,transparent);color:var(--imut)">PERMANENT</span></div>'+
+        '<div class="cpl">'+esc(C[code].h)+'</div>'+
+        '<div class="curg" style="color:var(--imut)">'+ic('info',14)+' The car removes it by itself once it re-tests the problem and it passes.</div></div>'+
+        '<span class="dchev">›</span></button>';
+    }).join('');
+    render({title:s.name,back:'My Car',onBack:results,body:
+      '<div class="dslbl" style="margin-bottom:2px">Codes</div>'+rows,
+      after:function(){
+        var q=screen.querySelectorAll('.dcc'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){openCode(this.getAttribute('data-code'),idx);};}
+      }
+    });
+  }
+  function openCode(code,sysI,bk){
+    var c=C[code];
+    var affects=c.a.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('');
+    var fixes=c.f.map(function(x){return '<div class="dln">'+ic('wrench',17)+'<div>'+esc(x)+'</div></div>';}).join('');
+    var good=c.note?('<div class="dcard"><div class="dslbl">Good to know</div><div class="dtxt">'+esc(c.note)+'</div></div>'):'';
+    render({title:code,back:bk?bk.label:SYS[sysI].name,onBack:bk?bk.fn:function(){openSystem(sysI);},body:
+      '<div class="dcard">'+
+        '<div class="dbig">'+esc(code)+'</div>'+
+        '<div class="dhl">'+esc(c.h)+'</div>'+
+        '<div class="dcap" style="background:'+uColor[c.u]+'">'+esc(uLabel[c.u])+'</div>'+
+      '</div>'+
+      '<div class="dcard"><div class="dslbl">What it affects</div>'+affects+'</div>'+
+      '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">'+esc(c.d)+'</div></div>'+
+      (LIKELY[code]?'<div class="dcard"><div class="dslbl">Most likely cause</div><div class="dtxt">'+esc(LIKELY[code])+'</div></div>':'')+
+      good+
+      '<div class="dlock"><div class="lkt">'+ic('wrench',18)+'Common fixes (most likely first)</div>'+
+        '<div class="lkz">'+fixes+'</div>'+
+        '<div class="lkn">🔒 Repair guides: free for your first 6 checks, then Pro</div></div>'
+    });
+  }
+  // ---- Fuel & Health tab (the newest feature: live mpg + Miles to Empty) ----
+  function stat(k,v){return '<div class="dst"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>';}
+  // Fuel & Health checks for each engine story. They agree with the simulated codes; tap any item for advice.
+  function turboItem(){return {icon:'gauge',st:'bad',t:'Turbo boost',d:'Boost is lower than the engine asked for (P0299), often a leaking intake hose or clamp.',v:'4 psi low',code:'P0299',
+      m:'Under load the turbo made about 4 psi less boost than the engine asked for. The truck feels slow, especially when towing or passing.',
+      s:['Look over the intake hoses and clamps between the turbo, the intercooler and the engine for oil, cracks or loose clamps.','Avoid heavy towing until it’s fixed.','A shop can smoke-test the intake to find a leak in minutes.'],
+      mech:'P0299 underboost, about 4 psi below desired under load. Please smoke-test the charge-air system.',urg:'Get it checked soon'};}
+  function leanItem(both){return {icon:'gauge',st:'bad',t:'Vacuum leak',d:'The engine is pulling in air the sensors didn’t measure ('+(both?'P0171 and P0174':'P0171')+'), often a cracked hose or intake gasket.',v:'Likely',code:'P0171',
+      m:'The engine computer had to add a lot of extra fuel to make up for unmeasured air, enough to set a lean code'+(both?' on both sides of the engine':'')+'. A vacuum leak is the usual cause, and it’s worst at idle.',
+      s:['With the engine idling, listen for a hiss around the intake.','Check the intake hoses and the PCV valve hose for cracks or loose fittings.','A shop can smoke-test the intake to find a leak in minutes.'],
+      mech:(both?'P0171 and P0174':'P0171')+' system too lean, with total fuel trim about +11% at idle. Please smoke-test the intake.',urg:'Get it checked soon'};}
+  var FF_TURBO={code:'P0299',rows:[['Vehicle speed','47 mph'],['Engine RPM','2,860'],['Engine load','78%'],['Boost (manifold)','9.1 psi'],['Throttle','64%'],['Coolant temp','196°F'],['Intake air temp','91°F'],['Short-term fuel trim','+12%'],['Long-term fuel trim','+7%'],['Fuel system','Closed loop']],
+    text:'It happened while accelerating hard at highway speed. Boost was low and the fuel trim was lean, which points to an intake leak rather than a worn turbo.'};
+  var FF_LEAN={code:'P0171',rows:[['Vehicle speed','0 mph'],['Engine RPM','742'],['Engine load','21%'],['Manifold pressure','4.6 psi'],['Throttle','12%'],['Coolant temp','195°F'],['Intake air temp','84°F'],['Short-term fuel trim','+9%'],['Long-term fuel trim','+17%'],['Fuel system','Closed loop']],
+    text:'It happened at idle, fully warmed up, with both fuel trims high. Extra air that shows up most at idle points to a vacuum leak rather than a weak fuel pump.'};
+  function story(id,car){
+    var noun=car.noun,e={id:id,codes:[],items:[],notReady:[],rough:false,lean:false,ff:null,tip:null,fix:'',diesel:!!car.diesel,def:pick([58,64,71])};
+    // Now and then a diesel demo truck has had its particulate filter removed (a "delete").
+    if(id==='clean'&&car.diesel&&car.year>=2013&&chance(.35))e.deleted=true;
+    if(id==='classic'){
+      var turbo=car.turbo;
+      e.codes=['P0420',turbo?'P0299':'P0171','P0300'];e.rough=true;e.lean=true;e.notReady=['Catalyst','EVAP system'];
+      e.items=[
+        {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked soon.',v:'Misfiring',code:'P0300',
+          m:'The engine computer is counting misfires: one or more cylinders aren’t firing every time. That’s the shake at idle, and it burns extra fuel.',
+          s:['Start with the spark plugs and ignition coils. They’re the most common cause.',turbo?'Check for a vacuum or boost leak. It fits the low boost and lean mixture below.':'Check for a vacuum leak. It fits the lean mixture below.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
+          mech:'P0300 random misfire (pending), worst at idle, with a lean total fuel trim of about +11%.',urg:'Get it checked soon'},
+        turbo?turboItem():leanItem(false),
+        {icon:'shield',st:'warn',t:'Catalytic converter',d:'Cleaning the exhaust less well than it should (P0420). Fix the misfire first, as it can damage the converter.',v:'Weak',code:'P0420',
+          m:'The downstream oxygen sensor shows the converter isn’t storing oxygen like a healthy one. Unburned fuel from a misfire is a common cause.',
+          s:['Fix the misfire first, then clear the code and drive a few days.','If P0420 comes back, check for exhaust leaks before replacing the converter.','The '+noun+' will fail an emissions test while this code is set.'],
+          mech:'P0420 catalyst efficiency below threshold, bank 1. Misfire present, so fix that first.',urg:'Fix when convenient'}
+      ];
+      e.leak=turbo?'boost':'vacuum';e.ff=turbo?FF_TURBO:FF_LEAN;
+      e.tip={i:'engine',t:'Fix the misfire and '+e.leak+' leak',d:'Engine faults are one of the biggest causes of poor mileage. Fixing these two could win back 1–3 mpg.'};
+      e.fix='Fix the misfire, '+e.leak+' leak and catalytic converter codes first.';
+    }else if(id==='cyl'){
+      var n=pick([1,2,3,4]),code='P030'+n;
+      e.codes=[code];e.rough=true;e.notReady=['Catalyst'];
+      e.items=[{icon:'engine',st:'bad',t:'Misfire',d:'Cylinder '+n+' is misfiring ('+code+'), so the engine shakes and wastes fuel.',v:'Cylinder '+n,code:code,
+        m:'The engine computer is counting misfires in cylinder '+n+'. That’s the shake you feel at idle, and it sends unburned fuel into the catalytic converter.',
+        s:['Swap the cylinder '+n+' ignition coil with a neighboring one, clear the code and drive. If the misfire moves with the coil, replace the coil.','If it stays on cylinder '+n+', replace the spark plug next.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
+        mech:code+' cylinder '+n+' misfire, worst at idle. Fuel trims normal.',urg:'Get it checked soon'}];
+      e.ff={code:code,rows:[['Vehicle speed','0 mph'],['Engine RPM','748'],['Engine load','22%'],['Throttle','12%'],['Coolant temp','194°F'],['Intake air temp','79°F'],['Short-term fuel trim','+1%'],['Long-term fuel trim','+2%'],['Fuel system','Closed loop']],
+        text:'It happened at idle, fully warmed up, with normal fuel trims. A misfire in one cylinder with normal fuel trims usually points to that cylinder’s ignition coil or spark plug.'};
+      e.tip={i:'engine',t:'Fix the cylinder '+n+' misfire',d:'A misfiring cylinder wastes fuel and can damage the catalytic converter. Fixing it could win back 1–2 mpg.'};
+      e.fix='Fix the misfire first.';
+    }else if(id==='lean'){
+      var both=car.body!=='c';
+      e.codes=both?['P0171','P0174']:['P0171'];e.lean=true;
+      e.items=[leanItem(both)];e.ff=FF_LEAN;
+      e.tip={i:'engine',t:'Fix the vacuum leak',d:'A vacuum leak makes the engine burn extra fuel to make up for the extra air. Fixing it could win back 1–2 mpg.'};
+      e.fix='Fix the vacuum leak, then clear the code.';
+    }else if(id==='evap'){
+      var ev=pick(['P0455','P0456','P0442']);
+      e.codes=[ev];e.notReady=['EVAP system'];
+      e.items=[{icon:'fuel',st:'warn',t:'Fuel vapor (EVAP) leak',d:'The system that traps gas fumes has a leak ('+ev+'). Check the gas cap first.',v:{P0455:'Large leak',P0456:'Tiny leak',P0442:'Small leak'}[ev],code:ev,
+        m:'The engine computer seals the fuel tank and checks that it holds pressure. It didn’t, so fumes may be escaping. A loose gas cap is the most common cause.',
+        s:['Tighten the gas cap until it clicks, or replace it if the seal is cracked.','Clear the code and drive for a few days. The computer retests the system on its own.','If it comes back, a shop can smoke-test the EVAP system to find the leak.'],
+        mech:ev+' EVAP leak detected. Gas cap checked first; please smoke-test the EVAP system.',urg:'Fix when convenient'}];
+      e.ff={code:ev,rows:[['Vehicle speed','0 mph'],['Engine RPM','735'],['Engine load','19%'],['Coolant temp','72°F'],['Intake air temp','61°F'],['Fuel level','48%'],['Fuel system','Open loop (warming up)']],
+        text:'It was set during the leak test the engine computer runs after a cold start, with the tank about half full.'};
+      e.tip={i:'fuel',t:'Check the gas cap',d:'A loose cap lets fuel evaporate. Tighten it until it clicks after every fill-up.'};
+      e.fix='Fix the EVAP leak (check the gas cap first), then clear the code.';
+    }else if(id==='thermo'){
+      e.codes=['P0128'];
+      e.items=[{icon:'therm',st:'warn',t:'Engine temperature',d:'Taking too long to warm up (P0128). The thermostat is likely stuck open.',v:'162°F',code:'P0128',
+        m:'After 20 minutes of driving the engine is still well below its normal 195–220°F. A thermostat stuck open lets coolant run through the radiator all the time, so the engine never fully warms up.',
+        s:['Replace the thermostat. It’s an inexpensive part.','Check the coolant level while you’re there.','The heater will blow warmer once it’s fixed.'],
+        mech:'P0128 coolant below thermostat regulating temperature; it levels off around 162°F after 20 minutes.',urg:'Fix when convenient'}];
+      e.ff={code:'P0128',rows:[['Vehicle speed','58 mph'],['Engine RPM','1,920'],['Engine load','34%'],['Coolant temp','158°F'],['Intake air temp','41°F'],['Short-term fuel trim','+1%'],['Long-term fuel trim','+2%'],['Fuel system','Closed loop']],
+        text:'It was set after 20 minutes of highway driving on a cold day, with the engine still only at 158°F. That points to a thermostat stuck open.'};
+      e.tip={i:'therm',t:'Replace the thermostat',d:'A cold engine runs rich and wastes fuel. Fixing a stuck-open thermostat could win back 1–2 mpg.'};
+      e.fix='Replace the thermostat, then clear the code.';
+    }else if(id==='dpf'){
+      var also=chance(.5);
+      e.codes=also?['P2463','P2459']:['P2463'];e.notReady=['PM filter'];
+      e.items=[{icon:'shield',st:'bad',t:'Particulate filter',d:'Clogged with soot (P2463'+(also?', and cleaning itself too often, P2459':'')+'). A long highway drive often lets it clean itself.',v:'Clogged',code:'P2463',
+        m:'The particulate filter traps soot from the exhaust and burns it off now and then (a cleaning, or “regeneration”). The pressure across it is higher than it should be, so it’s full of soot.',
+        s:['Take a long drive at steady highway speed so the filter can clean itself.','If the light stays on, a shop can run a forced cleaning with a scan tool.','Lots of short trips are the usual cause. A leaking injector, an EGR fault or a boost leak can also make extra soot.'],
+        mech:'P2463 particulate filter restriction, soot accumulation'+(also?', with P2459 regeneration frequency':'')+'. Mostly short trips.',urg:'Get it checked soon'}];
+      e.ff={code:'P2463',rows:[['Vehicle speed','24 mph'],['Engine RPM','1,180'],['Engine load','31%'],['Coolant temp','188°F'],['Exhaust gas temp bank 1','482°F'],['Fuel rail pressure','5,900 psi']],
+        text:'It was set in slow town driving, with the exhaust too cool for the filter to clean itself.'};
+      e.tip={i:'engine',t:'Let the particulate filter clean itself',d:'A clogged filter makes the engine work harder and burn more fuel. A long highway drive often clears it.'};
+      e.fix='Let the particulate filter clean itself (a long highway drive), then clear the codes.';
+    }else if(id==='scr'){
+      var low=chance(.5);
+      e.codes=low?['P20EE','P203F']:['P20EE'];e.notReady=['NOx/SCR'];e.def=low?6:62;
+      e.items=[{icon:'shield',st:'bad',t:'DEF (SCR) system',d:'Not cleaning enough pollution out of the exhaust (P20EE)'+(low?', and the DEF tank is nearly empty (P203F).':'.'),v:'Low efficiency',code:'P20EE',
+        m:'Diesel exhaust fluid (DEF) is sprayed into the exhaust so the SCR catalyst can turn NOx pollution into nitrogen and water. The NOx sensors show it isn’t cleaning enough out.',
+        s:[low?'Fill the DEF tank (the blue cap) with fresh DEF first.':'Check the DEF is fresh: old, diluted or wrong fluid is a common cause.','Have the NOx sensors and the DEF injector checked (crystals can clog it).','Watch the dashboard countdown: the truck limits its speed when it runs out.'],
+        mech:'P20EE SCR NOx catalyst efficiency below threshold, bank 1'+(low?'; P203F reductant level too low (DEF at 6%)':'')+'.',urg:'Get it checked soon'}];
+      e.ff={code:'P20EE',rows:[['Vehicle speed','63 mph'],['Engine RPM','1,650'],['Engine load','44%'],['Coolant temp','194°F'],['Exhaust gas temp bank 1','662°F'],['DEF level',e.def+'%']],
+        text:'It was set at steady highway speed with the exhaust fully hot, when the computer compares the NOx sensors before and after the SCR catalyst.'};
+      e.tip={i:'fuel',t:'Keep the DEF topped up',d:'Use fresh DEF from a sealed container. Never add water or anything else to the DEF tank.'};
+      e.fix='Fix the DEF system codes, then clear them.';
+    }else if(id==='o2'){
+      e.codes=['P0135'];e.notReady=['O2 sensor heater'];
+      e.items=[{icon:'gauge',st:'warn',t:'Oxygen sensor heater',d:'The front oxygen sensor’s heater has failed (P0135), so it’s slow after a cold start.',v:'Not heating',code:'P0135',
+        m:'The oxygen sensor only works when it’s hot, so it has a built-in heater. That heater has stopped working, so after a cold start the engine runs on a rough fuel estimate until the exhaust warms the sensor.',
+        s:['Check the sensor heater fuse first.','Replace the front oxygen sensor (bank 1, sensor 1).','The '+noun+' won’t pass an emissions test until this is fixed.'],
+        mech:'P0135 O2 sensor heater circuit, bank 1 sensor 1. Fuse checked.',urg:'Fix when convenient'}];
+      e.ff={code:'P0135',rows:[['Vehicle speed','0 mph'],['Engine RPM','1,150'],['Engine load','27%'],['Coolant temp','61°F'],['Intake air temp','55°F'],['Fuel system','Open loop (warming up)']],
+        text:'It was set a minute after a cold start, when the computer checks that the sensor heater is drawing power.'};
+      e.fix='Replace the oxygen sensor, then clear the code.';
+    }
+    return e;
+  }
+  // The checks every engine story shows, in good or bad shape to match it.
+  function baseItems(e){
+    var out=[];
+    if(!e.diesel)out.push(e.lean?{icon:'fuel',st:'warn',t:'Fuel mixture',d:'Running a little lean: the computer is adding fuel to make up for extra air, which fits a '+(e.leak||'vacuum')+' leak.',v:'+11%',
+        m:'Fuel trim is how much the computer adjusts the fuel. +11% total means it’s adding fuel to make up for air the sensors didn’t measure.',
+        s:['A leak after the air flow sensor is the usual cause. It fits the '+(e.leak==='boost'?'boost problem':'lean code')+'.','A dirty mass air flow sensor can also do this. Cleaner spray costs about $10.','Under +10% is normal. Over +25% sets a lean code.'],
+        mech:'Short-term +4%, long-term +7% (total +11%) at idle, warm.',urg:'Keep an eye on it'}
+      :{icon:'fuel',st:'ok',t:'Fuel mixture',d:'The computer is barely adjusting the fuel, which is what you want.',v:'+3%',
+        m:'Fuel trim is how much the computer adjusts the fuel. A few percent either way is normal.',s:['Nothing to do.'],urg:'Looks good'});
+    out.push(e.rough?{icon:'gauge',st:'warn',t:'Idle speed',d:'A little rough while stopped, which fits the misfire.',v:'812 rpm',
+        m:'The idle speed is right, but it wobbles more than it should. That matches the misfire.',
+        s:['Fixing the misfire should smooth it out.','If it stays rough afterwards, have the throttle body cleaned.'],mech:'Idle 812 rpm warm, fluctuating ±40 rpm.',urg:'Keep an eye on it'}
+      :{icon:'gauge',st:'ok',t:'Idle speed',d:'Smooth and steady while stopped.',v:'752 rpm',m:'The idle speed is right and steady, so the engine is running smoothly.',s:['Nothing to do.'],urg:'Looks good'});
+    if(e.id!=='thermo')out.push({icon:'therm',st:'ok',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F',
+      m:'The engine warmed up normally and stays where it should, so the thermostat and cooling system look healthy.',s:['Nothing to do.'],urg:'Looks good'});
+    out.push({icon:'bolt',st:'ok',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V',
+      m:'With the engine running, 13.8–14.7 volts means the alternator is charging the battery properly.',s:['Nothing to do. Run the Battery & Charging Test in Tools for a full check.'],urg:'Looks good'});
+    return out;
+  }
+  var HEALTH=[];
+  // Running condition from the checks: score, headline and colour.
+  function condition(){
+    var bad=0,warn=0;HEALTH.forEach(function(h){if(h.st==='bad')bad++;else if(h.st==='warn')warn++;});
+    var score=Math.max(35,100-bad*16-warn*7);
+    var parts=[];if(bad)parts.push(bad+' problem'+(bad===1?'':'s'));if(warn)parts.push(warn+' to watch');
+    if(bad)return {score:score,label:'Needs attention',col:'var(--ired)',icon:'tri',sub:parts.join(', ')};
+    if(warn)return {score:score,label:'Mostly good',col:'var(--iorg)',icon:'circ',sub:parts.join(', ')};
+    return {score:score,label:'Running well',col:'var(--igrn)',icon:'ok',sub:'Nothing to fix'};
+  }
+  function monsReady(){var r=0,n=0;MONS.forEach(function(m){if(m[1]!=='na'){n++;if(m[1]==='ok')r++;}});return {r:r,n:n};}
+  function milOn(){return SYS[0].codes.some(function(c){return C[c].kind!=='Pending';});}
+  function smogPass(){var m=monsReady();return !milOn()&&m.n-m.r<=1;}
+  var HCOL={bad:'var(--ired)',warn:'var(--iorg)',ok:'var(--igrn)'};
+  var FUEL={gal:16.1,tank:26,mpg:19.8,now:21.4,reserve:1.5,adj:1,matched:false};
+  function fuelRange(){return Math.max(0,Math.round((FUEL.gal-FUEL.reserve)*FUEL.mpg*FUEL.adj));}
+  function fuel(){
+    var checks=HEALTH.map(function(c,i){
+      var col=HCOL[c.st];
+      return '<button class="dchk" data-h="'+i+'"><span class="ic" style="color:'+col+'">'+SVG[c.icon]+'</span>'+
+        '<div style="min-width:0"><div class="ct" style="display:flex;gap:8px;align-items:baseline"><span>'+esc(c.t)+'</span><span class="cv" style="color:'+col+'">'+esc(c.v)+'</span></div><div class="cd">'+esc(c.d)+'</div></div>'+
+        '<span class="dchev">›</span></button>';
+    }).join('<div class="ddiv" style="margin:0"></div>');
+    var pct=Math.round(FUEL.gal/FUEL.tank*100),cd=condition();
+    var note=FUEL.matched?'Matched to your dashboard. Miles to Empty now follows your car’s own reading.'
+      :'Using '+FUEL.mpg+' mpg from your trip average, and counting down to a '+FUEL.reserve+' gal reserve so it reads like your car’s low-fuel warning.';
+    render({title:'Fuel & Health',lg:true,body:
+      '<div class="dlive" style="margin:0 2px -2px">'+'<span class="ld"></span>Monitoring · demo '+esc(CAR.noun)+'</div>'+
+      '<div class="dcard">'+
+        '<div class="dflbl">'+ic('fuel',19)+'Gas Mileage</div>'+
+        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum" id="dMpg">'+FUEL.now.toFixed(1)+'</span><span class="dfu">mpg</span></div>'+
+        '<div class="ddiv"></div>'+
+        '<div class="dsrow">'+stat('Trip average',FUEL.mpg+' mpg')+stat('Distance','12.4 mi')+stat('Fuel used',(12.4/FUEL.mpg).toFixed(2)+' gal')+'</div>'+
+      '</div>'+
+      '<div class="dcard">'+
+        '<div class="dflbl">'+ic('road',19)+'Miles to Empty<span class="dfrt">'+esc(CAR.name)+'</span></div>'+
+        '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">'+fuelRange()+'</span><span class="dfu">mi</span></div>'+
+        '<div class="dbar"><i style="width:'+pct+'%;background:var(--igrn)"></i></div>'+
+        '<div class="def"><span>E</span><span>'+pct+'% · '+FUEL.gal.toFixed(1)+' gal left</span><span>F</span></div>'+
+        '<div class="dnote">'+esc(note)+'</div>'+
+        '<div class="drow2" style="margin-top:12px"><button class="dbtn soft sm" id="dMatch">Match My Dashboard</button><button class="dbtn soft sm" id="dFill">I Just Filled Up</button></div>'+
+      '</div>'+
+      '<button class="dcard dcardb" id="dCoach">'+
+        '<div class="dflbl">'+ic('leaf',19)+'Fuel Economy Coach<span class="dchev">›</span></div>'+
+        '<div style="display:flex;align-items:center;gap:15px;margin-top:12px">'+
+          '<div class="dring2"><svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" fill="none" stroke="color-mix(in srgb,var(--igrn) 18%,transparent)" stroke-width="7"/><circle cx="33" cy="33" r="28" fill="none" stroke="var(--igrn)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="24.6" transform="rotate(-90 33 33)"/></svg><div class="pc">86<small>eco</small></div></div>'+
+          '<div style="min-width:0"><div style="font-weight:600;font-size:.92rem;color:var(--igrn);display:flex;gap:7px;align-items:center">'+ic('leaf',16)+'Nice and steady — easy on fuel.</div>'+
+          '<div class="cd" style="margin-top:5px">Smooth starts and stops. Tap for 5 ways to win back a few more mpg.</div></div>'+
+        '</div>'+
+        '<div class="ddiv"></div>'+
+        '<div class="dsrow">'+stat('Idle','9%')+stat('Hard starts','1')+stat('Hard stops','0')+stat('Over 70 mph','2 min')+'</div>'+
+      '</button>'+
+      '<div class="dcard">'+
+        '<div class="dflbl">'+ic('steth',19)+'Running Condition<span class="dfrt" style="color:'+cd.col+'">'+cd.score+'/100</span></div>'+
+        '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:'+cd.col+'">'+ic(cd.icon,26)+'</span><div><div style="font-weight:700;font-size:1.05rem">'+cd.label+'</div><div class="cd">'+esc(cd.sub)+' · matches your codes</div></div></div>'+
+        '<div class="ddiv"></div>'+checks+
+      '</div>'+
+      '<div class="dacthint" style="margin-top:2px">Mileage and range are estimated from the engine’s own sensors. Tap any item above for what it means and what to do.</div>',
+      after:function(){
+        var q=screen.querySelectorAll('.dchk'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){healthItem(+this.getAttribute('data-h'));};}
+        on('dMatch',matchDash);on('dFill',filledUp);on('dCoach',coach);
+        var n=0,mp=document.getElementById('dMpg');
+        TICK=setInterval(function(){n++;if(mp)mp.textContent=(FUEL.now+Math.sin(n/2)*.6+(Math.random()-.5)*.3).toFixed(1);},900);
+      }
+    });
+  }
+  function healthItem(i){
+    var c=HEALTH[i],col=HCOL[c.st];
+    var steps=c.s.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('');
+    render({title:c.t,back:'Fuel',onBack:fuel,body:
+      '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,'+col+' 15%,transparent);color:'+col+'">'+ic(c.icon,24)+'</div>'+
+        '<div style="min-width:0"><div style="font-weight:700;font-size:1.2rem;color:'+col+'">'+esc(c.v)+'</div><div class="dssub">'+esc(c.urg)+'</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">What it means</div><div class="dtxt">'+esc(c.m)+'</div></div>'+
+      '<div class="dcard"><div class="dslbl">What to do</div>'+steps+'</div>'+
+      (c.mech?'<div class="dcard"><div class="dslbl">Tell your mechanic</div><div class="dtxt">'+esc(c.mech)+'</div></div>':'')+
+      (c.code?'<button class="dbtn soft" id="dSeeCode">See code '+esc(c.code)+'</button>':''),
+      after:function(){on('dSeeCode',function(){openCode(c.code,null,{label:c.t,fn:function(){healthItem(i);}});});}
+    });
+  }
+  var TIPS=[
+    {i:'engine',t:'Keep up with maintenance',d:''}, // replaced for each simulated scan
+    {i:'road',t:'Ease off above 70 mph',d:'You spent 2 minutes over 70 mph. Most vehicles lose about 15% mileage between 60 and 75 mph.'},
+    {i:'gauge',t:'Cut the idling',d:'The engine idled for 9% of this trip. Idling gets 0 mpg; switch off if you’ll be parked more than a minute.'},
+    {i:'leaf',t:'Keep starts gentle',d:'1 hard start this trip. Building speed smoothly saves fuel and is easier on the transmission.'},
+    {i:'circ',t:'Check the tire pressure',d:'Tires 5 psi low can cost about 2% in mileage. The right pressure is on the sticker in the driver’s door.'}
+  ];
+  function coach(){
+    var rows=TIPS.map(function(t){return '<div class="dcard"><div class="dflbl" style="font-size:.95rem">'+ic(t.i,19)+esc(t.t)+'</div><div class="dtxt" style="margin-top:7px;color:var(--imut)">'+esc(t.d)+'</div></div>';}).join('');
+    render({title:'Fuel Economy Coach',back:'Fuel',onBack:fuel,body:
+      '<div class="dcard"><div class="dmeta"><span>Eco score this trip</span><b style="color:var(--igrn)">86 / 100</b></div></div>'+
+      '<div class="dseclbl">Tips for this '+esc(CAR.noun)+'</div>'+rows
+    });
+  }
+  function matchDash(){
+    render({title:'Match My Dashboard',back:'Fuel',onBack:fuel,body:
+      '<div class="dcard"><div class="dtxt">Type the “miles to empty” your truck’s dashboard shows right now. Bell’s OBD will line its estimate up with your car’s own reading.</div>'+
+        '<label class="dslbl" for="dDashIn" style="display:block;margin-top:14px">Dashboard reading (miles)</label>'+
+        '<input class="dinput" id="dDashIn" type="number" inputmode="numeric" min="1" max="999" value="'+fuelRange()+'">'+
+        '<div class="dnote" id="dDashErr"></div></div>'+
+      '<button class="dbtn" id="dDashSave">Save</button>'+
+      (FUEL.matched?'<button class="dbtn soft" id="dDashUndo">Go Back to the Estimate</button>':''),
+      after:function(){
+        on('dDashSave',function(){
+          var v=parseInt(document.getElementById('dDashIn').value,10),raw=(FUEL.gal-FUEL.reserve)*FUEL.mpg;
+          if(!(v>=1&&v<=999)){document.getElementById('dDashErr').textContent='Enter a number from 1 to 999.';return;}
+          FUEL.adj=v/raw;FUEL.matched=true;fuel();
+        });
+        on('dDashUndo',function(){FUEL.adj=1;FUEL.matched=false;fuel();});
+      }
+    });
+  }
+  function filledUp(){
+    render({title:'I Just Filled Up',back:'Fuel',onBack:fuel,body:
+      '<div class="dcard"><div class="dtxt">Tap below right after filling the tank all the way. Miles to Empty restarts from a full '+FUEL.tank+' gal tank, and your next fill-up checks how accurate the mileage estimate is.</div></div>'+
+      '<button class="dbtn" id="dFull">I Filled the Tank</button>',
+      after:function(){on('dFull',function(){FUEL.gal=FUEL.tank;fuel();});}
+    });
+  }
+  function erased(){
+    if(!CAR.pid[0x31]){
+      render({title:'Erased Codes Check',back:'My Car',onBack:home,body:
+        '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">No sign of recently erased codes</div><div class="dssub">Based on the readiness monitors.</div></div></div></div>'+
+        '<div class="dcard"><div class="dslbl">The evidence</div>'+
+          kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+kv('Distance since codes cleared','Not reported by a '+CAR.year)+'</div>'+
+        '<div class="dcard"><div class="dtxt">Cars this old don’t report the distance since codes were cleared, so the monitors are the best clue. Clearing codes resets them to “not ready”, and getting them ready again takes days of driving.</div></div>'+
+        '<button class="dbtn" id="dToScan">Scan My Car</button>',
+        after:function(){on('dToScan',function(){rollFaults(CAR);scanning(results);});}
+      });
+      return;
+    }
+    if(CLEARED){
+      render({title:'Erased Codes Check',back:'My Car',onBack:home,body:
+        '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 15%,transparent);color:var(--ia)">'+ic('info',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">Reset recently with this app</div><div class="dssub">The last reset matches one you did with this app.</div></div></div></div>'+
+        '<div class="dcard"><div class="dslbl">The evidence</div>'+
+          kv('Distance since codes cleared','0 mi')+kv('Warm-ups since cleared','0')+kv('Engine run time since cleared','0 h')+kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+'</div>'+
+        (allPerm().length?'<div class="dcard"><div class="dtxt">'+esc(permNote(allPerm()))+'</div></div>':'')+
+        '<button class="dbtn" id="dToScan">Scan My Car</button>',
+        after:function(){on('dToScan',function(){CLEARMSG='';scanning(results);});}
+      });
+      return;
+    }
+    render({title:'Erased Codes Check',back:'My Car',onBack:home,body:
+      '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+        '<div><div style="font-weight:700;font-size:1.05rem">No sign of recently erased codes</div><div class="dssub">The car has been driven a long way since codes were last cleared.</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">The evidence</div>'+
+        kv('Distance since codes cleared','1,284 mi')+kv('Warm-ups since cleared','87')+kv('Engine run time since cleared','41 h')+kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+'</div>'+
+      '<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), these counters reset to zero and the monitors go back to “not ready”. Here they haven’t.</div></div>'+
+      '<button class="dbtn" id="dToScan">Scan My Car</button>',
+      after:function(){on('dToScan',function(){rollFaults(CAR);scanning(results);});}
+    });
+  }
+  // ---- Pre-Purchase Inspection (the same checks, wording and scoring as the apps) ----
+  var LV={good:{n:0,icon:'ok',col:'var(--igrn)',pts:0},info:{n:1,icon:'info',col:'var(--imut)',pts:0},watch:{n:2,icon:'eye',col:'#c98a00',pts:4},
+          concern:{n:3,icon:'tri',col:'var(--iorg)',pts:12},serious:{n:4,icon:'tri',col:'var(--ired)',pts:30}};
+  var ISECT=[['hidden','Hidden or cleared problems'],['mileage','Mileage'],['identity','Identity (VIN)'],['codes','Warning lights and codes'],
+             ['health','Engine and emissions health'],['diesel','Diesel systems'],['electrical','Battery and charging'],['recalls','Safety recalls']];
+  var IVERD={good:['No red flags found','Nothing the car reported is a reason to walk away. Still have a mechanic look it over.','var(--igrn)'],
+             some:['Some things to ask about','Ask the seller about the items below, and have a mechanic check them before you agree on a price.','var(--iorg)'],
+             serious:['Serious concerns','Something here could be expensive or hidden. Get answers in writing and a mechanic’s inspection, or walk away.','var(--ired)']};
+  var ILIMITS='A scan only sees what the car’s computers report. It can’t see worn brakes, tires, suspension, rust, leaks, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.';
+  // The same test-drive advice as the apps (the driving figures come from state emissions programs).
+  var IDRIVEMORE='They usually finish after a few days of normal city and highway driving, with the car turned off and started cold between trips: within 20 to 40 miles (30 to 65 km) on a car that is working. If they still aren’t done after about 100 miles (160 km), something is likely wrong.';
+  var ITDT='Test drive the car before you trust this report';
+  var ITD='Drive it with some city and some highway driving until the temperature gauge reads normal, then run the inspection with the engine still running. Many sensors and self-checks only report once the engine is warm and the car has been driven. If any emissions self-checks are not complete, the car needs more driving. '+IDRIVEMORE;
+  var INSP=null,INSP_BACK=null;
+  function lowerSys(s){return s.split(' ').map(function(w){var l=w.replace(/[^A-Za-z0-9]/g,'');return l.length>1&&/[A-Z]/.test(l)&&l===l.toUpperCase()?w:w.toLowerCase();}).join(' ');}
+  function inspect(){
+    var out=[],notChecked=[];
+    function add(sec,lv,t,detail,ask,lines){out.push({sec:sec,lv:lv,t:t,d:detail||'',ask:ask||'',lines:lines||[]});}
+    // Hidden or cleared problems
+    if(CAR.pid[0x31]){
+      if(CLEARED)add('hidden','info','Reset recently with this app','The last reset matches one you did with this app.');
+      else add('hidden','good','No sign of a recent reset','The car has been driven normally since its codes were last cleared.');
+    }
+    var perms=allPerm();
+    if(perms.length&&!milOn())add('hidden','serious','Permanent code'+(perms.length===1?'':'s')+' '+perms.join(', ')+' still stored with the light off. The car keeps these until it confirms a repair, so a fault was cleared before it was fixed.');
+    var mons=MONS.filter(function(m){return m[1]!=='na';}),n=mons.filter(function(m){return m[1]==='no';}).length;
+    add('hidden',n>=3?'concern':n===2?'watch':n===1?'info':'good',
+      n===0?'All '+mons.length+' emissions self-checks are complete':n+' of '+mons.length+' emissions self-checks not complete',
+      n===0?'The car has finished checking itself since the codes were last cleared.'
+        :n===1&&CAR.diesel?'Self-checks restart whenever codes are cleared or the battery is disconnected. Emissions test rules for diesels vary by state.'
+        :n===1?'Self-checks restart whenever codes are cleared or the battery is disconnected. Most emissions tests follow EPA guidance and allow one unfinished self-check on 2001 and newer cars (two on 1996–2000 cars).'
+        :'Self-checks restart whenever codes are cleared or the battery is disconnected. Until they finish, some faults stay hidden and the car may not pass an emissions test.',
+      n>=2?'Has the battery been disconnected or the car been in for repairs recently? Can you drive it for a few days so its self-checks finish, and let me inspect it again?':'',
+      n?[IDRIVEMORE+' Then inspect it again.']:[]);
+    // Mileage and identity: only newer cars keep the mileage and VIN in several computers.
+    if(CAR.can){
+      add('mileage','good','The odometers in '+(CAR.modules>=8?3:2)+' computers agree');
+      add('identity','good','The '+Math.max(2,CAR.modules-2)+' computers that store a VIN all match');
+      if(CAR.pid[0x7F]){
+        var hrs=CAR.hours.toLocaleString('en-US'),mi=CAR.miles.toLocaleString('en-US')+' miles';
+        if(CAR.avgMph<12.4&&CAR.hours>=500)add('mileage','watch','Lots of engine hours for the mileage: '+hrs+' hours over '+mi+' (about '+CAR.avgMph+' mph on average)',
+          'Mixed driving usually averages 20 to 35 mph. This low an average means a lot of idling or slow driving, like a work truck, police car, delivery or fleet vehicle. Idling still wears the engine, so the hours matter as much as the miles.',
+          'Was it used as a work, fleet or police vehicle? Did it spend a lot of time idling?');
+        else add('mileage','good','Engine hours fit the mileage: '+hrs+' hours over '+mi+' (about '+CAR.avgMph+' mph on average)');
+      }
+    }else notChecked.push('mileage (type in the dashboard odometer to compare)');
+    // Codes, grouped by system
+    var by={},order=[];
+    function put(sys,c){if(!by[sys]){by[sys]=[];order.push(sys);}if(by[sys].indexOf(c)<0)by[sys].push(c);}
+    SYS.forEach(function(s){s.codes.concat(permOnly(s)).forEach(function(c){
+      put(s.name==='Body & Electrical'?(c.charAt(0)==='U'?'Network':'Body'):s.name==='Engine'&&C[c].dx?'Diesel exhaust':s.name,c);
+    });});
+    var NOTE={'Airbags':'An airbag fault turns on the airbag light, and the airbags may not work in a crash. Have it fixed before you drive the car.',
+      'Transmission':'Transmission repairs are among the most expensive. Have a shop check it before you buy.',
+      'Brakes / ABS':'Anti-lock brakes and stability control may be off.',
+      'Network':'Computers that couldn’t talk to each other. Often a low battery or a loose connector.',
+      'Diesel exhaust':'The particulate filter, DEF (SCR) system and their sensors. Problems here can make the truck limit its power or speed until they are fixed.'};
+    // Each code gets its own rating, as in the app; a system is as serious as its worst code.
+    var rated=[];
+    order.forEach(function(sys){
+      var codes=by[sys].map(function(c){return rateCode(c,sys);}).sort(function(a,b){return LV[b.lv].n-LV[a.lv].n;});
+      rated=rated.concat(codes);
+      var k=codes.length,list=codes.map(function(r){return r.c;}).join(', '),lv=codes[0].lv;
+      add('codes',lv,sys+': '+k+' code'+(k===1?'':'s')+' ('+list+')',NOTE[sys],
+        LV[lv].n>=3?'What is being done about the '+lowerSys(sys)+' codes ('+list+')? Can the price reflect the repair?':'',
+        codes.map(function(r){return r.line;}));
+    });
+    rated.sort(function(a,b){return LV[b.lv].n-LV[a.lv].n;});
+    var where=CAR.modules===1?'the engine computer':CAR.modules+' computers';
+    if(!order.length)add('codes','good','No trouble codes found in '+where,'None of the computers that answered reported a code.');
+    var codeSummary=rated.length?rated.length+' found: '+tally(rated):'None found (checked '+where+')';
+    if(milOn()){
+      if(by.Engine||by['Diesel exhaust'])add('codes','info','The check engine light is on','It’s on because of the engine codes listed here.');
+      else add('codes','concern','The check engine light is on','','Why is the check engine light on, and what would the repair cost?');
+    }
+    // The engine's own self-test results (Mode 06)
+    var eng=SYS[0].codes,failed=[];
+    if(eng.indexOf('P0420')>=0)failed.push('Catalytic converter');
+    if(eng.some(function(c){return c==='P0455'||c==='P0456'||c==='P0442';}))failed.push('Fuel vapor (EVAP) leak tests');
+    if(eng.indexOf('P0135')>=0)failed.push('Oxygen sensor heaters');
+    if(CLEARED)notChecked.push('the engine’s self-test results (they reset when codes are cleared)');
+    else if(failed.length){
+      var cat=failed[0]==='Catalytic converter',g=failed.join(', ');
+      add('health',cat?'serious':'concern',failed.length+' of the engine’s own self-tests failed ('+g+')',
+        cat?'The catalytic converter test failed. A new converter is one of the most expensive emissions repairs.':'The engine computer ran these tests itself and they did not pass.',
+        'Has the car passed its last emissions test? Any work on the '+lowerSys(g)+'?');
+    }else add('health','good','All '+(CAR.can?26:14)+' engine self-tests passed');
+    // Diesel systems
+    if(CAR.diesel){
+      if(ENG.def<10)add('diesel','watch','The DEF tank is nearly empty ('+ENG.def+'%)','If diesel exhaust fluid runs out, the truck limits its speed until the tank is filled. Fill it with fresh DEF (the blue cap).');
+      else add('diesel','good','The DEF tank is '+ENG.def+'% full');
+      if(ENG.deleted)add('diesel','watch','This diesel doesn’t report a particulate filter self-check',
+        'Most 2013 and newer diesels sold in North America report one. Some models just don’t, but it can also mean the filter was removed (a ‘delete’) and the engine computer reprogrammed. That’s illegal for road use in the US and can fail inspection. Have a mechanic look under the truck.',
+        'Has any emissions equipment (particulate filter, DEF/SCR or EGR) been removed, or the engine computer tuned or reprogrammed?');
+    }
+    // Battery and charging, then recalls
+    add('electrical','good','Charging looks normal (14.1 V with the engine running)');
+    add('recalls','info','Check for open safety recalls','Enter VIN '+V.vin+' at nhtsa.gov/recalls. NHTSA shows only the recalls still open on this car; ones already repaired are not listed. Recall repairs are free at a dealer for the brand.',
+      'Have all safety recalls been done? (Check the VIN at nhtsa.gov/recalls.)');
+    var score=100,worst=0;
+    out.forEach(function(f){score-=LV[f.lv].pts;worst=Math.max(worst,LV[f.lv].n);});
+    return {f:out,score:Math.max(0,score),v:IVERD[worst===4?'serious':worst===3?'some':'good'],notChecked:notChecked,codes:codeSummary};
+  }
+  var ILBL={good:'Good',info:'Note',watch:'Watch',concern:'Concern',serious:'Serious'},LVN=['good','info','watch','concern','serious'];
+  var CATCODES=['P0420','P0421','P0422','P0423','P0424','P0430','P0431','P0432','P0433','P0434'];
+  // Rates one code for a buyer, like the app: how urgent the code is, raised for repairs
+  // known to be expensive, one step lower when it's only pending.
+  function rateCode(c,sys){
+    var e=C[c],pend=e.kind==='Pending',note='';
+    var lv=sys==='Airbags'||e.u==='high'||e.u==='stop'?'serious':e.u==='medium'?'concern':'watch';
+    if(sys!=='Airbags'){
+      if(CATCODES.indexOf(c)>=0&&LV[lv].n<3){lv='concern';note='Worth more than the driving advice says: a new catalytic converter is one of the most expensive emissions repairs.';}
+      else if(sys==='Transmission'&&LV[lv].n<3){lv='concern';note='Transmission repairs are among the most expensive.';}
+      else if(e.cost){if(LV[lv].n<3)lv='concern';note=e.cost;}
+      if(sys==='Network'&&lv==='serious')lv='concern';
+      if(pend&&LV[lv].n>2)lv=LVN[LV[lv].n-1];
+    }
+    var h=e.h;
+    return {c:c,lv:lv,line:c+' · '+ILBL[lv]+(pend?' (pending)':'')+': '+h+(/[.…]$/.test(h)?'':'.')+' '+uLabel[e.u]+'.'+
+      (note?' '+note:'')+(pend?' Pending means the car saw this once and hasn’t confirmed it yet.':'')};
+  }
+  function tally(rs){
+    function n(lv,one,many){var k=rs.filter(function(r){return r.lv===lv;}).length;return k?k+' '+(k===1?one:many):'';}
+    return [n('serious','serious','serious'),n('concern','concern','concerns'),n('watch','to watch','to watch')].filter(Boolean).join(', ');
+  }
+  function inspSorted(sec){return INSP.f.filter(function(f){return f.sec===sec;}).sort(function(a,b){return LV[b.lv].n-LV[a.lv].n;});}
+  function inspRow(lv,t,d,lines){
+    return '<div class="dfnd"><span style="color:'+LV[lv].col+'">'+ic(LV[lv].icon,19)+'</span><div>'+esc(t)+(d?'<small>'+esc(d)+'</small>':'')+
+      (lines||[]).map(function(x){return '<small>'+esc(x)+'</small>';}).join('')+'</div></div>';
+  }
+  function inspectStart(back,onBack){
+    INSP_BACK={label:back,fn:onBack};
+    render({title:'Pre-Purchase Inspection',back:back,onBack:onBack,body:
+      '<div class="dcard"><div class="drowh" style="margin-bottom:11px"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('shield',24)+'</div>'+
+        '<div style="font-weight:700;font-size:1.02rem">Check a used car before you buy</div></div>'+
+        ['Compares the mileage stored in the car’s computers','Spots trouble codes that were erased recently to hide a problem','Checks the VIN stored in each computer',
+         'Finds past airbag, crash and transmission faults, and failing self-tests','Checks fuel trims and the battery and charging system']
+          .map(function(x){return '<div class="dln"><span style="color:var(--igrn)">'+ic('ok',17)+'</span><div>'+esc(x)+'</div></div>';}).join('')+
+        '<div class="dssub">Test drive it first, with some city and some highway driving, until the temperature gauge reads normal. Then inspect it with the engine still running, so the sensors and self-checks have a chance to report. It takes a minute or two. When it’s done you can save a PDF to show the seller.</div></div>'+
+      '<button class="dbtn" id="dInspGo" style="background:var(--igrn)">Inspect This Car</button>',
+      after:function(){on('dInspGo',runInspection);}
+    });
+  }
+  function runInspection(){
+    if(!CLEARED)rollFaults(CAR);
+    var steps=['Checking when codes were last cleared…','Reading the odometer and engine readings…','Reading the engine’s self-test results…'];
+    SYS.forEach(function(s){if(!s.na)steps.push('Checking '+(s.name==='Body & Electrical'?'body modules':lowerSys(s.name))+'…');});
+    busy('Pre-Purchase Inspection',INSP_BACK.label,INSP_BACK.fn,steps,function(){INSP=inspect();inspectView();});
+  }
+  function inspectView(){
+    var r=INSP,qs=r.f.filter(function(f){return f.ask;});
+    var secs=ISECT.map(function(s){
+      var l=inspSorted(s[0]);if(!l.length)return '';
+      return '<div class="dcard"><div class="dslbl">'+esc(s[1])+'</div>'+l.map(function(f){return inspRow(f.lv,f.t,f.d,f.lines);}).join('')+
+        (s[0]==='recalls'?'<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">The demo VIN isn’t a real car, so look up your own.</div>':'')+'</div>';
+    }).join('');
+    render({title:'Pre-Purchase Inspection',back:INSP_BACK.label,onBack:INSP_BACK.fn,body:
+      '<div class="dcard" style="border:1.5px solid '+r.v[2]+'"><div class="dverdc"><div class="sc"><b style="color:'+r.v[2]+'">'+r.score+'</b><span>of 100</span></div>'+
+        '<div style="min-width:0"><div class="dssub" style="margin:0 0 2px">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div>'+
+        '<div style="font-weight:700;font-size:1.12rem;color:'+r.v[2]+'">'+esc(r.v[0])+'</div><div class="dtxt" style="margin-top:4px">'+esc(r.v[1])+'</div>'+
+        '<div class="dssub" style="margin:6px 0 0;font-weight:600">Trouble codes: '+esc(r.codes)+'</div></div></div></div>'+
+      '<button class="dbtn" id="dInspPdf">Save PDF for the Seller</button>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Inspect Again</button></div>'+
+      '<div class="dtoast" id="dInspMsg"></div>'+
+      '<div class="dcard"><div class="drowh" style="margin-bottom:6px"><span style="color:var(--ia)">'+ic('car',20)+'</span><div style="font-weight:700">'+esc(ITDT)+'</div></div><div class="dtxt">'+esc(ITD)+'</div></div>'+
+      (qs.length?'<div class="dcard"><div class="dslbl">Questions to ask the seller</div>'+qs.map(function(f){return inspRow(f.lv,f.ask);}).join('')+'</div>':'')+
+      secs+
+      '<div class="dcard"><div class="dslbl">What this check can’t see</div><div class="dssub" style="margin:0">'+esc(ILIMITS)+
+        (r.notChecked.length?'<br><br>Not checked on this car: '+esc(r.notChecked.join('; ')):'')+'</div></div>'+
+      '<div class="dacthint">Simulated results for a '+esc(CAR.name)+', not your car. Each inspection picks a different set of problems.</div>',
+      after:function(){
+        on('dInspAgain',runInspection);
+        on('dInspTxt',function(){if(saveFile('Pre-Purchase Inspection (demo).txt',inspText(),'text/plain'))document.getElementById('dInspMsg').textContent='Saved “Pre-Purchase Inspection (demo).txt”.';});
+        on('dInspPdf',function(){
+          var html='<!doctype html><meta charset="utf-8"><title>Pre-Purchase Inspection (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(inspText())+'<script>print()<\/script>';
+          var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+          var w=window.open(u,'_blank');if(!w)location.href=u;
+          document.getElementById('dInspMsg').textContent='Choose “Save as PDF” in the print window. In the app, the PDF is made for you.';
+        });
+      }
+    });
+  }
+  function inspText(){
+    var r=INSP,L=['Pre-Purchase Inspection: '+CAR.name+' (demo)','VIN (from the car): '+V.vin,'Result: '+r.v[0]+' (score '+r.score+' of 100)','Trouble codes: '+r.codes,'',r.v[0]+'. '+r.v[1]];
+    var qs=r.f.filter(function(f){return f.ask;});
+    L.push('',ITDT.toUpperCase(),ITD);
+    if(qs.length){L.push('','QUESTIONS TO ASK THE SELLER');qs.forEach(function(f){L.push('  • '+f.ask);});}
+    ISECT.forEach(function(s){
+      var l=inspSorted(s[0]);if(!l.length)return;
+      L.push('',s[1].toUpperCase());
+      l.forEach(function(f){L.push('  ['+ILBL[f.lv]+'] '+f.t+(f.d?' '+f.d:''));f.lines.forEach(function(x){L.push('      '+x);});});
+    });
+    L.push('','WHAT THIS CHECK CAN’T SEE',ILIMITS);
+    if(r.notChecked.length)L.push('Not checked on this car: '+r.notChecked.join('; '));
+    L.push('','Simulated demo results, not a real car.','Made with Bell’s OBD · bellsobd.com');
+    return L.join('\n')+'\n';
+  }
+  var CLEARED=false,CLEARMSG='';
+  function clearCodes(){
+    render({title:'Clear Codes',back:'My Car',onBack:results,body:
+      '<div class="dcard"><div class="drowh"><div style="color:var(--iorg)">'+ic('tri',32)+'</div><div><div style="font-weight:700;font-size:1.05rem">Clear all '+totalFaults+' codes?</div><div class="dssub">Only do this after a repair.</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Clearing will</div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Turn off the check engine light (it comes back if the problem is still there).</div></div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Erase the freeze frame snapshots, so save a report first.</div></div>'+
+        '<div class="dln">'+ic('arrow',17)+'<div>Reset the smog readiness monitors. The car won’t pass a test until it’s driven 50–100 miles.</div></div></div>'+
+      '<button class="dbtn red" id="dClearGo">Clear All Codes</button>'+
+      '<button class="dbtn soft" id="dClearNo">Cancel</button>',
+      after:function(){
+        on('dClearNo',results);
+        on('dClearGo',function(){busy('Clear Codes','My Car',results,['Clearing the engine computer…','Clearing the transmission…','Clearing ABS / brakes…','Clearing body modules…','Re-reading every module…'],function(){
+          // The same steps and wording as the apps: clear every module and the engine computer,
+          // re-read them, then say which codes came straight back and which are permanent.
+          var back=[],mods=CAR.modules;
+          CLEARED=true;
+          SYS.forEach(function(s){
+            if(s.name==='Engine'){
+              // Codes that turned the check engine light on leave a permanent copy behind.
+              s.codes.forEach(function(c){if(C[c].kind!=='Pending'&&s.perm.indexOf(c)<0)s.perm.push(c);});
+            }
+            s.back.forEach(function(c){if(s.codes.indexOf(c)>=0)back.push(c+' ('+s.name+')');});
+            s.codes=s.back.slice();
+          });
+          MONS.forEach(function(m){if(m[1]!=='na'&&['Misfire','Fuel system','Components'].indexOf(m[0])<0)m[1]='no';});
+          totalFaults=SYS.reduce(function(n,s){return n+s.codes.length;},0);
+          var perms=allPerm(),n=back.length,parts=['Cleared the codes in '+mods+' module'+(mods===1?'':'s')+' and the engine computer.'];
+          if(n)parts.push((n===1?'1 code':n+' codes')+' came straight back: '+back.join(', ')+'. '+(n===1?'That problem is':'Those problems are')+' still there right now, so the computer set '+(n===1?'the code':'them')+' again as soon as it re-checked. Clearing can’t remove a code while the problem is present; it needs a repair.');
+          else if(!perms.length)parts.push('Nothing came back. If a problem is still there, its code returns after a drive or two.');
+          if(perms.length)parts.push(permNote(perms));
+          CLEARMSG=parts.join(' ');
+          results();
+        });});
+      }
+    });
+  }
+  // ---- Live Data tab ----
+  // Every sensor the demo car can report (idling, warmed up). The values agree
+  // with the scan: a slightly lean mixture (+11% total trim) and a rough idle.
+  var SENSORS=[
+    {p:0x0C,n:'Engine RPM',v:'812',k:'noisy'},
+    {p:0x0D,n:'Vehicle speed',v:'0 mph',k:'flat'},
+    {p:0x05,n:'Coolant temp',v:'197°F',k:'rise'},
+    {p:0x04,n:'Engine load',v:'24%',k:'noisy'},
+    {p:0x11,n:'Throttle position',v:'14%',k:'noisy'},
+    {p:0x42,n:'Module voltage',v:'14.1 V',k:'steady'},
+    {p:0x0F,n:'Intake air temp',v:'88°F',k:'steady'},
+    {p:0x10,n:'Mass air flow',v:'4.9 g/s',k:'noisy'},
+    {p:0x06,n:'Short-term fuel trim',v:'+4%',k:'noisy'},
+    {p:0x07,n:'Long-term fuel trim',v:'+7%',k:'steady'},
+    {p:0x0B,n:'Intake manifold pressure',v:'4.8 psi',k:'noisy'},
+    {p:0x0E,n:'Timing advance',v:'14°',k:'noisy'},
+    {p:0x2F,n:'Fuel level',v:'62%',k:'steady'},
+    {p:0x5C,n:'Engine oil temp',v:'205°F',k:'rise'},
+    {p:0x3C,n:'Catalyst temp',v:'1,040°F',k:'rise'},
+    {p:0x15,n:'O2 sensor (downstream)',v:'0.62 V',k:'noisy'},
+    {p:0x33,n:'Barometric pressure',v:'14.6 psi',k:'flat'},
+    {p:0x46,n:'Outside air temp',v:'54°F',k:'flat'},
+    {p:0x1F,n:'Run time',v:'14 min',k:'rise'},
+    {p:0x31,n:'Distance since codes cleared',v:'1,284 mi',k:'flat'},
+    {p:0x23,n:'Fuel rail pressure',v:'5,210 psi',k:'noisy'},
+    {p:0x78,n:'Exhaust gas temp bank 1',v:'392°F',k:'rise'},
+    {p:0x85,n:'DEF level (NOx reagent system)',v:'64%',k:'steady'},
+    {p:0x7F,n:'Engine hours',v:'2,140 h',k:'flat'}
+  ];
+  var SEL=[0,1,2,3,4,5]; // reset for each demo car in applyCar()
+  var MAXSEL=12;
+  // A believable history line for each sensor, the same every time.
+  function series(i,kind,n){
+    var out=[],x=(i+1)*9301%233280,k;
+    for(k=0;k<n;k++){
+      x=(x*9301+49297)%233280;
+      var r=x/233280-.5, f=k/(n-1), y;
+      if(kind==='flat')y=.5;
+      else if(kind==='rise')y=.2+.6*(1-Math.exp(-3*f))+r*.04;
+      else if(kind==='steady')y=.5+r*.08;
+      else y=.5+r*.45;
+      out.push(Math.max(.05,Math.min(.95,y)));
+    }
+    return out;
+  }
+  function pts(arr,h){
+    return arr.map(function(y,k){return (k*100/(arr.length-1)).toFixed(1)+','+((1-y)*h).toFixed(1);}).join(' ');
+  }
+  // Live values: each sensor keeps a 40-point history that moves on every tick.
+  var HIST={},BASE={},PAUSED=false,REC=null,SAVED='';
+  var AMP={noisy:.12,steady:.03,rise:.02,flat:0};
+  function hist(i){if(!HIST[i]){HIST[i]=series(i,SENSORS[i].k,40);BASE[i]=HIST[i][39];}return HIST[i];}
+  function stepAll(){
+    for(var i=0;i<SENSORS.length;i++){
+      var h=hist(i),k=SENSORS[i].k,last=h[h.length-1],r=Math.random()-.5,y;
+      if(k==='flat')y=last;
+      else if(k==='noisy')y=.5+(last-.5)*.5+r*.45;
+      else if(k==='steady')y=.5+r*.08;
+      else y=last+r*.02;
+      h.shift();h.push(Math.max(.05,Math.min(.95,y)));
+    }
+  }
+  function parseV(v){
+    var m=/^([+-]?)([\d,]*\.?\d+)(.*)$/.exec(v);if(!m)return null;
+    var s=m[2].replace(/,/g,'');
+    return {sign:m[1],n:parseFloat(s)*(m[1]==='-'?-1:1),d:(s.split('.')[1]||'').length,u:m[3],comma:m[2].indexOf(',')>=0};
+  }
+  function num(i){var p=parseV(SENSORS[i].v);if(!p)return null;var h=hist(i);return p.n*(1+(h[h.length-1]-BASE[i])*2*AMP[SENSORS[i].k]);}
+  function val(i){
+    var p=parseV(SENSORS[i].v),n=num(i);if(!p)return SENSORS[i].v;
+    var t=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:p.d,maximumFractionDigits:p.d,useGrouping:p.comma});
+    return (n<0?'−':(p.sign==='+'?'+':''))+t+p.u;
+  }
+  function spark(i,n,h){var a=hist(i);return pts(a.slice(a.length-n),h);}
+  function liveTick(){
+    if(PAUSED)return;
+    stepAll();
+    var q=screen.querySelectorAll('[data-live]'),k;
+    for(k=0;k<q.length;k++){var i=+q[k].getAttribute('data-live');q[k].textContent=val(i);}
+    q=screen.querySelectorAll('[data-spark]');
+    for(k=0;k<q.length;k++){var j=+q[k].getAttribute('data-spark'),n=+q[k].getAttribute('data-n'),hh=+q[k].getAttribute('data-h');q[k].setAttribute('points',spark(j,n,hh));}
+    gaugeTick();
+    if(REC){
+      var t=(Date.now()-REC.t0)/1000;
+      REC.rows.push([t.toFixed(2)].concat(REC.sel.map(function(i){var n=num(i);return n==null?'':n.toFixed(2);})));
+      var e=document.getElementById('dRecT');if(e)e.textContent=Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2);
+    }
+  }
+  function saveFile(name,text,type){
+    try{
+      var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');
+      a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(u);},4000);
+      return true;
+    }catch(e){return false;}
+  }
+  function csvField(s){return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+  function stopRec(){
+    var head=['Time (s)'].concat(REC.sel.map(function(i){return SENSORS[i].n;}));
+    var csv=[head.map(csvField).join(',')].concat(REC.rows.map(function(r){return r.join(',');})).join('\n')+'\n';
+    var n=REC.rows.length;REC=null;
+    SAVED=saveFile('Live Data (demo).csv',csv,'text/csv')?'Saved “Live Data (demo).csv” with '+n+' readings. It opens in Excel, Numbers or Google Sheets.':'';
+    liveData();
+  }
+  function liveData(){
+    var gc=gColor(),cards=SEL.map(function(i){return gaugeCard(i,gc);}).join('');
+    var status=REC?'<span class="drec"><span class="ld"></span>Recording <span id="dRecT">0:00</span></span>'
+      :(PAUSED?'<span class="dlive paused"><span class="ld"></span>Paused</span>':'<span class="dlive"><span class="ld"></span>Live · demo '+esc(CAR.noun)+'</span>');
+    render({title:'Live Data',lg:true,body:
+      '<div style="margin:0 2px 2px">'+status+'</div>'+
+      '<div class="drow2">'+
+        '<button class="dbtn soft sm" id="dPause">'+(PAUSED?'Resume':'Pause')+'</button>'+
+        (REC?'<button class="dbtn red sm" id="dRec">Stop & Save</button>':'<button class="dbtn softred sm" id="dRec">● Record</button>')+
+      '</div>'+
+      (SAVED?'<div class="dtoast">'+esc(SAVED)+'</div>':'')+
+      '<div class="dgg'+(gCols()===3?' gsm':'')+'" style="grid-template-columns:repeat('+gCols()+',minmax(0,1fr))">'+cards+'</div>'+
+      '<button class="dbtn soft" id="dPick"'+(REC?' disabled style="opacity:.5"':'')+'>Choose Sensors ('+SEL.length+')</button>'+
+      '<button class="dbtn soft" id="dLook"'+(REC?' disabled style="opacity:.5"':'')+'>Gauge Look</button>'+
+      '<div class="dacthint">Tap any sensor for a full-screen graph. Record saves every selected sensor to a spreadsheet file.</div>',
+      after:function(){
+        if(!REC){on('dPick',pickSensors);on('dLook',gaugeLook);}
+        on('dPause',function(){PAUSED=!PAUSED;liveData();});
+        on('dRec',function(){if(REC){stopRec();}else{SAVED='';PAUSED=false;REC={t0:Date.now(),rows:[],sel:SEL.slice()};liveData();}});
+        var q=screen.querySelectorAll('.dgc'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){sensorGraph(+this.getAttribute('data-s'));};}
+        TICK=setInterval(liveTick,500);
+      }
+    });
+  }
+  function pickSensors(){
+    var rows=SENSORS.map(function(g,i){
+      if(!hasSensor(i))return '';
+      var on=SEL.indexOf(i)>=0;
+      return '<button class="dpk'+(on?' on':'')+'" data-s="'+i+'" aria-pressed="'+on+'"><span class="bx">'+(on?ic('ok',14):'')+'</span>'+
+        '<span class="pn">'+esc(g.n)+'</span><span class="pv">'+esc(g.v)+'</span></button>';
+    }).join('');
+    render({title:'Choose Sensors',back:'Live Data',onBack:liveData,body:
+      '<div class="dpkh"><span>'+SEL.length+' of '+MAXSEL+' max selected</span><span>Tap to add or remove</span></div>'+
+      '<div class="dpkl">'+rows+'</div>'+
+      '<button class="dbtn" id="dDone">Done</button>',
+      after:function(){
+        var q=screen.querySelectorAll('.dpk'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){
+          var i=+this.getAttribute('data-s'),at=SEL.indexOf(i);
+          if(at>=0){if(SEL.length>1)SEL.splice(at,1);}
+          else if(SEL.length<MAXSEL){SEL.push(i);}
+          var top=screen.querySelector('.dwrap');var y=top?top.scrollTop:0;
+          pickSensors();
+          top=screen.querySelector('.dwrap');if(top)top.scrollTop=y;
+        };}
+        document.getElementById('dDone').onclick=liveData;
+      }
+    });
+  }
+  function sensorGraph(i){
+    var g=SENSORS[i];
+    render({title:g.n,back:'Live Data',onBack:liveData,body:
+      '<div class="dcard"><div class="dlive"><span class="ld"></span>Live · last 20 seconds</div>'+
+        '<div class="dbig2" style="margin-top:8px" data-live="'+i+'">'+esc(val(i))+'</div>'+
+        '<svg class="dgraph" viewBox="0 0 100 60" preserveAspectRatio="none"><polyline data-spark="'+i+'" data-n="40" data-h="60" points="'+spark(i,40,60)+'" fill="none" stroke="var(--ia)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'+
+      '</div>'+
+      '<div class="dacthint">The graph keeps moving while the engine runs. Go back to Live Data to record it to a file.</div>',
+      after:function(){TICK=setInterval(liveTick,500);}
+    });
+  }
+
+  // ---- Gauge look (Live Data) and HUD colors: the same choices as the apps (Looks.swift / looks.dart) ----
+  var GCOLORS=[['App color',''],['Blue','#1E88E5'],['Green','#43A047'],['Amber','#FFB300'],['Orange','#FB8C00'],['Red','#E53935'],['Purple','#8E24AA'],['Teal','#00897B'],['Pink','#D81B60']];
+  var GSTYLES=[['card','Number + graph'],['dial','Dial'],['bar','Bar'],['number','Big number']];
+  var GSIZES=[['small','Small',3],['medium','Medium',2],['large','Large',1]];
+  var HREAD=[['Green','#00E676'],['Amber','#FFB300'],['Cyan','#00E5FF'],['White','#FFFFFF'],['Yellow','#FFEA00'],['Red','#FF5252'],['Blue','#448AFF'],['Pink','#FF4081'],['Purple','#E040FB']];
+  var HLABEL=[['Like readings',''],['Dim white','rgba(255,255,255,.54)']].concat(HREAD);
+  var HBG=[['Black','#000000'],['Dark gray','#121212'],['Dark blue','#0A1428']];
+  var GL={style:'card',size:'medium',color:0},HL={reading:0,label:0,bg:0,bright:100};
+  // Saved in this browser only; every value is checked before use, so a bad entry falls back to the default.
+  function oneOf(v,l){for(var i=0;i<l.length;i++)if(l[i][0]===v)return v;return l[0][0];}
+  function idx(v,l){return v===(v|0)&&v>=0&&v<l.length?v:0;}
+  try{
+    var gl=JSON.parse(localStorage.getItem('bellsobd.demoLooks')||'null');
+    if(gl&&gl.g&&gl.h){
+      GL={style:oneOf(gl.g.style,GSTYLES),size:oneOf(gl.g.size,GSIZES),color:idx(gl.g.color,GCOLORS)};
+      var br=gl.h.bright;
+      HL={reading:idx(gl.h.reading,HREAD),label:idx(gl.h.label,HLABEL),bg:idx(gl.h.bg,HBG),bright:br===(br|0)&&br>=30&&br<=100?br:100};
+    }
+  }catch(e){}
+  function saveLooks(){try{localStorage.setItem('bellsobd.demoLooks',JSON.stringify({g:GL,h:HL}));}catch(e){}}
+  function gpick(l,i){return l[i]||l[0];}
+  function gColor(){return gpick(GCOLORS,GL.color)[1]||'var(--ia)';}
+  function gCols(){for(var i=0;i<GSIZES.length;i++)if(GSIZES[i][0]===GL.size)return GSIZES[i][2];return 2;}
+  // Where a reading sits on its dial or bar, 0–1, on the scale a dashboard gauge would use.
+  var GRANGE={0x0C:[0,8000],0x0D:[0,150],0x05:[32,266],0x5C:[32,302],0x0F:[-40,176],0x46:[-40,140],0x10:[0,250],0x42:[0,16],
+              0x04:[0,100],0x11:[0,100],0x2F:[0,100],0x85:[0,100],0x06:[-100,100],0x07:[-100,100]};
+  function frac(i){
+    var n=num(i);if(n==null)return 0;
+    var r=GRANGE[SENSORS[i].p]||[0,Math.max(1,parseV(SENSORS[i].v).n*2)];
+    return Math.max(0,Math.min(1,(n-r[0])/(r[1]-r[0])));
+  }
+  var ARC='M15.4 70 A40 40 0 1 1 84.6 70';
+  function gaugeCard(i,c){
+    var g=SENSORS[i],f=(frac(i)*100).toFixed(1),s=GL.style,body;
+    if(s==='dial')body='<svg class="gdial" viewBox="0 0 100 80"><path d="'+ARC+'" fill="none" stroke="var(--iln)" stroke-width="9" stroke-linecap="round"/>'+
+      '<path data-dial="'+i+'" d="'+ARC+'" pathLength="100" stroke-dasharray="'+f+' 100" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round"/></svg>'+
+      '<div class="gv gdv" data-live="'+i+'">'+esc(val(i))+'</div>';
+    else if(s==='bar')body='<div class="gv" data-live="'+i+'">'+esc(val(i))+'</div><div class="gbar"><i data-bar="'+i+'" style="width:'+f+'%;background:'+c+'"></i></div>';
+    else if(s==='number')body='<div class="gv gbig" data-live="'+i+'" style="color:'+c+'">'+esc(val(i))+'</div>';
+    else body='<div class="gv" data-live="'+i+'">'+esc(val(i))+'</div>'+
+      '<svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline data-spark="'+i+'" data-n="14" data-h="30" points="'+spark(i,14,30)+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+    return '<button class="dgc g-'+s+'" data-s="'+i+'"><div class="gn">'+esc(g.n)+'</div>'+body+'</button>';
+  }
+  function gaugeTick(){
+    var q=screen.querySelectorAll('[data-dial]'),k;
+    for(k=0;k<q.length;k++)q[k].setAttribute('stroke-dasharray',(frac(+q[k].getAttribute('data-dial'))*100).toFixed(1)+' 100');
+    q=screen.querySelectorAll('[data-bar]');
+    for(k=0;k<q.length;k++)q[k].style.width=(frac(+q[k].getAttribute('data-bar'))*100).toFixed(1)+'%';
+  }
+  function chipRow(list,cur,attr){
+    return '<div class="dchips">'+list.map(function(x){var on=x[0]===cur;return '<button class="dchip'+(on?' on':'')+'" '+attr+'="'+x[0]+'" aria-pressed="'+on+'">'+esc(x[1])+'</button>';}).join('')+'</div>';
+  }
+  function swatches(list,cur,attr,fallback){
+    return '<div class="dsw">'+list.map(function(x,i){var on=i===cur;return '<button class="dswb'+(on?' on':'')+'" '+attr+'="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(x[0])+'" title="'+esc(x[0])+'">'+
+      '<span style="background:'+(x[1]||fallback)+'"></span></button>';}).join('')+'</div>';
+  }
+  function bindAll(sel,f){var q=screen.querySelectorAll(sel),k;for(k=0;k<q.length;k++)q[k].onclick=f;}
+  function gaugeLook(){
+    var c=gColor(),pv=[0,1];
+    render({title:'Gauge Look',back:'Live Data',onBack:liveData,body:
+      '<div class="dcard"><div class="dslbl">Style</div>'+chipRow(GSTYLES,GL.style,'data-gs')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Size</div>'+chipRow(GSIZES,GL.size,'data-gz')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Color · '+esc(gpick(GCOLORS,GL.color)[0])+'</div>'+swatches(GCOLORS,GL.color,'data-gc','var(--ia)')+'</div>'+
+      '<div class="dslbl" style="margin:4px 2px 0">Preview</div>'+
+      '<div class="dgg'+(gCols()===3?' gsm':'')+'" style="grid-template-columns:repeat('+gCols()+',minmax(0,1fr))">'+pv.map(function(i){return gaugeCard(i,c);}).join('')+'</div>'+
+      '<button class="dbtn soft" id="dGlReset">Back to default</button>',
+      after:function(){
+        bindAll('[data-gs]',function(){GL.style=this.getAttribute('data-gs');saveLooks();gaugeLook();});
+        bindAll('[data-gz]',function(){GL.size=this.getAttribute('data-gz');saveLooks();gaugeLook();});
+        bindAll('[data-gc]',function(){GL.color=+this.getAttribute('data-gc');saveLooks();gaugeLook();});
+        on('dGlReset',function(){GL={style:'card',size:'medium',color:0};saveLooks();gaugeLook();});
+        TICK=setInterval(function(){liveTick();gaugeTick();},500);
+      }
+    });
+  }
+  function hudStyle(){
+    var r=gpick(HREAD,HL.reading)[1],l=gpick(HLABEL,HL.label)[1];
+    return {bg:gpick(HBG,HL.bg)[1],r:r,l:l||r,dim:!l,f:'brightness('+(HL.bright/100)+')'};
+  }
+  function hudColors(){
+    var BR=[30,40,50,60,70,80,90,100];
+    render({title:'HUD Colors',back:'Dashboard',onBack:dashboard,body:
+      '<div class="dcard"><div class="dslbl">Readings · '+esc(gpick(HREAD,HL.reading)[0])+'</div>'+swatches(HREAD,HL.reading,'data-hr','')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Labels · '+esc(gpick(HLABEL,HL.label)[0])+'</div>'+swatches(HLABEL,HL.label,'data-hl',gpick(HREAD,HL.reading)[1])+'</div>'+
+      '<div class="dcard"><div class="dslbl">Background · '+esc(gpick(HBG,HL.bg)[0])+'</div>'+swatches(HBG,HL.bg,'data-hb','')+'</div>'+
+      '<div class="dcard"><label class="dslbl" for="dHbr" style="display:block">Screen brightness · '+HL.bright+'%</label>'+
+        '<input type="range" id="dHbr" class="dslider" min="30" max="100" step="10" value="'+HL.bright+'" aria-valuetext="'+HL.bright+'%"></div>'+
+      hudGrid(true)+
+      '<button class="dbtn soft" id="dHlReset">Back to default</button>'+
+      '<div class="dacthint">Dark backgrounds only: a bright one washes out the reflection.</div>',
+      after:function(){
+        bindAll('[data-hr]',function(){HL.reading=+this.getAttribute('data-hr');saveLooks();hudColors();});
+        bindAll('[data-hl]',function(){HL.label=+this.getAttribute('data-hl');saveLooks();hudColors();});
+        bindAll('[data-hb]',function(){HL.bg=+this.getAttribute('data-hb');saveLooks();hudColors();});
+        var br=document.getElementById('dHbr');
+        br.oninput=function(){HL.bright=+br.value;saveLooks();var l=br.previousElementSibling||screen.querySelector('label[for=dHbr]');
+          if(l)l.textContent='Screen brightness · '+HL.bright+'%';br.setAttribute('aria-valuetext',HL.bright+'%');var g=screen.querySelector('.dhud');if(g)g.style.filter=hudStyle().f;};
+        on('dHlReset',function(){HL={reading:0,label:0,bg:0,bright:100};saveLooks();hudColors();});
+        TICK=setInterval(hudTick,500);
+      }
+    });
+  }
+  function hudGrid(on){
+    var G=[[1,'Speed'],[0,'RPM'],[2,'Coolant'],[5,'Battery']],h=hudStyle();
+    var cells=G.map(function(g){var p=parseV(SENSORS[g[0]].v);
+      return '<div class="dhg"'+(on?' style="background:'+h.bg+'"':'')+'><div class="hv" data-gauge="'+g[0]+'"'+(on?' style="color:'+h.r+'"':'')+'>'+esc(gaugeVal(g[0]))+'</div>'+
+        '<div class="hu"'+(on?' style="color:'+h.l+(h.dim?';opacity:.8':'')+'"':'')+'>'+esc(g[1]+(p&&p.u.trim()?' ('+p.u.trim()+')':''))+'</div></div>';}).join('');
+    return '<div class="dhud'+(on?' on':'')+'"'+(on?' style="filter:'+h.f+'"':'')+'>'+cells+'</div>';
+  }
+  function hudTick(){stepAll();var q=screen.querySelectorAll('[data-gauge]'),k;for(k=0;k<q.length;k++)q[k].textContent=gaugeVal(+q[k].getAttribute('data-gauge'));}
+
+  // ---- Bidirectional tests: the same screen and safety steps as the apps (BidirectionalView / bidirectional_page) ----
+  // The example test uses made-up IDs: carmakers keep the real ones in their service manuals.
+  var BIDI={checked:null,run:null,log:null,confirm:false};
+  var BIDI_TEST={name:'Example output (made up)',req:'7E0',secs:5,start:['10 03','2F 01 02 03 FF'],stop:['2F 01 02 00','10 01']};
+  function bidiModules(){
+    return SYS.filter(function(s){return !s.na;}).map(function(s,i){
+      var id=['7E0','7E1','760','737','726'][SYS.indexOf(s)]||'7E0';
+      if(CAR.ms&&s.name==='Body & Electrical')return {n:s.name,id:id,note:'Not checked: on the slower body bus.'};
+      var o=i<2?'Yes':(i===2?'Yes, locked (needs the maker’s unlock)':'No'),r=i===0?'Yes':(i===2?'Yes, locked (needs the maker’s unlock)':'No');
+      return {n:s.name,id:id,o:o,r:r,any:o!=='No'||r!=='No'};
+    });
+  }
+  function bidi(){
+    var can=CAR.can,run=BIDI.run;
+    var mods=BIDI.checked?BIDI.checked.map(function(m){
+      return '<div class="dbrow"><b style="color:'+(m.any?'var(--igrn)':'var(--imut)')+'">'+(m.any?'✓':'–')+'</b><span><b>'+esc(m.n+' ('+m.id+')')+'</b><br>'+
+        esc(m.note||('Output tests: '+m.o+' · Routines: '+m.r))+'</span></div>';}).join(''):'';
+    var log=BIDI.log?'<div class="dcard"><div class="dslbl">Last run</div>'+BIDI.log.map(function(s){return '<div class="dbrow"><b style="color:var(--igrn)">✓</b><span>'+esc(s)+'</span></div>';}).join('')+
+      (run?'':'<div class="dssub" style="margin-top:6px">Control handed back to the car.</div>')+'</div>':'';
+    render({title:'Bidirectional Tests',back:'Tools',onBack:function(){stopBidi();tools();},body:
+      '<div class="dcard"><div class="dtxt">Switch a part on for a few seconds to see if it works: a fan, a pump, a light. A test only starts with the wheels stopped, ends at its time limit, and always hands control back to the car.</div>'+
+        '<div class="dmeta" style="margin-top:9px"><span>Module tests</span><b>'+(can?'Yes (CAN car)':'No: needs a CAN car (most from 2008 on)')+'</b></div></div>'+
+      (run?'<div class="dcard" style="border:2px solid var(--iorg)"><div style="font-weight:700">'+esc(BIDI_TEST.name)+'</div><div id="dBdLeft" style="font-size:1.25rem;font-weight:700;margin:6px 0 10px;font-variant-numeric:tabular-nums">On for '+run.left+' more second'+(run.left===1?'':'s')+'</div>'+
+        '<button class="dbtn red" id="dBdStop">Stop Now</button></div>':'')+
+      '<div class="dcard"><div class="dslbl">Standard test (every carmaker)</div><div style="font-weight:700;margin-top:4px">EVAP leak test</div><div class="dtxt">The engine computer seals the fuel vapor system so it can be checked for leaks. Few cars offer it; the app asks first.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Which modules have tests</div>'+
+        (!LINKED?'<div class="dtxt">Scan the car first, from the My Car tab.</div>':
+          (can?'<button class="dbtn soft sm" id="dBdCheck">'+(BIDI.checked?'Check again':'Check modules')+'</button>'+mods:'<div class="dtxt">Not checked: this car isn’t on CAN.</div>'))+
+        '<div class="dssub" style="margin-top:8px">Asks each module, without starting anything. “Yes” means the module has the service; each test still needs its ID from the service manual.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Your tests</div>'+
+        '<div class="dbrow"><span><b>'+esc(BIDI_TEST.name)+'</b><br>'+esc(BIDI_TEST.req+' · '+BIDI_TEST.secs+' s · Key on, engine off')+'<br><span style="font-family:ui-monospace,Menlo,monospace">'+esc(BIDI_TEST.start.join(', '))+'</span></span></div>'+
+        '<button class="dbtn sm" id="dBdRun"'+(run||!can||!LINKED?' disabled style="opacity:.5"':'')+'>Run</button>'+
+        '<div class="dssub" style="margin-top:8px">Carmakers keep their test IDs to themselves, so add a test from the service manual for your car: the module, the request that switches the part on, and a time limit.</div></div>'+
+      log+
+      '<div class="dacthint">Running tests is part of Pro. The example’s IDs are made up for the demo.</div>',
+      after:function(){
+        on('dBdCheck',function(){BIDI.checked=bidiModules();bidi();});
+        on('dBdRun',bidiConfirm);
+        on('dBdStop',function(){finishBidi(true);});
+      }
+    });
+  }
+  function bidiConfirm(){
+    var items=['The car is parked with the wheels stopped.','Key on, engine off.','Hands, hair, clothes and tools are clear of fans, belts and moving parts. Nobody is under or in front of the car.',
+      'I copied these requests from service information for this exact car.'];
+    render({title:'Run '+BIDI_TEST.name+'?',back:'Cancel',onBack:bidi,body:
+      '<div class="dcard"><div class="dtxt">This switches a part on at module '+esc(BIDI_TEST.req)+' for up to '+BIDI_TEST.secs+' seconds, then hands control back. Tap Stop Now to end it sooner.</div></div>'+
+      '<div class="dcard">'+items.map(function(t,i){return '<label class="dck"><input type="checkbox" data-ck="'+i+'"> <span>'+esc(t)+'</span></label>';}).join('')+'</div>'+
+      '<button class="dbtn" id="dBdGo" disabled style="opacity:.5">Start Test</button>',
+      after:function(){
+        var q=screen.querySelectorAll('[data-ck]'),go=document.getElementById('dBdGo'),k;
+        function upd(){var all=true;for(var j=0;j<q.length;j++)all=all&&q[j].checked;go.disabled=!all;go.style.opacity=all?'':'.5';}
+        for(k=0;k<q.length;k++)q[k].onchange=upd;
+        go.onclick=function(){if(!go.disabled)startBidi();};
+      }
+    });
+  }
+  var BTIMER=null;
+  function stopBidi(){if(BTIMER){clearInterval(BTIMER);BTIMER=null;}if(BIDI.run)finishBidi(false);}
+  function startBidi(){
+    BIDI.log=['Wheels stopped (0 mph)','Module '+BIDI_TEST.req+' selected'].concat(BIDI_TEST.start);
+    BIDI.run={left:BIDI_TEST.secs,t:0};
+    bidi();
+    BTIMER=setInterval(function(){
+      if(!BIDI.run)return;
+      BIDI.run.left--;BIDI.run.t++;
+      if(BIDI.run.left<=0){finishBidi(true);return;}
+      var e=document.getElementById('dBdLeft');if(e)e.textContent='On for '+BIDI.run.left+' more second'+(BIDI.run.left===1?'':'s');
+    },1000);
+  }
+  function finishBidi(show){
+    if(BTIMER){clearInterval(BTIMER);BTIMER=null;}
+    if(!BIDI.run)return;
+    if(BIDI.run.t>=2)BIDI.log.push('3E 00 (keep-alive, every 2 seconds)');
+    BIDI.run=null;
+    BIDI.log=BIDI.log.concat(BIDI_TEST.stop);
+    // Redraw only while the test screen is open (the test still ends if you leave it).
+    if(show&&document.getElementById('dBdStop'))bidi();
+  }
+
+  // ---- Tools tab ----
+  var TOOLS=[
+    {icon:'shield',c:'var(--igrn)',n:'Pre-Purchase Inspection',s:'Buying used? Mileage, VIN, erased codes and a verdict',go:function(){inspectStart('Tools',tools);}},
+    {icon:'steth',c:'var(--ired)',n:'Full Health Report',s:'One tap: every system, codes, parts, readiness',go:function(){report();}},
+    {icon:'oil',c:'var(--iorg)',n:'Oil / Service Light Reset',s:'Step-by-step for your car',go:function(){oilReset();}},
+    {icon:'leaf',c:'var(--igrn)',n:'Smog Check Readiness',s:'Will it pass an emissions test?',go:function(){readiness();}},
+    {icon:'eye',c:'#8e5cff',n:'Freeze Frame',s:'Sensor snapshot from when a code was set',go:function(){freezeFrame();}},
+    {icon:'bolt',c:'#d9a400',n:'Battery & Charging Test',s:'Battery, cranking and alternator',go:function(){battery();}},
+    {icon:'toggle',c:'#e0592a',n:'Bidirectional Tests',s:'Switch a fan, pump or light on to check it',go:function(){bidi();}},
+    {icon:'shield',c:'var(--ired)',n:'Safety Recalls',s:'Free government recall check for this car',go:function(){recalls();}},
+    {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'Save a file or print it for your mechanic',go:function(){shareReport();}},
+    {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield',go:function(){dashboard();}},
+    {icon:'bulb',c:'#d9a400',n:'Blink Codes (1981\u20131995 Cars)',s:'No OBD-II port? Read the Check Engine light',go:function(){blink('Tools',tools);}},
+    {icon:'chat',c:'#5b6cf0',n:'Send Notes to Developer',s:'What worked, what didn\u2019t, what was confusing',go:function(){notes('Tools',tools);}}
+  ];
+  function tools(){
+    var rows=TOOLS.map(function(t,i){
+      return '<button class="dtool" data-t="'+i+'"><span class="tt" style="background:color-mix(in srgb,'+t.c+' 15%,transparent);color:'+t.c+'">'+ic(t.icon,21)+'</span>'+
+        '<div style="min-width:0"><div class="tn">'+esc(t.n)+'</div><div class="ts">'+esc(t.s)+'</div></div><span class="tc">›</span></button>';
+    }).join('');
+    render({title:'Tools',lg:true,body:
+      rows+'<div class="dacthint">Reading your car is free. Clearing codes, running on-board tests and service resets are part of Pro.</div>',
+      after:function(){
+        var q=screen.querySelectorAll('.dtool'),k;
+        for(k=0;k<q.length;k++){q[k].onclick=function(){TOOLS[+this.getAttribute('data-t')].go();};}
+      }
+    });
+  }
+  // Blink codes for 1981–1995 cars: the same data file (blink_codes.json) and answers as the apps.
+  var BLINK=null,BLINKP=null,BLINKMAKE='gm',BLINKIN='',BLINKRES=null;
+  function loadBlink(){
+    if(!BLINKP)BLINKP=fetch('blink_codes.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;})
+      .then(function(j){BLINK=(j&&j.makes&&j.topics)?j:null;if(!BLINK)BLINKP=null;return BLINK;})
+      .catch(function(){BLINKP=null;return null;});
+    return BLINKP;
+  }
+  function blinkSplit(t){
+    var out=[];(String(t).match(/[0-9]+/g)||[]).forEach(function(x){x=x.replace(/^0+/,'');if(x&&x.length<=3&&out.indexOf(x)<0&&out.length<20)out.push(x);});
+    return out;
+  }
+  function blinkMake(){for(var i=0;i<BLINK.makes.length;i++)if(BLINK.makes[i].id===BLINKMAKE)return BLINK.makes[i];return BLINK.makes[0];}
+  function blinkExplain(m,code){
+    var e=m.codes[code],t=e&&BLINK.topics[e.topic];
+    if(!e||!t)return {code:code,known:false,fault:false,h:'This isn’t a '+m.name+' code we know.',a:[],u:'medium',
+      d:'Count the flashes again: a long pause separates codes, a short pause separates digits.',f:['Check a service manual for your exact car']};
+    var f=t.fixes||[];return {code:code,known:true,fault:!e.info,meaning:e.meaning,h:e.headline||t.headline,a:t.affects||[],u:t.urgency,d:t.drive,f:f,l:f.length?f[0].replace(/\s*\([^)]*\)/g,'').trim():''};
+  }
+  function blinkResult(m,r){
+    var status=!r.known?'Not found':(r.fault?uLabel[r.u]:'Not a fault'),col=!r.known?'var(--imut)':(r.fault?uColor[r.u]:'var(--igrn)');
+    function part(t,l){return l&&l.length?'<div class="dslbl" style="margin:12px 0 5px">'+esc(t)+'</div><div class="dtxt">'+l.map(function(x){return '• '+esc(x);}).join('<br>')+'</div>':'';}
+    return '<div class="dcard"><div class="dmeta"><b>'+esc(m.name+' '+r.code)+'</b><b style="color:'+col+'">'+esc(status)+'</b></div>'+
+      (r.meaning?'<div class="dssub">'+esc(r.meaning)+'</div>':'')+
+      '<div class="dtxt" style="font-weight:600;margin-top:9px">'+esc(r.h)+'</div>'+
+      part('What it affects',r.a)+part(r.fault?'Can I drive?':'What to do',[r.d])+(r.fault&&r.l?part('Most likely cause',[r.l]):'')+part(r.fault?'Usual fixes':'Next',r.f)+'</div>';
+  }
+  function blink(back,onBack){
+    if(!BLINK){
+      render({title:'Blink Codes',back:back,onBack:onBack,body:'<div class="dcard"><div class="dtxt" id="dBlinkLoad">Loading…</div></div>'});
+      loadBlink().then(function(b){
+        if(b)blink(back,onBack);
+        else{var el=document.getElementById('dBlinkLoad');if(el)el.textContent='Couldn’t load the blink code list. Check your connection and try again.';}
+      });
+      return;
+    }
+    var m=blinkMake();
+    function ol(l){return '<ol class="dol">'+l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';}
+    function ul(l){return '<ul class="dol">'+l.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
+    var chips=BLINK.makes.map(function(x){return '<button class="dchip'+(x.id===m.id?' on':'')+'" data-mk="'+esc(x.id)+'" aria-pressed="'+(x.id===m.id)+'">'+esc(x.name)+'</button>';}).join('');
+    var all=Object.keys(m.codes).map(function(k){return '<div class="dbrow"><b>'+esc(k)+'</b><span>'+esc(m.codes[k].meaning)+'</span></div>';}).join('');
+    render({title:'Blink Codes',back:back,onBack:onBack,body:
+      '<div class="dcard"><div class="dtxt">Cars from before 1996 don’t have an OBD-II port, so no adapter can read them. Most can flash their trouble codes on the Check Engine light instead. Pick the make, follow the steps, count the flashes, then type the codes in here.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Your car</div><div class="dchips">'+chips+'</div><div class="dssub" style="margin-top:9px">'+esc(m.brands+' · '+m.years)+'</div></div>'+
+      '<div class="dcard"><div class="dslbl">1. Make the light flash</div>'+ol(m.steps)+(m.caution?'<div class="dssub" style="color:var(--iorg)">'+esc(m.caution)+'</div>':'')+'</div>'+
+      '<div class="dcard"><div class="dslbl">2. Count the flashes</div>'+ul(m.reading)+'</div>'+
+      '<div class="dcard"><label class="dslbl" for="dBlinkIn" style="display:block">3. Look up the codes</label>'+
+        '<input class="dinput" id="dBlinkIn" inputmode="text" autocomplete="off" placeholder="12 34 55" value="'+esc(BLINKIN)+'"></div>'+
+      '<button class="dbtn" id="dBlinkGo">Look Up</button>'+
+      '<div id="dBlinkRes"></div>'+
+      '<div class="dcard"><div class="dslbl">4. After the repair</div>'+ul(m.clearing)+'</div>'+
+      '<div class="dcard"><details><summary>Every '+esc(m.name)+' code ('+Object.keys(m.codes).length+')</summary><div style="margin-top:6px">'+all+'</div></details></div>'+
+      '<div class="dacthint">'+esc(BLINK.note)+'</div>',
+      after:function(){
+        var inp=document.getElementById('dBlinkIn'),res=document.getElementById('dBlinkRes');
+        function show(){
+          if(!BLINKRES){res.innerHTML='';return;}
+          res.innerHTML=BLINKRES.length?BLINKRES.map(function(r){return blinkResult(m,r);}).join(''):
+            '<div class="dacthint">Type the numbers you counted, separated by spaces.</div>';
+        }
+        function go(){BLINKIN=inp.value;BLINKRES=blinkSplit(BLINKIN).map(function(c){return blinkExplain(m,c);});show();}
+        on('dBlinkGo',go);
+        inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go();}};
+        show();
+        var q=screen.querySelectorAll('.dchip'),k;
+        for(k=0;k<q.length;k++)q[k].onclick=function(){BLINKMAKE=this.getAttribute('data-mk');BLINKRES=null;blink(back,onBack);};
+      }
+    });
+  }
+  // Links on the page ("Try it in the demo") open this screen.
+  (function(){
+    var q=document.querySelectorAll('[data-demo-blink]'),k;
+    for(k=0;k<q.length;k++)q[k].addEventListener('click',function(){tab='car';blink('My Car',start);});
+  })();
+  // "Send Notes to Developer", the same screen and email as the apps (feedback.dart / Feedback.swift).
+  var NOTES={w:'',d:'',c:''};
+  function notesDetails(){
+    return ['App: Website demo','Car: Demo Mode (simulated '+CAR.name+')',
+      'Last scan: '+CAR.modules+' module'+(CAR.modules===1?'':'s')+' answered, '+totalFaults+' code'+(totalFaults===1?'':'s')+' found'];
+  }
+  function notesEmail(){
+    function sec(t,v){v=v.trim();return t+'\n'+(v||'-')+'\n';}
+    return {subject:'Bell\u2019s OBD notes: Website demo \u00b7 Demo Mode',
+      body:[sec('What worked?',NOTES.w),sec('What didn\u2019t work?',NOTES.d),sec('Anything confusing or missing?',NOTES.c),'---'].concat(notesDetails()).join('\n')};
+  }
+  function notes(back,onBack){
+    function box(id,label,hint,v){return '<label class="dslbl" for="'+id+'" style="display:block">'+esc(label)+'</label><textarea class="dnotebox" id="'+id+'" rows="2" placeholder="'+esc(hint)+'">'+esc(v)+'</textarea>';}
+    render({title:'Send Notes',back:back,onBack:onBack,body:
+      '<div class="dcard"><div class="dtxt">Tell us how the app did on your car. Fill in whatever applies; you\u2019ll see the email before it goes, and it comes from your own email app.</div></div>'+
+      '<div class="dcard">'+box('dNw','What worked?','e.g. It read all 9 modules and the ABS code',NOTES.w)+
+        box('dNd','What didn\u2019t work?','e.g. Live data froze after a minute',NOTES.d)+
+        box('dNc','Anything confusing or missing?','e.g. I wasn\u2019t sure what \u201cpending\u201d meant',NOTES.c)+'</div>'+
+      '<div class="dseclbl">Added for you</div><div class="dcard">'+notesDetails().map(function(l){return '<div class="dssub" style="margin:2px 0">'+esc(l)+'</div>';}).join('')+'</div>'+
+      '<a class="dbtn" id="dNsend" href="#" aria-disabled="true" style="text-decoration:none;opacity:.45">Write the Email</a>'+
+      '<button class="dbtn soft" id="dNcopy" style="margin-top:8px">Copy the Email</button>'+
+      '<div class="dacthint" id="dNmsg">Goes to support@bellsobd.com</div>',
+      after:function(){
+        var send=document.getElementById('dNsend'),msg=document.getElementById('dNmsg');
+        function sync(){
+          NOTES.w=document.getElementById('dNw').value;NOTES.d=document.getElementById('dNd').value;NOTES.c=document.getElementById('dNc').value;
+          var empty=!(NOTES.w.trim()||NOTES.d.trim()||NOTES.c.trim()),e=notesEmail();
+          send.href='mailto:support@bellsobd.com?subject='+encodeURIComponent(e.subject)+'&body='+encodeURIComponent(e.body.replace(/\n/g,'\r\n'));
+          send.setAttribute('aria-disabled',empty?'true':'false');send.style.opacity=empty?'.45':'1';
+          return !empty;
+        }
+        ['dNw','dNd','dNc'].forEach(function(id){document.getElementById(id).oninput=function(){sync();msg.textContent='Goes to support@bellsobd.com';};});
+        sync();
+        send.onclick=function(ev){if(!sync()){ev.preventDefault();msg.textContent='Write a few words in at least one of the boxes first.';}};
+        on('dNcopy',function(){
+          if(!sync()){msg.textContent='Write a few words in at least one of the boxes first.';return;}
+          var e=notesEmail(),t='To: support@bellsobd.com\nSubject: '+e.subject+'\n\n'+e.body;
+          function ok(){msg.textContent='Copied. Paste it into a new email to support@bellsobd.com.';}
+          if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){msg.textContent='Couldn\u2019t copy here. Email your notes to support@bellsobd.com.';});
+          else msg.textContent='Email your notes to support@bellsobd.com.';
+        });
+      }
+    });
+  }
+  function kv(k,v,col){return '<div class="dkv"><span>'+esc(k)+'</span><b'+(col?' style="color:'+col+'"':'')+'>'+esc(v)+'</b></div>';}
+  function busy(title,back,onBack,steps,done){
+    render({title:title,back:back,onBack:onBack,body:
+      '<div class="dctr"><div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="dArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="dPc">0%</div></div>'+
+      '<div class="dscan" id="dSc">'+esc(steps[0])+'</div></div>',
+      after:function(){
+        var i=0,n=steps.length;
+        TICK=setInterval(function(){
+          i++;var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc');
+          if(arc)arc.style.strokeDashoffset=(326.7*(1-i/n)).toFixed(1);
+          if(pc)pc.textContent=Math.round(i/n*100)+'%';
+          if(i>=n){stopTick();setTimeout(function(){if(document.getElementById('dArc'))done();},350);}
+          else if(sc)sc.textContent=steps[i];
+        },650);
+      }
+    });
+  }
+  var REPORT_BACK=null;
+  function reportBody(){
+    var codes=[];SYS.forEach(function(s){s.codes.forEach(function(c){codes.push(c);});});
+    var codeRows=codes.map(function(c){
+      return '<button class="dkv dkvb" data-code="'+c+'"><span><span class="ccode" style="font-family:var(--mono);font-weight:700">'+esc(c)+'</span> <span style="color:var(--imut)">'+esc(C[c].kind)+'</span></span><b style="color:'+uColor[C[c].u]+'">'+esc(uLabel[C[c].u])+' ›</b></button>';
+    }).join('');
+    var probs=HEALTH.filter(function(h){return h.st!=='ok';}).map(function(h){return kv(h.t,h.v,HCOL[h.st]);}).join('')||kv('Every check','Looks good','var(--igrn)');
+    var cd=condition(),ov=overall(),mr=monsReady(),pass=smogPass();
+    return '<div class="dcard"><div class="drowh"><div style="color:'+ov.col+'">'+ic(ov.icon,36)+'</div>'+
+        '<div><div class="dstitle">'+ov.label+'</div><div class="dssub">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+') · VIN '+esc(V.vin)+'</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Trouble codes ('+codes.length+')</div>'+(codeRows||kv('Stored codes','None','var(--igrn)'))+'</div>'+
+      '<div class="dcard"><div class="dslbl">Running condition · '+cd.score+'/100</div>'+probs+'</div>'+
+      '<div class="dcard"><div class="dslbl">Smog check readiness</div>'+kv('Monitors ready',mr.r+' of '+mr.n)+kv('Would it pass?',pass?'Yes':'Not yet',pass?'var(--igrn)':'var(--ired)')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Battery & charging</div>'+kv('Charging voltage','14.1 V · Good','var(--igrn)')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Safety recalls</div>'+kv('Open recalls','Look up the VIN at NHTSA.gov')+'</div>'+
+      '<div class="dcard"><div class="dslbl">Maintenance due</div>'+kv('Oil life',OIL+'%',OIL<15?'var(--iorg)':'var(--igrn)')+'</div>';
+  }
+  function overall(){
+    var cd=condition();
+    if(totalFaults||cd.label==='Needs attention')return {label:'Needs attention',col:'var(--ired)',icon:'tri'};
+    if(cd.label==='Mostly good')return {label:'Mostly good',col:'var(--iorg)',icon:'circ'};
+    return {label:'Looks good',col:'var(--igrn)',icon:'ok'};
+  }
+  function wireReportCodes(back){
+    var q=screen.querySelectorAll('.dkvb'),k;
+    for(k=0;k<q.length;k++){q[k].onclick=function(){openCode(this.getAttribute('data-code'),null,back);};}
+  }
+  function report(){
+    busy('Full Health Report','Tools',tools,['Reading every computer…','Checking readiness monitors…','Testing the charging system…','Checking maintenance…','Building your report…'],reportView);
+  }
+  function reportView(){
+    render({title:'Health Report',back:'Tools',onBack:tools,body:reportBody()+'<button class="dbtn soft" id="dShare">Share or Print This Report</button>',
+      after:function(){wireReportCodes({label:'Report',fn:reportView});on('dShare',shareReport);}});
+  }
+  function reportText(){
+    var L=['Bell’s OBD Health Report (demo)',CAR.name+' (demo '+CAR.noun+') · VIN '+V.vin,'Overall: '+overall().label,'','TROUBLE CODES'];
+    var nc=0;SYS.forEach(function(s){nc+=s.codes.length;});if(!nc)L.push('  None');
+    SYS.forEach(function(s){s.codes.forEach(function(c){L.push('  '+c+' ('+C[c].kind+', '+s.name+'): '+C[c].h+' '+uLabel[C[c].u]+'.');});});
+    L.push('','RUNNING CONDITION: '+condition().score+'/100');
+    HEALTH.forEach(function(h){L.push('  '+h.t+': '+h.v+'. '+h.d);});
+    var mr=monsReady(),nr=MONS.filter(function(m){return m[1]==='no';}).map(function(m){return m[0];});
+    L.push('','SMOG CHECK READINESS: '+mr.r+' of '+mr.n+' monitors ready'+(nr.length?' ('+nr.join(' and ')+' not ready)':'')+'. '+(smogPass()?'Would pass.':'Would not pass yet.'),'BATTERY & CHARGING: 14.1 V while running. Good.','MAINTENANCE: Oil life '+OIL+'%.','','Made with Bell’s OBD · bellsobd.com');
+    return L.join('\n')+'\n';
+  }
+  function shareReport(){
+    render({title:'Share Report',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dtxt">Send the full report to your mechanic, or keep it with your records. In the app it goes straight to Messages, Mail, Files or a printer.</div></div>'+
+      '<button class="dbtn" id="dTxt">Save as Text File</button>'+
+      '<button class="dbtn soft" id="dPrint">Open Printable Report</button>'+
+      '<div class="dtoast" id="dShareMsg"></div>'+
+      '<div class="dseclbl">Preview</div>'+reportBody(),
+      after:function(){
+        wireReportCodes({label:'Share',fn:shareReport});
+        on('dTxt',function(){if(saveFile('Bells OBD Report (demo).txt',reportText(),'text/plain'))document.getElementById('dShareMsg').textContent='Saved “Bells OBD Report (demo).txt”.';});
+        on('dPrint',function(){
+          var html='<!doctype html><meta charset="utf-8"><title>Bell’s OBD Report (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(reportText())+'<script>print()<\/script>';
+          var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+          var w=window.open(u,'_blank');if(!w)location.href=u;
+        });
+      }
+    });
+  }
+  var OIL=9;
+  function oilReset(){
+    var steps=CAR.group==='ford'?['Turn the ignition ON without starting the engine (press Start without the brake).','Use the LEFT arrow pad on the steering wheel to go to Settings → Vehicle → Oil Life.','Press and hold OK until the display says “Oil life set to 100%”.','Turn the ignition off. Then tap below so Bell’s OBD can check it worked.']:['Turn the ignition ON without starting the engine.','Find Oil Life (or Maintenance) in the instrument cluster menu, using the buttons on the steering wheel or the dash.','Press and hold the select or reset button until oil life shows 100%.','Turn the ignition off. Then tap below so Bell’s OBD can check it worked.'];
+    var rows=steps.map(function(s,i){return '<div class="dln"><span class="dnum">'+(i+1)+'</span><div>'+esc(s)+'</div></div>';}).join('');
+    render({title:'Oil Reset',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dmeta"><span>Oil life right now</span><b style="color:'+(OIL<15?'var(--iorg)':'var(--igrn)')+'">'+OIL+'%</b></div></div>'+
+      '<div class="dcard"><div class="dslbl">'+esc(CAR.name)+' · do this in the '+esc(CAR.noun)+'</div>'+rows+'</div>'+
+      (CAR.group==='ford'?'':'<div class="dacthint" style="margin-top:-4px">These are the general steps. The app shows the exact steps for your car.</div>')+
+      '<button class="dbtn" id="dOilChk">I Did It, Check the Reset</button>'+
+      '<div class="dacthint">Bell’s OBD rereads the oil life afterwards, so you know the reset really took.</div>',
+      after:function(){on('dOilChk',function(){busy('Oil Reset','Tools',tools,['Reading the oil life monitor…','Comparing with before…'],function(){
+        OIL=100;
+        render({title:'Oil Reset',back:'Tools',onBack:tools,body:
+          '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">The reset worked</div><div class="dssub">Oil life went from 9% to 100%. The service reminder is off.</div></div></div></div>'+
+          '<button class="dbtn soft" id="dOilBack">Back to Tools</button>',after:function(){on('dOilBack',tools);}});
+      });});}
+    });
+  }
+  var GMONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','ok'],['EVAP system','ok'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
+  var DMONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['NMHC catalyst','ok'],['NOx/SCR','ok'],['Boost pressure','ok'],['Exhaust gas sensor','ok'],['PM filter','ok'],['EGR / VVT','ok']];
+  var MONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','no'],['EVAP system','no'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
+  function readiness(){
+    var lbl={ok:['Ready','var(--igrn)','ok'],no:['Not ready','var(--ired)','tri'],na:['Not on this '+CAR.noun,'var(--imut)','info']};
+    var rows=MONS.map(function(m){var l=lbl[m[1]];return '<div class="dmon"><span style="color:'+l[1]+'">'+ic(l[2],19)+'</span>'+esc(m[0])+'<span class="ms" style="color:'+l[1]+'">'+l[0]+'</span></div>';}).join('');
+    var mr=monsReady(),notR=mr.n-mr.r,mil=milOn(),pass=smogPass(),why=[];
+    if(mil)why.push('the check engine light is on');
+    if(notR)why.push(notR+' monitor'+(notR===1?' isn’t':'s aren’t')+' ready');
+    var sub=pass?(notR?'1 monitor isn’t ready yet, which most states allow.':'The check engine light is off and every monitor is ready.'):'Because '+why.join(' and ')+'.';
+    var steps=pass?['Keep driving normally. Nothing needs fixing for the test.','Check here again just before the test.']
+      :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive 50–100 miles over a few days, with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 not-ready monitor.'];
+    render({title:'Smog Check',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="drowh"><div style="color:'+(pass?'var(--igrn)':'var(--ired)')+'">'+ic(pass?'ok':'tri',36)+'</div>'+
+        '<div><div class="dstitle">'+(pass?'Ready to pass':'Would not pass yet')+'</div><div class="dssub">'+esc(sub)+'</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Monitors · '+mr.r+' of '+mr.n+' ready</div>'+rows+'</div>'+
+      '<div class="dcard"><div class="dslbl">'+(pass?'Before the test':'How to get it ready')+'</div>'+
+        steps.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('')+'</div>'
+    });
+  }
+  function freezeFrame(){
+    var f=ENG.ff;
+    if(!f||SYS[0].codes.indexOf(f.code)<0){
+      render({title:'Freeze Frame',back:'Tools',onBack:tools,body:
+        '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+        '<div><div style="font-weight:700;font-size:1.05rem">No freeze frame saved</div><div class="dssub">The engine computer saves one only when it sets a code.</div></div></div></div>'+
+        '<div class="dcard"><div class="dtxt">When a code is set, the engine computer records a snapshot of its sensors (speed, temperature, fuel trims and more) so you can see what the car was doing at that moment.</div></div>'});
+      return;
+    }
+    render({title:'Freeze Frame',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dbig">'+esc(f.code)+'</div><div class="dhl">'+esc(C[f.code].h)+'</div><div class="dssub" style="margin-top:6px">The engine computer saved these readings the moment the code was set.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Snapshot</div>'+f.rows.map(function(r){return kv(r[0],r[1]);}).join('')+'</div>'+
+      '<div class="dcard"><div class="dslbl">What it tells you</div><div class="dtxt">'+esc(f.text)+'</div></div>'
+    });
+  }
+  function battery(){
+    render({title:'Battery Test',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dtxt">Checks the battery at rest, while the engine cranks, and the alternator while it runs. Takes about 30 seconds.</div></div>'+
+      '<button class="dbtn" id="dBatGo">Start Test</button>',
+      after:function(){on('dBatGo',function(){busy('Battery Test','Tools',tools,['Engine off: reading the battery at rest…','Start the engine now…','Measuring the voltage while cranking…','Engine running: checking the alternator…'],function(){
+        render({title:'Battery Test',back:'Tools',onBack:tools,body:
+          '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">Battery and charging look healthy</div><div class="dssub">No need to replace anything.</div></div></div></div>'+
+          '<div class="dcard">'+kv('Resting voltage','12.6 V · Good','var(--igrn)')+kv('Lowest while cranking','10.4 V · Good','var(--igrn)')+kv('Charging (running)','14.1 V · Good','var(--igrn)')+'</div>'+
+          '<div class="dacthint">A battery below 9.6 V while cranking is weak and should be tested at a parts store.</div>'+
+          '<button class="dbtn soft" id="dBatAgain">Test Again</button>',after:function(){on('dBatAgain',battery);}});
+      });});}
+    });
+  }
+  function recalls(){
+    render({title:'Safety Recalls',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dslbl">This '+esc(CAR.noun)+'</div>'+kv('Vehicle',CAR.name)+kv('VIN',V.vin)+'</div>'+
+      '<div class="dcard"><div class="dtxt">Opens the U.S. government (NHTSA) recall lookup with this VIN. It shows only recalls still open on this car, and the repairs are free at the dealer.</div></div>'+
+      '<button class="dbtn" id="dRecGo">Check for Recalls</button>',
+      after:function(){on('dRecGo',function(){busy('Safety Recalls','Tools',tools,['Copying the VIN…'],function(){
+        render({title:'Safety Recalls',back:'Tools',onBack:tools,body:
+          '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">VIN copied</div><div class="dssub">In the app, this opens NHTSA.gov with the VIN ready to paste. The demo car’s VIN isn’t a real car, so look up your own below.</div></div></div></div>'+
+          '<a class="dbtn soft" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Look Up Your Own VIN at NHTSA.gov</a>'});
+      });});}
+    });
+  }
+  var HUD=false;
+  function dashboard(){
+    render({title:'Dashboard',back:'Tools',onBack:tools,body:
+      hudGrid(HUD)+
+      '<button class="dbtn'+(HUD?'':' soft')+'" id="dHud">'+(HUD?'Turn Off HUD Mode':'HUD Mode (Windshield)')+'</button>'+
+      (HUD?'<button class="dbtn soft" id="dHudCol">HUD Colors</button>':'')+
+      '<div class="dacthint">HUD mode mirrors the gauges, so with the phone flat on the dash they read correctly as a reflection in the windshield at night.</div>',
+      after:function(){
+        on('dHud',function(){HUD=!HUD;dashboard();});
+        on('dHudCol',hudColors);
+        TICK=setInterval(hudTick,500);
+      }
+    });
+  }
+  function gaugeVal(i){var p=parseV(SENSORS[i].v),n=num(i);return p?Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:p.d,maximumFractionDigits:p.d}):SENSORS[i].v;}
+
+  // The adapter to get for the demo car (the same advice as the apps and adapter.html): the one
+  // that unlocks the most on it. Older J1850 cars get an MX, which reads that network fully.
+  function adapterFor(car){
+    var g=car.group;
+    if(car.proto==='pwm'||car.proto==='vpw')return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'A '+car.year+' uses the older J1850 network, which the OBDLink MX reads fully and quickly, on iPhone, Android and PC.'};
+    if(g==='ford'||g==='mazda'||car.ms)return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on iPhone, Android and PC.'};
+    if(car.sw)return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It also reaches the radio, climate and keyless-entry modules on GM’s single-wire network, which only the OBDLink MX models can, on iPhone, Android and PC.'};
+    if(g==='volvo')return {id:'obdlink-cx',n:'OBDLink CX',why:'It reads what Volvo shares the standard way, fastest and most reliably. (Volvo’s own VIDA/DiCE tool reaches every module in Volvo’s private language; no regular adapter does.)'};
+    if(g==='bmw'||g==='toyota'||g==='subaru'||g==='vw'||g==='mercedes'||g==='jaguarLandRover')return {id:'obdlink-cx',n:'OBDLink CX',why:'It reaches the manufacturer modules that cheap adapters often miss on '+GROUPNAME[g]+' cars.'};
+    return {id:'obdlink-cx',n:'OBDLink CX',why:'It reads every system the app reaches on '+GROUPNAME[g]+' cars, fastest and most reliably. A budget Veepeak reads the same systems, more slowly.'};
+  }
+
+  // ---- Year / make / model picker (lists only cars sold that year, like the apps) ----
+  var selY=document.getElementById('dcYear'),selMk=document.getElementById('dcMake'),selMd=document.getElementById('dcModel');
+  var noteEl=document.getElementById('dcNote'),nameEl=document.getElementById('dcName');
+  function opts(sel,list,cur){
+    sel.innerHTML=list.map(function(x){return '<option'+(String(x)===String(cur)?' selected':'')+'>'+esc(x)+'</option>';}).join('');
+    sel.value=String(cur);
+  }
+  function fillPicker(){
+    var ys=[];for(var y=LATEST;y>=FIRST;y--)ys.push(y);
+    opts(selY,ys,CAR.year);opts(selMk,makesFor(CAR.year),CAR.make);opts(selMd,modelsFor(CAR.year,CAR.make),CAR.model);
+    var n=protoNote(CAR);noteEl.textContent=n;noteEl.hidden=!n;
+    if(nameEl)nameEl.textContent=CAR.name;
+    var fit=document.getElementById('dcFit');
+    if(fit){var f=adapterFor(CAR);fit.innerHTML='Adapter to get for a '+esc(CAR.year+' '+CAR.make)+': <b>'+esc(f.n)+'</b>. '+esc(f.why)+' <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">Why, and where to buy →</a>';}
+  }
+  function pickCar(y,make,model){
+    var car=buildCar(y,make,model);
+    applyCar(car);fillPicker();tab='car';LINKED?home():start();
+    try{localStorage.setItem('bellsobd.demoCar',JSON.stringify({y:car.year,mk:car.make,md:car.model}));}catch(e){}
+  }
+  var saved=null;
+  try{saved=JSON.parse(localStorage.getItem('bellsobd.demoCar')||'null');}catch(e){}
+  applyCar(saved?buildCar(saved.y,saved.mk,saved.md):buildCar(2025,'Ford','F-150'));
+  if(selY&&selMk&&selMd){
+    fillPicker();
+    selY.onchange=function(){pickCar(+selY.value,CAR.make,CAR.model);};
+    selMk.onchange=function(){var mk=selMk.value;pickCar(CAR.year,mk,modelsFor(CAR.year,mk)[0]);};
+    selMd.onchange=function(){pickCar(CAR.year,CAR.make,selMd.value);};
+    var rs=document.getElementById('dcReset');
+    if(rs)rs.onclick=function(){pickCar(2025,'Ford','F-150');};
+  }
+  start();
+  // demo.html#blink (the link on the older-cars page) opens the blink-code screen.
+  if(location.hash==='#blink'){tab='car';blink('My Car',start);}
+})();
+</script>
+</body>
+</html>

@@ -80,12 +80,21 @@
   footer .wrap{padding-block:26px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
   footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
   footer a{color:var(--muted)}
+  header.site{position:relative}
+  header.site nav.top{display:none}
+  .menu{margin-left:auto}
+  .menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--fg)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu summary::after{content:none}
+  .menu[open] summary{border-color:var(--accent)}
+  .menu nav{position:absolute;left:0;right:0;top:100%;z-index:30;margin:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;padding:6px 20px 14px}
+  .menu nav a{padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;font-size:.95rem}
 </style>
 </head>
 <body>
-<header>
+<header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
         <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
         <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
@@ -93,7 +102,34 @@
       </svg>
       Bell's OBD
     </a>
-    <a class="back" href="index.html">← Back to home</a>
+    <nav class="top" aria-label="Main">
+      <a href="demo.html">Demo</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="features.html">Features</a>
+      <a href="adapter.html" aria-current="page">Adapter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="download.html">Download</a>
+      <a href="updates.html">What's new</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All pages">
+      <a href="index.html">Home</a>
+      <a href="demo.html">Demo</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="features.html">Features</a>
+      <a href="adapter.html" aria-current="page">Adapter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="compare.html">How we compare</a>
+      <a href="download.html">Download</a>
+      <a href="updates.html">What's new</a>
+      <a href="beta.html">Help test the beta</a>
+      <a href="older-cars.html">1981 to 1995 cars</a>
+      <a href="faq.html">Questions</a>
+      <a href="about.html">Why I built this</a>
+      </nav>
+    </details>
   </div>
 </header>
 

@@ -37,10 +37,22 @@
   header.site .wrap{display:flex;align-items:center;gap:16px;padding-block:14px}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.15rem}
   .mark{width:30px;height:30px;flex:none}
-  header.site nav{margin-left:auto;display:flex;gap:22px;font-size:.95rem;font-weight:500}
-  header.site nav a{color:var(--muted);text-decoration:none}
-  header.site nav a:hover{color:var(--fg)}
-  @media (max-width:620px){header.site nav{display:none}}
+  header.site{position:relative}
+  header.site nav.top{margin-left:auto;display:flex;gap:20px;font-size:.95rem;font-weight:500}
+  header.site nav.top a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  header.site nav.top a:hover,header.site nav.top a[aria-current]{color:var(--fg)}
+  /* Every page, one tap away: the menu is always there, and it is the only menu on a phone. */
+  .menu{margin-left:14px;background:none;border:0;border-radius:0;padding:0}
+  .menu summary::after{content:none}
+  .menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--fg);user-select:none}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu[open] summary{border-color:var(--accent)}
+  .menu nav{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(0,0,0,.2);
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;
+    padding:6px max(20px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px))}
+  .menu nav a{padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;font-size:.95rem}
+  .menu nav a[aria-current]{color:var(--accent-ink)}
+  @media (max-width:980px){header.site nav.top{display:none}.menu{margin-left:auto}}
 
   /* iCar Pro prize: strip under the header and its section */
   .vg-strip{background:var(--accent);color:#191b1e}
@@ -118,7 +130,8 @@
   section{padding-block:clamp(44px,7vw,72px)}
   section.alt{background:var(--surface-2);border-block:1px solid var(--line)}
   .sec-head{max-width:40ch}
-  .sec-head h2{font-size:clamp(1.6rem,4.2vw,2.3rem);font-weight:700;letter-spacing:-.015em;margin-top:10px}
+  .sec-head h1,.sec-head h2{font-size:clamp(1.6rem,4.2vw,2.3rem);font-weight:700;letter-spacing:-.015em;margin-top:10px}
+  .sec-head h1{font-size:clamp(1.8rem,5vw,2.7rem);letter-spacing:-.02em}
   .sec-head p{color:var(--muted);margin-top:12px}
 
   /* free vs pro */
@@ -455,6 +468,8 @@
   .beta-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
   .btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;border-radius:12px;padding:13px 22px;font-size:1rem}
   .btn-primary:hover{filter:brightness(1.06)}
+  .btn-second{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;font-weight:600;border-radius:12px;padding:12px 22px;font-size:1rem}
+  .btn-second:hover{border-color:var(--accent)}
   .beta-note{color:var(--muted);font-size:.85rem;max-width:36ch}
   .beta-dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:20px 22px}
   /* Beta sign-up step before the download */
@@ -533,6 +548,16 @@
 
   /* ---- Where the rest lives ---- */
   #more{padding-block:clamp(28px,5vw,44px)}
+  section.next{padding-block:0 clamp(40px,6vw,64px)}
+  section.alt + section.next{padding-top:clamp(28px,5vw,44px)}
+  #more .more-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  @media (max-width:620px){#more .more-grid{grid-template-columns:1fr 1fr;gap:10px}#more .more{padding:13px 14px}#more .more span{display:none}}
+  /* release notes: one fold per release */
+  .rels{display:grid;gap:10px;margin-top:22px}
+  .rel summary{font-family:var(--display);font-size:1rem;line-height:1.35}
+  .rel ul{margin:0 0 16px;padding-left:1.2em;font-size:.95rem}
+  .rel li{margin:6px 0}
+  .rel-note{margin-top:18px;font-size:.9rem;color:var(--muted)}
   .more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
   .more{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;min-width:0}
   .more:hover{border-color:var(--accent)}
