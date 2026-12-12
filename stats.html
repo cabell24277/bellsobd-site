@@ -103,6 +103,13 @@
     ['scan-cancel', 'Scans cancelled'], ['sfail-nocar', 'Scan failed: the car didn’t answer'],
     ['sfail-dropped', 'Scan failed: link dropped'], ['sfail-adapter', 'Scan failed: adapter problem'], ['sfail-other', 'Scan failed: other'],
     ['tester', 'Real testers (installs that finished a scan of a real car)']];
+  var FEATURES = [['inspect', 'Pre-purchase inspection finished'], ['seller', 'Inspection made in seller mode'], ['walk', 'Walk-through started'],
+    ['history', 'History report details added'], ['model', 'Inspection fitted to the exact model'], ['carfax', 'Carfax link opened'],
+    ['pdf', 'Report saved as a PDF'], ['share', 'Report shared as text'], ['clear', 'Trouble codes cleared'], ['live', 'Live data started'],
+    ['hud', 'Heads-up display opened'], ['health', 'Full health report opened'], ['readiness', 'Smog check readiness'],
+    ['selftest', 'Engine self-tests'], ['freeze', 'Freeze frame'], ['battery', 'Battery and charging test'], ['control', 'Bidirectional test run'],
+    ['recalls', 'Recall check opened'], ['maint', 'Maintenance schedule'], ['service', 'Oil light reset or relearn guide'],
+    ['timer', 'Performance timer'], ['adapters', 'Adapter guide'], ['blink', 'Blink codes'], ['feedback', 'Feedback sent']];
   var BRANDS = {obdlink: 'OBDLink', vlinker: 'vLinker', vgate: 'Vgate', veepeak: 'Veepeak', konnwei: 'Konnwei', lelink: 'LELink', carista: 'Carista',
                 kiwi: 'Kiwi', viecar: 'Viecar', stn: 'Other STN-based', passthru: 'Pass-through tool', clone: 'ELM327 copy', elm: 'Other ELM327'};
   var LINKS = {ble: 'Bluetooth LE', classic: 'Classic Bluetooth', wifi: 'Wi-Fi', usb: 'USB', passthru: 'Pass-through'};
@@ -146,6 +153,8 @@
       usageBox.appendChild(tiles);
       usageBox.appendChild(table('By platform', ['What was counted'].concat(PLATS.map(function(p){ return p[1]; })).concat(['Total']),
         EVENTS.map(function(e){ return [e[1]].concat(PLATS.map(function(p){ return per(e[0], p[0]); })).concat([all(e[0])]); })));
+      usageBox.appendChild(table('What testers did (from 3.0 beta)', ['Feature'].concat(PLATS.map(function(p){ return p[1]; })).concat(['Total uses', 'Installs that used it', 'Uses in Demo Mode']),
+        FEATURES.map(function(f){ return [f[1]].concat(PLATS.map(function(p){ return n('use-' + f[0] + '-' + p[0]); })).concat([PLATS.reduce(function(s, p){ return s + n('use-' + f[0] + '-' + p[0]); }, 0), n('did-' + f[0]), n('demo-' + f[0])]); })));
       function by(map, a, b){ return Object.keys(map).map(function(k){ return [map[k], n(a + k), n(b + k)]; }).filter(function(r){ return r[1] || r[2]; }).sort(function(x, y){ return y[2] - x[2] || y[1] - x[1]; }); }
       var brands = by(BRANDS, 'adapter-', 'conn-'), makes = by(MAKES, 'make-', 'scans-');
       usageBox.appendChild(table('Adapters', ['Brand', 'Installs that used one', 'Connections'], brands.length ? brands : [['None counted yet', 0, 0]]));
