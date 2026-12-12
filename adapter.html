@@ -60,6 +60,15 @@
   .buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
   .buy:hover{filter:brightness(1.05)}
   .buy.soft{background:var(--surface-2);color:var(--fg);min-height:40px;padding:8px 14px;font-weight:600;font-size:.92rem}
+  .mk-list{display:grid;gap:10px}
+  .mk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+  .mk h3{font-family:var(--display);font-size:1rem;margin:0 0 2px;line-height:1.3}
+  .mk-pick{font-weight:700;margin:0 0 6px}
+  .mk .detail{margin:0}
+  .tips{margin:0 0 14px;padding-left:20px;display:grid;gap:8px}
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+  .shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+  @media (max-width:560px){.shots{grid-template-columns:1fr}}
   .gear-list{display:grid;gap:12px}
   .gear{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
   .gear .gear-name{font-size:1.05rem}
@@ -99,12 +108,45 @@
       <select id="make"></select>
     </div>
 
-    <section class="rec" id="rec" aria-live="polite"></section>
+    <section class="rec" id="rec" aria-live="polite"><div class="rec-for">Recommended for any car</div><div class="gear-name">OBDLink MX Wi-Fi</div><div class="tags"><span class="tag best">Best overall</span><span class="tag">Premium</span><span class="tag">Wi-Fi</span></div><p class="why">Works with every car this app supports.</p><p class="detail">The one that does everything in this app on every device, including Ford/Mazda MS-CAN body modules, which it switches to by itself. Your device joins its Wi-Fi, so there’s no internet while connected.</p><p class="works">Works with Bell’s OBD on <b>iPhone, Android and PC</b>.</p><a class="buy" href="https://www.amazon.com/s?k=OBDLink+MX+WiFi&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View OBDLink MX Wi-Fi on Amazon →</a></section>
+
+    <section id="bymake">
+      <h2>Our pick for each make</h2>
+      <div class="mk-list">
+        <div class="mk"><h3>Ford / Lincoln / Mercury · Mazda</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Ford and Mazda put climate, doors and parking aid (and Ford&#8217;s SYNC) on a separate MS-CAN bus. The OBDLink MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too. The OBDLink CX doesn&#8217;t have the MS-CAN pins. A cheap adapter with a manual HS/MS-CAN switch also reaches it. Engine, transmission, ABS and airbag read on any adapter.</p></div>
+        <div class="mk"><h3>Chevrolet / GMC / Buick / Cadillac</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Many GM vehicles from about 2005 to 2016 put the radio, climate and keyless entry on a single-wire CAN bus (pin 1). Only the OBDLink MX models reach it: the MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too, including the older J1850 network before 2008. On a 2017 or newer GM, the OBDLink CX reads every system Bell&#8217;s OBD reaches.</p></div>
+        <div class="mk"><h3>Jaguar / Land Rover</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Jaguar and Land Rover models from about 2005 to 2016 put climate, doors, seats and parking aid on a separate MS-CAN bus. The OBDLink MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too. On a 2017 or newer model, the OBDLink CX reads every system Bell&#8217;s OBD reaches.</p></div>
+        <div class="mk"><h3>BMW / MINI</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a></p><p class="detail">BMW/MINI body modules use CAN extended addressing, which cheap clones can&#8217;t send. An OBDLink handles it reliably; a basic adapter still reads engine, transmission and ABS.</p></div>
+        <div class="mk"><h3>Toyota / Lexus / Scion · Subaru</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a></p><p class="detail">Most systems read on any adapter. A few Toyota/Lexus body modules use extended addressing, which an OBDLink reaches best.</p></div>
+        <div class="mk"><h3>Volkswagen / Audi / Porsche · Mercedes-Benz</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a></p><p class="detail">These cars have many modules and read best with a fast, fully featured adapter like an OBDLink. (Pre-2010 VW/Audi use TP2.0, which no ELM327 can read.)</p></div>
+        <div class="mk"><h3>Volvo</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a></p><p class="detail">Volvo&#8217;s own VIDA/DiCE tool talks to every module in Volvo&#8217;s private language. A regular adapter reads what Volvo shares in the standard way: engine, transmission and many other modules on newer models. The OBDLink CX reads those fastest and most reliably.</p></div>
+        <div class="mk"><h3>Chrysler / Dodge / Jeep / Ram · Honda / Acura · Nissan / Infiniti · Hyundai / Kia / Genesis · Mitsubishi · Suzuki</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a></p><p class="detail">These use standard CAN diagnostics. The OBDLink CX reads every system Bell&#8217;s OBD reaches on them, fastest and most reliably: it keeps up with long code lists that cheap adapters cut short, and your phone keeps its internet. A budget Veepeak OBDCheck BLE+ reads the same systems if you&#8217;d rather spend less. For a Chrysler, Dodge, Jeep or Ram from before 2008, which uses the older J1850 network, get an OBDLink MX Wi-Fi or MX+ instead.</p></div>
+        <div class="mk"><h3>Tesla</h3><p class="mk-pick">Not supported</p><p class="detail">Teslas don&#8217;t use standard OBD-II, so Bell&#8217;s OBD can&#8217;t read them, and there&#8217;s no adapter we can recommend for one. Hybrids and plug-in hybrids from other makers have a gas engine and a standard OBD-II port, so they work.</p></div>
+        <div class="mk"><h3>Any other make</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Works with every car this app supports.</p></div>
+      </div>
+    </section>
 
     <h2>Every adapter that works with Bell's OBD</h2>
-    <div class="gear-list" id="all"></div>
+    <div class="gear-list" id="all"><div id="g-mx-wifi" class="gear is-pick"><div class="gear-name">OBDLink MX Wi-Fi</div><div class="tags"><span class="tag best">Best overall</span><span class="tag">Premium</span><span class="tag">Wi-Fi</span></div><p class="detail">The one that does everything in this app on every device, including Ford/Mazda MS-CAN body modules, which it switches to by itself. Your device joins its Wi-Fi, so there’s no internet while connected. Works on iPhone, Android and PC.</p><a class="buy soft" href="https://www.amazon.com/s?k=OBDLink+MX+WiFi&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-mx-plus" class="gear"><div class="gear-name">OBDLink MX+</div><div class="tags"><span class="tag best">Best for Android</span><span class="tag">Premium</span><span class="tag">Bluetooth (classic)</span></div><p class="detail">Switches to Ford/Mazda MS-CAN by itself and is very fast. It uses classic Bluetooth: iPhones only reach it in apps OBDLink has approved, and Bell’s OBD isn’t one yet. Pick the MX Wi-Fi if you also use an iPhone. Works on Android and PC.</p><a class="buy soft" href="https://www.amazon.com/s?k=OBDLink+MX%2B&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-obdlink-cx" class="gear"><div class="gear-name">OBDLink CX</div><div class="tags"><span class="tag best">Fastest Bluetooth LE</span><span class="tag">Mid-range</span><span class="tag">Bluetooth LE</span></div><p class="detail">Fast and rock-solid, and reaches more manufacturer modules than the cheap ones. It doesn’t reach Ford/Mazda MS-CAN body modules. Works on iPhone, Android and PC.</p><a class="buy soft" href="https://www.amazon.com/s?k=OBDLink+CX+Bluetooth+OBD2&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-vlinker-fs" class="gear"><div class="gear-name">vLinker FS (BLE)</div><div class="tags"><span class="tag best">Ford/Mazda</span><span class="tag">Budget</span><span class="tag">Bluetooth LE</span></div><p class="detail">Built for Ford/Mazda and routes to the MS-CAN body bus on its own. On iPhone, switch it to BLE mode once with Vgate’s free VgateFwUpdater app (it comes set to Apple’s MFi mode). Works on iPhone and Android.</p><a class="buy soft" href="https://www.amazon.com/s?k=vLinker+FS+BLE+OBD2&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-veepeak" class="gear"><div class="gear-name">Veepeak OBDCheck BLE+</div><div class="tags"><span class="tag best">Best value</span><span class="tag">Budget</span><span class="tag">Bluetooth LE</span></div><p class="detail">The best value. Reliable Bluetooth LE on iPhone and Android, and reads everything this app needs on the main bus. Works on iPhone, Android and PC.</p><a class="buy soft" href="https://www.amazon.com/s?k=Veepeak+OBDCheck+BLE%2B&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-vgate-ble" class="gear"><div class="gear-name">Vgate iCar Pro Bluetooth 4.0 (BLE)</div><div class="tags"><span class="tag best">Cheapest reliable</span><span class="tag">Budget</span><span class="tag">Bluetooth LE</span></div><p class="detail">The cheapest pick that’s still dependable. Sleeps by itself, so it can stay plugged in. Works on iPhone, Android and PC.</p><a class="buy soft" href="https://www.amazon.com/s?k=Vgate+iCar+Pro+Bluetooth+4.0+OBD2&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-vgate-wifi" class="gear"><div class="gear-name">Vgate iCar Pro Wi-Fi</div><div class="tags"><span class="tag best">Wi-Fi option</span><span class="tag">Budget</span><span class="tag">Wi-Fi</span></div><p class="detail">Wi-Fi instead of Bluetooth: your device joins its network, so there’s no internet while connected. Pick this only if you specifically want Wi-Fi. Works on iPhone, Android and PC.</p><a class="buy soft" href="https://www.amazon.com/s?k=Vgate+iCar+Pro+WiFi+OBD2&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-ms-switch" class="gear"><div class="gear-name">Wi-Fi ELM327 with HS/MS-CAN switch</div><div class="tags"><span class="tag best">Ford MS-CAN on a budget</span><span class="tag">Budget</span><span class="tag">Wi-Fi</span></div><p class="detail">The cheapest way to reach Ford climate, door, SYNC and parking-aid modules (MS-CAN). Flip its switch as the app guides you. Works on iPhone, Android and PC.</p><a class="buy soft" href="https://www.amazon.com/s?k=ELM327+WiFi+HS-CAN+MS-CAN+switch+FORScan&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div></div>
 
-    <div class="note">The app tests your adapter when it connects, names exactly which one it is, and tells you what it can and can't do on your car, so you'll know right away if it's a good match. Questions? Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</div>
+    <h2>Before you buy</h2>
+    <ul class="tips">
+      <li><strong>An iPhone needs Bluetooth LE or Wi-Fi.</strong> Classic Bluetooth adapters such as the OBDLink MX+ work with Android and PC only.</li>
+      <li><strong>Wi-Fi takes over your phone&#8217;s Wi-Fi.</strong> While it&#8217;s joined to the adapter there&#8217;s no internet over Wi-Fi, so anything the app looks up online needs cellular data. Bluetooth LE leaves your internet alone.</li>
+      <li><strong>The better adapters matter for extra modules.</strong> Ford, Mazda, GM (about 2005 to 2016), Jaguar/Land Rover (about 2005 to 2016) and BMW/MINI keep some body modules where a basic adapter can&#8217;t reach.</li>
+      <li><strong>Unbranded ELM327 copies are a gamble.</strong> Many cut long code lists short or can&#8217;t send what some body modules need. When any adapter connects, the app tests it, names it, and tells you what it can and can&#8217;t do on your car.</li>
+    </ul>
+
+    <h2>The adapter we test with</h2>
+    <p>A Vgate Wi-Fi adapter. These are photos of our own test unit, not stock pictures: the front, the face with its status lights, and the 16-pin plug that goes into the car.</p>
+    <div class="shots">
+      <img src="img/vgate-wifi-front.webp" width="720" height="540" loading="lazy" alt="Front of a black Vgate OBD-II adapter with an orange band">
+      <img src="img/vgate-wifi-face.webp" width="720" height="540" loading="lazy" alt="Face of the Vgate adapter: Wi-Fi, car and battery lights, a power button, and the words Supports all OBDII protocols">
+      <img src="img/vgate-wifi-plug.webp" width="720" height="540" loading="lazy" alt="The adapter's 16-pin OBD-II plug">
+    </div>
+
+
+    <div class="note">Questions? Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</div>
     <p class="fine">Links open an Amazon search, so check the listing for current price and details. We're not affiliated with these brands.</p>
   </div>
 </main>
@@ -192,10 +234,12 @@
   var TESLA='Teslas don’t use standard OBD-II, so Bell’s OBD can’t read them. Electric cars are exempt from the emissions rules that require it, and Tesla’s diagnostics only work with Tesla’s own tools. There’s no adapter we can recommend for a Tesla, so please don’t buy one for this app.';
   function render(){
     var k=sel.value, a=advice(k||'other');
+    // The list of every make's pick is for before a make is chosen; after, the pick above says it.
+    var bm=document.getElementById('bymake'); if(bm) bm.hidden=!!k;
     if(k==='tesla'){
       document.getElementById('rec').innerHTML='<div class="rec-for">Tesla</div><div class="gear-name">Teslas aren’t supported</div><p class="why" style="margin-top:10px">'+esc(TESLA)+'</p><p class="detail">Hybrids and plug-in hybrids from other makers have a gas engine and a standard OBD-II port, so they work.</p>';
       document.getElementById('all').innerHTML=GEAR.map(function(x){
-        return '<div class="gear"><div class="gear-name">'+esc(x.n)+'</div>'+tags(x,true)+'<p class="detail">'+esc(x.d)+' Works on '+esc(x.on)+'.</p><a class="buy soft" href="'+amazon(x.q)+'" target="_blank" rel="sponsored noopener">View on Amazon →</a></div>';
+        return '<div class="gear" id="g-'+x.id+'"><div class="gear-name">'+esc(x.n)+'</div>'+tags(x,true)+'<p class="detail">'+esc(x.d)+' Works on '+esc(x.on)+'.</p><a class="buy soft" href="'+amazon(x.q)+'" target="_blank" rel="sponsored noopener">View on Amazon →</a></div>';
       }).join('');
       return;
     }
@@ -211,7 +255,7 @@
       '<p class="works">Works with Bell’s OBD on <b>'+esc(g.on)+'</b>.</p>'+
       '<a class="buy" href="'+amazon(g.q)+'" target="_blank" rel="sponsored noopener">View '+esc(g.n)+' on Amazon →</a>';
     document.getElementById('all').innerHTML=listFor(k).map(function(x){
-      return '<div class="gear'+(x.id===g.id?' is-pick':'')+'"><div class="gear-name">'+esc(x.n)+'</div>'+tags(x,true)+
+      return '<div id="g-'+x.id+'" class="gear'+(x.id===g.id?' is-pick':'')+'"><div class="gear-name">'+esc(x.n)+'</div>'+tags(x,true)+
         '<p class="detail">'+esc(desc(x,k))+' Works on '+esc(x.on)+'.</p>'+
         '<a class="buy soft" href="'+amazon(x.q)+'" target="_blank" rel="sponsored noopener">View on Amazon →</a></div>';
     }).join('');
