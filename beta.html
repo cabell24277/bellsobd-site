@@ -49,15 +49,10 @@
 
 <section id="beta" class="alt">
   <div class="wrap">
-    <div class="sec-head beta-closed" style="max-width:54ch">
-      <span class="eyebrow">Early access</span>
-      <h2>The beta is full. Thank you!</h2>
-      <p>We've reached the testers we were looking for. The free Android and Windows betas are still <a href="index.html#download">here to download</a>.</p>
-    </div>
-    <div class="sec-head beta-recruit" style="max-width:54ch">
+    <div class="sec-head" id="betaHead" style="max-width:54ch">
       <span class="eyebrow">Help wanted · Early access</span>
-      <h2>Wanted: beta testers.</h2>
-      <p>Every make, model and year talks to the OBD-II port a little differently, so we need testers with as many different cars as possible, domestic and import.</p>
+      <h2>Help us test Bell's OBD on real vehicles.</h2>
+      <p>We're looking for vehicle owners with different makes, models and years. You don't need to be a mechanic. We simply want to know how Bell's OBD works with your vehicle.</p>
     </div>
     <div class="beta-grid beta-recruit">
       <div class="beta-col">
@@ -101,7 +96,15 @@
     <div class="prereq prereq-sm whatsnew" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8L12 3Z"/></svg>
       <div>
-        <p id="whats-new"><strong>New features in 2.8 beta (Android and Windows build 45, iPhone build 45):</strong> the pre-purchase inspection moves to the home screen and checks more, the app reads the newest cars, and it shows which tire a tire pressure code is about.</p>
+        <p id="whats-new"><strong>New features in 2.9 beta (the next build, due Monday, December 14):</strong> a Carfax link on the inspection report, the all-clear bell on Android and Windows, and anonymous usage counts you can turn off.</p>
+        <ul>
+          <li><strong>Carfax link on the inspection:</strong> a scan can&#8217;t see reported accidents, earlier owners or service records, so the report and its PDF now link Carfax&#8217;s order page with the car&#8217;s VIN filled in. Carfax charges for its reports; we aren&#8217;t affiliated with Carfax and earn nothing from it.</li>
+          <li><strong>The all-clear bell on Android and Windows:</strong> when a scan you started finds no problems, the app rings the bell the iPhone app already has: &#8220;If you hear the ding, it&#8217;s in the green.&#8221; Settings turns it off.</li>
+          <li><strong>Anonymous usage counts:</strong> the beta now counts how it&#8217;s used (installs, Demo Mode, connections and scans that worked or failed, adapter brands, makes and model years) so we can see where it fails. No VIN, code or identifier is sent. The first screen explains it before anything is counted, and one switch turns it off. <a href="privacy.html#usage">What is counted</a>.</li>
+          <li><strong>Privacy and terms on first launch (Android and Windows):</strong> the app shows its privacy statement and disclaimer the first time it opens, as the iPhone app does, and keeps them under Settings.</li>
+          <li><strong>The beta closes at 75 real testers:</strong> new testers can join until 75 different installs have finished a scan of a real car through a real adapter. This replaces the limit of 150 downloads, which counted people who never plugged in.</li>
+        </ul>
+        <p><strong>New features in 2.8 beta (Android and Windows build 45, iPhone build 45):</strong> the pre-purchase inspection moves to the home screen and checks more, the app reads the newest cars, and it shows which tire a tire pressure code is about.</p>
         <p>Released early, on Saturday, December 12, because it adds protection against a look-alike adapter. Build 45, the same day, adds a copyright line to every report.</p>
         <ul>
           <li><strong>Inspection first:</strong> &#8220;Buying a used car?&#8221; is now the first card on the home screen, and the report shows how the score was worked out: each finding and the points it cost.</li>
@@ -146,34 +149,38 @@
 </footer>
 
 <script>
-// The "Wanted: beta testers" section closes after 150 new testers: downloads of
-// the installers from this site (GitHub's public download counts). The apps'
-// updater downloads separate "-Update" copies, so updates aren't counted. Older
-// releases mixed the two, so counting starts with beta 19. A scheduled job on
+// The invitation to test closes once 75 real testers have used the beta:
+// installs that finished a scan of a real car through a real adapter. The beta apps
+// count that anonymously (privacy.html): each such install downloads one tiny image,
+// once, and GitHub's public download count of it is the tally. A scheduled job on
 // GitHub also writes data-beta="closed" into this page once that happens, so it
 // stays closed for good even when the count can't be read.
 (function(){
-  // OWN: 5 installer downloads of beta 25 and 26 were the developer's own (checksum checks and a website test on 2026-12-09), not testers.
-  var LIMIT = 150, FIRST = 19, OWN = 5, root = document.documentElement;
-  function close(){ root.setAttribute('data-beta', 'closed'); }
-  try { localStorage.removeItem('betaClosed'); if (localStorage.getItem('betaClosed19') === '1') close(); } catch (e) {}
-  if (root.getAttribute('data-beta') === 'closed' || !window.fetch) return;
-  var repos = ['bellsobd-downloads'];
-  Promise.all(repos.map(function(r){
-    return fetch('https://api.github.com/repos/cabell24277/' + r + '/releases?per_page=100')
-      .then(function(res){ return res.ok ? res.json() : []; });
-  })).then(function(lists){
-    var total = 0;
-    lists.forEach(function(list){ (Array.isArray(list) ? list : []).forEach(function(rel){
-      var m = /^beta-(\d+)$/.exec(rel.tag_name || '');
-      if (!m || +m[1] < FIRST) return;
-      (rel.assets || []).forEach(function(a){
-        var n = a.name || '';
-        if (/\.(apk|exe)$/i.test(n) && !/update/i.test(n)) total += +a.download_count || 0;
+  var LIMIT = 75, root = document.documentElement;
+  // Only one message is ever in the page: the invitation while the beta is open, and these words once it's full.
+  function words(){
+    var h = document.getElementById('betaHead'), l = document.getElementById('betaLine');
+    function link(to, text){ var a = document.createElement('a'); a.href = to; a.textContent = text; return a; }
+    if (h && h.querySelector('h2')) {
+      h.querySelector('.eyebrow').textContent = 'Early access';
+      h.querySelector('h2').textContent = 'The beta is full. Thank you!';
+      h.querySelector('p').replaceChildren('We’ve reached the testers we were looking for. The free Android and Windows betas are still ', link('index.html#download', 'here to download'), '.');
+    }
+    if (l) l.replaceChildren('The beta is full, and the downloads are still here. ', link('beta.html', 'Updates and what’s new →'));
+  }
+  function close(){ root.setAttribute('data-beta', 'closed'); words(); }
+  try { localStorage.removeItem('betaClosed'); localStorage.removeItem('betaClosed19'); if (localStorage.getItem('betaClosed75') === '1') close(); } catch (e) {}
+  if (root.getAttribute('data-beta') === 'closed') { words(); return; }
+  if (!window.fetch) return;
+  fetch('https://api.github.com/repos/cabell24277/bellsobd-site/releases/tags/usage')
+    .then(function(res){ return res.ok ? res.json() : null; })
+    .then(function(rel){
+      var total = 0;
+      ((rel && rel.assets) || []).forEach(function(a){
+        if (/^tester-(android|windows|iphone)\.gif$/.test(a.name || '')) total += +a.download_count || 0;
       });
-    }); });
-    if (total - OWN >= LIMIT) { close(); try { localStorage.setItem('betaClosed19', '1'); } catch (e) {} }
-  }).catch(function(){});
+      if (total >= LIMIT) { close(); try { localStorage.setItem('betaClosed75', '1'); } catch (e) {} }
+    }).catch(function(){});
 })();
 </script>
 

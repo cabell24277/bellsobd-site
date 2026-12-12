@@ -1,0 +1,54 @@
+name: Set up usage counters
+
+# The beta apps' anonymous usage counts. Each event the apps count is one download
+# of a fixed-name 1x1 image from the "usage" release, so GitHub's download count of
+# that image is the tally. Nothing else is sent: no VIN, no codes, no identifier.
+# The names are the lines of releases/usage-counters.txt (the same list the apps are
+# built with). This creates the release and adds any image that is missing; it runs
+# when that list changes, or from the Actions tab. Running it again changes nothing.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - releases/usage-counters.txt
+      - .github/workflows/usage-counters.yml
+
+permissions:
+  contents: write
+
+concurrency: usage-counters
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Create the usage release and its images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          list=releases/usage-counters.txt
+          # Names are lower-case letters, digits and dashes only; anything else stops the run.
+          if grep -q -v -E '^[a-z0-9-]{1,40}$' "$list"; then
+            echo "A counter name in $list isn't allowed." >&2; exit 1
+          fi
+          mkdir -p out
+          printf 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' | base64 -d > out/blank.gif
+          if ! gh release view usage --repo "$REPO" >/dev/null 2>&1; then
+            gh release create usage --repo "$REPO" --target "$GITHUB_SHA" --latest=false \
+              --title "App usage counters" \
+              --notes "1x1 transparent images the beta apps download to count how the app is used (installs, scans, which adapters and makes). The download count of each image is the tally. No VIN, code or identifier is sent. Not an app release."
+            echo "Usage release created." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          gh release view usage --repo "$REPO" --json assets --jq '.assets[].name' | sort > have.txt
+          sed 's/$/.gif/' "$list" | sort -u > want.txt
+          comm -13 have.txt want.txt > missing.txt
+          n=$(wc -l < missing.txt)
+          if [ "$n" = "0" ]; then echo "All $(wc -l < want.txt) counters exist." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          while read -r name; do cp out/blank.gif "out/$name"; done < missing.txt
+          # Upload in small batches so one slow request doesn't lose the lot.
+          sed 's|^|out/|' missing.txt | xargs -n 20 gh release upload usage --repo "$REPO"
+          echo "Added $n counters." | tee -a "$GITHUB_STEP_SUMMARY"

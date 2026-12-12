@@ -52,9 +52,9 @@ jobs:
                            (if $o.uw then "\($o.uw) Windows update" else empty end), (if $o.ua then "\($o.ua) Android update" else empty end)] | join(", "))}) as $rows
             | "## Download stats",
               "",
-              "| New testers (beta closes at 150) | Windows (website) | Android (website) | Windows updates | Android updates | Home page visits | Thumbs up | Thumbs down |",
+              "| Website installs since beta 19 | Windows (website) | Android (website) | Windows updates | Android updates | Home page visits | Thumbs up | Thumbs down |",
               "|---:|---:|---:|---:|---:|---:|---:|---:|",
-              "| \([$rows[] | select(.n >= 19) | .w + .a] | add // 0) of 150 | \([$rows[].w] | add // 0) | \([$rows[].a] | add // 0) | \([$rows[].uw] | add // 0) | \([$rows[].ua] | add // 0) | \($visits) | \($up)\(if $upby != "" then " (" + $upby + ")" else "" end) | \($down)\(if $downby != "" then " (" + $downby + ")" else "" end) |",
+              "| \([$rows[] | select(.n >= 19) | .w + .a] | add // 0) | \([$rows[].w] | add // 0) | \([$rows[].a] | add // 0) | \([$rows[].uw] | add // 0) | \([$rows[].ua] | add // 0) | \($visits) | \($up)\(if $upby != "" then " (" + $upby + ")" else "" end) | \($down)\(if $downby != "" then " (" + $downby + ")" else "" end) |",
               "",
               "Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), shown in the last column.",
               "",

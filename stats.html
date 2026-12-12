@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Download Stats · Bell's OBD</title>
+<title>Stats · Bell's OBD</title>
 <style>
   :root{
     --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
@@ -58,12 +58,13 @@
 <body>
 <header><div class="wrap"><a class="brand" href="/">Bell's OBD</a><a class="back" href="/">Back to site</a></div></header>
 <main><div class="wrap">
-  <h1>Download stats</h1>
-  <p class="sub">Live counts of the beta app downloads, read from GitHub's release counters.</p>
+  <h1>Stats</h1>
+  <p class="sub">Live counts of beta downloads and of how the beta is used, read from GitHub's release counters.</p>
   <div class="bar"><button id="refresh" type="button">Refresh</button><span id="when">Loading…</span></div>
   <div class="bar"><button id="nocount" type="button">Don't count my visits on this device</button><span id="nocountState"></span></div>
   <div id="out"></div>
-  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 150. Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column. Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice), and includes your own visits. iPhone downloads come through the App Store, so check App Store Connect for those. Thumbs up and down count the apps&#8217; one-tap &#8220;How&#8217;s Bell&#8217;s OBD working for you?&#8221; (asked once per install; your own taps count too).</p>
+  <div id="usage"></div>
+  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). The beta closes to new testers once 75 different installs have finished a scan of a real car through a real adapter (Real testers, below). Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column. Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice), and includes your own visits. iPhone downloads come through the App Store, so check App Store Connect for those. Thumbs up and down count the apps&#8217; one-tap &#8220;How&#8217;s Bell&#8217;s OBD working for you?&#8221; (asked once per install; your own taps count too).</p>
 </div></main>
 <script>
 (function(){
@@ -74,7 +75,7 @@
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // "-Update" copies are what the apps' updater downloads; the rest are people installing from the website.
   function kind(name){ return !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? (/\.apk$/i.test(name) ? 'UpdateA' : 'UpdateW') : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
-  var FIRST = 19, LIMIT = 150;
+  var FIRST = 19, LIMIT = 75;
   // Downloads by the developer (checksum checks before the release notes carried
   // checksums, one website test click, and the developer’s PC
   // updating to build 35), left out of every count here.
@@ -88,6 +89,75 @@
   var OWN_RATED = {'up-iphone': 1};
   function less(n, m){ return Math.max(0, n - (m || 0)); }
   function tile(n, label, extra){ var t = el('div', 'tile' + (extra ? ' ' + extra : '')); t.appendChild(el('div', 'n', String(n))); t.appendChild(el('div', 'l', label)); return t; }
+  // ---- How the beta is used: the "usage" release. Each image's download count is one tally. ----
+  var usageBox = document.getElementById('usage');
+  var PLATS = [['android', 'Android'], ['windows', 'Windows'], ['iphone', 'iPhone']];
+  var EVENTS = [
+    ['install', 'Installs'], ['day', 'Days used (one per install per day)'], ['week', 'Weeks used'], ['month', 'Months used'],
+    ['demo-start', 'Demo Mode started'], ['demo-done', 'Demo Mode scan finished'],
+    ['found', 'Adapter reached (connected, or failed after finding one)'], ['connect-ok', 'Adapter connected'],
+    ['cfail-none', 'Connect failed: no adapter found'], ['cfail-bluetooth', 'Connect failed: Bluetooth off or not allowed'],
+    ['cfail-silent', 'Connect failed: adapter didn’t answer properly'], ['cfail-dropped', 'Connect failed: link dropped or timed out'],
+    ['cfail-other', 'Connect failed: other'],
+    ['scan-start', 'Scans started'], ['scan-done', 'Scans finished'], ['vehicle-id', 'Scans that identified the vehicle'],
+    ['scan-cancel', 'Scans cancelled'], ['sfail-nocar', 'Scan failed: the car didn’t answer'],
+    ['sfail-dropped', 'Scan failed: link dropped'], ['sfail-adapter', 'Scan failed: adapter problem'], ['sfail-other', 'Scan failed: other'],
+    ['tester', 'Real testers (installs that finished a scan of a real car)']];
+  var BRANDS = {obdlink: 'OBDLink', vlinker: 'vLinker', vgate: 'Vgate', veepeak: 'Veepeak', konnwei: 'Konnwei', lelink: 'LELink', carista: 'Carista',
+                kiwi: 'Kiwi', viecar: 'Viecar', stn: 'Other STN-based', passthru: 'Pass-through tool', clone: 'ELM327 copy', elm: 'Other ELM327'};
+  var LINKS = {ble: 'Bluetooth LE', classic: 'Classic Bluetooth', wifi: 'Wi-Fi', usb: 'USB', passthru: 'Pass-through'};
+  var MAKES = {ford: 'Ford', gm: 'GM', chrysler: 'Chrysler/Dodge/Jeep/Ram', toyota: 'Toyota/Lexus', honda: 'Honda/Acura', nissan: 'Nissan/Infiniti',
+               hyundaikia: 'Hyundai/Kia', subaru: 'Subaru', mazda: 'Mazda', vw: 'VW/Audi', bmw: 'BMW/MINI', mercedes: 'Mercedes-Benz', mitsubishi: 'Mitsubishi',
+               volvo: 'Volvo', tesla: 'Tesla', jaguarlandrover: 'Jaguar/Land Rover', suzuki: 'Suzuki', other: 'Other'};
+  function table(title, heads, rows){
+    var frag = document.createDocumentFragment(), h = el('h2', null, title); h.style.marginTop = '28px'; frag.appendChild(h);
+    var box = el('div', 'tablebox'), t = el('table'), tr = el('tr');
+    heads.forEach(function(x, i){ var th = el('th', null, x); if (i) th.style.textAlign = 'right'; tr.appendChild(th); });
+    var th0 = el('thead'); th0.appendChild(tr); t.appendChild(th0);
+    var tb = el('tbody');
+    rows.forEach(function(r){ var row = el('tr'); r.forEach(function(c, i){ var td = el('td', i ? 'num' : null, String(c)); if (!i) td.style.whiteSpace = 'normal'; row.appendChild(td); }); tb.appendChild(row); });
+    t.appendChild(tb); box.appendChild(t); frag.appendChild(box);
+    return frag;
+  }
+  function assetsPage(id, page, got){
+    return fetch('https://api.github.com/repos/cabell24277/bellsobd-site/releases/' + id + '/assets?per_page=100&page=' + page, {headers: {'Accept': 'application/vnd.github+json'}})
+      .then(function(r){ if (!r.ok) throw new Error('GitHub answered ' + r.status + '.'); return r.json(); })
+      .then(function(list){ got = got.concat(Array.isArray(list) ? list : []); return Array.isArray(list) && list.length === 100 && page < 10 ? assetsPage(id, page + 1, got) : got; });
+  }
+  function loadUsage(id){
+    usageBox.replaceChildren();
+    var head = el('h1', null, 'How the beta is used'); head.style.marginTop = '40px'; usageBox.appendChild(head);
+    usageBox.appendChild(el('p', 'sub', 'Anonymous counts from beta builds 2.9 and newer. Testers who turn the counts off aren’t in them.'));
+    if (id == null) { usageBox.appendChild(el('div', 'err', 'The usage counters haven’t been set up yet (the “Set up usage counters” action creates them).')); return; }
+    assetsPage(+id, 1, []).then(function(assets){
+      var c = {};
+      assets.forEach(function(a){ var m = /^([a-z0-9-]+)\.gif$/.exec(a.name || ''); if (m) c[m[1]] = +a.download_count || 0; });
+      function n(k){ return c[k] || 0; }
+      function per(ev, p){ return ev === 'found' ? n('connect-ok-' + p) + n('cfail-silent-' + p) + n('cfail-dropped-' + p) + n('cfail-other-' + p) : n(ev + '-' + p); }
+      function all(ev){ return PLATS.reduce(function(s, p){ return s + per(ev, p[0]); }, 0); }
+      function pct(a, b){ return b ? Math.round(100 * a / b) + '%' : '–'; }
+      var tiles = el('div', 'tiles');
+      tiles.appendChild(tile(all('tester') + ' of ' + LIMIT, 'Real testers (beta closes at ' + LIMIT + ')', 'total'));
+      tiles.appendChild(tile(all('install'), 'Installs'));
+      tiles.appendChild(tile(pct(all('connect-ok'), all('connect-ok') + all('cfail-none') + all('cfail-bluetooth') + all('cfail-silent') + all('cfail-dropped') + all('cfail-other')), 'Connections that worked'));
+      tiles.appendChild(tile(pct(all('scan-done'), all('scan-start')), 'Scans that finished'));
+      tiles.appendChild(tile(pct(all('demo-done'), all('demo-start')), 'Demos that reached a scan'));
+      tiles.appendChild(tile(n('web-demo-start') + ' / ' + n('web-demo-done'), 'Website demo: started / scanned'));
+      usageBox.appendChild(tiles);
+      usageBox.appendChild(table('By platform', ['What was counted'].concat(PLATS.map(function(p){ return p[1]; })).concat(['Total']),
+        EVENTS.map(function(e){ return [e[1]].concat(PLATS.map(function(p){ return per(e[0], p[0]); })).concat([all(e[0])]); })));
+      function by(map, a, b){ return Object.keys(map).map(function(k){ return [map[k], n(a + k), n(b + k)]; }).filter(function(r){ return r[1] || r[2]; }).sort(function(x, y){ return y[2] - x[2] || y[1] - x[1]; }); }
+      var brands = by(BRANDS, 'adapter-', 'conn-'), makes = by(MAKES, 'make-', 'scans-');
+      usageBox.appendChild(table('Adapters', ['Brand', 'Installs that used one', 'Connections'], brands.length ? brands : [['None counted yet', 0, 0]]));
+      var links = Object.keys(LINKS).map(function(k){ return [LINKS[k], n('link-' + k)]; }).filter(function(r){ return r[1]; });
+      usageBox.appendChild(table('How adapters connect', ['Connection', 'Connections'], links.length ? links : [['None counted yet', 0]]));
+      usageBox.appendChild(table('Vehicle makes', ['Make', 'Installs that scanned one', 'Scans'], makes.length ? makes : [['None counted yet', 0, 0]]));
+      var years = [];
+      for (var y = 2030; y >= 1996; y--) if (n('year-' + y)) years.push([String(y), n('year-' + y)]);
+      usageBox.appendChild(table('Model years', ['Model year', 'Installs that scanned one'], years.length ? years : [['None counted yet', 0]]));
+      usageBox.appendChild(el('p', 'note', 'Each number is how many times a tiny image was downloaded, so the counts can’t be tied to a person or to each other, and nobody’s own use is left out. The apps know a car’s make group and model year, not its model, so models aren’t counted. Totals only: GitHub keeps no history, so these are since the counts began.'));
+    }).catch(function(e){ usageBox.appendChild(el('div', 'err', 'Couldn’t load the usage counts. ' + (e && e.message ? e.message : ''))); });
+  }
   function load(){
     when.textContent = 'Loading…';
     Promise.all(APIS.map(function(u){
@@ -100,7 +170,7 @@
       .then(function(lists){
         var releases = [].concat.apply([], lists).filter(function(r){ return r && Array.isArray(r.assets); });
         releases.sort(function(a, b){ return String(b.published_at || '').localeCompare(String(a.published_at || '')); });
-        var totals = {Windows: 0, Android: 0, UpdateW: 0, UpdateA: 0}, rows = [], fresh = 0, visits = null, rated = null;
+        var totals = {Windows: 0, Android: 0, UpdateW: 0, UpdateA: 0}, rows = [], fresh = 0, visits = null, rated = null, usageId = null;
         releases.forEach(function(rel){
           var tag = String(rel.tag_name || '');
           // The website's visit counter: the home page loads v.gif from this release.
@@ -108,6 +178,8 @@
             (rel.assets || []).forEach(function(as){ if (as.name === 'v.gif') visits = (visits || 0) + (+as.download_count || 0); });
             return;
           }
+          // The apps' anonymous usage counts: shown in their own section below.
+          if (tag === 'usage') { usageId = rel.id; return; }
           // The apps' one-tap rating: up-<platform>.gif / down-<platform>.gif download counts.
           if (tag === 'ratings') {
             rated = {up: 0, down: 0, by: {}};
@@ -134,7 +206,7 @@
         out.replaceChildren();
         if (!releases.length) { out.appendChild(el('div', 'err', 'No public downloads have been published yet.')); when.textContent = 'Updated ' + new Date().toLocaleTimeString(); return; }
         var tiles = el('div', 'tiles');
-        tiles.appendChild(tile(fresh + ' of ' + LIMIT, 'New testers (beta closes at ' + LIMIT + ')', 'total'));
+        tiles.appendChild(tile(fresh, 'Website installs since beta ' + FIRST));
         tiles.appendChild(tile(totals.Windows, 'Windows (website)'));
         tiles.appendChild(tile(totals.Android, 'Android (website)'));
         tiles.appendChild(tile(totals.UpdateW, 'Windows updates'));
@@ -155,6 +227,7 @@
         rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', null, r.tag)); tr.appendChild(el('td', null, r.date)); tr.appendChild(el('td', 'num', String(r.w))); tr.appendChild(el('td', 'num', String(r.a))); tr.appendChild(el('td', 'num', String(r.uw))); tr.appendChild(el('td', 'num', String(r.ua))); tr.appendChild(el('td', 'mine', r.mine)); tbody.appendChild(tr); });
         table.appendChild(tbody); box.appendChild(table); out.appendChild(box);
         when.textContent = 'Updated ' + new Date().toLocaleTimeString();
+        loadUsage(usageId);
       })
       .catch(function(e){ out.replaceChildren(el('div', 'err', 'Couldn’t load the counts. ' + (e && e.message ? e.message : ''))); when.textContent = ''; });
   }

@@ -447,9 +447,7 @@
   .dtool .tc{margin-left:auto;color:var(--imut);font-size:1.3rem;flex:none}
 
   /* beta */
-  .beta-closed{display:none}
   html[data-beta="closed"] .beta-recruit{display:none}
-  html[data-beta="closed"] .beta-closed{display:block}
   .beta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
   @media (max-width:720px){.beta-grid{grid-template-columns:1fr}}
   .beta-col{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}

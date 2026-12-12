@@ -179,6 +179,7 @@
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A verdict and a score</strong>, with what matters most at the top and each finding in plain English.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Questions to ask the seller</strong> about what it found.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A PDF to negotiate with</strong>, with the dash mileage, title VIN and asking price.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A Carfax link with the VIN filled in</strong> (from 2.9 beta), for the accident and ownership history a scan can't see. Carfax charges for its reports; we're not affiliated.</span></li>
         </ul>
         <h3 style="margin-top:22px">What it checks</h3>
         <ul class="ticks">
@@ -364,7 +365,7 @@
     <div class="sec-head" style="max-width:54ch">
       <span class="eyebrow">Free beta</span>
       <h2>Get Bell's OBD.</h2>
-      <p>Everything is free during the beta. <span class="beta-recruit">We still need testers with as many different cars as possible: <a href="beta.html">what testers get, and what we ask →</a></span><span class="beta-closed">The beta is full, and the downloads are still here. <a href="beta.html">Updates and what's new →</a></span></p>
+      <p>Everything is free during the beta. <span id="betaLine">We're looking for vehicle owners with different makes, models and years: <a href="beta.html">how to help test →</a></span></p>
     </div>
     <div class="beta-dl">
       <div>
@@ -754,6 +755,15 @@
   var TICK=null;
   function stopTick(){if(TICK){clearInterval(TICK);TICK=null;}}
   function on(id,f){var e=document.getElementById(id);if(e)e.onclick=f;}
+  // Anonymous demo counts (privacy.html): one tiny image per page load for "demo started" and "scan
+  // finished". Skipped in browsers where "Don't count my visits" is on.
+  var COUNTED={};
+  function count(name){
+    if(COUNTED[name])return;COUNTED[name]=1;
+    try{if(localStorage.getItem('bellsobd.noCount')==='1')return;}catch(e){}
+    var i=new Image(1,1);i.referrerPolicy='no-referrer';
+    i.src='https://github.com/cabell24277/bellsobd-site/releases/download/usage/'+name+'.gif';
+  }
   function render(o){
     stopTick();
     var h='<div class="dnav">'+
@@ -776,7 +786,7 @@
       '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'
     });
     on('dBlinkStart',function(){blink('My Car',start);});
-    on('dSim',home);
+    on('dSim',function(){count('web-demo-start');home();});
   }
   function home(){
     LINKED=true;
@@ -832,6 +842,7 @@
       '; the car removes '+(n===1?'it':'them')+' by itself once it re-tests that problem and it passes, which takes some normal driving. If the problem isn’t fixed, the code comes back as a stored code and the check engine light turns on again.';
   }
   function results(){
+    count('web-demo-done');
     var tiles=SYS.map(function(s,idx){
       var faults=s.codes.length>0, perm=!faults&&permOnly(s).length>0, col=s.na?'var(--imut)':faults?'var(--ired)':perm?'var(--iorg)':'var(--ia)';
       var badge=s.na?'<span style="color:var(--imut)">'+ic('info',21)+'</span>':faults?'<span style="color:var(--ired)">'+ic('tri',21)+'</span>':perm?'<span style="color:var(--iorg)">'+ic('tri',21)+'</span>':'<span style="color:var(--igrn)">'+ic('ok',21)+'</span>';
@@ -851,7 +862,7 @@
       (CLEARMSG?'<div class="dcard"'+(/came straight back/.test(CLEARMSG)?' style="border:1px solid var(--iorg)"':'')+'><div class="dln" style="margin:0">'+
         '<span style="color:'+(/came straight back/.test(CLEARMSG)?'var(--iorg)':/permanent code/.test(CLEARMSG)?'var(--imut)':'var(--igrn)')+'">'+ic(/came straight back/.test(CLEARMSG)?'tri':/permanent code/.test(CLEARMSG)?'info':'ok',18)+'</span><div>'+esc(CLEARMSG)+'</div></div></div>':'')+
       (!CLEARMSG&&perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--imut)">'+ic('info',18)+'</span><div class="dssub" style="margin:0">'+esc(permNote(perms))+'</div></div></div>':'')+
-      (!totalFaults&&!perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div class="dssub" style="margin:0"><strong style="color:var(--igrn)">If you hear the ding, it&#8217;s in the green.</strong> The iPhone app rings this bell when a scan finds no problems.</div></div></div>':'')+
+      (!totalFaults&&!perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div class="dssub" style="margin:0"><strong style="color:var(--igrn)">If you hear the ding, it&#8217;s in the green.</strong> The app rings this bell when a scan finds no problems (Android and Windows from 2.9 beta).</div></div></div>':'')+
       '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each scan picks a different set of problems.</div>'+
       '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
       (totalFaults?'<button class="dbtn softred" id="dClear">Clear Codes</button>':'')+
@@ -2174,34 +2185,38 @@
 
 
 <script>
-// The "Wanted: beta testers" section closes after 150 new testers: downloads of
-// the installers from this site (GitHub's public download counts). The apps'
-// updater downloads separate "-Update" copies, so updates aren't counted. Older
-// releases mixed the two, so counting starts with beta 19. A scheduled job on
+// The invitation to test closes once 75 real testers have used the beta:
+// installs that finished a scan of a real car through a real adapter. The beta apps
+// count that anonymously (privacy.html): each such install downloads one tiny image,
+// once, and GitHub's public download count of it is the tally. A scheduled job on
 // GitHub also writes data-beta="closed" into this page once that happens, so it
 // stays closed for good even when the count can't be read.
 (function(){
-  // OWN: 5 installer downloads of beta 25 and 26 were the developer's own (checksum checks and a website test on 2026-12-09), not testers.
-  var LIMIT = 150, FIRST = 19, OWN = 5, root = document.documentElement;
-  function close(){ root.setAttribute('data-beta', 'closed'); }
-  try { localStorage.removeItem('betaClosed'); if (localStorage.getItem('betaClosed19') === '1') close(); } catch (e) {}
-  if (root.getAttribute('data-beta') === 'closed' || !window.fetch) return;
-  var repos = ['bellsobd-downloads'];
-  Promise.all(repos.map(function(r){
-    return fetch('https://api.github.com/repos/cabell24277/' + r + '/releases?per_page=100')
-      .then(function(res){ return res.ok ? res.json() : []; });
-  })).then(function(lists){
-    var total = 0;
-    lists.forEach(function(list){ (Array.isArray(list) ? list : []).forEach(function(rel){
-      var m = /^beta-(\d+)$/.exec(rel.tag_name || '');
-      if (!m || +m[1] < FIRST) return;
-      (rel.assets || []).forEach(function(a){
-        var n = a.name || '';
-        if (/\.(apk|exe)$/i.test(n) && !/update/i.test(n)) total += +a.download_count || 0;
+  var LIMIT = 75, root = document.documentElement;
+  // Only one message is ever in the page: the invitation while the beta is open, and these words once it's full.
+  function words(){
+    var h = document.getElementById('betaHead'), l = document.getElementById('betaLine');
+    function link(to, text){ var a = document.createElement('a'); a.href = to; a.textContent = text; return a; }
+    if (h && h.querySelector('h2')) {
+      h.querySelector('.eyebrow').textContent = 'Early access';
+      h.querySelector('h2').textContent = 'The beta is full. Thank you!';
+      h.querySelector('p').replaceChildren('We’ve reached the testers we were looking for. The free Android and Windows betas are still ', link('index.html#download', 'here to download'), '.');
+    }
+    if (l) l.replaceChildren('The beta is full, and the downloads are still here. ', link('beta.html', 'Updates and what’s new →'));
+  }
+  function close(){ root.setAttribute('data-beta', 'closed'); words(); }
+  try { localStorage.removeItem('betaClosed'); localStorage.removeItem('betaClosed19'); if (localStorage.getItem('betaClosed75') === '1') close(); } catch (e) {}
+  if (root.getAttribute('data-beta') === 'closed') { words(); return; }
+  if (!window.fetch) return;
+  fetch('https://api.github.com/repos/cabell24277/bellsobd-site/releases/tags/usage')
+    .then(function(res){ return res.ok ? res.json() : null; })
+    .then(function(rel){
+      var total = 0;
+      ((rel && rel.assets) || []).forEach(function(a){
+        if (/^tester-(android|windows|iphone)\.gif$/.test(a.name || '')) total += +a.download_count || 0;
       });
-    }); });
-    if (total - OWN >= LIMIT) { close(); try { localStorage.setItem('betaClosed19', '1'); } catch (e) {} }
-  }).catch(function(){});
+      if (total >= LIMIT) { close(); try { localStorage.setItem('betaClosed75', '1'); } catch (e) {} }
+    }).catch(function(){});
 })();
 </script>
 

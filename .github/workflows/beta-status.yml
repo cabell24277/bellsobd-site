@@ -1,9 +1,9 @@
 name: Close the beta when it's full
 
-# Once 150 new testers have downloaded the Android or Windows beta from the
-# website (the installers' download counts from beta 19 on; the apps' updater
-# downloads separate "-Update" copies, which aren't counted),
-#  * index.html is marked closed (data-beta="closed"), hiding "Wanted: beta testers";
+# Once 75 real testers have used the beta (installs that finished a scan of a real
+# car through a real adapter: the beta apps count that anonymously, once per install,
+# as a download of tester-<platform>.gif from this repo's "usage" release),
+#  * index.html and beta.html are marked closed (data-beta="closed"), so the pages say the beta is full instead of inviting testers;
 #  * the update feed records when the beta closed (beta.closedAt). Devices that
 #    joined before then keep free unlimited use; new installs get the free trial
 #    and then the paywall. Older beta builds (without the paywall) must update.
@@ -28,24 +28,23 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Watch the download count and close the beta when it's full
+      - name: Watch the real-tester count and close the beta when it's full
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           closed() { grep -q '<html lang="en" data-beta="closed">' index.html; }
-          # 5 installer downloads of beta 25 and 26 were the developer's own (checksum checks and a website test on 2026-12-09), not testers, so they don't count toward the 150.
-          OWN=5
+          # Assets are listed a page at a time, so a release with many counters is read in full.
           count() {
-            gh api "repos/cabell24277/bellsobd-downloads/releases?per_page=100" --jq '
-              [.[] | select(.tag_name|test("^beta-[0-9]+$")) | select((.tag_name|ltrimstr("beta-")|tonumber) >= 19)
-               | .assets[] | select(.name|test("\\.(apk|exe)$";"i")) | select(.name|test("update";"i")|not)
-               | .download_count] | add // 0' 2>/dev/null || echo "$OWN"
+            id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/usage" --jq .id 2>/dev/null) || { echo 0; return; }
+            gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" \
+              --jq '.[] | select(.name|test("^tester-(android|windows|iphone)\\.gif$")) | .download_count' 2>/dev/null \
+              | awk '{s+=$1} END {print s+0}'
           }
           close_beta() {
             # Start from the latest site, so edits made while this run watched don't block the push.
             git fetch -q origin main && git reset -q --hard origin/main
             if closed; then echo "Already closed."; return 0; fi
-            sed -i 's|<html lang="en">|<html lang="en" data-beta="closed">|' index.html
+            sed -i 's|<html lang="en">|<html lang="en" data-beta="closed">|' index.html beta.html
             python3 - <<'PY'
           import json, time
           p = 'releases/feed.src.json'
@@ -67,16 +66,16 @@ jobs:
 
           if closed; then echo "Already closed."; exit 0; fi
           for i in $(seq 1 10); do
-            total=$(( $(count) - OWN ))
-            echo "$(date -u +%H:%M) UTC: $total of 150 new beta testers."
-            if [ "$total" -ge 150 ]; then
-              echo "::notice title=New beta testers::$total of 150: closing the beta."
+            total=$(count)
+            echo "$(date -u +%H:%M) UTC: $total of 75 real beta testers."
+            if [ "$total" -ge 75 ]; then
+              echo "::notice title=Real beta testers::$total of 75: closing the beta."
               close_beta
               exit 0
             fi
             [ "$i" -lt 10 ] && sleep 300
           done
-          echo "::notice title=New beta testers::$total of 150 so far."
+          echo "::notice title=Real beta testers::$total of 75 so far."
 
           # Keep watching: start the next run, unless another is already running or waiting.
           others=$(gh run list --workflow beta-status.yml --limit 20 --json databaseId,status \
