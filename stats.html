@@ -83,6 +83,9 @@
              'beta-19': {uw: 1, ua: 1}, 'beta-20': {uw: 1, ua: 1}, 'beta-21': {uw: 1, ua: 1}, 'beta-22': {uw: 1, ua: 1}, 'beta-23': {uw: 1, ua: 1}, 'beta-24': {uw: 1, ua: 1},
              'beta-25': {w: 1, a: 2, uw: 1, ua: 1}, 'beta-26': {w: 1, a: 1, uw: 1, ua: 1},
              'beta-35': {uw: 1}};
+  // One check that the rating counter answered, made when it was set up (before any
+  // iPhone build could rate). Keep in step with ownrated in download-stats.yml.
+  var OWN_RATED = {'up-iphone': 1};
   function less(n, m){ return Math.max(0, n - (m || 0)); }
   function tile(n, label, extra){ var t = el('div', 'tile' + (extra ? ' ' + extra : '')); t.appendChild(el('div', 'n', String(n))); t.appendChild(el('div', 'l', label)); return t; }
   function load(){
@@ -111,6 +114,7 @@
             (rel.assets || []).forEach(function(as){
               var m2 = /^(up|down)-(android|windows|iphone)\.gif$/.exec(as.name || ''), n = +as.download_count || 0;
               if (!m2) return;
+              n = less(n, OWN_RATED[m2[1] + '-' + m2[2]]);
               rated[m2[1]] += n;
               var b = rated.by[m2[2]] || (rated.by[m2[2]] = {up: 0, down: 0});
               b[m2[1]] += n;
