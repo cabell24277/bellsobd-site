@@ -64,13 +64,21 @@
     <div class="sec-head" style="max-width:54ch">
       <span class="eyebrow">Free beta</span>
       <h1>Get Bell's OBD.</h1>
-      <p>Everything is free during the beta. <span id="betaLine">We're looking for vehicle owners with different makes, models and years: <a href="beta.html">how to help test →</a></span></p>
+      <p><span id="betaLine">Everything is free during the beta. We're looking for vehicle owners with different makes, models and years: <a href="beta.html">how to help test →</a></span></p>
     </div>
     <div class="beta-dl">
       <div>
         <h3>Windows beta: download now</h3>
         <p>Windows 10 and 11 (64-bit). No administrator password needed; keeps itself up to date.</p>
-        <p class="beta-note" style="max-width:none">About a minute. Windows shows a blue <em>“Windows protected your PC”</em> box for any new app it hasn't seen much yet: click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+        <p class="beta-note" style="max-width:none">About a minute to install.</p>
+        <details class="why-warn">
+          <summary>Why do I see a security warning?</summary>
+          <p>Bell's OBD is an independent beta that isn't in the Microsoft Store yet, so Windows doesn't recognize it and asks before running it, the same as for any new app downloaded from a website. Every build is <a href="#build-checks">tested and virus-scanned</a> before it's posted.</p>
+          <ol>
+            <li>On the blue <em>“Windows protected your PC”</em> box, click <strong>More info</strong>.</li>
+            <li>Click <strong>Run anyway</strong>.</li>
+          </ol>
+        </details>
       </div>
       <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" data-dl="Windows">Download for Windows</a>
     </div>
@@ -78,7 +86,16 @@
       <div>
         <h3>Android beta: download now</h3>
         <p>Android 7 and newer. Tap the button on your phone, then open the downloaded file.</p>
-        <p class="beta-note" style="max-width:none">About a minute. Android asks before installing any app from outside Google Play: tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then <strong>Install</strong>. If Play Protect asks, tap <strong>Install anyway</strong>.</p>
+        <p class="beta-note" style="max-width:none">About a minute to install.</p>
+        <details class="why-warn">
+          <summary>Why do I see a security warning?</summary>
+          <p>Bell's OBD is an independent beta that isn't in Google Play yet, so Android asks before installing it, the same as for any app downloaded from a website. Every build is <a href="#build-checks">tested and virus-scanned</a> before it's posted.</p>
+          <ol>
+            <li>When Android asks, tap <strong>Settings</strong> and turn on <strong>Allow from this source</strong>.</li>
+            <li>Go back and tap <strong>Install</strong>.</li>
+            <li>If Play Protect asks, tap <strong>Install anyway</strong>.</li>
+          </ol>
+        </details>
       </div>
       <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk" data-dl="Android">Download for Android</a>
     </div>
@@ -105,7 +122,7 @@
     <div class="more-grid">
       <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>You'll need one to connect to the car.</span></a>
       <a class="more" href="iphone.html"><strong>iPhone install steps</strong><span>How to load the app we email you.</span></a>
-      <a class="more" href="beta.html"><strong>Help test the beta</strong><span>What testers get, and what we ask.</span></a>
+      <a class="more beta-recruit" href="beta.html"><strong>Help test the beta</strong><span>What testers get, and what we ask.</span></a>
     </div>
   </div>
 </section>
@@ -135,7 +152,7 @@
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>
     </nav>
-    <p class="built">© 2026 Christopher A Bell. Designed, directed and tested by Christopher A Bell, and built with the help of Claude (Anthropic), an AI coding assistant. Not affiliated with Apple or NHTSA. Vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534, Bluetooth, Windows and Android are trademarks of their owners, named only to show compatibility; Bell's OBD isn't affiliated with or endorsed by them.</p>
+    <p class="built">© 2026 Christopher A Bell, independent developer. Your VIN, codes and readings stay on your device. <a href="about.html#how-its-built">How it's built</a>. Not affiliated with Apple or NHTSA. Vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534, Bluetooth, Windows and Android are trademarks of their owners, named only to show compatibility; Bell's OBD isn't affiliated with or endorsed by them.</p>
   </div>
 </footer>
 
@@ -157,7 +174,7 @@
       h.querySelector('h1').textContent = 'The beta is full. Thank you!';
       h.querySelector('p').replaceChildren('We’ve reached the testers we were looking for. The free Android and Windows betas are still ', link('download.html', 'here to download'), '.');
     }
-    if (l) l.replaceChildren('The beta is full, and the downloads are still here. ', link('updates.html', 'What’s new →'));
+    if (l) l.replaceChildren('The beta is full, and the downloads are still here. ', link('pricing.html', 'What’s free and what’s Pro →'));
   }
   function close(){ root.setAttribute('data-beta', 'closed'); words(); }
   try { localStorage.removeItem('betaClosed'); localStorage.removeItem('betaClosed19'); if (localStorage.getItem('betaClosed75') === '1') close(); } catch (e) {}

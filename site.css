@@ -461,6 +461,11 @@
 
   /* beta */
   html[data-beta="closed"] .beta-recruit{display:none}
+  /* Install warnings: collapsed, with the reason first */
+  .beta-dl details.why-warn{margin-top:10px;padding:2px 14px;background:var(--surface-2)}
+  .beta-dl details.why-warn summary{padding:10px 0;font-size:.9rem}
+  .beta-dl details.why-warn p{font-size:.88rem;padding:0 0 10px;margin:0}
+  .beta-dl details.why-warn ol{margin:0 0 12px;padding-left:20px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
   .beta-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
   @media (max-width:720px){.beta-grid{grid-template-columns:1fr}}
   .beta-col{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
@@ -470,6 +475,7 @@
   .btn-primary:hover{filter:brightness(1.06)}
   .btn-second{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;font-weight:600;border-radius:12px;padding:12px 22px;font-size:1rem}
   .btn-second:hover{border-color:var(--accent)}
+  .cta-sub{font-weight:500;font-size:.85rem;color:var(--muted)}
   .beta-note{color:var(--muted);font-size:.85rem;max-width:36ch}
   .beta-dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:20px 22px}
   /* Beta sign-up step before the download */
