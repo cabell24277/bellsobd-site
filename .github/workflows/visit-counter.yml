@@ -3,7 +3,10 @@ name: Set up visit counter
 # Run once from the Actions tab (Run workflow). It creates the "visits" release
 # holding v.gif, the 1x1 transparent image the home page loads. GitHub's download
 # count of v.gif is the number of times the home page was opened; stats.html and
-# the "Download stats" action show it. Running it again changes nothing.
+# the "Download stats" action show it. It also creates the "ratings" release: the
+# apps' one-tap "How's Bell's OBD working for you?" downloads up-<platform>.gif or
+# down-<platform>.gif from it, so each image's download count is that answer's
+# tally. Running it again changes nothing.
 on:
   workflow_dispatch:
 
@@ -20,13 +23,23 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          printf 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' | base64 -d > v.gif
           if gh release view visits --repo "$REPO" >/dev/null 2>&1; then
             echo "The visit counter already exists." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
+          else
+            gh release create visits --repo "$REPO" --target "$GITHUB_SHA" --latest=false \
+              --title "Website visit counter" \
+              --notes "A 1x1 transparent image the bellsobd.com home page loads. The download count of v.gif is the number of times the home page was opened. Not an app release." \
+              v.gif
+            echo "Visit counter created." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
-          printf 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' | base64 -d > v.gif
-          gh release create visits --repo "$REPO" --target "$GITHUB_SHA" --latest=false \
-            --title "Website visit counter" \
-            --notes "A 1x1 transparent image the bellsobd.com home page loads. The download count of v.gif is the number of times the home page was opened. Not an app release." \
-            v.gif
-          echo "Visit counter created." | tee -a "$GITHUB_STEP_SUMMARY"
+          if gh release view ratings --repo "$REPO" >/dev/null 2>&1; then
+            echo "The rating counter already exists." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            for f in up-android up-windows up-iphone down-android down-windows down-iphone; do cp v.gif "$f.gif"; done
+            gh release create ratings --repo "$REPO" --target "$GITHUB_SHA" --latest=false \
+              --title "App rating counter" \
+              --notes "1x1 transparent images the apps download when someone answers \"How's Bell's OBD working for you?\". The download count of each image is the number of thumbs up or down from that platform. Not an app release." \
+              up-android.gif up-windows.gif up-iphone.gif down-android.gif down-windows.gif down-iphone.gif
+            echo "Rating counter created." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

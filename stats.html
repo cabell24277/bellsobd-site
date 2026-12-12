@@ -63,7 +63,7 @@
   <div class="bar"><button id="refresh" type="button">Refresh</button><span id="when">Loading…</span></div>
   <div class="bar"><button id="nocount" type="button">Don't count my visits on this device</button><span id="nocountState"></span></div>
   <div id="out"></div>
-  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 150. Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column. Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice), and includes your own visits. iPhone downloads come through the App Store, so check App Store Connect for those.</p>
+  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). New testers counts those from beta 19 on; the beta closes to new testers at 150. Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column. Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice), and includes your own visits. iPhone downloads come through the App Store, so check App Store Connect for those. Thumbs up and down count the apps&#8217; one-tap &#8220;How&#8217;s Bell&#8217;s OBD working for you?&#8221; (asked once per install; your own taps count too).</p>
 </div></main>
 <script>
 (function(){
@@ -97,12 +97,24 @@
       .then(function(lists){
         var releases = [].concat.apply([], lists).filter(function(r){ return r && Array.isArray(r.assets); });
         releases.sort(function(a, b){ return String(b.published_at || '').localeCompare(String(a.published_at || '')); });
-        var totals = {Windows: 0, Android: 0, UpdateW: 0, UpdateA: 0}, rows = [], fresh = 0, visits = null;
+        var totals = {Windows: 0, Android: 0, UpdateW: 0, UpdateA: 0}, rows = [], fresh = 0, visits = null, rated = null;
         releases.forEach(function(rel){
           var tag = String(rel.tag_name || '');
           // The website's visit counter: the home page loads v.gif from this release.
           if (tag === 'visits') {
             (rel.assets || []).forEach(function(as){ if (as.name === 'v.gif') visits = (visits || 0) + (+as.download_count || 0); });
+            return;
+          }
+          // The apps' one-tap rating: up-<platform>.gif / down-<platform>.gif download counts.
+          if (tag === 'ratings') {
+            rated = {up: 0, down: 0, by: {}};
+            (rel.assets || []).forEach(function(as){
+              var m2 = /^(up|down)-(android|windows|iphone)\.gif$/.exec(as.name || ''), n = +as.download_count || 0;
+              if (!m2) return;
+              rated[m2[1]] += n;
+              var b = rated.by[m2[2]] || (rated.by[m2[2]] = {up: 0, down: 0});
+              b[m2[1]] += n;
+            });
             return;
           }
           var o = Object.prototype.hasOwnProperty.call(OWN, tag) ? OWN[tag] : {};
@@ -124,6 +136,12 @@
         tiles.appendChild(tile(totals.UpdateW, 'Windows updates'));
         tiles.appendChild(tile(totals.UpdateA, 'Android updates'));
         if (visits !== null) tiles.appendChild(tile(visits, 'Home page visits'));
+        if (rated) {
+          var names = {android: 'Android', windows: 'Windows', iphone: 'iPhone'};
+          var split = function(k){ return Object.keys(names).filter(function(p){ return rated.by[p] && rated.by[p][k]; }).map(function(p){ return names[p] + ' ' + rated.by[p][k]; }).join(', '); };
+          tiles.appendChild(tile(rated.up, 'Thumbs up' + (split('up') ? ' (' + split('up') + ')' : '')));
+          tiles.appendChild(tile(rated.down, 'Thumbs down' + (split('down') ? ' (' + split('down') + ')' : '')));
+        }
         out.appendChild(tiles);
         out.appendChild(el('h2', null, 'By release'));
         var box = el('div', 'tablebox'), table = el('table'), head = el('tr');
