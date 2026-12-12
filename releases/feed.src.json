@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "2.8.0+44",
+      "latest": "2.8.0+45",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-44/BellsOBD-Beta-Update.apk",
-      "sha256": "d8aecef2cacd149cc9e8f2750ba6a3145461c8d67fb60529169948f822379b9d",
-      "notes": "please update. 2.8 beta adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-45/BellsOBD-Beta-Update.apk",
+      "sha256": "4a67fe3640dc59d74e790e6743e662b73134a555cd3745f2ab4627f2cece2dad",
+      "notes": "please update. 2.8 beta adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more. Every report now ends with a copyright line. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "2.8.0+44",
+      "latest": "2.8.0+45",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-44/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "05a8314d322c68ad22694aec52d3ac7f08ff5a49089e12d5a84299c0374c8a1c",
-      "notes": "please update. 2.8 beta adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-45/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "2a078108340849efe62ebc94295b2344cd27fdfc39b6b9addf6c95fed75a8a91",
+      "notes": "please update. 2.8 beta adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more. Every report now ends with a copyright line. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "2.8.0+44",
+      "latest": "2.8.0+45",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 44 (2.8 beta) adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more."
+      "notes": "please update. Build 45 (2.8 beta) adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more. Every report now ends with a copyright line, and the app asks you to accept the updated terms."
     }
   },
   "owner": {
