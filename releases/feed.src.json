@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "2.8.0+45",
+      "latest": "2.9.0+46",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-45/BellsOBD-Beta-Update.apk",
-      "sha256": "4a67fe3640dc59d74e790e6743e662b73134a555cd3745f2ab4627f2cece2dad",
-      "notes": "please update. 2.8 beta adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more. Every report now ends with a copyright line. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-46/BellsOBD-Beta-Update.apk",
+      "sha256": "e6d810e048f56d489709b6fda4f08d7e5b218c114e8b5e1045d688c5369407bd",
+      "notes": "please update. 2.9 beta adds a full walk-through to the pre-purchase inspection, fitted to the exact model, a Carfax link on its report, the all-clear bell, and anonymous usage counts you can turn off. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "2.8.0+45",
+      "latest": "2.9.0+46",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-45/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "2a078108340849efe62ebc94295b2344cd27fdfc39b6b9addf6c95fed75a8a91",
-      "notes": "please update. 2.8 beta adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more. Every report now ends with a copyright line. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-46/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "ee7cc51575916665138aa38ad4c5991df42a0769ce3e019dc7eafd14680a0d34",
+      "notes": "please update. 2.9 beta adds a full walk-through to the pre-purchase inspection, fitted to the exact model, a Carfax link on its report, the all-clear bell, and anonymous usage counts you can turn off. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "2.8.0+45",
+      "latest": "2.9.0+46",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 45 (2.8 beta) adds protection against a look-alike adapter: an adapter the app hasn't seen before can read the car but can't change it until you confirm it's yours. The pre-purchase inspection is now on the home screen and checks more. Every report now ends with a copyright line, and the app asks you to accept the updated terms."
+      "notes": "please update. Build 46 (2.9 beta) adds a full walk-through to the pre-purchase inspection, fitted to the exact model, a Carfax link on its report, and anonymous usage counts you can turn off."
     }
   },
   "owner": {
