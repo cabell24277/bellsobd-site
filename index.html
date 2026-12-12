@@ -956,7 +956,7 @@
     <div class="prereq prereq-sm" id="build-checks" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       <div class="prereq-body">
-      <p><strong>Every build is checked.</strong> Android and Windows builds are posted only after passing all of the app&#8217;s automated tests (more than 300) and a scan of every outside package against the OSV database of known vulnerabilities. The iPhone app uses no outside packages and runs all its tests too. Updates install only if they match a release list we sign and their SHA-256 checksum matches.</p>
+      <p><strong>Every build is checked and scanned.</strong> Android and Windows builds are posted only after passing all of the app&#8217;s automated tests (more than 400), a scan of every outside package against the OSV database of known vulnerabilities, and an antivirus scan of the finished installers with that day&#8217;s virus definitions (ClamAV). A build that fails any of these isn&#8217;t posted. The antivirus scan is new: it is part of every build from 2.8, and the 2.7 downloads were scanned by hand on December 12 and came back clean. The iPhone app uses no outside packages and runs all its tests too. This website&#8217;s own files are scanned for outside scripts and hidden code before each update. Updates install only if they match a release list we sign and their SHA-256 checksum matches.</p>
       </div>
     </div>
     <div class="prereq prereq-sm beta-fresh" id="download" role="note">
