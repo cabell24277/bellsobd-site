@@ -584,3 +584,13 @@
   .pagehead{padding-block:clamp(32px,6vw,56px) 0}
   .pagehead h1{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:700;letter-spacing:-.02em;margin-top:10px}
   .pagehead .lede{color:var(--muted);margin-top:12px;max-width:60ch}
+
+/* Home page video */
+#video{padding-block:40px}
+.video-row{display:grid;grid-template-columns:1fr minmax(0,340px);gap:28px;align-items:center}
+@media (max-width:760px){.video-row{grid-template-columns:1fr}}
+.video-text{min-width:0}
+.video-text h2{font-size:clamp(1.3rem,3.4vw,1.7rem);font-weight:700;margin-top:8px}
+.video-text p{margin-top:12px}
+.video-clip{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:9/16;margin-inline:auto;border-radius:16px;border:1px solid var(--line);background:#000}
+.video-text .fine{color:var(--muted);font-size:.85rem;line-height:1.45}
