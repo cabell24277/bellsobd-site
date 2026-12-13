@@ -64,7 +64,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h1>Try the scanner, right here.</h1>
-      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Simulate, then Scan, and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see a diesel.</p>
+      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Simulate, then Scan, and open a code. Each scan makes up different problems. A heavy-duty pickup shows the diesel checks (in the app they run on real diesels; its own Demo Mode is a gas engine).</p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -232,7 +232,7 @@
     chrysler:['P1740','TCC or OD solenoid performance',"The torque converter clutch or overdrive solenoid isn't doing its job properly."],
     toyota:['P1765','Linear shift solenoid circuit fault',"One of the transmission's shift solenoids has a circuit problem."],
     subaru:['P1703','Low clutch timing control solenoid valve circuit malfunction',"The solenoid that times the low clutch has a circuit problem."],
-    honda:['P1656','Automatic transmission system malfunction',"The automatic transmission's control system reported a fault."],
+    honda:['P1753','TCM A/T lockup solenoid valve "A" fault',"The torque converter lockup isn't working right."],
     nissan:['P1760','Overrun clutch solenoid valve circuit',"The circuit for the transmission's overrun clutch solenoid valve has a fault."],
     hyundaiKia:['P1743','Torque converter clutch solenoid valve open or short',"The torque converter clutch solenoid's wiring is open or shorted."],
     vw:['P1813','Pressure control solenoid 1 electrical',"Transmission pressure control solenoid 1 has an electrical fault."],
@@ -354,7 +354,12 @@
   C.P203F={kind:'Stored',u:'medium',dx:1,h:"The diesel exhaust fluid (DEF) tank is low or empty.",a:["The vehicle will limit speed, or may not restart, if the tank runs empty"],d:"Fill the DEF tank (the blue cap) with fresh DEF soon.",f:["The DEF tank needs filling","DEF level sensor"]};
 
   // Most likely cause for each code: the same answers the apps give (shared plain-English rules).
-  var LIKELY={"P0420":"A worn-out catalytic converter","P0299":"A leaking boost hose or clamp, or a faulty boost control solenoid","P0171":"A vacuum leak, such as a cracked hose","P0300":"A worn spark plug or a failing ignition coil","P0715":"Transmission speed sensor or its wiring","C0035":"Wheel speed sensor or its wiring","C0040":"Wheel speed sensor or its wiring","C0045":"Wheel speed sensor or its wiring","C0050":"Wheel speed sensor or its wiring","U0121":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","P0301":"A worn spark plug or a failing ignition coil","P0302":"A worn spark plug or a failing ignition coil","P0303":"A worn spark plug or a failing ignition coil","P0304":"A worn spark plug or a failing ignition coil","P0174":"A vacuum leak, such as a cracked hose","P0128":"A thermostat stuck open","P0135":"A failed heater inside the oxygen sensor (the sensor is replaced)","P0455":"A loose, worn or missing gas cap","P0456":"A loose or worn gas cap, or a cracked vapor hose","P0442":"A loose or worn gas cap, or a cracked vapor hose","P0700":"Low or dirty transmission fluid, or a shift solenoid","P0741":"Low or worn fluid, or a faulty lockup solenoid","P0730":"Low or worn-out transmission fluid","U0100":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","U0140":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","B1318":"A weak battery or a loose or corroded battery cable","B1249":"A failed actuator, sensor or switch for that feature; for A/C codes, low refrigerant","P1741":"Low or worn fluid, or a faulty lockup solenoid","P1711":"Transmission fluid temperature sensor","P1814":"Low or worn fluid, or a faulty lockup solenoid","P1740":"Low or worn fluid, or a faulty lockup solenoid","P1765":"Transmission solenoid or its wiring","P1703":"Transmission solenoid or its wiring","P1656":"Low or dirty transmission fluid, or a shift solenoid","P1760":"Transmission solenoid or its wiring","P1743":"Low or worn fluid, or a faulty lockup solenoid","P1813":"Transmission solenoid or its wiring","P1734":"Transmission solenoid or its wiring","P1781":"Low or dirty transmission fluid, or a shift solenoid","P1750":"Low or dirty transmission fluid, or a shift solenoid","P1731":"Low or worn-out transmission fluid","P1715":"Transmission range sensor or its wiring","P2463":"Filter full of soot from lots of short trips","P2459":"Short trips, or the engine making extra soot","P20EE":"Poor DEF, a NOx sensor, or a clogged DEF injector","P203F":"The DEF tank needs filling"};
+  var LIKELY={"P0420":"A worn-out catalytic converter","P0299":"A leaking boost hose or clamp, or a faulty boost control solenoid","P0171":"A vacuum leak, such as a cracked hose","P0300":"A worn spark plug or a failing ignition coil","P0715":"Transmission speed sensor or its wiring","C0035":"Wheel speed sensor or its wiring","C0040":"Wheel speed sensor or its wiring","C0045":"Wheel speed sensor or its wiring","C0050":"Wheel speed sensor or its wiring","U0121":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","P0301":"A worn spark plug or a failing ignition coil","P0302":"A worn spark plug or a failing ignition coil","P0303":"A worn spark plug or a failing ignition coil","P0304":"A worn spark plug or a failing ignition coil","P0174":"A vacuum leak, such as a cracked hose","P0128":"A thermostat stuck open","P0135":"A failed heater inside the oxygen sensor (the sensor is replaced)","P0455":"A loose, worn or missing gas cap","P0456":"A loose or worn gas cap, or a cracked vapor hose","P0442":"A loose or worn gas cap, or a cracked vapor hose","P0700":"Low or dirty transmission fluid, or a shift solenoid","P0741":"Low or worn fluid, or a faulty lockup solenoid","P0730":"Low or worn-out transmission fluid","U0100":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","U0140":"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","B1318":"A weak battery or a loose or corroded battery cable","B1249":"A failed actuator, sensor or switch for that feature; for A/C codes, low refrigerant","P1741":"Low or worn fluid, or a faulty lockup solenoid","P1711":"Transmission fluid temperature sensor","P1814":"Low or worn fluid, or a faulty lockup solenoid","P1740":"Low or worn fluid, or a faulty lockup solenoid","P1765":"Transmission solenoid or its wiring","P1703":"Transmission solenoid or its wiring","P1760":"Transmission solenoid or its wiring","P1743":"Low or worn fluid, or a faulty lockup solenoid","P1813":"Transmission solenoid or its wiring","P1734":"Transmission solenoid or its wiring","P1781":"Low or dirty transmission fluid, or a shift solenoid","P1750":"Low or dirty transmission fluid, or a shift solenoid","P1731":"Low or worn-out transmission fluid","P1715":"Transmission range sensor or its wiring","P2463":"Filter full of soot from lots of short trips","P2459":"Short trips, or the engine making extra soot","P20EE":"Poor DEF, a NOx sensor, or a clogged DEF injector","P203F":"The DEF tank needs filling"};
+  // The app's own answers for these codes: urgency, headline, what it affects, driving advice, fixes,
+  // most likely cause and the code list's meaning, made by the app's plain-English engine (tool/demo_plain.dart).
+  var PLAIN={"P0420":["low","The catalytic converter isn't cleaning the exhaust as well as it should.",["Emissions test: the car will fail","Sometimes a rotten-egg smell"],"Safe to drive. Fix it before your next emissions test.",["Worn-out catalytic converter","Exhaust leak near an oxygen sensor","Faulty rear oxygen sensor","Misfires or an engine burning oil (they ruin the converter)"],"A worn-out catalytic converter","Catalyst efficiency below threshold (Bank 1)",false],"P0299":["medium","The turbo or supercharger isn't working properly.",["Engine power (the car may feel slow)","Gas mileage","The car may go into reduced-power mode"],"OK to drive gently. Expect less power.",["Leaking intercooler hose or clamp","Boost control solenoid or wastegate actuator","Boost pressure sensor","Bypass valve"],"A leaking boost hose or clamp, or a faulty boost control solenoid","Turbo/supercharger underboost condition",false],"P0171":["medium","The engine is getting too much air or too little fuel (running lean).",["Gas mileage","Power and smooth running","Can lead to misfires"],"Safe to drive for now. Get it checked soon.",["Vacuum leak (cracked hose or intake gasket)","Dirty mass air flow sensor","Weak fuel pump or clogged fuel filter","Exhaust leak before the oxygen sensor"],"A vacuum leak, such as a cracked hose","System too lean (Bank 1)",false],"P0174":["medium","The engine is getting too much air or too little fuel (running lean).",["Gas mileage","Power and smooth running","Can lead to misfires"],"Safe to drive for now. Get it checked soon.",["Vacuum leak (cracked hose or intake gasket)","Dirty mass air flow sensor","Weak fuel pump or clogged fuel filter","Exhaust leak before the oxygen sensor"],"A vacuum leak, such as a cracked hose","System too lean (Bank 2)",false],"P0300":["high","The engine is misfiring: fuel isn't burning properly, so it shakes or loses power.",["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],"Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",["Worn spark plug","Ignition coil","Fuel injector","Vacuum leak"],"A worn spark plug or a failing ignition coil","Random/multiple cylinder misfire detected",false],"P0301":["high","The engine is misfiring in cylinder 1: fuel isn't burning properly, so it shakes or loses power.",["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],"Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",["Worn spark plug","Ignition coil","Fuel injector","Vacuum leak"],"A worn spark plug or a failing ignition coil","Cylinder 1 misfire detected",false],"P0302":["high","The engine is misfiring in cylinder 2: fuel isn't burning properly, so it shakes or loses power.",["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],"Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",["Worn spark plug","Ignition coil","Fuel injector","Vacuum leak"],"A worn spark plug or a failing ignition coil","Cylinder 2 misfire detected",false],"P0303":["high","The engine is misfiring in cylinder 3: fuel isn't burning properly, so it shakes or loses power.",["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],"Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",["Worn spark plug","Ignition coil","Fuel injector","Vacuum leak"],"A worn spark plug or a failing ignition coil","Cylinder 3 misfire detected",false],"P0304":["high","The engine is misfiring in cylinder 4: fuel isn't burning properly, so it shakes or loses power.",["Engine power and smoothness","Gas mileage","Catalytic converter (unburned fuel can overheat and ruin it)"],"Drive gently to a shop. If the check engine light is FLASHING, stop driving: the catalytic converter can overheat.",["Worn spark plug","Ignition coil","Fuel injector","Vacuum leak"],"A worn spark plug or a failing ignition coil","Cylinder 4 misfire detected",false],"P0715":["medium","A speed sensor inside the transmission isn't reading right.",["Shifting: it may shift harshly or stay in one gear","Sometimes the speedometer"],"Drive gently. Get it checked soon.",["The speed sensor","Wiring or connector at the transmission","Metal debris on the sensor (from transmission wear)"],"Transmission speed sensor or its wiring","Input/turbine speed sensor circuit",false],"C0035":["medium","A wheel speed sensor (used by the anti-lock brakes) isn't reading right.",["Anti-lock brakes and traction control (switched off)","Sometimes the speedometer and cruise control"],"Your normal brakes still work. Leave extra stopping distance, especially in rain or snow.",["Wheel speed sensor","Its wiring (often damaged near the wheel)","Dirty or cracked tone ring","Worn wheel bearing (on many cars the ring is in the bearing)"],"Wheel speed sensor or its wiring","Left front wheel speed sensor circuit",false],"C0040":["medium","A wheel speed sensor (used by the anti-lock brakes) isn't reading right.",["Anti-lock brakes and traction control (switched off)","Sometimes the speedometer and cruise control"],"Your normal brakes still work. Leave extra stopping distance, especially in rain or snow.",["Wheel speed sensor","Its wiring (often damaged near the wheel)","Dirty or cracked tone ring","Worn wheel bearing (on many cars the ring is in the bearing)"],"Wheel speed sensor or its wiring","Right front wheel speed sensor circuit",false],"C0045":["medium","A wheel speed sensor (used by the anti-lock brakes) isn't reading right.",["Anti-lock brakes and traction control (switched off)","Sometimes the speedometer and cruise control"],"Your normal brakes still work. Leave extra stopping distance, especially in rain or snow.",["Wheel speed sensor","Its wiring (often damaged near the wheel)","Dirty or cracked tone ring","Worn wheel bearing (on many cars the ring is in the bearing)"],"Wheel speed sensor or its wiring","Left rear wheel speed sensor circuit",false],"C0050":["medium","A wheel speed sensor (used by the anti-lock brakes) isn't reading right.",["Anti-lock brakes and traction control (switched off)","Sometimes the speedometer and cruise control"],"Your normal brakes still work. Leave extra stopping distance, especially in rain or snow.",["Wheel speed sensor","Its wiring (often damaged near the wheel)","Dirty or cracked tone ring","Worn wheel bearing (on many cars the ring is in the bearing)"],"Wheel speed sensor or its wiring","Right rear wheel speed sensor circuit",false],"U0121":["medium","Two of the car's computers can't talk to each other.",["Features run by the ABS control module may not work."],"Usually safe to drive. Check the other codes: they often point to the real cause.",["The computer that stopped talking has lost power or ground (check its fuse first)","Loose connector or damaged network wiring","Low or weak battery","The computer itself"],"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","Lost communication with ABS control module",false],"U0100":["medium","Two of the car's computers can't talk to each other.",["Features run by the ECM/PCM may not work."],"Usually safe to drive. Check the other codes: they often point to the real cause.",["The computer that stopped talking has lost power or ground (check its fuse first)","Loose connector or damaged network wiring","Low or weak battery","The computer itself"],"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","Lost communication with ECM/PCM",false],"U0140":["medium","Two of the car's computers can't talk to each other.",["Features run by the body control module may not work."],"Usually safe to drive. Check the other codes: they often point to the real cause.",["The computer that stopped talking has lost power or ground (check its fuse first)","Loose connector or damaged network wiring","Low or weak battery","The computer itself"],"A blown fuse, loose connector or damaged wiring at the computer that stopped talking","Lost communication with body control module",false],"P0128":["low","The engine takes too long to warm up. The thermostat is probably stuck open.",["Heater output","Gas mileage","Temperature gauge reads low"],"Safe to drive. Fix it before winter for a warm heater.",["Thermostat stuck open","Coolant temperature sensor"],"A thermostat stuck open","Coolant thermostat (temperature below regulating temperature)",false],"P0135":["low","An oxygen sensor's built-in heater isn't working.",["Gas mileage and emissions right after a cold start","Emissions test"],"Safe to drive.",["The oxygen sensor (the heater is built in, so the sensor is replaced)","Heater fuse","Wiring or connector"],"A failed heater inside the oxygen sensor (the sensor is replaced)","O2 sensor heater circuit (Bank 1 Sensor 1)",false],"P0455":["low","The fuel vapor system has a big leak. Very often it's just a loose or missing gas cap.",["Emissions test","Possible fuel smell"],"Safe to drive. Tighten the gas cap until it clicks; the light can take a few days of driving to go off.",["Loose, worn or missing gas cap","Cracked vapor hose or filler neck","Leaking purge or vent valve","Leaking charcoal canister"],"A loose, worn or missing gas cap","EVAP leak detected (large)",false],"P0456":["low","The fuel vapor (EVAP) system has a leak or isn't sealing. Often it's just a loose gas cap.",["Emissions test","Possible fuel smell"],"Safe to drive.",["Loose or worn gas cap (check first)","Cracked vapor hose","Leaking purge or vent valve","Leak detection pump or charcoal canister"],"A loose or worn gas cap, or a cracked vapor hose","EVAP leak detected (very small)",false],"P0442":["low","The fuel vapor (EVAP) system has a leak or isn't sealing. Often it's just a loose gas cap.",["Emissions test","Possible fuel smell"],"Safe to drive.",["Loose or worn gas cap (check first)","Cracked vapor hose","Leaking purge or vent valve","Leak detection pump or charcoal canister"],"A loose or worn gas cap, or a cracked vapor hose","EVAP leak detected (small)",false],"P0700":["high","The automatic transmission has a problem.",["Shifting: it may be harsh, late or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or dirty transmission fluid (check first)","Shift solenoid","Speed sensor","Transmission control module"],"Low or dirty transmission fluid, or a shift solenoid","Transmission control system malfunction (see TCM codes)",false],"P0741":["medium","The torque converter lockup isn't working right. It locks the engine to the transmission at cruising speed to save fuel.",["Gas mileage","Shudder at cruising speed","Transmission heat"],"Usually OK to drive gently. Get it checked soon.",["Low or worn transmission fluid","Torque converter clutch solenoid","Wiring or connector","Worn torque converter"],"Low or worn fluid, or a faulty lockup solenoid","Torque converter clutch stuck off",false],"P0730":["high","The transmission is slipping or isn't in the gear it should be.",["Shifting: slipping, flaring or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or burnt transmission fluid","Shift solenoid or valve body","Worn clutches inside the transmission"],"Low or worn-out transmission fluid","Incorrect gear ratio",false],"P2463":["medium","The diesel particulate filter (it traps soot from the exhaust) is clogged, or its sensors aren't reading right.",["Power: the engine may go into limp mode","Emissions"],"A long drive at highway speed often lets it clean itself. If the light stays on, get it checked soon.",["Filter full of soot after lots of short trips: needs a highway drive or a forced cleaning","Something making extra soot: a leaking injector, an EGR fault or a boost leak","Pressure sensor or its hoses","Exhaust temperature sensor"],"Filter full of soot from lots of short trips","Particulate filter restriction - soot accumulation Bank 1",false],"P2459":["medium","The diesel particulate filter is cleaning itself too often, or a cleaning is taking too long.",["Fuel economy","The filter can clog if cleanings keep failing"],"A long drive at highway speed often helps. If the light stays on, get it checked soon.",["Lots of short trips that stop cleanings part-way","Something making extra soot: a leaking injector, an EGR fault or a boost leak","Exhaust temperature or pressure sensor"],"Short trips, or the engine making extra soot","Particulate filter regeneration frequency Bank 1",false],"P20EE":["medium","The DEF (SCR) system isn't cleaning enough pollution out of the exhaust.",["Emissions","The vehicle may limit speed when the DEF warning countdown runs out"],"Fix it soon: the dashboard countdown shows how long until it limits speed.",["Old, diluted or wrong fluid in the DEF tank","A NOx sensor reading wrong","DEF injector clogged with crystals","Worn SCR catalyst (expensive)"],"Poor DEF, a NOx sensor, or a clogged DEF injector","SCR NOx catalyst efficiency below threshold Bank 1 catalyst 1",false],"P203F":["medium","The diesel exhaust fluid (DEF) tank is low or empty.",["The vehicle will limit speed, or may not restart, if the tank runs empty"],"Fill the DEF tank (the blue cap) with fresh DEF soon.",["The DEF tank needs filling","DEF level sensor"],"The DEF tank needs filling","Reductant level too low",false],"P1741":["medium","The torque converter lockup isn't working right. It locks the engine to the transmission at cruising speed to save fuel.",["Gas mileage","Shudder at cruising speed","Transmission heat"],"Usually OK to drive gently. Get it checked soon.",["Low or worn transmission fluid","Torque converter clutch solenoid","Wiring or connector","Worn torque converter"],"Low or worn fluid, or a faulty lockup solenoid","Torque converter clutch control error",true],"B1318":["medium","There's a problem with the 12-volt battery or the power supply to one of the car's computers.",["Starting","Electronics may act strangely or set other codes"],"Get it checked soon. Use the Battery Test in Tools.",["Weak or old battery","Loose or corroded battery cables or ground straps","Alternator not charging properly","Battery sensor on the negative cable (newer cars)"],"A weak battery or a loose or corroded battery cable","Battery voltage low",true],"B1249":["low","There's a problem with the heating, air conditioning or a heated/cooled feature.",["Comfort: heat, A/C, heated seats or where the air blows","Defrosting the windshield"],"Safe to drive. If the windshield won't defrost, wait until it's clear.",["Low refrigerant from a leak (for A/C codes)","A door or valve actuator (often clicks behind the dash)","A/C compressor or its clutch","Sensor, switch or wiring for that feature"],"A failed actuator, sensor or switch for that feature; for A/C codes, low refrigerant","Blend door failure",true],"P1711":["medium","The transmission fluid temperature sensor isn't reading right.",["Shifting: it may shift harshly or late"],"Usually OK to drive gently. Get it checked soon.",["Transmission fluid temperature sensor (often part of the wiring harness inside the transmission)","Wiring or connector at the transmission","Low fluid"],"Transmission fluid temperature sensor","Transmission fluid temperature sensor circuit out of self test range",true],"P1814":["medium","The torque converter lockup isn't working right. It locks the engine to the transmission at cruising speed to save fuel.",["Gas mileage","Shudder at cruising speed","Transmission heat"],"Usually OK to drive gently. Get it checked soon.",["Low or worn transmission fluid","Torque converter clutch solenoid","Wiring or connector","Worn torque converter"],"Low or worn fluid, or a faulty lockup solenoid","Torque converter overstressed",true],"P1740":["medium","The torque converter lockup isn't working right. It locks the engine to the transmission at cruising speed to save fuel.",["Gas mileage","Shudder at cruising speed","Transmission heat"],"Usually OK to drive gently. Get it checked soon.",["Low or worn transmission fluid","Torque converter clutch solenoid","Wiring or connector","Worn torque converter"],"Low or worn fluid, or a faulty lockup solenoid","Torque converter clutch or overdrive solenoid performance",true],"P1765":["high","A valve inside the automatic transmission that controls shifting isn't working right.",["Shifting: harsh, slipping or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or dirty transmission fluid","The shift or pressure control solenoid (often part of the valve body)","Wiring or connector at the transmission","Transmission control module"],"Transmission solenoid or its wiring","Linear shift solenoid circuit fault",true],"P1703":["high","A valve inside the automatic transmission that controls shifting isn't working right.",["Shifting: harsh, slipping or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or dirty transmission fluid","The shift or pressure control solenoid (often part of the valve body)","Wiring or connector at the transmission","Transmission control module"],"Transmission solenoid or its wiring","Low clutch timing control solenoid valve circuit malfunction",true],"P1753":["medium","The torque converter lockup isn't working right. It locks the engine to the transmission at cruising speed to save fuel.",["Gas mileage","Shudder at cruising speed","Transmission heat"],"Usually OK to drive gently. Get it checked soon.",["Low or worn transmission fluid","Torque converter clutch solenoid","Wiring or connector","Worn torque converter"],"Low or worn fluid, or a faulty lockup solenoid","TCM A/T lockup solenoid valve \"A\" fault",true],"P1760":["high","A valve inside the automatic transmission that controls shifting isn't working right.",["Shifting: harsh, slipping or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or dirty transmission fluid","The shift or pressure control solenoid (often part of the valve body)","Wiring or connector at the transmission","Transmission control module"],"Transmission solenoid or its wiring","Overrun clutch solenoid valve circuit",true],"P1743":["medium","The torque converter lockup isn't working right. It locks the engine to the transmission at cruising speed to save fuel.",["Gas mileage","Shudder at cruising speed","Transmission heat"],"Usually OK to drive gently. Get it checked soon.",["Low or worn transmission fluid","Torque converter clutch solenoid","Wiring or connector","Worn torque converter"],"Low or worn fluid, or a faulty lockup solenoid","Torque converter clutch solenoid valve open or short",true],"P1813":["high","A valve inside the automatic transmission that controls shifting isn't working right.",["Shifting: harsh, slipping or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or dirty transmission fluid","The shift or pressure control solenoid (often part of the valve body)","Wiring or connector at the transmission","Transmission control module"],"Transmission solenoid or its wiring","Pressure control solenoid 1 electrical",true],"P1734":["high","A valve inside the automatic transmission that controls shifting isn't working right.",["Shifting: harsh, slipping or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or dirty transmission fluid","The shift or pressure control solenoid (often part of the valve body)","Wiring or connector at the transmission","Transmission control module"],"Transmission solenoid or its wiring","Pressure control solenoid B electrical",true],"P1781":["high","The automatic transmission has a problem.",["Shifting: it may be harsh, late or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or dirty transmission fluid (check first)","Shift solenoid","Speed sensor","Transmission control module"],"Low or dirty transmission fluid, or a shift solenoid","Upshift delay switchover valve ATCC Y35",true],"P1750":["high","The automatic transmission has a problem.",["Shifting: it may be harsh, late or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or dirty transmission fluid (check first)","Shift solenoid","Speed sensor","Transmission control module"],"Low or dirty transmission fluid, or a shift solenoid","Solenoid assembly",true],"P1731":["high","The transmission is slipping or isn't in the gear it should be.",["Shifting: slipping, flaring or stuck in one gear (limp mode)","Can damage the transmission if ignored"],"Drive gently and only as far as needed. Get it checked right away.",["Low or burnt transmission fluid","Shift solenoid or valve body","Worn clutches inside the transmission"],"Low or worn-out transmission fluid","Inconsistent gear ratio",true],"P1715":["medium","The car isn't sure which gear the shifter is in, or the park lock isn't working right.",["Starting (it may not start in Park)","Shifting and reverse lights"],"Drive carefully. If it starts in gear, rolls in Park or shifts strangely, get it checked right away. Use the parking brake when parked.",["Transmission range sensor or switch","Shift cable out of adjustment","Wiring or connector at the transmission"],"Transmission range sensor or its wiring","PNP switch circuit fault",true]};
+  Object.keys(PLAIN).forEach(function(k){var p=PLAIN[k],c=C[k];if(!c)return;c.u=p[0];c.h=p[1];c.a=p[2];c.d=p[3];c.f=p[4];LIKELY[k]=p[5];c.t=p[6];c.oem=p[7];
+    if(c.note&&/^Factory code/.test(c.note))delete c.note;});
 
   function pick(a){return a[Math.floor(Math.random()*a.length)];}
   function chance(p){return Math.random()<p;}
@@ -437,7 +442,7 @@
     V={make:car.name,vin:car.vin,volts:'14.1 V',adapter:'OBDLink MX Wi-Fi'};
     var F={t:[26,19.8,21.4],s:[18.5,24.6,26.1],c:[14.5,31.2,33],v:[19.5,21.7,23.2]}[car.body];
     FUEL={tank:F[0],mpg:F[1],now:F[2],gal:Math.round(F[0]*6.2)/10,reserve:Math.round(F[0]*0.6)/10,adj:1,matched:false};
-    OIL=9;PAUSED=false;REC=null;SAVED='';
+    OILLOG=false;PAUSED=false;REC=null;SAVED='';
     rollFaults(car);
     SEL=[];
     if(car.diesel)[0x0C,0x0D,0x05,0x23,0x78,0x85].forEach(function(p){for(var j=0;j<SENSORS.length;j++)if(SENSORS[j].p===p)SEL.push(j);});
@@ -450,7 +455,7 @@
   var LINKED=false;
   var TABS=[{id:'car',label:'My Car',icon:'car',go:function(){LINKED?home():start();}},
             {id:'live',label:'Live Data',icon:'gauge',go:liveData},
-            {id:'fuel',label:'Fuel',icon:'fuel',go:fuel},
+            {id:'fuel',label:'Fuel & Health',icon:'fuel',go:fuel},
             {id:'tools',label:'Tools',icon:'wrench',go:tools}];
   function tabbar(){
     return '<div class="dtabs">'+TABS.map(function(t){
@@ -500,7 +505,7 @@
         '<div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
         '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">'+esc(V.make)+'</div>'+
           '<div class="dvin">VIN '+esc(V.vin)+'</div>'+
-          '<div class="dsub"><span class="ddot" style="background:var(--iorg)"></span>Demo '+esc(CAR.noun)+' (simulated) · '+esc(V.adapter)+' · '+esc(V.volts)+'</div></div>'+
+          '<div class="dsub"><span class="ddot" style="background:var(--iorg)"></span>Demo: '+esc(CAR.name)+' (simulated) • '+esc(V.volts)+'</div></div>'+
       '</div></div>'+
       '<div class="dcard"><div class="drowh">'+
         '<div style="color:var(--ia)">'+ic('steth',38)+'</div>'+
@@ -511,7 +516,7 @@
         '<button class="dact ghost" id="dErase">'+ic('eye',25)+'Check for Erased Codes</button>'+
       '</div>'+
       '<button class="dinsp" id="dInspect">'+ic('shield',21)+'Buying this car? Inspect it</button>'+
-      '<div class="dacthint">Scan My Car checks every computer in the car — and flags if someone recently erased the codes.</div>'+
+      '<div class="dacthint">Erased Codes shows if someone cleared the check engine light with another tool, for example before selling the car. Scan My Car checks this too.</div>'+
       '<button class="dbtn soft" id="dUnlink" style="margin-top:4px">Disconnect</button>'
     });
     document.getElementById('dScan').onclick=function(){rollFaults(CAR);scanning(results);};
@@ -527,7 +532,7 @@
         '<div class="dscan" id="dSc">Starting scan…</div>'+
       '</div>'
     });
-    var steps=erase?['Reading the engine computer…','Reading distance since codes were cleared…','Counting warm-ups…','Checking readiness monitors…']:['Reading the engine computer…','Checking the transmission…','Checking ABS / brakes…','Checking the airbags…','Checking body modules…','Reading trouble codes…'];
+    var steps=erase?['Reading the engine computer…','Reading distance since codes were cleared…','Counting warm-ups…','Checking readiness monitors…']:['Reading VIN…','Reading codes from the engine computer…','Reading codes from the transmission…','Reading codes from ABS / brakes…','Reading codes from the airbags…','Reading check-engine codes…','Checking for code resets…'];
     var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc'),i=0,n=steps.length;
     (function go(){
       i++;
@@ -552,7 +557,7 @@
       var faults=s.codes.length>0, perm=!faults&&permOnly(s).length>0, col=s.na?'var(--imut)':faults?'var(--ired)':perm?'var(--iorg)':'var(--ia)';
       var badge=s.na?'<span style="color:var(--imut)">'+ic('info',21)+'</span>':faults?'<span style="color:var(--ired)">'+ic('tri',21)+'</span>':perm?'<span style="color:var(--iorg)">'+ic('tri',21)+'</span>':'<span style="color:var(--igrn)">'+ic('ok',21)+'</span>';
       var np=permOnly(s).length;
-      var st=s.na?'Not reachable':faults?(s.codes.length+' code'+(s.codes.length===1?'':'s')):perm?(np+' permanent code'+(np===1?'':'s')):'OK';
+      var st=s.na?'Not found on this car':faults?(s.codes.length+' code'+(s.codes.length===1?'':'s')):perm?(np+' permanent code'+(np===1?'':'s')):'OK';
       return '<button class="dsq" data-i="'+idx+'"><div class="sr"><div class="stile" style="background:color-mix(in srgb,'+col+' 14%,transparent);color:'+col+'">'+ic(s.icon,19)+'</div>'+badge+'</div>'+
         '<div class="snm">'+esc(s.name)+'</div><div class="sst'+(faults?' bad':'')+'"'+(perm?' style="color:var(--iorg)"':'')+'>'+st+'</div></button>';
     }).join('');
@@ -567,11 +572,11 @@
       (CLEARMSG?'<div class="dcard"'+(/came straight back/.test(CLEARMSG)?' style="border:1px solid var(--iorg)"':'')+'><div class="dln" style="margin:0">'+
         '<span style="color:'+(/came straight back/.test(CLEARMSG)?'var(--iorg)':/permanent code/.test(CLEARMSG)?'var(--imut)':'var(--igrn)')+'">'+ic(/came straight back/.test(CLEARMSG)?'tri':/permanent code/.test(CLEARMSG)?'info':'ok',18)+'</span><div>'+esc(CLEARMSG)+'</div></div></div>':'')+
       (!CLEARMSG&&perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--imut)">'+ic('info',18)+'</span><div class="dssub" style="margin:0">'+esc(permNote(perms))+'</div></div></div>':'')+
-      (!totalFaults&&!perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div class="dssub" style="margin:0"><strong style="color:var(--igrn)">If you hear the ding, it&#8217;s in the green.</strong> The app rings this bell when a scan finds no problems (Android and Windows from 2.9 beta).</div></div></div>':'')+
+      (!totalFaults&&!perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div class="dssub" style="margin:0"><strong style="color:var(--igrn)">If you hear the ding, it&#8217;s in the green.</strong></div></div></div>':'')+
       '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each scan picks a different set of problems.</div>'+
       '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
-      (totalFaults?'<button class="dbtn softred" id="dClear">Clear Codes</button>':'')+
-      '<button class="dbtn soft" id="dNotes">'+ic('chat',20)+' Send Notes to Developer</button>',
+      (totalFaults?'<button class="dbtn softred" id="dClear">Clear All Codes</button>':'')+
+      '<button class="dbtn soft" id="dNotes">'+ic('chat',20)+' Send Feedback to Developer</button>',
       after:function(){
         if(RING){RING=false;if(!totalFaults&&!perms.length)bell();}
         on('dClear',clearCodes);
@@ -588,7 +593,7 @@
       render({title:s.name,back:'My Car',onBack:results,body:
         '<div class="dcard"><div class="drowh">'+
           '<div class="dtile" style="background:color-mix(in srgb,var(--imut) 15%,transparent);color:var(--imut)">'+ic('info',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">Not reachable on this '+esc(CAR.noun)+'</div><div class="dssub">'+esc(CAR.name)+' · '+esc(PNAME[CAR.proto])+'</div></div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">Not found on this '+esc(CAR.noun)+'</div><div class="dssub">'+esc(CAR.name)+' · '+esc(PNAME[CAR.proto])+'</div></div>'+
         '</div></div>'+
         '<div class="dcard"><div class="dtxt">Cars from before about 2008 use an older diagnostic network. On a '+esc(CAR.year)+' '+esc(CAR.make)+', an OBD-II adapter can reach the engine computer'+(CAR.proto==='kwp'?', the ABS and the airbags':'')+', but not this system. The app tells you exactly what your car allows.</div></div>'
       });
@@ -642,9 +647,10 @@
       '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">'+esc(c.d)+'</div></div>'+
       (LIKELY[code]?'<div class="dcard"><div class="dslbl">Most likely cause</div><div class="dtxt">'+esc(LIKELY[code])+'</div></div>':'')+
       good+
-      '<div class="dlock"><div class="lkt">'+ic('wrench',18)+'Common fixes (most likely first)</div>'+
-        '<div class="lkz">'+fixes+'</div>'+
-        '<div class="lkn">🔒 Repair guides: free for your first 6 checks, then Pro</div></div>'
+      '<div class="dcard"><div class="dslbl">Common fixes (most likely first)</div>'+fixes+'</div>'+
+      (c.t?'<div class="dcard"><div class="dslbl">Technical description</div><div class="dtxt">'+esc(c.t)+'</div>'+
+        (c.oem?'<div class="dssub" style="margin:6px 0 0">Meaning for '+esc(GROUPNAME[CAR.group]||CAR.group)+' vehicles.</div>':'')+'</div>':'')+
+      '<div class="dcard">'+kv('Type',/^[PCBU][13]/.test(code)?'Manufacturer-specific':'Standard (all makes)')+'</div>'
     });
   }
   // ---- Fuel & Health tab (the newest feature: live mpg + Miles to Empty) ----
@@ -844,7 +850,7 @@
   function healthItem(i){
     var c=HEALTH[i],col=HCOL[c.st];
     var steps=c.s.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('');
-    render({title:c.t,back:'Fuel',onBack:fuel,body:
+    render({title:c.t,back:'Fuel & Health',onBack:fuel,body:
       '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,'+col+' 15%,transparent);color:'+col+'">'+ic(c.icon,24)+'</div>'+
         '<div style="min-width:0"><div style="font-weight:700;font-size:1.2rem;color:'+col+'">'+esc(c.v)+'</div><div class="dssub">'+esc(c.urg)+'</div></div></div></div>'+
       '<div class="dcard"><div class="dslbl">What it means</div><div class="dtxt">'+esc(c.m)+'</div></div>'+
@@ -863,13 +869,13 @@
   ];
   function coach(){
     var rows=TIPS.map(function(t){return '<div class="dcard"><div class="dflbl" style="font-size:.95rem">'+ic(t.i,19)+esc(t.t)+'</div><div class="dtxt" style="margin-top:7px;color:var(--imut)">'+esc(t.d)+'</div></div>';}).join('');
-    render({title:'Fuel Economy Coach',back:'Fuel',onBack:fuel,body:
+    render({title:'Fuel Economy Coach',back:'Fuel & Health',onBack:fuel,body:
       '<div class="dcard"><div class="dmeta"><span>Eco score this trip</span><b style="color:var(--igrn)">86 / 100</b></div></div>'+
       '<div class="dseclbl">Tips for this '+esc(CAR.noun)+'</div>'+rows
     });
   }
   function matchDash(){
-    render({title:'Match My Dashboard',back:'Fuel',onBack:fuel,body:
+    render({title:'Match My Dashboard',back:'Fuel & Health',onBack:fuel,body:
       '<div class="dcard"><div class="dtxt">Type the “miles to empty” your truck’s dashboard shows right now. Bell’s OBD will line its estimate up with your car’s own reading.</div>'+
         '<label class="dslbl" for="dDashIn" style="display:block;margin-top:14px">Dashboard reading (miles)</label>'+
         '<input class="dinput" id="dDashIn" type="number" inputmode="numeric" min="1" max="999" value="'+fuelRange()+'">'+
@@ -887,7 +893,7 @@
     });
   }
   function filledUp(){
-    render({title:'I Just Filled Up',back:'Fuel',onBack:fuel,body:
+    render({title:'I Just Filled Up',back:'Fuel & Health',onBack:fuel,body:
       '<div class="dcard"><div class="dtxt">Tap below right after filling the tank all the way. Miles to Empty restarts from a full '+FUEL.tank+' gal tank, and your next fill-up checks how accurate the mileage estimate is.</div></div>'+
       '<button class="dbtn" id="dFull">I Filled the Tank</button>',
       after:function(){on('dFull',function(){FUEL.gal=FUEL.tank;fuel();});}
@@ -895,9 +901,9 @@
   }
   function erased(){
     if(!CAR.pid[0x31]){
-      render({title:'Erased Codes Check',back:'My Car',onBack:home,body:
+      render({title:'Code Reset Check',back:'My Car',onBack:home,body:
         '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">No sign of recently erased codes</div><div class="dssub">Based on the readiness monitors.</div></div></div></div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">No sign of a recent reset</div><div class="dssub">Based on the readiness monitors.</div></div></div></div>'+
         '<div class="dcard"><div class="dslbl">The evidence</div>'+
           kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+kv('Distance since codes cleared','Not reported by a '+CAR.year)+'</div>'+
         '<div class="dcard"><div class="dtxt">Cars this old don’t report the distance since codes were cleared, so the monitors are the best clue. Clearing codes resets them to “not ready”, and getting them ready again takes days of driving.</div></div>'+
@@ -907,7 +913,7 @@
       return;
     }
     if(CLEARED){
-      render({title:'Erased Codes Check',back:'My Car',onBack:home,body:
+      render({title:'Code Reset Check',back:'My Car',onBack:home,body:
         '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 15%,transparent);color:var(--ia)">'+ic('info',24)+'</div>'+
           '<div><div style="font-weight:700;font-size:1.05rem">Reset recently with this app</div><div class="dssub">The last reset matches one you did with this app.</div></div></div></div>'+
         '<div class="dcard"><div class="dslbl">The evidence</div>'+
@@ -918,9 +924,9 @@
       });
       return;
     }
-    render({title:'Erased Codes Check',back:'My Car',onBack:home,body:
+    render({title:'Code Reset Check',back:'My Car',onBack:home,body:
       '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-        '<div><div style="font-weight:700;font-size:1.05rem">No sign of recently erased codes</div><div class="dssub">The car has been driven a long way since codes were last cleared.</div></div></div></div>'+
+        '<div><div style="font-weight:700;font-size:1.05rem">No sign of a recent reset</div><div class="dssub">The car has been driven a long way since codes were last cleared.</div></div></div></div>'+
       '<div class="dcard"><div class="dslbl">The evidence</div>'+
         kv('Distance since codes cleared','1,284 mi')+kv('Warm-ups since cleared','87')+kv('Engine run time since cleared','41 h')+kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+'</div>'+
       '<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), these counters reset to zero and the monitors go back to “not ready”. Here they haven’t.</div></div>'+
@@ -929,9 +935,9 @@
     });
   }
   // ---- Pre-Purchase Inspection (the same checks, wording and scoring as the apps) ----
-  var LV={good:{n:0,icon:'ok',col:'var(--igrn)',pts:0},info:{n:1,icon:'info',col:'var(--imut)',pts:0},watch:{n:2,icon:'eye',col:'#c98a00',pts:4},
-          concern:{n:3,icon:'tri',col:'var(--iorg)',pts:12},serious:{n:4,icon:'tri',col:'var(--ired)',pts:30}};
-  var ISECT=[['hidden','Hidden or cleared problems'],['mileage','Mileage'],['identity','Identity (VIN)'],['codes','Warning lights and codes'],
+  var LV={good:{n:0,icon:'ok',col:'var(--igrn)',pts:0,label:'Good'},info:{n:1,icon:'info',col:'var(--imut)',pts:0,label:'Note'},watch:{n:2,icon:'eye',col:'#c98a00',pts:4,label:'Watch'},
+          concern:{n:3,icon:'tri',col:'var(--iorg)',pts:12,label:'Concern'},serious:{n:4,icon:'tri',col:'var(--ired)',pts:30,label:'Serious'}};
+  var ISECT=[['hidden','Hidden or recently cleared problems'],['mileage','Mileage'],['identity','Identity (VIN)'],['codes','Trouble codes'],
              ['health','Engine and emissions health'],['diesel','Diesel systems'],['electrical','Battery and charging'],['recalls','Safety recalls']];
   var IVERD={good:['No red flags found','Nothing the car reported is a reason to walk away. Still have a mechanic look it over.','var(--igrn)'],
              some:['Some things to ask about','Ask the seller about the items below, and have a mechanic check them before you agree on a price.','var(--iorg)'],
@@ -1077,6 +1083,19 @@
     SYS.forEach(function(s){if(!s.na)steps.push('Checking '+(s.name==='Body & Electrical'?'body modules':lowerSys(s.name))+'…');});
     busy('Pre-Purchase Inspection',INSP_BACK.label,INSP_BACK.fn,steps,function(){INSP=inspect();inspectView();});
   }
+  // The same explanation the app gives under the score (InspectionReport.scoreMath).
+  function scoreMath(r){
+    var ded=r.f.filter(function(f){return LV[f.lv].pts>0;}),good=r.f.filter(function(f){return f.lv==='good';}).length,tot=0;
+    var L=['Start: 100'];
+    ded.forEach(function(f){tot+=LV[f.lv].pts;L.push('− '+LV[f.lv].pts+'  '+LV[f.lv].label+': '+f.t);});
+    if(!ded.length)L.push('Nothing took points off.');
+    if(good)L.push('− 0  '+good+' check'+(good===1?'':'s')+' came back good');
+    L.push(tot>100?'Score: 0 of 100 (the findings add up to '+tot+' points, and the score stops at 0)':!ded.length?'Score: 100 of 100':'Score: 100 − '+tot+' = '+r.score+' of 100');
+    return '<details class="dcard"><summary style="font-weight:700;cursor:pointer">How the score of '+r.score+' was worked out</summary>'+
+      '<div class="dtxt" style="margin-top:8px">'+L.map(esc).join('<br>')+'</div>'+
+      '<div class="dssub" style="margin:8px 0 0">Score so far: it counts the scan. Finish the walk-through and add the vehicle history report for the full score.</div>'+
+      '<div class="dssub" style="margin:8px 0 0">Every car starts at 100. Each serious finding takes off 30 points, each concern 12 and each item to watch 4. Good results and notes take nothing off, and checks that couldn’t run don’t change the score. The score only counts what the car reported and what you entered, so a high score is not a clean bill of health.</div></details>';
+  }
   function inspectView(){
     var r=INSP,qs=r.f.filter(function(f){return f.ask;});
     var secs=ISECT.map(function(s){
@@ -1085,10 +1104,11 @@
         (s[0]==='recalls'?'<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">The demo VIN isn’t a real car, so look up your own.</div>':'')+'</div>';
     }).join('');
     render({title:'Pre-Purchase Inspection',back:INSP_BACK.label,onBack:INSP_BACK.fn,body:
-      '<div class="dcard" style="border:1.5px solid '+r.v[2]+'"><div class="dverdc"><div class="sc"><b style="color:'+r.v[2]+'">'+r.score+'</b><span>of 100</span></div>'+
+      '<div class="dcard" style="border:1.5px solid '+r.v[2]+'"><div class="dverdc"><div class="sc"><b style="color:'+r.v[2]+'">'+r.score+'</b><span style="display:block">of 100</span><span style="display:block;font-weight:600">Score so far</span></div>'+
         '<div style="min-width:0"><div class="dssub" style="margin:0 0 2px">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div>'+
         '<div style="font-weight:700;font-size:1.12rem;color:'+r.v[2]+'">'+esc(r.v[0])+'</div><div class="dtxt" style="margin-top:4px">'+esc(r.v[1])+'</div>'+
         '<div class="dssub" style="margin:6px 0 0;font-weight:600">Trouble codes: '+esc(r.codes)+'</div></div></div></div>'+
+      scoreMath(r)+
       '<button class="dbtn" id="dInspPdf">Save PDF for the Seller</button>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Inspect Again</button></div>'+
       '<div class="dtoast" id="dInspMsg"></div>'+
@@ -1126,16 +1146,24 @@
     return L.join('\n')+'\n';
   }
   var CLEARED=false,CLEARMSG='';
+  var SAFE_ALL=['My car is parked somewhere safe, in Park (or Neutral with the parking brake on). Nobody is driving.',
+    'The key is ON, or the engine is running while parked.',
+    'The car battery is healthy. A weak battery can upset the car’s computers while this runs.',
+    'Clearing codes does NOT fix anything. If the problem is still there, the light comes back.',
+    'This resets the smog-check readiness. The car may fail an emissions test until it has been driven for a few days.',
+    'Airbag and ABS lights are safety warnings. I will get real faults repaired, not just cleared.',
+    'I have read the disclaimer and do this at my own risk.'];
   function clearCodes(){
     render({title:'Clear Codes',back:'My Car',onBack:results,body:
-      '<div class="dcard"><div class="drowh"><div style="color:var(--iorg)">'+ic('tri',32)+'</div><div><div style="font-weight:700;font-size:1.05rem">Clear all '+totalFaults+' codes?</div><div class="dssub">Only do this after a repair.</div></div></div></div>'+
-      '<div class="dcard"><div class="dslbl">Clearing will</div>'+
-        '<div class="dln">'+ic('arrow',17)+'<div>Turn off the check engine light (it comes back if the problem is still there).</div></div>'+
-        '<div class="dln">'+ic('arrow',17)+'<div>Erase the freeze frame snapshots, so save a report first.</div></div>'+
-        '<div class="dln">'+ic('arrow',17)+'<div>Reset the smog readiness monitors. The car won’t pass a test until it’s driven 50–100 miles.</div></div></div>'+
-      '<button class="dbtn red" id="dClearGo">Clear All Codes</button>'+
+      '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',32)+'</div><div><div style="font-weight:700;font-size:1.05rem">Clear Codes in Every System?</div><div class="dssub">This erases trouble codes in the engine and every module the app found, including ABS and airbags.</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">Tick every box to continue:</div>'+SAFE_ALL.map(function(t){return '<label class="dln" style="cursor:pointer"><input type="checkbox" class="dsafe" style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ia)"><div>'+esc(t)+'</div></label>';}).join('')+'</div>'+
+      '<button class="dbtn red" id="dClearGo" disabled style="opacity:.45">Clear All Codes</button>'+
+      '<div class="dacthint" id="dClearLeft">'+SAFE_ALL.length+' boxes left to tick</div>'+
       '<button class="dbtn soft" id="dClearNo">Cancel</button>',
       after:function(){
+        var bx=screen.querySelectorAll('.dsafe'),go=document.getElementById('dClearGo'),k;
+        for(k=0;k<bx.length;k++)bx[k].onchange=function(){var n=0,j;for(j=0;j<bx.length;j++)if(!bx[j].checked)n++;go.disabled=n>0;go.style.opacity=n?'.45':'';
+          document.getElementById('dClearLeft').textContent=n?n+' box'+(n===1?'':'es')+' left to tick':'';};
         on('dClearNo',results);
         on('dClearGo',function(){busy('Clear Codes','My Car',results,['Clearing the engine computer…','Clearing the transmission…','Clearing ABS / brakes…','Clearing body modules…','Re-reading every module…'],function(){
           // The same steps and wording as the apps: clear every module and the engine computer,
@@ -1174,17 +1202,15 @@
     {p:0x42,n:'Module voltage',v:'14.1 V',k:'steady'},
     {p:0x0F,n:'Intake air temp',v:'88°F',k:'steady'},
     {p:0x10,n:'Mass air flow',v:'4.9 g/s',k:'noisy'},
-    {p:0x06,n:'Short-term fuel trim',v:'+4%',k:'noisy'},
-    {p:0x07,n:'Long-term fuel trim',v:'+7%',k:'steady'},
-    {p:0x0B,n:'Intake manifold pressure',v:'4.8 psi',k:'noisy'},
+    {p:0x06,n:'Short fuel trim B1',v:'+4%',k:'noisy'},
+    {p:0x07,n:'Long fuel trim B1',v:'+7%',k:'steady'},
+    {p:0x0B,n:'Intake pressure (MAP)',v:'4.8 psi',k:'noisy'},
     {p:0x0E,n:'Timing advance',v:'14°',k:'noisy'},
     {p:0x2F,n:'Fuel level',v:'62%',k:'steady'},
-    {p:0x5C,n:'Engine oil temp',v:'205°F',k:'rise'},
-    {p:0x3C,n:'Catalyst temp',v:'1,040°F',k:'rise'},
-    {p:0x15,n:'O2 sensor (downstream)',v:'0.62 V',k:'noisy'},
+    {p:0x5C,n:'Oil temp',v:'205°F',k:'rise'},
     {p:0x33,n:'Barometric pressure',v:'14.6 psi',k:'flat'},
     {p:0x46,n:'Outside air temp',v:'54°F',k:'flat'},
-    {p:0x1F,n:'Run time',v:'14 min',k:'rise'},
+    {p:0x1F,n:'Run time since start',v:'14 min',k:'rise'},
     {p:0x31,n:'Distance since codes cleared',v:'1,284 mi',k:'flat'},
     {p:0x23,n:'Fuel rail pressure',v:'5,210 psi',k:'noisy'},
     {p:0x78,n:'Exhaust gas temp bank 1',v:'392°F',k:'rise'},
@@ -1473,7 +1499,7 @@
         '<button class="dbtn sm" id="dBdRun"'+(run||!can||!LINKED?' disabled style="opacity:.5"':'')+'>Run</button>'+
         '<div class="dssub" style="margin-top:8px">Carmakers keep their test IDs to themselves, so add a test from the service manual for your car: the module, the request that switches the part on, and a time limit.</div></div>'+
       log+
-      '<div class="dacthint">Running tests is part of Pro. The example’s IDs are made up for the demo.</div>',
+      '<div class="dacthint">The example’s IDs are made up for the demo.</div>',
       after:function(){
         on('dBdCheck',function(){BIDI.checked=bidiModules();bidi();});
         on('dBdRun',bidiConfirm);
@@ -1521,18 +1547,19 @@
 
   // ---- Tools tab ----
   var TOOLS=[
-    {icon:'shield',c:'var(--igrn)',n:'Pre-Purchase Inspection',s:'Buying used? Mileage, VIN, erased codes and a verdict',go:function(){inspectStart('Tools',tools);}},
+    {icon:'shield',c:'var(--igrn)',n:'Pre-Purchase Inspection',s:'Buying used? One tap checks for hidden problems, then save a PDF',go:function(){inspectStart('Tools',tools);}},
     {icon:'steth',c:'var(--ired)',n:'Full Health Report',s:'One tap: every system, codes, parts, readiness',go:function(){report();}},
-    {icon:'oil',c:'var(--iorg)',n:'Oil / Service Light Reset',s:'Step-by-step for your car',go:function(){oilReset();}},
+    {icon:'oil',c:'var(--iorg)',n:'Oil / Service Light Reset',s:'Step-by-step for your cars',go:function(){oilReset();}},
     {icon:'leaf',c:'var(--igrn)',n:'Smog Check Readiness',s:'Will it pass an emissions test?',go:function(){readiness();}},
     {icon:'eye',c:'#8e5cff',n:'Freeze Frame',s:'Sensor snapshot from when a code was set',go:function(){freezeFrame();}},
+    {icon:'gauge',c:'#1aa7a0',n:'Tire Pressures',s:'Each tire\u2019s pressure, from the car\u2019s tire sensors',go:function(){tires();}},
     {icon:'bolt',c:'#d9a400',n:'Battery & Charging Test',s:'Battery, cranking and alternator',go:function(){battery();}},
     {icon:'toggle',c:'#e0592a',n:'Bidirectional Tests',s:'Switch a fan, pump or light on to check it',go:function(){bidi();}},
     {icon:'shield',c:'var(--ired)',n:'Safety Recalls',s:'Free government recall check for this car',go:function(){recalls();}},
-    {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'Save a file or print it for your mechanic',go:function(){shareReport();}},
+    {icon:'share',c:'#1aa7a0',n:'Share or Print Report',s:'PDF, text or print for your mechanic',go:function(){shareReport();}},
     {icon:'gauge',c:'#19a0c4',n:'Dashboard & HUD',s:'Big gauges, or reflect them on the windshield',go:function(){dashboard();}},
     {icon:'bulb',c:'#d9a400',n:'Blink Codes (1981\u20131995 Cars)',s:'No OBD-II port? Read the Check Engine light',go:function(){blink('Tools',tools);}},
-    {icon:'chat',c:'#5b6cf0',n:'Send Notes to Developer',s:'What worked, what didn\u2019t, what was confusing',go:function(){notes('Tools',tools);}}
+    {icon:'chat',c:'#5b6cf0',n:'Send Feedback to Developer',s:'What worked, what didn\u2019t, what was confusing',go:function(){notes('Tools',tools);}}
   ];
   function tools(){
     var rows=TOOLS.map(function(t,i){
@@ -1540,7 +1567,7 @@
         '<div style="min-width:0"><div class="tn">'+esc(t.n)+'</div><div class="ts">'+esc(t.s)+'</div></div><span class="tc">›</span></button>';
     }).join('');
     render({title:'Tools',lg:true,body:
-      rows+'<div class="dacthint">Reading your car is free. Clearing codes, running on-board tests and service resets are part of Pro.</div>',
+      rows,
       after:function(){
         var q=screen.querySelectorAll('.dtool'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){TOOLS[+this.getAttribute('data-t')].go();};}
@@ -1621,7 +1648,7 @@
     var q=document.querySelectorAll('[data-demo-blink]'),k;
     for(k=0;k<q.length;k++)q[k].addEventListener('click',function(){tab='car';blink('My Car',start);});
   })();
-  // "Send Notes to Developer", the same screen and email as the apps (feedback.dart / Feedback.swift).
+  // "Send Feedback to Developer", the same screen and email as the apps (feedback.dart / Feedback.swift).
   var NOTES={w:'',d:'',c:''};
   function notesDetails(){
     return ['App: Website demo','Car: Demo Mode (simulated '+CAR.name+')',
@@ -1634,7 +1661,7 @@
   }
   function notes(back,onBack){
     function box(id,label,hint,v){return '<label class="dslbl" for="'+id+'" style="display:block">'+esc(label)+'</label><textarea class="dnotebox" id="'+id+'" rows="2" placeholder="'+esc(hint)+'">'+esc(v)+'</textarea>';}
-    render({title:'Send Notes',back:back,onBack:onBack,body:
+    render({title:'Send Feedback',back:back,onBack:onBack,body:
       '<div class="dcard"><div class="dtxt">Tell us how the app did on your car. Fill in whatever applies; you\u2019ll see the email before it goes, and it comes from your own email app.</div></div>'+
       '<div class="dcard">'+box('dNw','What worked?','e.g. It read all 9 modules and the ABS code',NOTES.w)+
         box('dNd','What didn\u2019t work?','e.g. Live data froze after a minute',NOTES.d)+
@@ -1696,8 +1723,7 @@
       '<div class="dcard"><div class="dslbl">Running condition · '+cd.score+'/100</div>'+probs+'</div>'+
       '<div class="dcard"><div class="dslbl">Smog check readiness</div>'+kv('Monitors ready',mr.r+' of '+mr.n)+kv('Would it pass?',pass?'Yes':'Not yet',pass?'var(--igrn)':'var(--ired)')+'</div>'+
       '<div class="dcard"><div class="dslbl">Battery & charging</div>'+kv('Charging voltage','14.1 V · Good','var(--igrn)')+'</div>'+
-      '<div class="dcard"><div class="dslbl">Safety recalls</div>'+kv('Open recalls','Look up the VIN at NHTSA.gov')+'</div>'+
-      '<div class="dcard"><div class="dslbl">Maintenance due</div>'+kv('Oil life',OIL+'%',OIL<15?'var(--iorg)':'var(--igrn)')+'</div>';
+      '<div class="dcard"><div class="dslbl">Safety recalls</div>'+kv('Open recalls','Look up the VIN at NHTSA.gov')+'</div>';
   }
   function overall(){
     var cd=condition();
@@ -1723,7 +1749,7 @@
     L.push('','RUNNING CONDITION: '+condition().score+'/100');
     HEALTH.forEach(function(h){L.push('  '+h.t+': '+h.v+'. '+h.d);});
     var mr=monsReady(),nr=MONS.filter(function(m){return m[1]==='no';}).map(function(m){return m[0];});
-    L.push('','SMOG CHECK READINESS: '+mr.r+' of '+mr.n+' monitors ready'+(nr.length?' ('+nr.join(' and ')+' not ready)':'')+'. '+(smogPass()?'Would pass.':'Would not pass yet.'),'BATTERY & CHARGING: 14.1 V while running. Good.','MAINTENANCE: Oil life '+OIL+'%.','','Made with Bell’s OBD · bellsobd.com');
+    L.push('','SMOG CHECK READINESS: '+mr.r+' of '+mr.n+' monitors ready'+(nr.length?' ('+nr.join(' and ')+' not ready)':'')+'. '+(smogPass()?'Likely to pass.':'Not ready.'),'BATTERY & CHARGING: 14.1 V while running. Good.','','Made with Bell’s OBD · bellsobd.com');
     return L.join('\n')+'\n';
   }
   function shareReport(){
@@ -1744,23 +1770,17 @@
       }
     });
   }
-  var OIL=9;
+  var OILLOG=false;
   function oilReset(){
-    var steps=CAR.group==='ford'?['Turn the ignition ON without starting the engine (press Start without the brake).','Use the LEFT arrow pad on the steering wheel to go to Settings → Vehicle → Oil Life.','Press and hold OK until the display says “Oil life set to 100%”.','Turn the ignition off. Then tap below so Bell’s OBD can check it worked.']:['Turn the ignition ON without starting the engine.','Find Oil Life (or Maintenance) in the instrument cluster menu, using the buttons on the steering wheel or the dash.','Press and hold the select or reset button until oil life shows 100%.','Turn the ignition off. Then tap below so Bell’s OBD can check it worked.'];
+    var steps=CAR.group==='ford'?['Turn the ignition ON without starting the engine (press Start without the brake).','Use the LEFT arrow pad on the steering wheel to go to Settings → Vehicle → Oil Life.','Press and hold OK until the display says “Oil life set to 100%”.','Turn the ignition off.']:['Turn the ignition ON without starting the engine.','Find Oil Life (or Maintenance) in the instrument cluster menu, using the buttons on the steering wheel or the dash.','Press and hold the select or reset button until oil life shows 100%.','Turn the ignition off.'];
     var rows=steps.map(function(s,i){return '<div class="dln"><span class="dnum">'+(i+1)+'</span><div>'+esc(s)+'</div></div>';}).join('');
     render({title:'Oil Reset',back:'Tools',onBack:tools,body:
-      '<div class="dcard"><div class="dmeta"><span>Oil life right now</span><b style="color:'+(OIL<15?'var(--iorg)':'var(--igrn)')+'">'+OIL+'%</b></div></div>'+
-      '<div class="dcard"><div class="dslbl">'+esc(CAR.name)+' · do this in the '+esc(CAR.noun)+'</div>'+rows+'</div>'+
+      '<div class="dcard"><div class="dslbl">'+esc(CAR.name)+' · steps</div>'+rows+'</div>'+
       (CAR.group==='ford'?'':'<div class="dacthint" style="margin-top:-4px">These are the general steps. The app shows the exact steps for your car.</div>')+
-      '<button class="dbtn" id="dOilChk">I Did It, Check the Reset</button>'+
-      '<div class="dacthint">Bell’s OBD rereads the oil life afterwards, so you know the reset really took.</div>',
-      after:function(){on('dOilChk',function(){busy('Oil Reset','Tools',tools,['Reading the oil life monitor…','Comparing with before…'],function(){
-        OIL=100;
-        render({title:'Oil Reset',back:'Tools',onBack:tools,body:
-          '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">The reset worked</div><div class="dssub">Oil life went from 9% to 100%. The service reminder is off.</div></div></div></div>'+
-          '<button class="dbtn soft" id="dOilBack">Back to Tools</button>',after:function(){on('dOilBack',tools);}});
-      });});}
+      '<button class="dbtn" id="dOilLog">'+(OILLOG?'Saved to the Code Reset Log':'I Did This Reset: Save It to My Log')+'</button>'+
+      '<div class="dacthint">Most cars don’t let scan tools read the oil-life setting, so the app can’t tell if someone else reset it. Saving your own resets keeps a dated record.</div>'+
+      '<div class="dacthint">If the light doesn’t go out, the steps for your model may differ. Check the owner’s manual.</div>',
+      after:function(){var b=document.getElementById('dOilLog');if(OILLOG){b.disabled=true;b.style.opacity='.6';}on('dOilLog',function(){OILLOG=true;oilReset();});}
     });
   }
   var GMONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','ok'],['EVAP system','ok'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
@@ -1777,7 +1797,7 @@
       :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive 50–100 miles over a few days, with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 not-ready monitor.'];
     render({title:'Smog Check',back:'Tools',onBack:tools,body:
       '<div class="dcard"><div class="drowh"><div style="color:'+(pass?'var(--igrn)':'var(--ired)')+'">'+ic(pass?'ok':'tri',36)+'</div>'+
-        '<div><div class="dstitle">'+(pass?'Ready to pass':'Would not pass yet')+'</div><div class="dssub">'+esc(sub)+'</div></div></div></div>'+
+        '<div><div class="dstitle">'+(pass?'Likely to pass':'Not ready')+'</div><div class="dssub">'+esc(sub)+'</div></div></div></div>'+
       '<div class="dcard"><div class="dslbl">Monitors · '+mr.r+' of '+mr.n+' ready</div>'+rows+'</div>'+
       '<div class="dcard"><div class="dslbl">'+(pass?'Before the test':'How to get it ready')+'</div>'+
         steps.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('')+'</div>'
@@ -1798,19 +1818,25 @@
       '<div class="dcard"><div class="dslbl">What it tells you</div><div class="dtxt">'+esc(f.text)+'</div></div>'
     });
   }
+  var BATT=null,CRANK=null;
   function battery(){
     render({title:'Battery Test',back:'Tools',onBack:tools,body:
-      '<div class="dcard"><div class="dtxt">Checks the battery at rest, while the engine cranks, and the alternator while it runs. Takes about 30 seconds.</div></div>'+
-      '<button class="dbtn" id="dBatGo">Start Test</button>',
-      after:function(){on('dBatGo',function(){busy('Battery Test','Tools',tools,['Engine off: reading the battery at rest…','Start the engine now…','Measuring the voltage while cranking…','Engine running: checking the alternator…'],function(){
-        render({title:'Battery Test',back:'Tools',onBack:tools,body:
-          '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">Battery and charging look healthy</div><div class="dssub">No need to replace anything.</div></div></div></div>'+
-          '<div class="dcard">'+kv('Resting voltage','12.6 V · Good','var(--igrn)')+kv('Lowest while cranking','10.4 V · Good','var(--igrn)')+kv('Charging (running)','14.1 V · Good','var(--igrn)')+'</div>'+
-          '<div class="dacthint">A battery below 9.6 V while cranking is weak and should be tested at a parts store.</div>'+
-          '<button class="dbtn soft" id="dBatAgain">Test Again</button>',after:function(){on('dBatAgain',battery);}});
-      });});}
+      (BATT?'<div class="dcard" style="text-align:center;padding:22px 16px"><div style="font-size:3rem;font-weight:700;color:var(--igrn)">14.1 V</div><div style="font-weight:700;font-size:1.15rem">Charging system OK</div><div class="dssub">Engine running</div><div class="dssub">With the engine running, 13.5–14.8 V means the alternator is charging normally.</div></div>':'')+
+      '<div class="dcard"><div style="font-weight:700;margin-bottom:6px">How to test</div><div class="dtxt">1. Engine OFF (ideally sat for an hour): tests the battery.<br>2. Start the engine and test again: checks the alternator is charging.</div><div class="dssub" style="margin:6px 0 0">Reading is taken at the OBD port, so it can be about 0.1–0.2 V lower than at the battery.</div></div>'+
+      '<button class="dbtn" id="dBatGo">Test Now</button>'+
+      '<div class="dcard"><div style="font-weight:700;margin-bottom:6px">Cranking Test</div><div class="dtxt">With the engine OFF, tap Start Cranking Test, then start the engine within 15 seconds. The app watches how far the voltage drops while the starter turns.</div>'+
+        (CRANK?'<div class="dln" style="margin-top:10px"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div><b style="color:var(--igrn)">Cranking: battery strong</b><div class="dssub" style="margin:2px 0">Before: 12.6 V   Lowest while starting: 10.4 V   Running: 14.1 V</div><div class="dssub" style="margin:0">The voltage only dipped to 10.4 V while starting. A healthy battery stays above 10 V.</div></div></div>':'')+'</div>'+
+      '<button class="dbtn soft" id="dCrankGo">'+(CRANK?'Test Again':'Start Cranking Test')+'</button>'+
+      '<div class="dacthint">Readings are taken about 10 times a second at the OBD port, so the true lowest point can be a little lower.</div>',
+      after:function(){
+        on('dBatGo',function(){busy('Battery Test','Tools',tools,['Reading the battery voltage…'],function(){BATT=true;battery();});});
+        on('dCrankGo',function(){busy('Battery Test','Tools',tools,['Start the engine now…','Watching the voltage while the starter turns…'],function(){CRANK=true;battery();});});
+      }
     });
+  }
+  function tires(){
+    render({title:'Tire Pressures',back:'Tools',onBack:tools,body:
+      '<div class="dcard"><div class="dtxt">Not available in the demo: this reads the real car’s tire sensors.</div></div>'});
   }
   function recalls(){
     render({title:'Safety Recalls',back:'Tools',onBack:tools,body:
