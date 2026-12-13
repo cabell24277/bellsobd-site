@@ -2,7 +2,7 @@ name: Set up visit counter
 
 # Run once from the Actions tab (Run workflow). It creates the "visits" release
 # holding v.gif, the 1x1 transparent image the home page loads. GitHub's download
-# count of v.gif is the number of times the home page was opened; stats.html and
+# count of v.gif is the number of times the home page was opened; the private stats page and
 # the "Download stats" action show it. It also creates the "ratings" release: the
 # apps' one-tap "How's Bell's OBD working for you?" downloads up-<platform>.gif or
 # down-<platform>.gif from it, so each image's download count is that answer's

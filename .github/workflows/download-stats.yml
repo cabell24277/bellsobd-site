@@ -1,7 +1,7 @@
 name: Download stats
 
-# The same numbers as bellsobd.com/stats.html, for when that page can't be
-# opened: run it from the Actions tab, then read the run's summary.
+# The same numbers as the private stats page (kept off this public site):
+# run it from the Actions tab, then read the run's summary.
 on:
   workflow_dispatch:
 permissions:
@@ -22,7 +22,7 @@ jobs:
             # Downloads by the developer (checksum checks before the release
             # notes carried checksums, one website test click, and the
             # developer’s PC updating to build 35), left out of
-            # every count below. Keep in step with OWN in stats.html.
+            # every count below. Keep in step with OWN in the private stats page.
             def own: {"beta-10": {w: 1, a: 1}, "beta-11": {w: 1, a: 1}, "beta-12": {w: 1, a: 1},
                       "beta-16": {w: 1, a: 1},
                       "beta-19": {uw: 1, ua: 1}, "beta-20": {uw: 1, ua: 1}, "beta-21": {uw: 1, ua: 1}, "beta-22": {uw: 1, ua: 1},
@@ -30,7 +30,7 @@ jobs:
                       "beta-25": {w: 1, a: 2, uw: 1, ua: 1}, "beta-26": {w: 1, a: 1, uw: 1, ua: 1},
                       "beta-35": {uw: 1}};
             # One check that the rating counter answered, made when it was set up
-          # (before any iPhone build could rate). Keep in step with OWN_RATED in stats.html.
+          # (before any iPhone build could rate). Keep in step with OWN_RATED in the private stats page.
           def ownrated: {"up-iphone.gif": 1};
           def less($n; $m): if $n > ($m // 0) then $n - ($m // 0) else 0 end;
             def kind: if test("\\.ipa$";"i") then "iPhone"
