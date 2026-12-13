@@ -64,7 +64,7 @@
   <div class="bar"><button id="nocount" type="button">Don't count my visits on this device</button><span id="nocountState"></span></div>
   <div id="out"></div>
   <div id="usage"></div>
-  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). The beta closes to new testers once 75 different installs have finished a scan of a real car through a real adapter (Real testers, below). Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column. Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice), and includes your own visits. iPhone copies are emailed on request during the beta, so they aren&#8217;t counted here. Thumbs up and down count the apps&#8217; one-tap &#8220;How&#8217;s Bell&#8217;s OBD working for you?&#8221; (asked once per install; your own taps count too).</p>
+  <p class="note">Each number is how many times a file was downloaded from GitHub. From beta 19 on, the apps' updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). The beta closes to new testers once 75 different installs have finished a scan of a real car through a real adapter (Real testers, below). Earlier releases mixed updates into the same counts. Every number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column. Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice), and includes your own visits. The iPhone file is replaced at the same link by each new build (from December 13, 2026), so its count covers every iPhone build together, new installs and updates alike. Thumbs up and down count the apps&#8217; one-tap &#8220;How&#8217;s Bell&#8217;s OBD working for you?&#8221; (asked once per install; your own taps count too).</p>
 </div></main>
 <script>
 (function(){
@@ -74,7 +74,7 @@
   var out = document.getElementById('out'), when = document.getElementById('when');
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   // "-Update" copies are what the apps' updater downloads; the rest are people installing from the website.
-  function kind(name){ return !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? (/\.apk$/i.test(name) ? 'UpdateA' : 'UpdateW') : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
+  function kind(name){ return /\.ipa$/i.test(name) ? 'iPhone' : !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? (/\.apk$/i.test(name) ? 'UpdateA' : 'UpdateW') : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
   var FIRST = 19, LIMIT = 75;
   // Downloads by the developer (checksum checks before the release notes carried
   // checksums, one website test click, and the developer’s PC
@@ -179,7 +179,7 @@
       .then(function(lists){
         var releases = [].concat.apply([], lists).filter(function(r){ return r && Array.isArray(r.assets); });
         releases.sort(function(a, b){ return String(b.published_at || '').localeCompare(String(a.published_at || '')); });
-        var totals = {Windows: 0, Android: 0, UpdateW: 0, UpdateA: 0}, rows = [], fresh = 0, visits = null, rated = null, usageId = null;
+        var totals = {Windows: 0, Android: 0, iPhone: 0, UpdateW: 0, UpdateA: 0}, rows = [], fresh = 0, visits = null, rated = null, usageId = null;
         releases.forEach(function(rel){
           var tag = String(rel.tag_name || '');
           // The website's visit counter: the home page loads v.gif from this release.
@@ -203,14 +203,14 @@
             return;
           }
           var o = Object.prototype.hasOwnProperty.call(OWN, tag) ? OWN[tag] : {};
-          var w = 0, a = 0, uw = 0, ua = 0, m = /^beta-(\d+)$/.exec(tag), counted = !!m && +m[1] >= FIRST;
-          (rel.assets || []).forEach(function(as){ var k = kind(as.name), n = +as.download_count || 0; if (k === 'Windows') w += n; else if (k === 'Android') a += n; else if (k === 'UpdateW') uw += n; else if (k === 'UpdateA') ua += n; });
+          var w = 0, a = 0, ip = 0, uw = 0, ua = 0, m = /^beta-(\d+)$/.exec(tag), counted = (!!m && +m[1] >= FIRST) || tag === 'iphone';
+          (rel.assets || []).forEach(function(as){ var k = kind(as.name), n = +as.download_count || 0; if (k === 'Windows') w += n; else if (k === 'Android') a += n; else if (k === 'iPhone') ip += n; else if (k === 'UpdateW') uw += n; else if (k === 'UpdateA') ua += n; });
           w = less(w, o.w); a = less(a, o.a); uw = less(uw, o.uw); ua = less(ua, o.ua);
-          totals.Windows += w; totals.Android += a; totals.UpdateW += uw; totals.UpdateA += ua;
-          if (counted) fresh += w + a;
+          totals.Windows += w; totals.Android += a; totals.iPhone += ip; totals.UpdateW += uw; totals.UpdateA += ua;
+          if (counted) fresh += w + a + ip;
           var mine = [];
           if (o.w) mine.push(o.w + ' Windows'); if (o.a) mine.push(o.a + ' Android'); if (o.uw) mine.push(o.uw + ' Windows update'); if (o.ua) mine.push(o.ua + ' Android update');
-          rows.push({tag: tag, date: rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '', w: w, a: a, uw: uw, ua: ua, mine: mine.join(', ')});
+          rows.push({tag: tag, date: rel.published_at ? new Date(rel.published_at).toLocaleDateString() : '', w: w, a: a, ip: ip, uw: uw, ua: ua, mine: mine.join(', ')});
         });
         out.replaceChildren();
         if (!releases.length) { out.appendChild(el('div', 'err', 'No public downloads have been published yet.')); when.textContent = 'Updated ' + new Date().toLocaleTimeString(); return; }
@@ -218,6 +218,7 @@
         tiles.appendChild(tile(fresh, 'Website installs since beta ' + FIRST));
         tiles.appendChild(tile(totals.Windows, 'Windows (website)'));
         tiles.appendChild(tile(totals.Android, 'Android (website)'));
+        tiles.appendChild(tile(totals.iPhone, 'iPhone (website)'));
         tiles.appendChild(tile(totals.UpdateW, 'Windows updates'));
         tiles.appendChild(tile(totals.UpdateA, 'Android updates'));
         if (visits !== null) tiles.appendChild(tile(visits, 'Home page visits'));
@@ -230,10 +231,10 @@
         out.appendChild(tiles);
         out.appendChild(el('h2', null, 'By release'));
         var box = el('div', 'tablebox'), table = el('table'), head = el('tr');
-        ['Release', 'Published', 'Windows', 'Android', 'Windows updates', 'Android updates', 'Left out (developer)'].forEach(function(h, i){ var th = el('th', null, h); if (i > 1 && i < 6) th.style.textAlign = 'right'; head.appendChild(th); });
+        ['Release', 'Published', 'Windows', 'Android', 'iPhone', 'Windows updates', 'Android updates', 'Left out (developer)'].forEach(function(h, i){ var th = el('th', null, h); if (i > 1 && i < 7) th.style.textAlign = 'right'; head.appendChild(th); });
         var thead = el('thead'); thead.appendChild(head); table.appendChild(thead);
         var tbody = el('tbody');
-        rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', null, r.tag)); tr.appendChild(el('td', null, r.date)); tr.appendChild(el('td', 'num', String(r.w))); tr.appendChild(el('td', 'num', String(r.a))); tr.appendChild(el('td', 'num', String(r.uw))); tr.appendChild(el('td', 'num', String(r.ua))); tr.appendChild(el('td', 'mine', r.mine)); tbody.appendChild(tr); });
+        rows.forEach(function(r){ var tr = el('tr'); tr.appendChild(el('td', null, r.tag)); tr.appendChild(el('td', null, r.date)); tr.appendChild(el('td', 'num', String(r.w))); tr.appendChild(el('td', 'num', String(r.a))); tr.appendChild(el('td', 'num', String(r.ip))); tr.appendChild(el('td', 'num', String(r.uw))); tr.appendChild(el('td', 'num', String(r.ua))); tr.appendChild(el('td', 'mine', r.mine)); tbody.appendChild(tr); });
         table.appendChild(tbody); box.appendChild(table); out.appendChild(box);
         when.textContent = 'Updated ' + new Date().toLocaleTimeString();
         loadUsage(usageId);
