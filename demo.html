@@ -494,7 +494,7 @@
   function start(){
     LINKED=false;
     render({title:'My Car',lg:true,body:
-      '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996 with no 16-pin plug under the dash? Read its Check Engine light instead</span></button>'+
+      '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996 with no 16-pin plug under the dash? Read its check engine light instead</span></button>'+
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
       '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'
@@ -1698,7 +1698,7 @@
     {icon:'leaf',c:'var(--igrn)',n:'Smog Check Readiness',s:'Will it pass an emissions test?',go:function(){readiness();}},
     {icon:'leaf',c:'#00c7be',n:'Emissions Self-Tests',s:'Spot weak parts before the light comes on',go:function(){selfTests();}},
     {icon:'eye',c:'#8e5cff',n:'Freeze Frame',s:'Sensor snapshot from when a code was set',go:function(){freezeFrame();}},
-    {icon:'bulb',c:'#d9a400',n:'Blink Codes (1981\u20131995 Cars)',s:'No OBD-II port? Read the Check Engine light',go:function(){blink('Tools',tools);}},
+    {icon:'bulb',c:'#d9a400',n:'Blink Codes (1981\u20131995 Cars)',s:'No OBD-II port? Read the check engine light',go:function(){blink('Tools',tools);}},
     {icon:'gauge',c:'#1aa7a0',n:'Tire Pressures',s:'Each tire\u2019s pressure, from the car\u2019s tire sensors',go:function(){tires();}},
     {icon:'bolt',c:'#d9a400',n:'Battery & Charging Test',s:'Battery, cranking and alternator',go:function(){battery();}},
     {icon:'info',c:'#8e8e93',n:'Vehicle Software Info',s:'Calibration IDs and module part numbers',go:function(){softInfo();}},
@@ -1766,7 +1766,7 @@
     var chips=BLINK.makes.map(function(x){return '<button class="dchip'+(x.id===m.id?' on':'')+'" data-mk="'+esc(x.id)+'" aria-pressed="'+(x.id===m.id)+'">'+esc(x.name)+'</button>';}).join('');
     var all=Object.keys(m.codes).map(function(k){return '<div class="dbrow"><b>'+esc(k)+'</b><span>'+esc(m.codes[k].meaning)+'</span></div>';}).join('');
     render({title:'Blink Codes',back:back,onBack:onBack,body:
-      '<div class="dcard"><div class="dtxt">Most cars from before 1996 don’t have an OBD-II port (a 16-pin plug under the dash), so no adapter can read them. If yours has one, use an adapter instead. Most of the others can flash their trouble codes on the Check Engine light instead. Pick the make, follow the steps, count the flashes, then type the codes in here.</div></div>'+
+      '<div class="dcard"><div class="dtxt">Most cars from before 1996 don’t have an OBD-II port (a 16-pin plug under the dash), so no adapter can read them. If yours has one, use an adapter instead. Most of the others can flash their trouble codes on the check engine light instead. Pick the make, follow the steps, count the flashes, then type the codes in here.</div></div>'+
       '<div class="dcard"><div class="dslbl">Your car</div><div class="dchips">'+chips+'</div><div class="dssub" style="margin-top:9px">'+esc(m.brands+' · '+m.years)+'</div></div>'+
       '<div class="dcard"><div class="dslbl">1. Make the light flash</div>'+ol(m.steps)+(m.caution?'<div class="dssub" style="color:var(--iorg)">'+esc(m.caution)+'</div>':'')+'</div>'+
       '<div class="dcard"><div class="dslbl">2. Count the flashes</div>'+ul(m.reading)+'</div>'+
