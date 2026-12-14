@@ -632,3 +632,18 @@
 .paper .it.lv-info{font-weight:500} .paper .lv-ok{color:var(--good)} .paper .lv-warn{color:var(--accent-ink)} .paper .lv-bad{color:var(--danger)} .paper .lv-info{color:var(--muted)}
 .paper figcaption{color:var(--muted);font-size:.8rem;margin-top:14px;font-style:italic}
 @media (max-width:520px){.paper .facts td{display:block;border:0;padding:0}.paper .facts td.k{font-size:.78rem;padding-top:7px}.paper .facts tr{display:block;border-bottom:1px solid var(--line);padding-bottom:6px}}
+
+#checksums .sum code{word-break:break-all;font-size:.8rem}
+#checksums .sum{margin-top:6px}
+/* Three adapter tiers (home page) */
+.prereq .tiers{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.prereq .tiers li{border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0;display:grid;grid-template-columns:7.2rem minmax(0,1fr);column-gap:10px;row-gap:2px}
+.prereq .tiers .tier{grid-row:1/span 3;padding-top:2px}
+.prereq .tiers li>:not(.tier){grid-column:2}
+.prereq .tiers .tier{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.prereq .tiers a{font-weight:600}
+.prereq .tiers .tdesc{font-size:.88rem}
+.prereq .tiers .badges{font-size:.8rem;color:var(--muted)}
+@media (max-width:520px){.prereq .tiers li{grid-template-columns:1fr}.prereq .tiers .tier{grid-row:auto}.prereq .tiers li>:not(.tier){grid-column:1}}
+.prereq-wide{max-width:none}
+.prereq-wide .prereq-body>p{max-width:62ch}

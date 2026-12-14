@@ -114,6 +114,14 @@
       <p><strong>Every build is checked and scanned.</strong> Android and Windows builds are posted only after passing all of the app&#8217;s automated tests (more than 400), a check of every outside package against a public list of known security flaws, and a virus scan of the finished installers with that day&#8217;s virus definitions. A build that fails any of these isn&#8217;t posted. The virus scan is new in 2.8 and runs on every build since. We scanned the 2.7 downloads by hand on December 12, and they came back clean. The iPhone app uses no outside packages and runs all its tests too. Before each update to this website, we scan its files for outside scripts and hidden code. The Android and Windows apps install an update only if it exactly matches the list of releases we&#8217;ve digitally signed. On iPhone, you install each update yourself.</p>
       </div>
     </div>
+    <div class="prereq prereq-sm" id="checksums" role="note" hidden>
+      <div class="prereq-body">
+      <p><strong>Check your download (optional).</strong> Each file&#8217;s SHA-256 fingerprint, from the same digitally signed list the apps use to check their updates. If the fingerprint of the file you downloaded matches, it&#8217;s exactly the file we posted.</p>
+      <p class="sum"><span id="sumWinLbl">Windows</span>: <code id="sumWin"></code></p>
+      <p class="sum"><span id="sumAndLbl">Android</span>: <code id="sumAnd"></code></p>
+      <p>On Windows, open PowerShell in your Downloads folder and run <code>Get-FileHash .\BellsOBD-Beta-Setup.exe</code>. For the Android file, run <code>Get-FileHash .\BellsOBD-Beta.apk</code> on a PC, or <code>shasum -a 256 BellsOBD-Beta.apk</code> on a Mac. The Windows installer isn&#8217;t signed with a code-signing certificate yet, which is why Windows warns before running it.</p>
+      </div>
+    </div>
     <p style="margin-top:18px;font-weight:600"><a href="updates.html">What's new in the latest build →</a></p>
   </div>
 </section>
@@ -190,6 +198,23 @@
       });
       if (total >= LIMIT) { close(); try { localStorage.setItem('betaClosed75', '1'); } catch (e) {} }
     }).catch(function(){});
+})();
+</script>
+<script>
+// SHA-256 fingerprints from the signed update feed. The installers on this page are
+// byte-for-byte the same files as the feed's update files. Stays hidden if anything fails.
+(function(){
+  var box=document.getElementById('checksums');
+  if(!box||!window.fetch||!window.atob)return;
+  fetch('releases/feed.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(f){
+    if(!f||typeof f.payload!=='string')return;
+    var p=JSON.parse(atob(f.payload)).platforms||{},ok=false;
+    function put(key,id,lbl,name){var x=p[key];if(!x||!/^[0-9a-f]{64}$/.test(x.sha256||''))return;
+      var m=/\+([0-9]+)$/.exec(x.latest||'');document.getElementById(id).textContent=x.sha256;
+      document.getElementById(lbl).textContent=name+(m?' (build '+m[1]+')':'');ok=true;}
+    put('windows-beta','sumWin','sumWinLbl','Windows');put('android-beta','sumAnd','sumAndLbl','Android');
+    if(ok)box.hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>
