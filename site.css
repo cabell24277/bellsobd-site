@@ -613,3 +613,4 @@
 .guide .sources{color:var(--muted);font-size:.86rem;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
 .guide .sources li{margin-top:4px;overflow-wrap:anywhere}
 .guide code{font-family:var(--mono);font-size:.92em}
+.cmp thead small{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--muted);margin-top:3px}

@@ -151,7 +151,7 @@
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>
     </nav>
-    <p class="built">© 2026 Christopher A Bell, independent developer. Your VIN, codes and readings stay on your device. <a href="about.html#how-its-built">How it's built</a>. Not affiliated with Apple or NHTSA. Vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534, Bluetooth, Windows and Android are trademarks of their owners, named only to show compatibility; Bell's OBD isn't affiliated with or endorsed by them.</p>
+    <p class="built">© 2026 Christopher A Bell, independent developer. Your VIN, codes and readings stay on your device unless you choose to share or look them up. <a href="about.html#how-its-built">How it's built</a>. Not affiliated with Apple or NHTSA. Vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534, Bluetooth, Windows and Android are trademarks of their owners, named only to show compatibility; Bell's OBD isn't affiliated with or endorsed by them.</p>
   </div>
 </footer>
 
@@ -494,7 +494,7 @@
   function start(){
     LINKED=false;
     render({title:'My Car',lg:true,body:
-      '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996? It has no port for an adapter. Read its Check Engine light instead</span></button>'+
+      '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996 with no 16-pin plug under the dash? Read its Check Engine light instead</span></button>'+
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
       '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'
@@ -696,7 +696,7 @@
       s:['With the engine idling, listen for a hiss around the intake.','Check the intake hoses and the PCV valve hose for cracks or loose fittings.','A shop can smoke-test the intake to find a leak in minutes.'],
       mech:(both?'P0171 and P0174':'P0171')+' system too lean, with total fuel trim about +11% at idle. Please smoke-test the intake.',urg:'Get it checked soon'};}
   var FF_TURBO={code:'P0299',rows:[['Vehicle speed','47 mph'],['Engine RPM','2,860'],['Engine load','78%'],['Boost (manifold)','9.1 psi'],['Throttle','64%'],['Coolant temp','196°F'],['Intake air temp','91°F'],['Short-term fuel trim','+12%'],['Long-term fuel trim','+7%'],['Fuel system','Closed loop']],
-    text:'It happened while accelerating hard at highway speed. Boost was low and the fuel trim was lean, which points to an intake leak rather than a worn turbo.'};
+    text:'It happened while accelerating hard at highway speed. Boost was low and the engine ran rich under boost, which points to a leak between the turbo and the engine rather than a worn turbo.'};
   var FF_LEAN={code:'P0171',rows:[['Vehicle speed','0 mph'],['Engine RPM','742'],['Engine load','21%'],['Manifold pressure','4.6 psi'],['Throttle','12%'],['Coolant temp','195°F'],['Intake air temp','84°F'],['Short-term fuel trim','+9%'],['Long-term fuel trim','+17%'],['Fuel system','Closed loop']],
     text:'It happened at idle, fully warmed up, with both fuel trims high. Extra air that shows up most at idle points to a vacuum leak rather than a weak fuel pump.'};
   function story(id,car){
@@ -707,10 +707,10 @@
       var turbo=car.turbo;
       e.codes=['P0420',turbo?'P0299':'P0171','P0300'];e.rough=true;e.lean=true;e.notReady=['Catalyst','EVAP system'];
       e.items=[
-        {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked soon.',v:'Misfiring',code:'P0300',
+        {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked right away.',v:'Misfiring',code:'P0300',
           m:'The engine computer is counting misfires: one or more cylinders aren’t firing every time. That’s the shake at idle, and it burns extra fuel.',
-          s:['Start with the spark plugs and ignition coils. They’re the most common cause.',turbo?'Check for a vacuum or boost leak. It fits the low boost and lean mixture below.':'Check for a vacuum leak. It fits the lean mixture below.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
-          mech:'P0300 random misfire (pending), worst at idle, with a lean total fuel trim of about +11%.',urg:'Get it checked soon'},
+          s:['Start with the spark plugs and ignition coils. They’re the most common cause.',turbo?'Check for a boost leak between the turbo and the engine. It fits the low boost below.':'Check for a vacuum leak. It fits the lean mixture below.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
+          mech:'P0300 random misfire (pending), worst at idle, with a lean total fuel trim of about +11%.',urg:'Get it checked right away'},
         turbo?turboItem():leanItem(false),
         {icon:'shield',st:'warn',t:'Catalytic converter',d:'Cleaning the exhaust less well than it should (P0420). Fix the misfire first, as it can damage the converter.',v:'Weak',code:'P0420',
           m:'The downstream oxygen sensor shows the converter isn’t storing oxygen like a healthy one. Unburned fuel from a misfire is a common cause.',
@@ -726,7 +726,7 @@
       e.items=[{icon:'engine',st:'bad',t:'Misfire',d:'Cylinder '+n+' is misfiring ('+code+'), so the engine shakes and wastes fuel.',v:'Cylinder '+n,code:code,
         m:'The engine computer is counting misfires in cylinder '+n+'. That’s the shake you feel at idle, and it sends unburned fuel into the catalytic converter.',
         s:['Swap the cylinder '+n+' ignition coil with a neighboring one, clear the code and drive. If the misfire moves with the coil, replace the coil.','If it stays on cylinder '+n+', replace the spark plug next.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
-        mech:code+' cylinder '+n+' misfire, worst at idle. Fuel trims normal.',urg:'Get it checked soon'}];
+        mech:code+' cylinder '+n+' misfire, worst at idle. Fuel trims normal.',urg:'Get it checked right away'}];
       e.ff={code:code,rows:[['Vehicle speed','0 mph'],['Engine RPM','748'],['Engine load','22%'],['Throttle','12%'],['Coolant temp','194°F'],['Intake air temp','79°F'],['Short-term fuel trim','+1%'],['Long-term fuel trim','+2%'],['Fuel system','Closed loop']],
         text:'It happened at idle, fully warmed up, with normal fuel trims. A misfire in one cylinder with normal fuel trims usually points to that cylinder’s ignition coil or spark plug.'};
       e.tip={i:'engine',t:'Fix the cylinder '+n+' misfire',d:'A misfiring cylinder wastes fuel and can damage the catalytic converter. Fixing it could win back 1–2 mpg.'};
@@ -755,7 +755,7 @@
         s:['Replace the thermostat. It’s an inexpensive part.','Check the coolant level while you’re there.','The heater will blow warmer once it’s fixed.'],
         mech:'P0128 coolant below thermostat regulating temperature; it levels off around 162°F after 20 minutes.',urg:'Fix when convenient'}];
       e.ff={code:'P0128',rows:[['Vehicle speed','58 mph'],['Engine RPM','1,920'],['Engine load','34%'],['Coolant temp','158°F'],['Intake air temp','41°F'],['Short-term fuel trim','+1%'],['Long-term fuel trim','+2%'],['Fuel system','Closed loop']],
-        text:'It was set after 20 minutes of highway driving on a cold day, with the engine still only at 158°F. That points to a thermostat stuck open.'};
+        text:'It was set after 20 minutes of highway driving on a cold day, with the engine still only at about 160°F. That points to a thermostat stuck open.'};
       e.tip={i:'therm',t:'Replace the thermostat',d:'A cold engine runs rich and wastes fuel. Fixing a stuck-open thermostat could win back 1–2 mpg.'};
       e.fix='Replace the thermostat, then clear the code.';
     }else if(id==='dpf'){
@@ -823,7 +823,7 @@
   }
   function monsReady(){var r=0,n=0;MONS.forEach(function(m){if(m[1]!=='na'){n++;if(m[1]==='ok')r++;}});return {r:r,n:n};}
   function milOn(){return SYS[0].codes.some(function(c){return C[c].kind!=='Pending';});}
-  function smogPass(){var m=monsReady();return !milOn()&&m.n-m.r<=1;}
+  function smogPass(){var m=monsReady();return !milOn()&&m.n-m.r<=(+CAR.year<=2000?2:1);}
   var HCOL={bad:'var(--ired)',warn:'var(--iorg)',ok:'var(--igrn)'};
   var FUEL={gal:16.1,tank:26,mpg:19.8,now:21.4,reserve:1.5,adj:1,matched:false};
   function fuelRange(){return Math.max(0,Math.round((FUEL.gal-FUEL.reserve)*FUEL.mpg*FUEL.adj));}
@@ -893,10 +893,10 @@
   }
   var TIPS=[
     {i:'engine',t:'Keep up with maintenance',d:''}, // replaced for each simulated scan
-    {i:'road',t:'Ease off above 70 mph',d:'You spent 2 minutes over 70 mph. Most vehicles lose about 15% mileage between 60 and 75 mph.'},
+    {i:'road',t:'Ease off above 70 mph',d:'You spent 2 minutes over 70 mph. Fuel use climbs quickly above 50–60 mph. Dropping from 75 to 65 mph saves roughly 15%.'},
     {i:'gauge',t:'Cut the idling',d:'The engine idled for 9% of this trip. Idling gets 0 mpg; switch off if you’ll be parked more than a minute.'},
     {i:'leaf',t:'Keep starts gentle',d:'1 hard start this trip. Building speed smoothly saves fuel and is easier on the transmission.'},
-    {i:'circ',t:'Check the tire pressure',d:'Tires 5 psi low can cost about 2% in mileage. The right pressure is on the sticker in the driver’s door.'}
+    {i:'circ',t:'Check the tire pressure',d:'Under-inflated tires cost up to 3% in mpg. Use the pressure on the driver’s door sticker, not the tire.'}
   ];
   function coach(){
     var rows=TIPS.map(function(t){return '<div class="dcard"><div class="dflbl" style="font-size:.95rem">'+ic(t.i,19)+esc(t.t)+'</div><div class="dtxt" style="margin-top:7px;color:var(--imut)">'+esc(t.d)+'</div></div>';}).join('');
@@ -1096,7 +1096,7 @@
       add('health',cat?'serious':'concern',failed.length+' of the engine’s own self-tests failed ('+g+')',
         cat?'The catalytic converter test failed. A new converter is one of the most expensive emissions repairs.':'The engine computer ran these tests itself and they did not pass.',
         'Has the car passed its last emissions test? Any work on the '+lowerSys(g)+'?');
-    }else add('health','good','All '+(CAR.can?26:14)+' engine self-tests passed');
+    }else if(CAR.proto==='can'&&!CAR.diesel)add('health','good','All '+M06.reduce(function(a,g){return a+g[1].length;},0)+' engine self-tests passed');
     // Diesel systems
     if(CAR.diesel){
       if(ENG.def<10)add('diesel','watch','The DEF tank is nearly empty ('+ENG.def+'%)','If diesel exhaust fluid runs out, the truck limits its speed until the tank is filled. Fill it with fresh DEF (the blue cap).');
@@ -1216,7 +1216,7 @@
       if(s[0]==='history')return histCard();
       var l=inspSorted(s[0]);if(!l.length)return '';
       return '<div class="dcard"><div class="dslbl">'+esc(s[1])+'</div>'+l.map(function(f){return inspRow(f.lv,f.t,f.d,f.lines);}).join('')+
-        (s[0]==='recalls'?'<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">The demo VIN isn’t a real car, so look up your own.</div>':'')+'</div>';
+        (s[0]==='recalls'?'<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">This is a made-up VIN for the demo, so look up your own.</div>':'')+'</div>';
     }).join('');
     var y0=screen.scrollTop;
     var top=r.f.map(function(f,i){return [f,i];}).filter(function(x){return LV[x[0].lv].n>=3;}).sort(function(a,b){return LV[b[0].lv].n-LV[a[0].lv].n||a[1]-b[1];}).slice(0,3).map(function(x){return x[0];});
@@ -1237,7 +1237,7 @@
       '<div class="dcard"><div class="dslbl">What this check can’t see</div><div class="dssub" style="margin:0">'+esc(ILIMITS)+'<br><br>'+esc(IWHAT)+'</div>'+
         '<div style="font-weight:700;margin-top:12px">Accident and ownership history</div><div class="dtxt">A scan can’t see reported accidents, earlier owners or service records. A vehicle history report covers those.</div>'+
         '<a class="dbtn soft sm" href="https://secure.carfax.com/creditCard.cfx?vin='+encodeURIComponent(V.vin)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:8px">Get a Carfax report for this VIN</a>'+
-        '<div class="dacthint" style="margin-top:6px">Opens Carfax’s order page with this VIN filled in, so the VIN goes to Carfax. Carfax charges for its reports. Bell’s OBD isn’t affiliated with Carfax and earns nothing from this. The demo car’s VIN isn’t a real car, so Carfax won’t find it.</div>'+
+        '<div class="dacthint" style="margin-top:6px">Opens Carfax’s order page with this VIN filled in, so the VIN goes to Carfax. Carfax charges for its reports. Bell’s OBD isn’t affiliated with Carfax and earns nothing from this. This is a made-up VIN for the demo, so Carfax may not find it, or may find a different car.</div>'+
         '<div class="dssub" style="margin:8px 0 0">'+
         (r.notChecked.length?'Not checked on this car: '+esc(r.notChecked.join('; ')):'')+'</div></div>'+
       '<div class="dacthint">Simulated results for a '+esc(CAR.name)+', not your car. Each inspection picks a different set of problems.</div>',
@@ -1622,7 +1622,7 @@
         '<div class="dmeta" style="margin-top:9px"><span>Module tests</span><b>'+(can?'Yes (CAN car)':'No: needs a CAN car (most from 2008 on)')+'</b></div></div>'+
       (run?'<div class="dcard" style="border:2px solid var(--iorg)"><div style="font-weight:700">'+esc(BIDI_TEST.name)+'</div><div id="dBdLeft" style="font-size:1.25rem;font-weight:700;margin:6px 0 10px;font-variant-numeric:tabular-nums">On for '+run.left+' more second'+(run.left===1?'':'s')+'</div>'+
         '<button class="dbtn red" id="dBdStop">Stop Now</button></div>':'')+
-      '<div class="dcard"><div class="dslbl">Standard test (every carmaker)</div><div style="font-weight:700;margin-top:4px">EVAP leak test</div><div class="dtxt">The engine computer seals the fuel vapor system so it can be checked for leaks. Few cars offer it; the app asks first.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Standard test (any carmaker can offer it)</div><div style="font-weight:700;margin-top:4px">EVAP leak test</div><div class="dtxt">The engine computer seals the fuel vapor system so it can be checked for leaks. Few cars support it; the app asks first.</div></div>'+
       '<div class="dcard"><div class="dslbl">Which modules have tests</div>'+
         (!LINKED?'<div class="dtxt">Scan the car first, from the My Car tab.</div>':
           (can?'<button class="dbtn soft sm" id="dBdCheck">'+(BIDI.checked?'Check again':'Check modules')+'</button>'+mods:'<div class="dtxt">Not checked: this car isn’t on CAN.</div>'))+
@@ -1709,7 +1709,7 @@
         '<div style="min-width:0"><div class="tn">'+esc(t.n)+'</div><div class="ts">'+esc(t.s)+'</div></div><span class="tc">›</span></button>';
     }).join('');
     render({title:'Tools',lg:true,body:
-      rows,
+      '<div class="dacthint" style="margin:0 0 8px">Shown as on iPhone. On Android and Windows some tools have different names or sit on other tabs.</div>'+rows,
       after:function(){
         var q=screen.querySelectorAll('.dtool'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){TOOLS[+this.getAttribute('data-t')].go();};}
@@ -1758,7 +1758,7 @@
     var chips=BLINK.makes.map(function(x){return '<button class="dchip'+(x.id===m.id?' on':'')+'" data-mk="'+esc(x.id)+'" aria-pressed="'+(x.id===m.id)+'">'+esc(x.name)+'</button>';}).join('');
     var all=Object.keys(m.codes).map(function(k){return '<div class="dbrow"><b>'+esc(k)+'</b><span>'+esc(m.codes[k].meaning)+'</span></div>';}).join('');
     render({title:'Blink Codes',back:back,onBack:onBack,body:
-      '<div class="dcard"><div class="dtxt">Cars from before 1996 don’t have an OBD-II port, so no adapter can read them. Most can flash their trouble codes on the Check Engine light instead. Pick the make, follow the steps, count the flashes, then type the codes in here.</div></div>'+
+      '<div class="dcard"><div class="dtxt">Most cars from before 1996 don’t have an OBD-II port (a 16-pin plug under the dash), so no adapter can read them. If yours has one, use an adapter instead. Most of the others can flash their trouble codes on the Check Engine light instead. Pick the make, follow the steps, count the flashes, then type the codes in here.</div></div>'+
       '<div class="dcard"><div class="dslbl">Your car</div><div class="dchips">'+chips+'</div><div class="dssub" style="margin-top:9px">'+esc(m.brands+' · '+m.years)+'</div></div>'+
       '<div class="dcard"><div class="dslbl">1. Make the light flash</div>'+ol(m.steps)+(m.caution?'<div class="dssub" style="color:var(--iorg)">'+esc(m.caution)+'</div>':'')+'</div>'+
       '<div class="dcard"><div class="dslbl">2. Count the flashes</div>'+ul(m.reading)+'</div>'+
@@ -1915,11 +1915,11 @@
   }
   var OILLOG=false;
   function oilReset(){
-    var steps=CAR.group==='ford'?['Turn the ignition ON without starting the engine (press Start without the brake).','Use the LEFT arrow pad on the steering wheel to go to Settings → Vehicle → Oil Life.','Press and hold OK until the display says “Oil life set to 100%”.','Turn the ignition off.']:['Turn the ignition ON without starting the engine.','Find Oil Life (or Maintenance) in the instrument cluster menu, using the buttons on the steering wheel or the dash.','Press and hold the select or reset button until oil life shows 100%.','Turn the ignition off.'];
+    var steps=CAR.group==='ford'?['Ignition ON, engine OFF.','Newer models: cluster menu → Settings → Vehicle → Oil Life → hold OK until reset.','Many models: press and hold the brake AND accelerator pedals together for about 25 seconds until “Oil life reset” or “Service reset” appears.','Release the pedals and turn the ignition off.']:['Turn the ignition ON without starting the engine.','Find Oil Life (or Maintenance) in the instrument cluster menu, using the buttons on the steering wheel or the dash.','Press and hold the select or reset button until oil life shows 100%.','Turn the ignition off.'];
     var rows=steps.map(function(s,i){return '<div class="dln"><span class="dnum">'+(i+1)+'</span><div>'+esc(s)+'</div></div>';}).join('');
     render({title:'Oil Reset',back:'Tools',onBack:tools,body:
       '<div class="dcard"><div class="dslbl">'+esc(CAR.name)+' · steps</div>'+rows+'</div>'+
-      (CAR.group==='ford'?'':'<div class="dacthint" style="margin-top:-4px">These are the general steps. The app shows the exact steps for your car.</div>')+
+      '<div class="dacthint" style="margin-top:-4px">Typical steps for your make. Your owner’s manual has the exact ones.</div>'+
       '<button class="dbtn" id="dOilLog">'+(OILLOG?'Saved to the Code Reset Log':'I Did This Reset: Save It to My Log')+'</button>'+
       '<div class="dacthint">Most cars don’t let scan tools read the oil-life setting, so the app can’t tell if someone else reset it. Saving your own resets keeps a dated record.</div>'+
       '<div class="dacthint">If the light doesn’t go out, the steps for your model may differ. Check the owner’s manual.</div>',
@@ -1937,7 +1937,7 @@
     if(notR)why.push(notR+' monitor'+(notR===1?' isn’t':'s aren’t')+' ready');
     var sub=pass?(notR?'1 monitor isn’t ready yet, which most states allow.':'The check engine light is off and every monitor is ready.'):'Because '+why.join(' and ')+'.';
     var steps=pass?['Keep driving normally. Nothing needs fixing for the test.','Check here again just before the test.']
-      :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive normally for a few days (usually 20 to 40 miles), with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 not-ready monitor.'];
+      :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive normally for a few days (usually 20 to 40 miles), with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 unfinished check on 2001 and newer cars, and 2 on 1996–2000 cars.'];
     render({title:'Smog Check',back:'Tools',onBack:tools,body:
       '<div class="dcard"><div class="drowh"><div style="color:'+(pass?'var(--igrn)':'var(--ired)')+'">'+ic(pass?'ok':'tri',36)+'</div>'+
         '<div><div class="dstitle">'+(pass?'Likely to pass':'Not ready')+'</div><div class="dssub">'+esc(sub)+'</div></div></div></div>'+
@@ -2015,11 +2015,12 @@
   // The app's Demo Mode results (Mode 06), fitted to this scan's engine story so they agree with the codes.
   function selfTests(){
     if(CAR.proto!=='can'||CAR.diesel){toolScreen('Emissions Self-Tests','<div class="dcard"><div class="dtxt">This car doesn’t share its self-test results with scan tools.</div></div>');return;}
-    var codes=(SYS[0]&&SYS[0].codes)||[],cyl=0;codes.forEach(function(c){var m=/^P030([1-8])$/.exec(c);if(m)cyl=+m[1];});
+    var codes=(SYS[0]&&SYS[0].codes)||[],cyl=0;codes.forEach(function(c){var m=/^P030([0-8])$/.exec(c);if(m)cyl=+m[1]||3;});
     var G=JSON.parse(JSON.stringify(M06));
     G.forEach(function(g){g[1].forEach(function(t){
       if(g[0]==='Catalytic converter'){if(codes.indexOf('P0420')<0){t[1]='0.412';t[3]='pass';}}
       if(g[0]==='Misfire counts'){var n=+/(\d)$/.exec(t[4])[1];if(n===cyl){t[1]=/Average/.test(t[0])?'3 counts':'12 counts';t[3]='close';}else{t[1]='0 counts';t[3]='pass';}}
+      if(g[0]==='Oxygen sensor heaters'&&codes.indexOf('P0135')>=0&&/Sensor 1\)$/.test(t[4])){t[1]='0.4 Ω';t[3]='fail';}
       if(g[0]==='Fuel vapor (EVAP) leak tests'){var leak=codes.some(function(c){return /^P04(55|56|42)$/.test(c);});t[1]=leak?'372':'118';t[3]=leak?'fail':'pass';}
     });});
     var all=[].concat.apply([],G.map(function(g){return g[1];})),f=all.filter(function(t){return t[3]==='fail';}).length,cl=all.filter(function(t){return t[3]==='close';}).length;
@@ -2030,7 +2031,7 @@
       G.map(function(g){var w=g[1].reduce(function(a,t){return ord[t[3]]>ord[a]?t[3]:a;},'pass'),k=g[1].filter(function(t){return t[3]===w;}).length;
         return '<details class="dcard"><summary style="cursor:pointer"><b>'+esc(g[0])+'</b><span class="dssub" style="display:block;margin:0;color:'+(w==='pass'?'':LBL[w][1])+'">'+(w==='pass'?'All '+g[1].length+' passed':k+' '+LBL[w][0].toLowerCase())+'</span></summary>'+
           '<div class="dtxt" style="margin:6px 0">'+esc(M06X[g[0]]||'')+'</div>'+
-          g[1].map(function(t){return '<div class="dfnd"><span style="color:'+LBL[t[3]][1]+'">'+ic(t[3]==='pass'?'ok':'tri',17)+'</span><div>'+esc(t[0])+' · '+esc(t[4])+'<small>Result: '+esc(t[1])+'  •  Allowed: '+esc(t[2])+' · '+LBL[t[3]][0]+'</small></div></div>';}).join('')+'</details>';}).join('')+
+          g[1].map(function(t){return '<div class="dfnd"><span style="color:'+LBL[t[3]][1]+'">'+ic(t[3]==='pass'?'ok':'tri',17)+'</span><div>'+esc(t[0])+' · '+esc(t[4])+(t[2]==='no limit'?'<small>Counted: '+esc(t[1])+' (no pass/fail limit for this)'+(t[3]==='close'?' · Worth watching':'')+'</small>':'<small>Result: '+esc(t[1])+'  •  Allowed: '+esc(t[2])+' · '+LBL[t[3]][0]+'</small>')+'</div></div>';}).join('')+'</details>';}).join('')+
       '<div class="dacthint">Your car keeps testing its own emissions parts while you drive. These results can show a part getting weak before the check engine light comes on. Results come from the last time each test ran.</div>');
   }
   function softInfo(read){
@@ -2072,7 +2073,7 @@
       after:function(){on('dRecGo',function(){busy('Safety Recalls','Tools',tools,['Copying the VIN…'],function(){
         render({title:'Safety Recalls',back:'Tools',onBack:tools,body:
           '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">VIN copied</div><div class="dssub">In the app, this opens NHTSA.gov with the VIN ready to paste. The demo car’s VIN isn’t a real car, so look up your own below.</div></div></div></div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">VIN copied</div><div class="dssub">In the app, this opens NHTSA.gov with the VIN ready to paste. This is a made-up VIN for the demo, so look up your own below.</div></div></div></div>'+
           '<a class="dbtn soft" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Look Up Your Own VIN at NHTSA.gov</a>'});
       });});}
     });
