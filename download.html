@@ -74,7 +74,7 @@
         <p class="beta-note" style="max-width:none">About a minute to install.</p>
         <details class="why-warn">
           <summary>Why do I see a security warning?</summary>
-          <p>Bell's OBD is an independent beta that isn't in the Microsoft Store yet, so Windows doesn't recognize it and asks before running it, the same as for any new app downloaded from a website. Every build is <a href="#build-checks">tested and virus-scanned</a> before it's posted.</p>
+          <p>Bell's OBD is an independent beta and isn't in the Microsoft Store yet. Windows doesn't recognize it, so it asks before running it, as it does for any new app downloaded from a website. Every build is <a href="#build-checks">tested and virus-scanned</a> before it's posted.</p>
           <ol>
             <li>On the blue <em>“Windows protected your PC”</em> box, click <strong>More info</strong>.</li>
             <li>Click <strong>Run anyway</strong>.</li>
@@ -94,7 +94,7 @@
           <ol>
             <li>When Android asks, tap <strong>Settings</strong> and turn on <strong>Allow from this source</strong>. (On Android 7, turn on <strong>Settings › Security › Unknown sources</strong> instead.)</li>
             <li>Go back and tap <strong>Install</strong>.</li>
-            <li>If Play Protect asks, tap <strong>Install anyway</strong>.</li>
+            <li>If Google Play Protect (Android&#8217;s app checker) asks, tap <strong>Install anyway</strong>.</li>
           </ol>
         </details>
       </div>
@@ -103,7 +103,7 @@
     <div class="beta-dl" id="iphone">
       <div>
         <h3>iPhone: install it with Sideloadly</h3>
-        <p>Not on the App Store yet. Download the app file on a Windows PC or Mac and install it with Sideloadly, which is free. <a href="iphone.html">Install steps</a></p>
+        <p>Not on the App Store yet. Download the app file on a Windows PC or Mac, then put it on your iPhone with Sideloadly, a free program. <a href="iphone.html">Step-by-step install guide</a></p>
         <p class="beta-note" style="max-width:none">iOS 16 or newer. The link always gets the newest iPhone build.</p>
       </div>
       <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/download/iphone/BellsOBD-iPhone.ipa">Download for iPhone</a>
@@ -111,7 +111,7 @@
     <div class="prereq prereq-sm" id="build-checks" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       <div class="prereq-body">
-      <p><strong>Every build is checked and scanned.</strong> Android and Windows builds are posted only after passing all of the app&#8217;s automated tests (more than 400), a check of every outside package against a public list of known security flaws, and a virus scan of the finished installers with that day&#8217;s virus definitions. A build that fails any of these isn&#8217;t posted. The antivirus scan is new: it is part of every build from 2.8, and the 2.7 downloads were scanned by hand on December 12 and came back clean. The iPhone app uses no outside packages and runs all its tests too. This website&#8217;s own files are scanned for outside scripts and hidden code before each update. The Android and Windows apps install an update only if it matches our signed release list exactly. iPhone updates are installed by hand.</p>
+      <p><strong>Every build is checked and scanned.</strong> Android and Windows builds are posted only after passing all of the app&#8217;s automated tests (more than 400), a check of every outside package against a public list of known security flaws, and a virus scan of the finished installers with that day&#8217;s virus definitions. A build that fails any of these isn&#8217;t posted. The virus scan is new in 2.8 and runs on every build since. We scanned the 2.7 downloads by hand on December 12, and they came back clean. The iPhone app uses no outside packages and runs all its tests too. Before each update to this website, we scan its files for outside scripts and hidden code. The Android and Windows apps install an update only if it exactly matches the list of releases we&#8217;ve digitally signed. On iPhone, you install each update yourself.</p>
       </div>
     </div>
     <p style="margin-top:18px;font-weight:600"><a href="updates.html">What's new in the latest build →</a></p>
