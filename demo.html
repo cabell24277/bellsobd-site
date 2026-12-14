@@ -1207,8 +1207,14 @@
     return '<details class="dcard"><summary style="font-weight:700;cursor:pointer">How the score of '+r.score+' was worked out</summary>'+
       '<div class="dtxt" style="margin-top:8px">'+L.map(esc).join('<br>')+'</div>'+
       '<div class="dssub" style="margin:8px 0 0">'+esc(scoreBasis(r))+'</div>'+
-      '<div class="dssub" style="margin:8px 0 0">Every car starts at 100. Each serious finding takes off 30 points, each concern 12 and each item to watch 4. Good results and notes take nothing off, and checks that couldn’t run don’t change the score. The score only counts what the car reported and what you entered, so a high score is not a clean bill of health.</div></details>';
+      '<div class="dssub" style="margin:8px 0 0">Every car starts at 100. Each serious finding takes off 30 points, each concern 12 and each item to watch 4. Good results and notes take nothing off. Checks that couldn’t run don’t change the score either way: they are listed under “'+IMISS+'”, not counted as good.</div>'+
+      '<div class="dssub" style="margin:8px 0 0">'+esc(IMEAN)+'</div></details>';
   }
+  var IMISS='Not checked: missing information',
+    IMEAN='The score counts only the problems found in what the app could read and what you entered. It is not a guarantee that the car is mechanically sound.',
+    IMISSNOTE='These couldn’t be read on this car or haven’t been entered yet. Missing information is neither good nor bad, and it doesn’t change the score. A computer that didn’t answer may still have faults: it just couldn’t be read.';
+  function icap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
+  function icover(r){var n=r.notChecked.length;return n?n+' item'+(n===1?'':'s')+' couldn’t be checked (see “'+IMISS+'”).':'Nothing it covers was missed.';}
   function inspectView(){
     var r=INSP,qs=r.f.filter(function(f){return f.ask;});
     var secs=ISECT.map(function(s){
@@ -1224,12 +1230,14 @@
       '<div class="dcard" style="border:1.5px solid '+r.v[2]+'"><div class="dverdc"><div class="sc"><b style="color:'+r.v[2]+'">'+r.score+'</b><span style="display:block">of 100</span><span style="display:block;font-weight:600">'+(r.full?'Full score':'Score so far')+'</span></div>'+
         '<div style="min-width:0"><div class="dssub" style="margin:0 0 2px">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div>'+
         '<div style="font-weight:700;font-size:1.12rem;color:'+r.v[2]+'">'+esc(r.v[0])+'</div><div class="dtxt" style="margin-top:4px">'+esc(vsum(r.v))+'</div>'+
-        '<div class="dssub" style="margin:6px 0 0;font-weight:600">Trouble codes: '+esc(r.codes)+'</div></div></div></div>'+
+        '<div class="dssub" style="margin:6px 0 0;font-weight:600">Trouble codes: '+esc(r.codes)+'</div>'+
+        '<div class="dssub" style="margin:6px 0 0">'+esc(icover(r))+' '+esc(IMEAN)+'</div></div></div></div>'+
       scoreMath(r)+
       '<button class="dbtn" id="dInspPdf">'+(IST.sell?'Save PDF for Buyers':'Save PDF for the Seller')+'</button>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Inspect Again</button></div>'+
       '<div class="dtoast" id="dInspMsg"></div>'+
       (top.length?'<div class="dcard"><div style="font-weight:700;margin-bottom:4px">What matters most</div>'+top.map(function(f){return inspRow(f.lv,f.t);}).join('')+'</div>':'')+
+      (r.notChecked.length?'<div class="dcard"><div style="font-weight:700;margin-bottom:4px">'+esc(IMISS)+'</div><div class="dssub" style="margin:0 0 6px">'+esc(IMISSNOTE)+'</div>'+r.notChecked.map(function(x){return '<div class="dtxt" style="margin-top:4px">– '+esc(icap(x))+'</div>';}).join('')+'</div>':'')+
       '<div class="dcard"><div class="drowh" style="margin-bottom:6px"><span style="color:var(--ia)">'+ic('car',20)+'</span><div style="font-weight:700">'+esc(ITDT)+'</div></div><div class="dtxt">'+esc(ITD)+'</div></div>'+
       (qs.length?'<div class="dcard"><div class="dslbl">'+(IST.sell?'Questions a buyer is likely to ask':'Questions to ask the seller')+'</div>'+qs.map(function(f){return inspRow(f.lv,f.ask);}).join('')+'</div>':'')+
       secs+
@@ -1238,8 +1246,7 @@
         '<div style="font-weight:700;margin-top:12px">Accident and ownership history</div><div class="dtxt">A scan can’t see reported accidents, earlier owners or service records. A vehicle history report covers those.</div>'+
         '<a class="dbtn soft sm" href="https://secure.carfax.com/creditCard.cfx?vin='+encodeURIComponent(V.vin)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:8px">Get a Carfax report for this VIN</a>'+
         '<div class="dacthint" style="margin-top:6px">Opens Carfax’s order page with this VIN filled in, so the VIN goes to Carfax. Carfax charges for its reports. Bell’s OBD isn’t affiliated with Carfax and earns nothing from this. This is a made-up VIN for the demo, so Carfax may not find it, or may find a different car.</div>'+
-        '<div class="dssub" style="margin:8px 0 0">'+
-        (r.notChecked.length?'Not checked on this car: '+esc(r.notChecked.join('; ')):'')+'</div></div>'+
+        '</div>'+
       '<div class="dacthint">Simulated results for a '+esc(CAR.name)+', not your car. Each inspection picks a different set of problems.</div>',
       after:function(){
         try{screen.scrollTop=y0;}catch(e){}
@@ -1261,7 +1268,8 @@
     });
   }
   function inspText(){
-    var r=INSP,L=[iname()+': '+CAR.name+' (demo)','VIN (from the car): '+V.vin].concat(IST.sell?['Made by: The seller']:[]).concat(['Result: '+r.v[0]+' (score '+r.score+' of 100)','Trouble codes: '+r.codes,'',r.v[0]+'. '+vsum(r.v)]);
+    var r=INSP,L=[iname()+': '+CAR.name+' (demo)','VIN (from the car): '+V.vin].concat(IST.sell?['Made by: The seller']:[]).concat(['Result: '+r.v[0]+' (score '+r.score+' of 100)','What the score covers: '+icover(r),'Trouble codes: '+r.codes,'',r.v[0]+'. '+vsum(r.v)]);
+    if(r.notChecked.length){L.push('',IMISS.toUpperCase(),IMISSNOTE);r.notChecked.forEach(function(x){L.push('  • '+icap(x));});}
     var qs=r.f.filter(function(f){return f.ask;});
     L.push('',ITDT.toUpperCase(),ITD);
     if(qs.length){L.push('',IST.sell?'QUESTIONS A BUYER IS LIKELY TO ASK':'QUESTIONS TO ASK THE SELLER');qs.forEach(function(f){L.push('  • '+f.ask);});}
@@ -1272,7 +1280,7 @@
     });
     if(IST.sell)L.push('',ISELLNOTE);
     L.push('','WHAT THIS CHECK CAN’T SEE',ILIMITS,IWHAT);
-    if(r.notChecked.length)L.push('Not checked on this car: '+r.notChecked.join('; '));
+    L.push('',IMEAN);
     L.push('','Simulated demo results, not a real car.','Made with Bell’s OBD · bellsobd.com');
     return L.join('\n')+'\n';
   }

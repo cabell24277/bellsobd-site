@@ -554,6 +554,7 @@
   .rep-flag p{margin:3px 0 0;font-size:.84rem;color:#5b6066}
   .rep-flag .rep-ask{color:#191b1e;font-style:italic}
   .rep-badge{flex:none;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a4b08;background:#fbe9d3;border-radius:999px;padding:3px 8px;margin-top:2px}
+  .rep-badge.miss{color:#5b6066;background:#ecebe6}
   .rep-math{margin-top:12px;padding-top:10px;border-top:1px solid #e4e3dd;font-family:var(--mono);font-size:.78rem;color:#5b6066}
   .rep figcaption{margin-top:12px;font-size:.74rem;color:#5b6066}
 
@@ -614,3 +615,20 @@
 .guide .sources li{margin-top:4px;overflow-wrap:anywhere}
 .guide code{font-family:var(--mono);font-size:.92em}
 .cmp thead small{display:block;font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--muted);margin-top:3px}
+/* Sample report: the app's own report, shown as a sheet of paper. */
+.paper{margin:18px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 18px;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.paper .p-title{font-family:var(--display);font-size:1.25rem;font-weight:700;color:var(--accent-ink)}
+.paper .date{color:var(--muted);margin-bottom:10px}
+.paper .facts{border-collapse:collapse;width:100%;font-size:.86rem}
+.paper .facts td{padding:3px 10px 3px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.paper .facts td.k{color:var(--muted);white-space:nowrap}
+.paper .headline{font-weight:700;padding:10px 12px;border-radius:8px;border:1.5px solid currentColor;margin:14px 0 8px}
+.paper .p-h{font-family:var(--display);font-weight:700;font-size:1rem;border-bottom:1px solid var(--line);padding-bottom:3px;margin:18px 0 8px}
+.paper .item{margin:0 0 8px}
+.paper .it{font-weight:600}
+.paper .ln{margin-left:14px;color:var(--muted);font-size:.85rem}
+.paper .note{color:var(--muted);font-style:italic}
+.paper .footer{margin-top:16px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);padding-top:8px}
+.paper .it.lv-info{font-weight:500} .paper .lv-ok{color:var(--good)} .paper .lv-warn{color:var(--accent-ink)} .paper .lv-bad{color:var(--danger)} .paper .lv-info{color:var(--muted)}
+.paper figcaption{color:var(--muted);font-size:.8rem;margin-top:14px;font-style:italic}
+@media (max-width:520px){.paper .facts td{display:block;border:0;padding:0}.paper .facts td.k{font-size:.78rem;padding-top:7px}.paper .facts tr{display:block;border-bottom:1px solid var(--line);padding-bottom:6px}}

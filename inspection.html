@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Used-car inspection — Bell's OBD</title>
-<meta name="description" content="One tap checks a used car for wiped codes, the mileage its computers remember, the VIN in each computer and past faults, and gives you a scored report to negotiate with.">
+<title>Used car inspection app: check a car before you buy — Bell's OBD</title>
+<meta name="description" content="A used car inspection app: one tap checks a car before you buy for cleared codes, mileage that doesn't match, swapped computers and past faults, and lists what it couldn't check. Free beta.">
 <meta name="theme-color" content="#cf7718">
 <link rel="canonical" href="https://bellsobd.com/inspection.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Used-car inspection — Bell's OBD">
-<meta property="og:description" content="One tap checks a used car for wiped codes, the mileage its computers remember, the VIN in each computer and past faults, and gives you a scored report to negotiate with.">
+<meta property="og:title" content="Used car inspection app: check a car before you buy — Bell's OBD">
+<meta property="og:description" content="A used car inspection app: one tap checks a car before you buy for cleared codes, mileage that doesn't match, swapped computers and past faults, and lists what it couldn't check. Free beta.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -62,9 +62,9 @@
 <section id="inspection">
   <div class="wrap">
     <div class="sec-head" style="max-width:56ch">
-      <span class="eyebrow">Buying a used car</span>
+      <span class="eyebrow">Pre-Purchase Inspection · used car inspection app</span>
       <h1>One tap at the lot. A report you can negotiate with.</h1>
-      <p>Tap <strong>Inspect This Car</strong>. The app scans the car's computers and checks for what a walk-around can't show.</p>
+      <p>Tap <strong>Inspect This Car</strong>. The app scans the car's computers for what a walk-around can't show: cleared codes, mileage that doesn't match, swapped computers and past faults. Then it tells you plainly what it found, and what it couldn't check.</p>
     </div>
     <div class="rep-grid">
       <figure class="rep" aria-label="Sample inspection report">
@@ -75,18 +75,38 @@
         </div>
         <div class="rep-flag"><span class="rep-badge">Concern</span><div><strong>Codes were cleared recently</strong><p>Driven 12 miles since codes were last cleared. Until the car has been driven more, a problem can stay hidden.</p><p class="rep-ask">Ask: Why were the codes cleared recently? Was the battery disconnected or the car repaired?</p></div></div>
         <div class="rep-flag"><span class="rep-badge">Concern</span><div><strong>4 of 7 emissions self-checks not complete</strong><p>Until they finish, some faults stay hidden and the car may not pass an emissions test.</p></div></div>
-        <div class="rep-math">How the score was worked out: 100 − 12 − 12 = 76</div>
+        <div class="rep-flag"><span class="rep-badge miss">Not checked</span><div><strong>Airbag faults</strong><p>No airbag computer answered. Missing information, not a pass: it doesn't change the score.</p></div></div>
+        <div class="rep-math">How the score was worked out: 100 − 12 − 12 = 76<br>Based on 8 checks read from the car. 1 item couldn't be checked.</div>
         <figcaption>Sample report, in the app's own wording. Yours shows what your car reports.</figcaption>
       </figure>
       <div class="col">
         <h3>What you walk away with</h3>
         <ul class="ticks">
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A verdict and a score</strong>, with what matters most at the top and each finding in plain English.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>What it couldn't check, on its own list.</strong> A computer that didn't answer is never counted as healthy.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Questions to ask the seller</strong> about what it found.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A PDF to negotiate with</strong>, with the dash mileage, title VIN and asking price.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A Carfax link with the VIN filled in</strong>, for the accident and ownership history a scan can't see. Carfax charges for its reports; we're not affiliated.</span></li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:62ch">
+      <span class="eyebrow">What the score means</span>
+      <h2>A score of 76 is a sum of problems found. It isn't a grade for the car.</h2>
+    </div>
+    <div class="col" style="margin-top:20px;max-width:68ch">
+      <ul class="ticks">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>It only counts what was found.</strong> Every car starts at 100; a serious finding takes off 30, a concern 12, an item to watch 4. The report prints the math.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Missing is not the same as good.</strong> Anything the app couldn't read goes under "Not checked: missing information" and doesn't change the score either way. The report says how many checks the score rests on.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>No codes, no score.</strong> If the trouble codes couldn't be read, there's no score at all.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>The worst finding sets the verdict.</strong> One serious finding means "Serious concerns", whatever the number.</span></li>
+      </ul>
+      <p style="margin-top:14px">The score is not a guarantee that the car is mechanically sound. <a href="sample-report.html">See a full sample report</a>, explained line by line.</p>
     </div>
   </div>
 </section>
@@ -120,6 +140,7 @@
       <a class="more" href="demo.html"><strong>Try it in the demo</strong><span>Run a made-up inspection in your browser.</span></a>
       <a class="more" href="download.html"><strong>Get the free beta</strong><span>Android, Windows and iPhone.</span></a>
       <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>Reaching ABS and airbags depends on it.</span></a>
+      <a class="more" href="sample-report.html"><strong>A full sample report</strong><span>Every line the app writes, explained.</span></a>
       <a class="more" href="guide-cleared-codes.html"><strong>Was the light cleared?</strong><span>How to tell if a seller cleared the check engine light.</span></a>
       <a class="more" href="guide-mileage.html"><strong>Check the mileage</strong><span>What the car's computers remember vs. the odometer.</span></a>
     </div>
