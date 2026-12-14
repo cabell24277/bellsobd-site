@@ -191,6 +191,8 @@
   function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;';});}
 
+  // Under every "Can I drive?" answer, as in the apps (PlainLanguage.driveNote).
+  var DRIVE_NOTE='General guidance from the code alone, not a safety inspection: it can’t see the car’s condition, and you decide whether it’s safe to drive. If the car drives, sounds or smells wrong, or a red warning light comes on, stop where it’s safe and have it checked.';
   // The app's built-in Demo Mode, with a simulated, fully featured adapter plugged in. Pick a year, make and
   // model like in the apps: the catalog, the network each car uses, the modules that answer,
   // and the VIN follow the same rules as the apps' demo (demo_vehicle.dart). Like the apps, each scan
@@ -675,7 +677,7 @@
         '<div class="dcap" style="background:'+uColor[c.u]+'">'+esc(uLabel[c.u])+'</div>'+
       '</div>'+
       '<div class="dcard"><div class="dslbl">What it affects</div>'+affects+'</div>'+
-      '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">'+esc(c.d)+'</div></div>'+
+      '<div class="dcard"><div class="dslbl">Can I keep driving?</div><div class="dtxt">'+esc(c.d)+'</div><div class="dssub" style="margin:6px 0 0">'+esc(DRIVE_NOTE)+'</div></div>'+
       (LIKELY[code]?'<div class="dcard"><div class="dslbl">Most likely cause</div><div class="dtxt">'+esc(LIKELY[code])+'</div></div>':'')+
       good+
       '<div class="dcard"><div class="dslbl">Common fixes (most likely first)</div>'+fixes+'</div>'+
@@ -1749,7 +1751,7 @@
     return '<div class="dcard"><div class="dmeta"><b>'+esc(m.name+' '+r.code)+'</b><b style="color:'+col+'">'+esc(status)+'</b></div>'+
       (r.meaning?'<div class="dssub">'+esc(r.meaning)+'</div>':'')+
       '<div class="dtxt" style="font-weight:600;margin-top:9px">'+esc(r.h)+'</div>'+
-      part('What it affects',r.a)+part(r.fault?'Can I drive?':'What to do',[r.d])+(r.fault&&r.l?part('Most likely cause',[r.l]):'')+part(r.fault?'Usual fixes':'Next',r.f)+'</div>';
+      part('What it affects',r.a)+part(r.fault?'Can I drive?':'What to do',[r.d])+(r.fault?'<div class="dssub" style="margin:4px 0 0">'+esc(DRIVE_NOTE)+'</div>':'')+(r.fault&&r.l?part('Most likely cause',[r.l]):'')+part(r.fault?'Usual fixes':'Next',r.f)+'</div>';
   }
   function blink(back,onBack){
     if(!BLINK){
