@@ -165,6 +165,7 @@ year-2029
 year-2030
 web-demo-start
 web-demo-done
+web-video-play
 use-inspect-android
 use-inspect-windows
 use-inspect-iphone

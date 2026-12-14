@@ -219,5 +219,19 @@
   document.body.appendChild(img);
 })();
 </script>
+<!-- Video play counter: one tiny image the first time the video is played on each page load
+     (see privacy.html). Skipped where the visit count is turned off. -->
+<script>
+(function(){
+  var v = document.querySelector('#video video');
+  if (!v) return;
+  v.addEventListener('play', function(){
+    try { if (localStorage.getItem('bellsobd.noCount') === '1') return; } catch (e) {}
+    var i = new Image(1, 1);
+    i.referrerPolicy = 'no-referrer';
+    i.src = 'https://github.com/cabell24277/bellsobd-site/releases/download/usage/web-video-play.gif';
+  }, { once: true });
+})();
+</script>
 </body>
 </html>
