@@ -191,7 +191,7 @@
   function ic(n,px){return '<span class="ic" style="width:'+px+'px;height:'+px+'px">'+SVG[n]+'</span>';}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;';});}
 
-  // The app's built-in Demo Mode, with an OBDLink MX Wi-Fi plugged in. Pick a year, make and
+  // The app's built-in Demo Mode, with a simulated, fully featured adapter plugged in. Pick a year, make and
   // model like in the apps: the catalog, the network each car uses, the modules that answer,
   // and the VIN follow the same rules as the apps' demo (demo_vehicle.dart). Like the apps, each scan
   // picks a fresh, made-up set of fault codes.
@@ -320,7 +320,7 @@
     'C0035':{kind:'Stored',u:'medium',h:"The ABS / traction control system has a problem.",a:["Anti-lock brakes (switched off)","Traction and stability control (switched off)","Sometimes the speedometer and cruise control"],d:"Your normal brakes still work. Leave extra stopping distance, especially in rain or snow.",f:["Wheel speed sensor or its wiring (most common)","Dirty or cracked tone ring","ABS module"]},
     'U0121':{kind:'Stored',u:'medium',h:"Two of the car's computers can't talk to each other.",a:["Features run by the ABS control module may not work."],d:"Usually safe to drive. Check the other codes: they often point to the real cause.",f:["Low or weak battery (check first)","Loose connector or damaged wiring","The module that stopped responding"]},
     'B1318':{kind:'Stored',u:'low',h:"The body control module saw the battery voltage drop too low at some point.",a:["Some electrical features may switch off to save the battery"],d:"Safe to drive. Have the battery and charging tested if it keeps happening.",f:["Test the battery (Battery & Charging Test in Tools)","Clean and tighten the battery terminals","Look for something draining the battery while parked"],note:"Factory code: Battery voltage low. Manufacturer codes like this are read free, alongside the generic ones."},
-    'B1249':{kind:'Stored',u:'low',h:"The climate control's blend door isn't moving where it was told, so air may come out too hot or too cold.",a:["Heating and air conditioning temperature","Defrost"],d:"Safe to drive. Fix it before you need the defroster.",f:["Blend door actuator, a small motor behind the dash (most common)","Broken blend door","Wiring to the actuator"],note:"Factory code: Blend door failure. It comes from a body module on the MS-CAN network, which a fully capable adapter like the MX Wi-Fi can reach."}
+    'B1249':{kind:'Stored',u:'low',h:"The climate control's blend door isn't moving where it was told, so air may come out too hot or too cold.",a:["Heating and air conditioning temperature","Defrost"],d:"Safe to drive. Fix it before you need the defroster.",f:["Blend door actuator, a small motor behind the dash (most common)","Broken blend door","Wiring to the actuator"],note:"Factory code: Blend door failure. It comes from a body module on the MS-CAN network, which a fully capable adapter like the OBDLink MX+ can reach."}
   };
   Object.keys(OEM_TRANS).forEach(function(g){
     var o=OEM_TRANS[g];
@@ -441,7 +441,7 @@
   }
   function applyCar(car){
     CAR=car;
-    V={make:car.name,vin:car.vin,volts:'14.1 V',adapter:'OBDLink MX Wi-Fi'};
+    V={make:car.name,vin:car.vin,volts:'14.1 V',adapter:'Demo adapter'};
     var F={t:[26,19.8,21.4],s:[18.5,24.6,26.1],c:[14.5,31.2,33],v:[19.5,21.7,23.2]}[car.body];
     FUEL={tank:F[0],mpg:F[1],now:F[2],gal:Math.round(F[0]*6.2)/10,reserve:Math.round(F[0]*0.6)/10,adj:1,matched:false};
     OILLOG=false;PAUSED=false;REC=null;SAVED='';
@@ -519,9 +519,9 @@
     var yes=F.filter(function(f){return f[1]==='yes';}),no=F.filter(function(f){return f[1]!=='yes';}),ready=!no.length;
     function row(f){var c=f[1]==='yes'?'var(--igrn)':f[1]==='no'?'var(--ired)':'var(--iorg)';return '<div class="dln"><span style="color:'+c+'">'+ic(f[1]==='yes'?'ok':'tri',16)+'</span><div>'+esc(f[0])+(f[2]?'<div class="dssub" style="margin:1px 0 0">'+esc(f[2])+'</div>':'')+'</div></div>';}
     return '<div class="dcard"><div class="drowh"><span style="color:'+(ready?'var(--igrn)':'var(--iorg)')+'">'+ic(ready?'ok':'circ',22)+'</span><div style="min-width:0">'+
-      '<div style="font-weight:700">Adapter check: '+(ready?'Adapter ready':'Adapter works, with some limits')+'</div><div class="dssub" style="margin:0">OBDLink MX Wi-Fi (STN1152 chip, firmware v5.10.3)</div></div></div>'+
+      '<div style="font-weight:700">Adapter check: '+(ready?'Adapter ready':'Adapter works, with some limits')+'</div><div class="dssub" style="margin:0">Demo adapter (STN2255 chip, firmware v5.10.3)</div></div></div>'+
       '<details style="margin-top:8px"><summary style="font-weight:600;cursor:pointer">What this adapter can and can’t do on this car</summary>'+
-        '<div class="dssub" style="margin:6px 0">Connected to: Demo: '+esc(CAR.name)+' + OBDLink MX Wi-Fi<br>Car network: '+esc(PROTO_NAME[CAR.proto]||CAR.proto)+'<br>Battery: 14.1 V</div>'+
+        '<div class="dssub" style="margin:6px 0">Connected to: Demo: '+esc(CAR.name)+' + Demo adapter<br>Car network: '+esc(PROTO_NAME[CAR.proto]||CAR.proto)+'<br>Battery: 14.1 V</div>'+
         (yes.length?'<div style="font-weight:600;margin-top:6px">What it can do</div>'+yes.map(row).join(''):'')+
         (no.length?'<div style="font-weight:600;margin-top:6px">What it can’t do, or only partly</div>'+no.map(row).join(''):'')+
         '<div class="dssub" style="margin:8px 0 0">Unplug a wireless adapter when you’ve finished. Most can’t lock their Bluetooth or Wi-Fi, so anyone close to the car could connect to one that’s left plugged in.</div></details></div>';
@@ -2103,15 +2103,15 @@
   function gaugeVal(i){var p=parseV(SENSORS[i].v),n=num(i);return p?Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:p.d,maximumFractionDigits:p.d}):SENSORS[i].v;}
 
   // The adapter to get for the demo car (the same advice as the apps and adapter.html): the one
-  // that unlocks the most on it. Older J1850 cars get an MX, which reads that network fully.
+  // that unlocks the most on it. Older J1850 cars get an MX+, which reads that network fully.
   function adapterFor(car){
     var g=car.group;
-    if(car.proto==='pwm'||car.proto==='vpw')return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'A '+car.year+' uses the older J1850 network, which the OBDLink MX reads fully and quickly, on iPhone, Android and PC.'};
-    if(g==='ford'||g==='mazda'||car.ms)return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on iPhone, Android and PC.'};
-    if(car.sw)return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It also reaches the radio, climate and keyless-entry modules on GM’s single-wire network, which only the OBDLink MX models can, on iPhone, Android and PC.'};
+    if(car.proto==='pwm'||car.proto==='vpw')return {id:'mx-plus',n:'OBDLink MX+',why:'A '+car.year+' uses the older J1850 network, which the OBDLink MX+ reads fully and quickly, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; we haven’t tested one with Bell’s OBD yet.'};
+    if(g==='ford'||g==='mazda'||car.ms)return {id:'mx-plus',n:'OBDLink MX+',why:'It also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; we haven’t tested one with Bell’s OBD yet.'};
+    if(car.sw)return {id:'mx-plus',n:'OBDLink MX+',why:'It also reaches the radio, climate and keyless-entry modules on GM’s single-wire network, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; we haven’t tested one with Bell’s OBD yet.'};
     if(g==='volvo')return {id:'obdlink-cx',n:'OBDLink CX',why:'It reads what Volvo shares the standard way, fastest and most reliably. (Volvo’s own VIDA/DiCE tool reaches every module in Volvo’s private language; no regular adapter does.)'};
     if(g==='bmw'||g==='toyota'||g==='subaru'||g==='vw'||g==='mercedes'||g==='jaguarLandRover')return {id:'obdlink-cx',n:'OBDLink CX',why:'It reaches the manufacturer modules that cheap adapters often miss on '+GROUPNAME[g]+' cars.'};
-    if(g==='saab'||g==='isuzu')return {id:'mx-wifi',n:'OBDLink MX Wi-Fi',why:'It works with every car this app supports.'};
+    if(g==='saab'||g==='isuzu')return {id:'mx-plus',n:'OBDLink MX+',why:'It works with every car this app supports, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; we haven’t tested one with Bell’s OBD yet.'};
     return {id:'obdlink-cx',n:'OBDLink CX',why:'It reads every system the app reaches on '+GROUPNAME[g]+' cars, fastest and most reliably. A budget Veepeak reads the same systems, more slowly.'};
   }
 
