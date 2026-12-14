@@ -159,7 +159,7 @@
         <div class="mk"><h3>Volvo</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a></p><p class="detail">Volvo&#8217;s own VIDA/DiCE tool talks to every module in Volvo&#8217;s private language. A regular adapter reads what Volvo shares in the standard way: engine, transmission and many other modules on newer models. The OBDLink CX reads those fastest and most reliably.</p></div>
         <div class="mk"><h3>Chrysler / Dodge / Jeep / Ram · Honda / Acura · Nissan / Infiniti · Hyundai / Kia / Genesis · Mitsubishi · Suzuki</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a></p><p class="detail">These use standard CAN diagnostics. The OBDLink CX reads every system Bell&#8217;s OBD reaches on them, fastest and most reliably: it keeps up with long code lists that cheap adapters cut short, and your phone keeps its internet. A budget Veepeak OBDCheck BLE+ reads the same systems if you&#8217;d rather spend less. For a Chrysler, Dodge, Jeep or Ram from before 2008, which uses the older J1850 network, get an OBDLink MX Wi-Fi or MX+ instead.</p></div>
         <div class="mk"><h3>Tesla</h3><p class="mk-pick">Not supported</p><p class="detail">Teslas don&#8217;t use standard OBD-II, so Bell&#8217;s OBD can&#8217;t read them, and there&#8217;s no adapter we can recommend for one. Hybrids and plug-in hybrids from other makers have a gas engine and a standard OBD-II port, so they work.</p></div>
-        <div class="mk"><h3>Any other make</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Works with every car this app supports.</p></div>
+        <div class="mk"><h3>Saab · Isuzu · any other make</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Works with every car this app supports.</p></div>
       </div>
     </section>
 
@@ -231,7 +231,7 @@
     ['toyota','Toyota / Lexus / Scion','Toyota/Lexus'],['honda','Honda / Acura','Honda/Acura'],['nissan','Nissan / Infiniti','Nissan'],
     ['hyundaiKia','Hyundai / Kia / Genesis','Hyundai/Kia'],['subaru','Subaru','Subaru'],['mazda','Mazda','Mazda'],['vw','Volkswagen / Audi / Porsche','VW/Audi'],
     ['bmw','BMW / MINI','BMW/MINI'],['mercedes','Mercedes-Benz','Mercedes'],['mitsubishi','Mitsubishi','Mitsubishi'],['volvo','Volvo','Volvo'],
-    ['jaguarLandRover','Jaguar / Land Rover','Jaguar/Land Rover'],['suzuki','Suzuki','Suzuki'],['tesla','Tesla','Tesla'],['other','Something else','your car']];
+    ['jaguarLandRover','Jaguar / Land Rover','Jaguar/Land Rover'],['suzuki','Suzuki','Suzuki'],['saab','Saab','Saab'],['isuzu','Isuzu','Isuzu'],['tesla','Tesla','Tesla'],['other','Something else','your car']];
   function gear(id){for(var i=0;i<GEAR.length;i++)if(GEAR[i].id===id)return GEAR[i];return null;}
   function makeRow(k){for(var i=0;i<MAKES.length;i++)if(MAKES[i][0]===k)return MAKES[i];return null;}
   function advice(k){
@@ -243,7 +243,7 @@
     if(k==='gm')return ['mx-wifi','Many GM vehicles from about 2005 to 2016 put the radio, climate and keyless entry on a single-wire CAN bus (pin 1). Only the OBDLink MX models reach it: the MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too, including the older J1850 network before 2008. On a 2017 or newer GM, the OBDLink CX reads every system Bell’s OBD reaches.'];
     if(k==='volvo')return ['obdlink-cx','Volvo’s own VIDA/DiCE tool talks to every module in Volvo’s private language. A regular adapter reads what Volvo shares in the standard way: engine, transmission and many other modules on newer models. The OBDLink CX reads those fastest and most reliably.'];
     if(k==='vw'||k==='mercedes')return ['obdlink-cx',s+' cars have many modules and read best with a fast, fully featured adapter like an OBDLink. (Pre-2010 VW/Audi use TP2.0, which no ELM327 can read.)'];
-    if(k==='other'||!makeRow(k))return ['mx-wifi','Works with every car this app supports.'];
+    if(k==='other'||k==='saab'||k==='isuzu'||!makeRow(k))return ['mx-wifi','Works with every car this app supports.'];
     var older=(k==='chrysler')?' (For a '+s+' from before 2008, which uses the older J1850 network, get an OBDLink MX Wi-Fi or MX+ instead.)':'';
     return ['obdlink-cx',s+' uses standard CAN diagnostics. The OBDLink CX reads every system Bell’s OBD reaches on it, fastest and most reliably: it keeps up with long code lists that cheap adapters cut short, and your phone keeps its internet. A budget Veepeak OBDCheck BLE+ reads the same systems if you’d rather spend less.'+older];
   }
