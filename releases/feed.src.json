@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "2.9.0+46",
+      "latest": "3.0.0+47",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-46/BellsOBD-Beta-Update.apk",
-      "sha256": "e6d810e048f56d489709b6fda4f08d7e5b218c114e8b5e1045d688c5369407bd",
-      "notes": "please update. 2.9 beta adds a full walk-through to the pre-purchase inspection, fitted to the exact model, a Carfax link on its report, the all-clear bell, and anonymous usage counts you can turn off. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-47/BellsOBD-Beta-Update.apk",
+      "sha256": "563d71c118e61d209f65e84fdbb9e10bd8062bc9edcdd67773175ccf0343752f",
+      "notes": "please update. 3.0 beta adds seller mode (a Vehicle Condition Report for buyers), a vehicle history report counted in the inspection score, each tire's pressure on supported makes, a boost gauge for turbo cars without a boost sensor, adapters shown by their real name, a battery test that checks the adapter's voltage reading, 64 more manufacturer code meanings, CANsub support (new, still being tested), safer commands and fixes. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "2.9.0+46",
+      "latest": "3.0.0+47",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-46/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "ee7cc51575916665138aa38ad4c5991df42a0769ce3e019dc7eafd14680a0d34",
-      "notes": "please update. 2.9 beta adds a full walk-through to the pre-purchase inspection, fitted to the exact model, a Carfax link on its report, the all-clear bell, and anonymous usage counts you can turn off. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-47/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "f633a8dfc83defe1f20d58bcc9fea24c065fd8cd5619e1d1e5be55f2e755d85d",
+      "notes": "please update. 3.0 beta adds seller mode (a Vehicle Condition Report for buyers), a vehicle history report counted in the inspection score, each tire's pressure on supported makes, a boost gauge for turbo cars without a boost sensor, adapters shown by their real name, a battery test that checks the adapter's voltage reading, 64 more manufacturer code meanings, CANsub support (new, still being tested), safer commands and fixes. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "2.9.0+46",
+      "latest": "3.0.0+47",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 46 (2.9 beta) adds a full walk-through to the pre-purchase inspection, fitted to the exact model, a Carfax link on its report, and anonymous usage counts you can turn off."
+      "notes": "please update. Build 47 (3.0 beta) adds seller mode (a Vehicle Condition Report for buyers), a vehicle history report counted in the inspection score, each tire's pressure on supported makes, a boost gauge for turbo cars without a boost sensor, adapters shown by their real name, a battery test that checks the adapter's voltage reading, 64 more manufacturer code meanings, CANsub support (new, still being tested), safer commands and fixes."
     }
   },
   "owner": {
@@ -48,7 +48,7 @@
   },
   "beta": {
     "unlimited": true,
-    "message": "Thanks for testing Bell's OBD! Please update to 2.8 beta: it adds protection against a look-alike adapter. New builds come out on Mondays."
+    "message": "Thanks for testing Bell's OBD! Please update to 3.0 beta, the newest build. New builds come out on Mondays."
   },
   "issued": null
 }

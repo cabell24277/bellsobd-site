@@ -64,7 +64,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h1>Try the scanner, right here.</h1>
-      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Simulate, then Scan, and open a code. Each scan makes up different problems. A heavy-duty pickup shows the diesel checks (in the app they run on real diesels; its own Demo Mode is a gas engine).</p>
+      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Simulate, then Scan, and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see the diesel checks. (The app's own Demo Mode is a gas engine; on a real diesel the app runs these checks for real.)</p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -74,7 +74,7 @@
         <label class="cp-f cp-m"><span>Model</span><select id="dcModel"></select></label>
       </div>
       <p class="cp-note" id="dcNote" hidden></p>
-      <p class="cp-note">Made-up results; it doesn't connect to your car. Fully electric cars aren't listed (no OBD-II).</p>
+      <p class="cp-note">Made-up results; it doesn't connect to your car. Fully electric cars aren't in the demo: many answer few standard OBD-II requests.</p>
       <p class="cp-fit" id="dcFit"></p>
     </form>
     <div class="demo-stage">
@@ -119,7 +119,7 @@
 <section class="next" aria-label="Where to go next">
   <div class="wrap">
     <div class="more-grid">
-      <a class="more" href="download.html"><strong>Get the free beta</strong><span>Android and Windows now; iPhone by email.</span></a>
+      <a class="more" href="download.html"><strong>Get the free beta</strong><span>Android, Windows and iPhone.</span></a>
       <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>The right one for your make.</span></a>
       <a class="more" href="inspection.html"><strong>Buying a used car?</strong><span>See the one-tap inspection and a sample report.</span></a>
     </div>
@@ -563,7 +563,7 @@
     });
     var deep=DEEP;DEEP=false;
     var steps=erase?['Reading the engine computer…','Reading distance since codes were cleared…','Counting warm-ups…','Checking readiness monitors…']:['Reading VIN…','Reading codes from the engine computer…','Reading codes from the transmission…','Reading codes from ABS / brakes…','Reading codes from the airbags…','Reading check-engine codes…','Checking for code resets…'];
-    if(deep)steps.splice(1,0,'Deep Scan: asking every address on the car’s network…','Deep Scan: checking addresses no module list names…');
+    if(deep)steps.splice(1,0,'Deep Scan: asking every address on the car’s network…','Deep Scan: looking for computers the usual list misses…');
     var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc'),i=0,n=steps.length;
     (function go(){
       i++;
@@ -808,7 +808,7 @@
     if(e.id!=='thermo')out.push({icon:'therm',st:'ok',t:'Engine temperature',d:'Warmed up and steady in the normal range.',v:'197°F',
       m:'The engine warmed up normally and stays where it should, so the thermostat and cooling system look healthy.',s:['Nothing to do.'],urg:'Looks good'});
     out.push({icon:'bolt',st:'ok',t:'Charging system',d:'The alternator is topping up the battery normally.',v:'14.1 V',
-      m:'With the engine running, 13.8–14.7 volts means the alternator is charging the battery properly.',s:['Nothing to do. Run the Battery & Charging Test in Tools for a full check.'],urg:'Looks good'});
+      m:'With the engine running, 13.5–14.8 volts means the alternator is charging the battery properly.',s:['Nothing to do. Run the Battery & Charging Test in Tools for a full check.'],urg:'Looks good'});
     return out;
   }
   var HEALTH=[];
@@ -1937,7 +1937,7 @@
     if(notR)why.push(notR+' monitor'+(notR===1?' isn’t':'s aren’t')+' ready');
     var sub=pass?(notR?'1 monitor isn’t ready yet, which most states allow.':'The check engine light is off and every monitor is ready.'):'Because '+why.join(' and ')+'.';
     var steps=pass?['Keep driving normally. Nothing needs fixing for the test.','Check here again just before the test.']
-      :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive 50–100 miles over a few days, with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 not-ready monitor.'];
+      :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive normally for a few days (usually 20 to 40 miles), with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 not-ready monitor.'];
     render({title:'Smog Check',back:'Tools',onBack:tools,body:
       '<div class="dcard"><div class="drowh"><div style="color:'+(pass?'var(--igrn)':'var(--ired)')+'">'+ic(pass?'ok':'tri',36)+'</div>'+
         '<div><div class="dstitle">'+(pass?'Likely to pass':'Not ready')+'</div><div class="dssub">'+esc(sub)+'</div></div></div></div>'+
@@ -1965,7 +1965,7 @@
   function battery(){
     render({title:'Battery Test',back:'Tools',onBack:tools,body:
       (BATT?'<div class="dcard" style="text-align:center;padding:22px 16px"><div style="font-size:3rem;font-weight:700;color:var(--igrn)">14.1 V</div><div style="font-weight:700;font-size:1.15rem">Charging system OK</div><div class="dssub">Engine running</div><div class="dssub">With the engine running, 13.5–14.8 V means the alternator is charging normally.</div></div>':'')+
-      '<div class="dcard"><div style="font-weight:700;margin-bottom:6px">How to test</div><div class="dtxt">1. Engine OFF (ideally sat for an hour): tests the battery.<br>2. Start the engine and test again: checks the alternator is charging.</div><div class="dssub" style="margin:6px 0 0">Reading is taken at the OBD port, so it can be about 0.1–0.2 V lower than at the battery.</div></div>'+
+      '<div class="dcard"><div style="font-weight:700;margin-bottom:6px">How to test</div><div class="dtxt">1. Engine OFF (ideally after the car has sat for an hour): tests the battery.<br>2. Start the engine and test again: checks the alternator is charging.</div><div class="dssub" style="margin:6px 0 0">Reading is taken at the OBD port, so it can be about 0.1–0.2 V lower than at the battery.</div></div>'+
       '<button class="dbtn" id="dBatGo">Test Now</button>'+
       '<div class="dcard"><div style="font-weight:700;margin-bottom:6px">Cranking Test</div><div class="dtxt">With the engine OFF, tap Start Cranking Test, then start the engine within 15 seconds. The app watches how far the voltage drops while the starter turns.</div>'+
         (CRANK?'<div class="dln" style="margin-top:10px"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div><b style="color:var(--igrn)">Cranking: battery strong</b><div class="dssub" style="margin:2px 0">Before: 12.6 V   Lowest while starting: 10.4 V   Running: 14.1 V</div><div class="dssub" style="margin:0">The voltage only dipped to 10.4 V while starting. A healthy battery stays above 10 V.</div></div></div>':'')+'</div>'+
@@ -2003,9 +2003,9 @@
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">What can this car do?</div><div class="dtxt">Asks every system the app found what standard diagnostics it supports, using only read-only requests. It never sends a reset, write or test command, so it can’t change anything.</div></div>'+
       (done?'<div class="dcard"><div class="dslbl">Tests you can run now</div>'+
           (can?'<div class="dfnd"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div>Run EVAP leak test (seal the vent)<small>Ignition ON, engine OFF, fuel tank between 1/4 and 3/4 full. Turning the ignition off opens the vent again.</small></div></div>'
-            :'<div class="dtxt">No runnable standard test on this car beyond what’s above. The Mode 08 EVAP test is the only active test standardised across makes, and this car doesn’t offer it.</div>')+
-          '<div class="dssub" style="margin:6px 0 0">These send a real command and show you exactly what the module answers. Anything that isn’t a standardised, reversible test stays out of reach on purpose.</div></div>'+
-        '<div class="dcard"><div class="dslbl">Needs the carmaker’s own tool</div><div class="dtxt">These are the same on every car. The module requires the maker’s security handshake first, and the test command carries an identifier the maker doesn’t publish. Guessing at them on a live module is how parts get bricked, so the app doesn’t try.</div></div>'+
+            :'<div class="dtxt">No runnable standard test on this car beyond what’s above. The fuel-vapor (EVAP) leak test is the only standard test that works the same on every make, and this car doesn’t offer it.</div>')+
+          '<div class="dssub" style="margin:6px 0 0">These send a real command and show you exactly what the module answers. Anything that isn’t a standard, reversible test stays out of reach on purpose.</div></div>'+
+        '<div class="dcard"><div class="dslbl">Needs the carmaker’s own tool</div><div class="dtxt">For these, the computer must first be unlocked with the maker’s secret code, and the test needs an ID the maker doesn’t publish. Guessing could disable a part for good, so the app doesn’t try.</div></div>'+
         '<button class="dbtn soft" id="dCapGo">Check again</button>'
        :'<button class="dbtn" id="dCapGo">Check this car</button>'),
       function(){on('dCapGo',function(){busy('What Can This Car Do?','Tools',tools,['Asking each system what it supports…'],function(){capab(true);});});});
