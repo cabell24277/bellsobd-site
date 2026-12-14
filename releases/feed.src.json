@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file and push; the Sign release feed action signs it into feed.json. latest = newest version; minSupported = oldest version allowed to run (raise it to force everyone to update); url = store page or installer (ios-beta: iPhone test builds sent by email and installed with Sideloadly; raising its latest shows testers a \"newer test build\" banner); sha256 = installer checksum (lets the PC app install it automatically). owner = the owner-code verifier (raise generation with a new code to re-lock old unlocks). beta.unlimited = beta builds get unlimited use; set it to false, or set beta.endsAt (Unix seconds), to end that for everyone except beta testers, who keep full access for good. beta.closedAt (Unix seconds) closes the beta to new testers; the beta-status action sets it once 150 new testers have downloaded from the website (beta 19 on, not counting the updater's -Update copies).",
+  "_readme": "Edit this file and push; the Sign release feed action signs it into feed.json. latest = newest version; minSupported = oldest version allowed to run (raise it to force everyone to update); url = store page or installer (ios-beta: iPhone test builds sent by email and installed with Sideloadly; raising its latest shows testers a \"newer test build\" banner); sha256 = installer checksum (lets the PC app install it automatically). owner = the owner-code verifier (raise generation with a new code to re-lock old unlocks). beta.unlimited = beta builds get unlimited use; set it to false, or set beta.endsAt (Unix seconds), to end that for everyone except beta testers, who keep full access for good. beta.closedAt (Unix seconds) closes the beta to new testers; when 75 real testers (installs that finished a scan of a real car through a real adapter) are reached, the beta-status action opens an issue, and the owner sets it by running that action with close = yes.",
   "platforms": {
     "android": {
       "latest": "1.0.0",
@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "3.0.0+47",
+      "latest": "3.1.0+48",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-47/BellsOBD-Beta-Update.apk",
-      "sha256": "563d71c118e61d209f65e84fdbb9e10bd8062bc9edcdd67773175ccf0343752f",
-      "notes": "please update. 3.0 beta adds seller mode (a Vehicle Condition Report for buyers), a vehicle history report counted in the inspection score, each tire's pressure on supported makes, a boost gauge for turbo cars without a boost sensor, adapters shown by their real name, a battery test that checks the adapter's voltage reading, 64 more manufacturer code meanings, CANsub support (new, still being tested), safer commands and fixes. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-48/BellsOBD-Beta-Update.apk",
+      "sha256": "45ddaeb69f4598ce3bb3acff64109e68763a819eacb9ab56c294f5edfc0e3fb5",
+      "notes": "please update. 3.1 beta adds tools for car lots (a lot list, Ready to list?, your business name, dealer licence and stock number on the report), what the car remembers since its codes were last cleared, a smog pre-check, hybrid battery life, Watch this car for new recalls, Connect by itself, a faster Pre-Purchase Report (the new name for the Pre-Purchase Inspection), a clearer score, help with the first scan, printing and Save as, up to four sensors on one graph, more Ford values, 193 more manufacturer code meanings, Saab and Isuzu as their own makes, more CANsub support (new, still being tested), clearer wording and fixes. Tap Update now."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "3.0.0+47",
+      "latest": "3.1.0+48",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-47/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "f633a8dfc83defe1f20d58bcc9fea24c065fd8cd5619e1d1e5be55f2e755d85d",
-      "notes": "please update. 3.0 beta adds seller mode (a Vehicle Condition Report for buyers), a vehicle history report counted in the inspection score, each tire's pressure on supported makes, a boost gauge for turbo cars without a boost sensor, adapters shown by their real name, a battery test that checks the adapter's voltage reading, 64 more manufacturer code meanings, CANsub support (new, still being tested), safer commands and fixes. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-48/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "c67ae03281c139ce300d2750fa1810c5801a4f0b02006996fcc84de6207ffe83",
+      "notes": "please update. 3.1 beta adds tools for car lots (a lot list, Ready to list?, your business name, dealer licence and stock number on the report), what the car remembers since its codes were last cleared, a smog pre-check, hybrid battery life, Watch this car for new recalls, Connect by itself, a faster Pre-Purchase Report (the new name for the Pre-Purchase Inspection), a clearer score, help with the first scan, printing and Save as, up to four sensors on one graph, more Ford values, 193 more manufacturer code meanings, Saab and Isuzu as their own makes, more CANsub support (new, still being tested), clearer wording and fixes. Tap Update now."
     },
     "ios": {
       "latest": "1.0.0",
