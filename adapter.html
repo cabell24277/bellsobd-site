@@ -137,8 +137,8 @@
 <main>
   <div class="wrap">
     <h1 id="title">The right adapter for your car</h1>
-    <p class="lead" id="lead">Every feature in Bell's OBD works through the adapter you plug in. Some cars need a better one to reach every module. Pick your make to see what we recommend, and why.</p>
-    <p>As an Amazon Associate I earn from qualifying purchases. Vgate (maker of the iCar Pro and vLinker) is sending us two free iCar Pro adapters, one to test and one for a <a href="giveaway.html">beta tester giveaway</a>, says it is adding Bell's OBD to the apps it recommends, and asked us to link its iCar Pro page; that doesn't change what we recommend.</p>
+    <p class="lead" id="lead">Every feature in Bell's OBD works through the adapter you plug in. Some cars need a better one to reach every module, the separate computers that run things like the brakes, airbags and doors. Pick your make to see what we recommend, and why.</p>
+    <p>As an Amazon Associate I earn from qualifying purchases. Vgate (maker of the iCar Pro and vLinker) is sending us two free iCar Pro adapters: one to test and one for a <a href="giveaway.html">beta tester giveaway</a>. Vgate says it is adding Bell's OBD to the apps it recommends, and it asked us to link its iCar Pro page. None of this changes what we recommend.</p>
 
     <div class="carrow">
       <label for="make">What do you drive?</label>
@@ -150,7 +150,7 @@
     <section id="bymake">
       <h2>Our pick for each make</h2>
       <div class="mk-list">
-        <div class="mk"><h3>Ford / Lincoln / Mercury · Mazda</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Ford and Mazda put climate, doors and parking aid (and Ford&#8217;s SYNC) on a second, slower network in the car (MS-CAN). The OBDLink MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too. The OBDLink CX can&#8217;t reach it. A cheap adapter with a switch for this network also works. Engine, transmission, ABS and airbag read on any adapter.</p></div>
+        <div class="mk"><h3>Ford / Lincoln / Mercury · Mazda</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Ford and Mazda put climate, doors and parking aid (and Ford&#8217;s SYNC) on a second, slower network in the car (MS-CAN). The OBDLink MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too. The OBDLink CX can&#8217;t reach it. A cheap adapter with a switch for this network also works. Any adapter reads the engine, transmission, ABS and airbags.</p></div>
         <div class="mk"><h3>Chevrolet / GMC / Buick / Cadillac</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Many GM vehicles from about 2005 to 2016 put the radio, climate and keyless entry on a separate single-wire network. Only the OBDLink MX models reach it: the MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too, including the older network GM used before 2008. On a 2017 or newer GM, the OBDLink CX reads every system Bell&#8217;s OBD reaches.</p></div>
         <div class="mk"><h3>Jaguar / Land Rover</h3><p class="mk-pick"><a href="#g-mx-wifi">OBDLink MX Wi-Fi</a></p><p class="detail">Jaguar and Land Rover models from about 2005 to 2016 put climate, doors, seats and parking aid on a second, slower network in the car (MS-CAN). The OBDLink MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too. On a 2017 or newer model, the OBDLink CX reads every system Bell&#8217;s OBD reaches.</p></div>
         <div class="mk"><h3>BMW / MINI</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a></p><p class="detail">BMW and MINI body computers need a kind of message that cheap copy adapters can&#8217;t send. An OBDLink handles it reliably; a basic adapter still reads the engine&#8217;s check engine codes.</p></div>
@@ -169,10 +169,10 @@
 
     <h2>Before you buy</h2>
     <ul class="tips">
-      <li><strong>An iPhone needs Bluetooth LE or Wi-Fi.</strong> Classic Bluetooth adapters such as the OBDLink MX+ work with Android and PC only.</li>
+      <li><strong>An iPhone needs Bluetooth LE or Wi-Fi.</strong> Bluetooth LE (low energy, often listed as BLE) is a different kind from classic Bluetooth. Classic Bluetooth adapters such as the OBDLink MX+ work with Android and PC only.</li>
       <li><strong>Wi-Fi takes over your phone&#8217;s Wi-Fi.</strong> While it&#8217;s joined to the adapter there&#8217;s no internet over Wi-Fi, so anything the app looks up online needs cellular data. Bluetooth LE leaves your internet alone.</li>
-      <li><strong>The better adapters matter for extra modules.</strong> Ford, Mazda, GM (about 2005 to 2016), Jaguar/Land Rover (about 2005 to 2016) and BMW/MINI keep some body modules where a basic adapter can&#8217;t reach.</li>
-      <li><strong>Unbranded ELM327 copies are a gamble.</strong> Many cut long code lists short or can&#8217;t send what some body modules need. When any adapter connects, the app tests it, names it, and tells you what it can and can&#8217;t do on your car.</li>
+      <li><strong>Some cars need a better adapter for body modules.</strong> Ford, Mazda, GM (about 2005 to 2016), Jaguar/Land Rover (about 2005 to 2016) and BMW/MINI keep some body modules where a basic adapter can&#8217;t reach.</li>
+      <li><strong>Unbranded &#8220;ELM327&#8221; copies (cheap no-name adapters) are a gamble.</strong> Many cut long code lists short or can&#8217;t send what some body modules need. When any adapter connects, the app tests it, names it, and tells you what it can and can&#8217;t do on your car.</li>
     </ul>
 
     <h2>The adapter we test with</h2>
@@ -238,7 +238,7 @@
   function makeRow(k){for(var i=0;i<MAKES.length;i++)if(MAKES[i][0]===k)return MAKES[i];return null;}
   function advice(k){
     var s=(makeRow(k)||MAKES[MAKES.length-1])[2];
-    if(k==='ford'||k==='mazda')return ['mx-wifi',s+' puts climate, '+(k==='ford'?'SYNC, ':'')+'doors and parking aid on a second, slower network in the car (MS-CAN). The OBDLink MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too. The OBDLink CX can’t reach it. A cheap adapter with a switch for this network also works. Engine, transmission, ABS and airbag read on any adapter.'];
+    if(k==='ford'||k==='mazda')return ['mx-wifi',s+' puts climate, '+(k==='ford'?'SYNC, ':'')+'doors and parking aid on a second, slower network in the car (MS-CAN). The OBDLink MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too. The OBDLink CX can’t reach it. A cheap adapter with a switch for this network also works. Any adapter reads the engine, transmission, ABS and airbags.'];
     if(k==='bmw')return ['obdlink-cx','BMW and MINI body computers need a kind of message that cheap copy adapters can’t send. An OBDLink handles it reliably; a basic adapter still reads the engine’s check engine codes.'];
     if(k==='toyota'||k==='subaru')return ['obdlink-cx','Most systems read on any adapter. A few Toyota/Lexus body computers need a kind of message that an OBDLink sends best.'];
     if(k==='jaguarLandRover')return ['mx-wifi','Jaguar and Land Rover models from about 2005 to 2016 put climate, doors, seats and parking aid on a second, slower network in the car (MS-CAN). The OBDLink MX Wi-Fi (any device) or MX+ (Android or PC) switches to it by itself and reads everything else too. On a 2017 or newer model, the OBDLink CX reads every system Bell’s OBD reaches.'];

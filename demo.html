@@ -64,7 +64,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h1>Try the scanner, right here.</h1>
-      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap Simulate, then Scan, and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see the diesel checks. (The app's own Demo Mode is a gas engine; on a real diesel the app runs these checks for real.)</p>
+      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, then <b>Scan My Car</b>, and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see the diesel checks. (The app's own Demo Mode is a gas engine; on a real diesel the app runs these checks for real.)</p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -89,7 +89,7 @@
   <div class="wrap">
     <div class="sec-head" style="max-width:56ch">
       <span class="eyebrow">Before you buy an adapter</span>
-      <h2>The same thing in the app.</h2>
+      <h2>See which adapter to buy, in the app.</h2>
       <p>The app's Demo Mode also names the adapter to buy for the car you pick.</p>
     </div>
     <div class="howto-grid">
@@ -336,7 +336,7 @@
   });
   C.P0174={kind:'Stored',u:'medium',h:"The other side of the engine (bank 2) is running lean too: more air is getting in than the computer can match with fuel.",a:C.P0171.a,d:C.P0171.d,f:["Vacuum leak that affects both sides, such as the intake gasket (most common)","Dirty mass air flow sensor","Weak fuel pump or clogged fuel filter"],note:"Lean codes on both banks together point to something both sides share, like a vacuum leak or the air flow sensor."};
   C.P0128={kind:'Stored',u:'low',h:"The engine is taking too long to warm up, usually because the thermostat is stuck open.",a:["Heater output (lukewarm in winter)","Gas mileage"],d:"Safe to drive. Replace the thermostat when convenient.",f:["Thermostat stuck open (most common)","Coolant temperature sensor","Low coolant level"]};
-  C.P0135={kind:'Stored',u:'low',h:"The heater in the front oxygen sensor isn't working, so the sensor is slow to start reading after a cold start.",a:["Gas mileage and emissions right after a cold start","Emissions test (the monitor won't finish)"],d:"Safe to drive. Fix it before your next emissions test.",f:["Oxygen sensor (bank 1, sensor 1) with a failed heater (most common)","Blown fuse for the sensor heater","Wiring or connector to the sensor"]};
+  C.P0135={kind:'Stored',u:'low',h:"The heater in the front oxygen sensor isn't working, so the sensor is slow to start reading after a cold start.",a:["Gas mileage and emissions right after a cold start","Emissions test (its self-check won't finish)"],d:"Safe to drive. Fix it before your next emissions test.",f:["Oxygen sensor (bank 1, sensor 1) with a failed heater (most common)","Blown fuse for the sensor heater","Wiring or connector to the sensor"]};
   C.P0455={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a large leak, often just a loose or missing gas cap.",a:["Sometimes a fuel smell","Emissions test: the car will fail"],d:"Safe to drive. Check the gas cap first: tighten it until it clicks.",f:["Loose, missing or worn gas cap (most common)","Cracked EVAP hose","Purge or vent valve stuck open"]};
   C.P0456={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a very small leak.",a:["Emissions test: the car will fail"],d:"Safe to drive. Fix it before your next emissions test.",f:["Worn gas cap seal (try a new cap first, it's cheap)","Small crack in an EVAP hose","Leaking purge or vent valve"]};
   C.P0442={kind:'Stored',u:'low',h:"The fuel vapor (EVAP) system has a small leak.",a:["Sometimes a fuel smell","Emissions test: the car will fail"],d:"Safe to drive. Check the gas cap first.",f:["Loose or worn gas cap (most common)","Cracked EVAP hose","Leaking purge or vent valve"]};
@@ -348,10 +348,10 @@
 
   // Diesel exhaust codes (only on the diesel demo trucks). dx: grouped as "Diesel exhaust" in the
   // inspection; cost: why the inspection rates it higher than the driving advice.
-  var DPF_COST='Worth more than the driving advice says: a new particulate filter is one of the most expensive diesel repairs.';
+  var DPF_COST='Don’t put it off for long, though: a new particulate filter is one of the most expensive diesel repairs.';
   C.P2463={kind:'Stored',u:'medium',dx:1,cost:DPF_COST,h:"The diesel particulate filter (it traps soot from the exhaust) is clogged, or its sensors aren't reading right.",a:["Power: the engine may go into limp mode","Emissions"],d:"A long drive at highway speed often lets it clean itself. If the light stays on, get it checked soon.",f:["Filter full of soot after lots of short trips: needs a highway drive or a forced cleaning","Something making extra soot: a leaking injector, an EGR fault or a boost leak","Pressure sensor or its hoses","Exhaust temperature sensor"]};
   C.P2459={kind:'Stored',u:'medium',dx:1,cost:DPF_COST,h:"The diesel particulate filter is cleaning itself too often, or a cleaning is taking too long.",a:["Fuel economy","The filter can clog if cleanings keep failing"],d:"A long drive at highway speed often helps. If the light stays on, get it checked soon.",f:["Lots of short trips that stop cleanings part-way","Something making extra soot: a leaking injector, an EGR fault or a boost leak","Exhaust temperature or pressure sensor"]};
-  C.P20EE={kind:'Stored',u:'medium',dx:1,cost:'Worth more than the driving advice says: DEF and SCR catalyst repairs can be expensive, and the truck can limit its speed until they are done.',h:"The DEF (SCR) system isn't cleaning enough pollution out of the exhaust.",a:["Emissions","The vehicle may limit speed when the DEF warning countdown runs out"],d:"Fix it soon: the dashboard countdown shows how long until it limits speed.",f:["Old, diluted or wrong fluid in the DEF tank","A NOx sensor reading wrong","DEF injector clogged with crystals","Worn SCR catalyst (expensive)"]};
+  C.P20EE={kind:'Stored',u:'medium',dx:1,cost:'Don’t put it off for long, though: DEF and SCR catalyst repairs can be expensive, and the truck can limit its speed until they are done.',h:"The DEF (SCR) system isn't cleaning enough pollution out of the exhaust.",a:["Emissions","The vehicle may limit speed when the DEF warning countdown runs out"],d:"Fix it soon: the dashboard countdown shows how long until it limits speed.",f:["Old, diluted or wrong fluid in the DEF tank","A NOx sensor reading wrong","DEF injector clogged with crystals","Worn SCR catalyst (expensive)"]};
   C.P203F={kind:'Stored',u:'medium',dx:1,h:"The diesel exhaust fluid (DEF) tank is low or empty.",a:["The vehicle will limit speed, or may not restart, if the tank runs empty"],d:"Fill the DEF tank (the blue cap) with fresh DEF soon.",f:["The DEF tank needs filling","DEF level sensor"]};
 
   // Most likely cause for each code: the same answers the apps give (shared plain-English rules).
@@ -509,7 +509,7 @@
   function adapterCard(){
     var can=CAR.proto==='can',g=CAR.group,F=[];
     F.push(['Standard OBD-II (engine & emissions)','yes','']);
-    F.push(['All-module scan (ABS, airbag, transmission, body)',can?'yes':'limited',can?'':'This car uses an older non-CAN protocol; some modules may be out of reach for any adapter.']);
+    F.push(['All-module scan (ABS, airbag, transmission, body)',can?'yes':'limited',can?'':'This car uses an older network (not CAN, the standard on most cars from 2008 on), so some modules may be out of reach for any adapter.']);
     F.push(['Safe to change things on the car (clear codes, tests, resets)','yes','Its replies were steady. The app checks again right before anything is sent.']);
     F.push(['Bidirectional controls (switch a part on to test it)',can?'yes':'no',can?'Runs tests you add from the car’s service information, on the modules this adapter reaches.':'This car uses an older non-CAN network. The app only runs bidirectional controls on CAN cars (most from 2008 on), so a different adapter would not change this.']);
     if(CAR.proto==='pwm'||CAR.proto==='vpw')F.push(['Older GM/Ford network (J1850, before about 2008)','yes','']);
@@ -934,7 +934,7 @@
     if(!CAR.pid[0x31]){
       render({title:'Code Reset Check',back:'My Car',onBack:home,body:
         '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">No sign of a recent reset</div><div class="dssub">Based on the readiness monitors.</div></div></div></div>'+
+          '<div><div style="font-weight:700;font-size:1.05rem">No sign of a recent reset</div><div class="dssub">Based on the readiness monitors, the car’s emissions self-checks.</div></div></div></div>'+
         '<div class="dcard"><div class="dslbl">The evidence</div>'+
           kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+kv('Distance since codes cleared','Not reported by a '+CAR.year)+'</div>'+
         '<div class="dcard"><div class="dtxt">Cars this old don’t report the distance since codes were cleared, so the monitors are the best clue. Clearing codes resets them to “not ready”, and getting them ready again takes days of driving.</div></div>'+
@@ -968,14 +968,14 @@
   // ---- Pre-Purchase Inspection (the same checks, wording and scoring as the apps) ----
   var LV={good:{n:0,icon:'ok',col:'var(--igrn)',pts:0,label:'Good'},info:{n:1,icon:'info',col:'var(--imut)',pts:0,label:'Note'},watch:{n:2,icon:'eye',col:'#c98a00',pts:4,label:'Watch'},
           concern:{n:3,icon:'tri',col:'var(--iorg)',pts:12,label:'Concern'},serious:{n:4,icon:'tri',col:'var(--ired)',pts:30,label:'Serious'}};
-  var ISECT=[['hidden','Hidden or recently cleared problems'],['mileage','Mileage'],['identity','Identity (VIN)'],['codes','Trouble codes'],
-             ['health','Engine and emissions health'],['diesel','Diesel systems'],['electrical','Battery and charging'],['own','Your own checks'],['history','Vehicle history report'],['recalls','Safety recalls']];
+  var ISECT=[['hidden','Signs of hidden or recently cleared problems'],['mileage','Mileage'],['identity','Identity (VIN and software)'],['codes','Trouble codes'],
+             ['health','Engine and emissions health'],['diesel','Diesel systems'],['electrical','Battery and charging'],['own','Your own walk-through'],['history','Vehicle history report'],['recalls','Safety recalls']];
   var IWHAT='This report is an electronic scan of what the car’s computers reported on the date shown, plus the checks the person using the app marked. It is not a state safety inspection, a mechanic’s inspection, a certification, a warranty or a vehicle history report.';
   var ISELLNOTE='Made by the seller with Bell’s OBD. The scan results came from the car’s computers; the walk-through answers and history details are the seller’s own. A buyer can run the same check with Bell’s OBD to confirm it.';
   function regrade(){INSP=inspect();inspectView();}
   function pill(attr,id,a,label,on,col){return '<button class="dpick'+(on?' on':'')+'" '+attr+'="'+id+'" data-a="'+a+'" style="'+(on?'color:'+col+';background:color-mix(in srgb,'+col+' 18%,transparent)':'')+'">'+label+'</button>';}
   function ownCard(r){
-    var h='<div class="dcard"><div style="font-weight:700">Your own checks</div><div class="dssub" style="margin:4px 0 0">A walk-through of what a scan can’t see, in the order you would walk around the car. Mark each check OK or Problem; a problem goes on the report with '+(IST.sell?'the question a buyer is likely to ask':'a question for the seller')+'. Tap again to clear it.</div>';
+    var h='<div class="dcard"><div style="font-weight:700">Your own walk-through</div><div class="dssub" style="margin:4px 0 0">A walk-through of what a scan can’t see, in the order you would walk around the car. Mark each check OK or Problem; a problem goes on the report with '+(IST.sell?'the question a buyer is likely to ask':'a question for the seller')+'. Tap again to clear it.</div>';
     WALK.areas.forEach(function(a){
       var items=WALK.walk.filter(function(c){return c[1]===a[0];});if(!items.length)return;
       var done=items.filter(function(c){return IST.checks[c[0]];}).length;
@@ -1080,7 +1080,7 @@
     rated.sort(function(a,b){return LV[b.lv].n-LV[a.lv].n;});
     var where=CAR.modules===1?'the engine computer':CAR.modules+' computers';
     if(!order.length)add('codes','good','No trouble codes found in '+where,'None of the computers that answered reported a code.');
-    var codeSummary=rated.length?rated.length+' found: '+tally(rated):'None found (checked '+where+')';
+    var codeSummary=rated.length?rated.length+' found ('+tally(rated)+')':'None found (checked '+where+')';
     if(milOn()){
       if(by.Engine||by['Diesel exhaust'])add('codes','info','The check engine light is on','It’s on because of the engine codes listed here.');
       else add('codes','concern','The check engine light is on','','Why is the check engine light on, and what would the repair cost?');
@@ -1093,7 +1093,7 @@
     if(CLEARED)notChecked.push('the engine’s self-test results (they reset when codes are cleared)');
     else if(failed.length){
       var cat=failed[0]==='Catalytic converter',g=failed.join(', ');
-      add('health',cat?'serious':'concern',failed.length+' of the engine’s own self-tests failed ('+g+')',
+      add('health',cat?'serious':'concern',failed.length+' of the engine’s own self-tests failed: '+lowerSys(g),
         cat?'The catalytic converter test failed. A new converter is one of the most expensive emissions repairs.':'The engine computer ran these tests itself and they did not pass.',
         'Has the car passed its last emissions test? Any work on the '+lowerSys(g)+'?');
     }else if(CAR.proto==='can'&&!CAR.diesel)add('health','good','All '+M06.reduce(function(a,g){return a+g[1].length;},0)+' engine self-tests passed');
@@ -1138,15 +1138,15 @@
     var e=C[c],pend=e.kind==='Pending',note='';
     var lv=sys==='Airbags'||e.u==='high'||e.u==='stop'?'serious':e.u==='medium'?'concern':'watch';
     if(sys!=='Airbags'){
-      if(CATCODES.indexOf(c)>=0&&LV[lv].n<3){lv='concern';note='Worth more than the driving advice says: a new catalytic converter is one of the most expensive emissions repairs.';}
+      if(CATCODES.indexOf(c)>=0&&LV[lv].n<3){lv='concern';note='Don’t put it off for long, though: a new catalytic converter is one of the most expensive emissions repairs.';}
       else if(sys==='Transmission'&&LV[lv].n<3){lv='concern';note='Transmission repairs are among the most expensive.';}
       else if(e.cost){if(LV[lv].n<3)lv='concern';note=e.cost;}
       if(sys==='Network'&&lv==='serious')lv='concern';
-      if(pend&&LV[lv].n>2)lv=LVN[LV[lv].n-1];
+      var lowered=pend&&LV[lv].n>2;if(lowered)lv=LVN[LV[lv].n-1];
     }
     var h=e.h;
     return {c:c,lv:lv,line:c+' · '+ILBL[lv]+(pend?' (pending)':'')+': '+h+(/[.…]$/.test(h)?'':'.')+' '+uLabel[e.u]+'.'+
-      (note?' '+note:'')+(pend?' Pending means the car saw this once and hasn’t confirmed it yet.':'')};
+      (note?' '+note:'')+(pend?' Pending means the car saw this once and hasn’t confirmed it yet'+(lowered?', so it’s rated one level lower for now.':'.'):'')};
   }
   function tally(rs){
     function n(lv,one,many){var k=rs.filter(function(r){return r.lv===lv;}).length;return k?k+' '+(k===1?one:many):'';}
@@ -1202,7 +1202,7 @@
     var L=['Start: 100'];
     ded.forEach(function(f){tot+=LV[f.lv].pts;L.push('− '+LV[f.lv].pts+'  '+LV[f.lv].label+': '+f.t);});
     if(!ded.length)L.push('Nothing took points off.');
-    if(good)L.push('− 0  '+good+' check'+(good===1?'':'s')+' came back good');
+    if(good)L.push('− 0  '+good+' good result'+(good===1?'':'s'));
     L.push(tot>100?'Score: 0 of 100 (the findings add up to '+tot+' points, and the score stops at 0)':!ded.length?'Score: 100 of 100':'Score: 100 − '+tot+' = '+r.score+' of 100');
     return '<details class="dcard"><summary style="font-weight:700;cursor:pointer">How the score of '+r.score+' was worked out</summary>'+
       '<div class="dtxt" style="margin-top:8px">'+L.map(esc).join('<br>')+'</div>'+
@@ -1268,7 +1268,7 @@
     });
   }
   function inspText(){
-    var r=INSP,L=[iname()+': '+CAR.name+' (demo)','VIN (from the car): '+V.vin].concat(IST.sell?['Made by: The seller']:[]).concat(['Result: '+r.v[0]+' (score '+r.score+' of 100)','What the score covers: '+icover(r),'Trouble codes: '+r.codes,'',r.v[0]+'. '+vsum(r.v)]);
+    var r=INSP,L=[iname()+': '+CAR.name+' (demo)','VIN (from the car): '+V.vin].concat(IST.sell?['Made by: The seller']:[]).concat(['Result: '+r.v[0]+' (score '+r.score+' of 100'+(r.full?'':' so far')+')','What the score covers: '+icover(r),'Trouble codes: '+r.codes,'',r.v[0]+'. '+vsum(r.v)]);
     if(r.notChecked.length){L.push('',IMISS.toUpperCase(),IMISSNOTE);r.notChecked.forEach(function(x){L.push('  • '+icap(x));});}
     var qs=r.f.filter(function(f){return f.ask;});
     L.push('',ITDT.toUpperCase(),ITD);
@@ -1634,7 +1634,7 @@
       '<div class="dcard"><div class="dslbl">Which modules have tests</div>'+
         (!LINKED?'<div class="dtxt">Scan the car first, from the My Car tab.</div>':
           (can?'<button class="dbtn soft sm" id="dBdCheck">'+(BIDI.checked?'Check again':'Check modules')+'</button>'+mods:'<div class="dtxt">Not checked: this car isn’t on CAN.</div>'))+
-        '<div class="dssub" style="margin-top:8px">Asks each module, without starting anything. “Yes” means the module has the service; each test still needs its ID from the service manual.</div></div>'+
+        '<div class="dssub" style="margin-top:8px">Asks each module, without starting anything. “Yes” means the module accepts test commands; each test still needs its ID from the service manual.</div></div>'+
       '<div class="dcard"><div class="dslbl">Your tests</div>'+
         '<div class="dbrow"><span><b>'+esc(BIDI_TEST.name)+'</b><br>'+esc(BIDI_TEST.req+' · '+BIDI_TEST.secs+' s · Key on, engine off')+'<br><span style="font-family:ui-monospace,Menlo,monospace">'+esc(BIDI_TEST.start.join(', '))+'</span></span></div>'+
         '<button class="dbtn sm" id="dBdRun"'+(run||!can||!LINKED?' disabled style="opacity:.5"':'')+'>Run</button>'+
