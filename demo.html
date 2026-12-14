@@ -542,11 +542,11 @@
       '</div></div>'+
       '<div class="dacts">'+
         '<button class="dact fill" id="dScan">'+ic('search',25)+'Scan My Car</button>'+
-        '<button class="dact ghost" id="dErase">'+ic('eye',25)+'Check for Erased Codes</button>'+
+        '<button class="dact ghost" id="dErase">'+ic('eye',25)+'Check for Cleared Codes</button>'+
       '</div>'+
       '<button class="dbtn soft sm" id="dDeep">'+ic('search',18)+' Deep Scan – every address (2–5 min)</button>'+
       '<button class="dinsp" id="dInspect">'+ic('shield',21)+'Buying this car? Inspect it</button>'+
-      '<div class="dacthint">Erased Codes shows if someone cleared the check engine light with another tool, for example before selling the car. Scan My Car checks this too.</div>'
+      '<div class="dacthint">Check for Cleared Codes shows if someone cleared the check engine light with another tool, for example before selling the car. Scan My Car checks this too.</div>'
     });
     document.getElementById('dScan').onclick=function(){rollFaults(CAR);scanning(results);};
     on('dDeep',function(){rollFaults(CAR);DEEP=true;scanning(results);});
@@ -1166,7 +1166,7 @@
       seg('dMode',[['buy','I’m buying'],['sell','I’m selling']],IST.sell?'sell':'buy')+
       '<div class="dcard"><div class="drowh" style="margin-bottom:11px"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('shield',24)+'</div>'+
         '<div style="font-weight:700;font-size:1.02rem">'+(IST.sell?'Show buyers what shape your car is in':'Check a used car before you buy')+'</div></div>'+
-        ['Compares the mileage stored in the car’s computers','Spots trouble codes that were erased recently to hide a problem','Checks the VIN stored in each computer',
+        ['Compares the mileage stored in the car’s computers','Spots trouble codes that were cleared recently to hide a problem','Checks the VIN stored in each computer',
          'Finds past airbag, crash and transmission faults, and failing self-tests','Checks fuel trims, misfires by cylinder, and the battery and charging system',
          'Looks for a tuned or replaced engine computer: software versions, engine starts counted, and a missing catalytic converter self-check',
          'Checks engine temperature, and passes on the snapshot the car saved when a fault happened',
