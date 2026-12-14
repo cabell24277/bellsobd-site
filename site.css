@@ -594,3 +594,22 @@
 .video-text p{margin-top:12px}
 .video-clip{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:9/16;margin-inline:auto;border-radius:16px;border:1px solid var(--line);background:#000}
 .video-text .fine{color:var(--muted);font-size:.85rem;line-height:1.45}
+
+/* Guides and trouble-code pages: one readable column of prose. */
+.guide{max-width:68ch}
+.guide .sec-head{max-width:none}
+.guide h2{font-size:clamp(1.25rem,3.2vw,1.55rem);font-weight:700;margin-top:34px}
+.guide h3{font-size:1.05rem;font-weight:700;margin-top:22px}
+.guide p{margin-top:12px}
+.guide ul,.guide ol{margin:12px 0 0;padding-left:1.3em}
+.guide li{margin-top:6px}
+.guide li::marker{color:var(--accent-ink)}
+.guide .answer{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;margin-top:22px}
+.guide .answer p:first-child{margin-top:0}
+.guide .tbl{overflow-x:auto;margin-top:14px}
+.guide table{border-collapse:collapse;width:100%;font-size:.93rem}
+.guide th,.guide td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.guide th{font-weight:600;background:var(--surface-2)}
+.guide .sources{color:var(--muted);font-size:.86rem;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+.guide .sources li{margin-top:4px;overflow-wrap:anywhere}
+.guide code{font-family:var(--mono);font-size:.92em}
