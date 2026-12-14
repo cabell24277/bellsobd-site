@@ -34,10 +34,10 @@
       "notes": ""
     },
     "ios-beta": {
-      "latest": "3.0.0+47",
+      "latest": "3.1.0+48",
       "minSupported": "1.0.0",
       "url": "https://bellsobd.com/iphone.html#getting-new-versions",
-      "notes": "please update. Build 47 (3.0 beta) adds seller mode (a Vehicle Condition Report for buyers), a vehicle history report counted in the inspection score, each tire's pressure on supported makes, a boost gauge for turbo cars without a boost sensor, adapters shown by their real name, a battery test that checks the adapter's voltage reading, 64 more manufacturer code meanings, CANsub support (new, still being tested), safer commands and fixes."
+      "notes": "please update. Build 48 (3.1 beta) adds tools for car lots (a lot list, Ready to list?, your business name, dealer licence and stock number on the report), what the car remembers since its codes were last cleared, a smog pre-check, hybrid battery life, Watch this car for new recalls, Connect by itself, a faster Pre-Purchase Report (the new name for the Pre-Purchase Inspection), a clearer score, help with the first scan, more Ford values, 193 more manufacturer code meanings, Saab and Isuzu as their own makes, more CANsub support (new, still being tested), clearer wording and fixes."
     }
   },
   "owner": {
