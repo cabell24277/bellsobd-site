@@ -138,13 +138,12 @@
 
 <script>
 // The invitation to test closes once 75 real testers have used the beta:
-// installs that finished a scan of a real car through a real adapter. The beta apps
-// count that anonymously (privacy.html): each such install downloads one tiny image,
-// once, and GitHub's public download count of it is the tally. A scheduled job on
-// GitHub also writes data-beta="closed" into this page once that happens, so it
-// stays closed for good even when the count can't be read.
+// installs that finished a scan of a real car through a real adapter. The public
+// download count the beta apps add to (privacy.html) can be raised by anyone, so it
+// doesn't close anything here: once the owner has confirmed the count, a job on
+// GitHub writes data-beta="closed" into this page.
 (function(){
-  var LIMIT = 75, root = document.documentElement;
+  var root = document.documentElement;
   // Only one message is ever in the page: the invitation while the beta is open, and these words once it's full.
   function words(){
     var h = document.getElementById('betaHead'), l = document.getElementById('betaLine');
@@ -157,18 +156,8 @@
     if (l) l.replaceChildren('The beta is full, and the downloads are still here. ', link('updates.html', 'What’s new →'));
   }
   function close(){ root.setAttribute('data-beta', 'closed'); words(); }
-  try { localStorage.removeItem('betaClosed'); localStorage.removeItem('betaClosed19'); if (localStorage.getItem('betaClosed75') === '1') close(); } catch (e) {}
-  if (root.getAttribute('data-beta') === 'closed') { words(); return; }
-  if (!window.fetch) return;
-  fetch('https://api.github.com/repos/cabell24277/bellsobd-site/releases/tags/usage')
-    .then(function(res){ return res.ok ? res.json() : null; })
-    .then(function(rel){
-      var total = 0;
-      ((rel && rel.assets) || []).forEach(function(a){
-        if (/^tester-(android|windows|iphone)\.gif$/.test(a.name || '')) total += +a.download_count || 0;
-      });
-      if (total >= LIMIT) { close(); try { localStorage.setItem('betaClosed75', '1'); } catch (e) {} }
-    }).catch(function(){});
+  try { localStorage.removeItem('betaClosed'); localStorage.removeItem('betaClosed19'); localStorage.removeItem('betaClosed75'); } catch (e) {}
+  if (root.getAttribute('data-beta') === 'closed') words();
 })();
 </script>
 </body>

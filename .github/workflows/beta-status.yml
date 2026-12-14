@@ -1,4 +1,4 @@
-name: Close the beta when it's full
+name: Close the beta when it's full (after the owner confirms)
 
 # Once 75 real testers have used the beta (installs that finished a scan of a real
 # car through a real adapter: the beta apps count that anonymously, once per install,
@@ -9,6 +9,10 @@ name: Close the beta when it's full
 #    and then the paywall. Older beta builds (without the paywall) must update.
 # Does nothing after that.
 #
+# The count is a public download count, so anyone can raise it by fetching the
+# image. Reaching 75 therefore only opens an issue asking the owner to check;
+# the beta closes when the owner runs this workflow by hand with close = yes.
+#
 # GitHub often skips or delays scheduled runs, so a run doesn't rely on the
 # schedule: it checks every 5 minutes for about 50 minutes, then starts the next
 # run itself (unless one is already running or waiting). The schedule is only a
@@ -18,9 +22,16 @@ on:
   schedule:
     - cron: "7 * * * *"
   workflow_dispatch:
+    inputs:
+      close:
+        description: "Close the beta now (only after checking the testers are real)"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
 permissions:
   contents: write
   actions: write
+  issues: write
 concurrency: beta-status
 jobs:
   check:
@@ -31,6 +42,7 @@ jobs:
       - name: Watch the real-tester count and close the beta when it's full
         env:
           GH_TOKEN: ${{ github.token }}
+          CLOSE_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.close == 'yes' }}
         run: |
           closed() { grep -q '<html lang="en" data-beta="closed">' index.html; }
           # Assets are listed a page at a time, so a release with many counters is read in full.
@@ -65,12 +77,24 @@ jobs:
           }
 
           if closed; then echo "Already closed."; exit 0; fi
+          if [ "$CLOSE_NOW" = "true" ]; then
+            echo "::notice title=Real beta testers::Closing the beta, as confirmed by the owner ($(count) counted)."
+            close_beta
+            exit 0
+          fi
+          ask() {
+            title="Beta tester count reached 75: check before closing"
+            open=$(gh issue list --state all --search "in:title \"$title\"" --json number --jq length 2>/dev/null || echo 0)
+            [ "$open" != "0" ] && return 0
+            gh issue create --title "$title" --body "The public tester count reads $1 (tester-*.gif downloads in the usage release). Anyone can raise that count, so check that the testers are real (installs, feedback, ratings) before closing. To close the beta, run this workflow by hand (Actions, Close the beta when it's full, Run workflow) with close = yes." \
+              || echo "::warning title=Real beta testers::$1 counted. Couldn't open an issue; check, then run this workflow with close = yes."
+          }
           for i in $(seq 1 10); do
             total=$(count)
             echo "$(date -u +%H:%M) UTC: $total of 75 real beta testers."
             if [ "$total" -ge 75 ]; then
-              echo "::notice title=Real beta testers::$total of 75: closing the beta."
-              close_beta
+              echo "::notice title=Real beta testers::$total of 75: waiting for the owner to confirm (see the issue)."
+              ask "$total"
               exit 0
             fi
             [ "$i" -lt 10 ] && sleep 300
