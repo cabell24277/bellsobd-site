@@ -478,6 +478,19 @@
     var i=new Image(1,1);i.referrerPolicy='no-referrer';
     i.src='https://github.com/cabell24277/bellsobd-site/releases/download/usage/'+name+'.gif';
   }
+  // A new screen starts at its top, as in the app: if the page is scrolled past the top of
+  // the phone (say, to reach the tab bar at the bottom of a long screen), bring it back up.
+  // Redrawing the same screen (answering an inspection question) keeps the place.
+  var LAST_TITLE=null;
+  function toPhoneTop(title){
+    var fresh=LAST_TITLE!==null&&title!==LAST_TITLE;
+    LAST_TITLE=title;
+    if(!fresh)return;
+    try{
+      var ph=screen.closest('.demo-phone')||screen,t=ph.getBoundingClientRect().top;
+      if(t<0)window.scrollTo(0,Math.max(0,(window.pageYOffset||document.documentElement.scrollTop)+t-12));
+    }catch(e){}
+  }
   function render(o){
     stopTick();
     var h='<div class="dnav">'+
@@ -490,6 +503,7 @@
     if(o.back){var b=document.getElementById('dBack');if(b)b.onclick=o.onBack;}
     var tb=screen.querySelectorAll('.dtabb'),k;
     for(k=0;k<tb.length;k++){tb[k].onclick=function(){var id=this.getAttribute('data-tab');tab=id;for(var j=0;j<TABS.length;j++){if(TABS[j].id===id){TABS[j].go();break;}}};}
+    toPhoneTop(o.title);
     if(o.after)o.after();
   }
   // The first screen, as in the apps: the 1996 link comes before any adapter steps.
