@@ -1264,6 +1264,7 @@
       (r.notChecked.length?'<div class="dcard"><div style="font-weight:700;margin-bottom:4px">'+esc(IMISS)+'</div><div class="dssub" style="margin:0 0 6px">'+esc(IMISSNOTE)+'</div>'+r.notChecked.map(function(x){return '<div class="dtxt" style="margin-top:4px">– '+esc(icap(x))+'</div>';}).join('')+'</div>':'')+
       '<div class="dcard"><div class="drowh" style="margin-bottom:6px"><span style="color:var(--ia)">'+ic('car',20)+'</span><div style="font-weight:700">'+esc(ITDT)+'</div></div><div class="dtxt">'+esc(ITD)+'</div></div>'+
       (qs.length?'<div class="dcard"><div class="dslbl">'+(IST.sell?'Questions a buyer is likely to ask':'Questions to ask the seller')+'</div>'+qs.map(function(f){return inspRow(f.lv,f.ask);}).join('')+'</div>':'')+
+      '<div class="dcard"><div class="dslbl">'+esc(IRESET)+'</div>'+resetLines().map(function(l){return inspRow('info',l);}).join('')+'</div>'+
       secs+
       (IST.sell?'<div class="dcard"><div class="dtxt">'+esc(ISELLNOTE)+'</div></div>':'')+
       '<div class="dcard"><div class="dslbl">What this check can’t see</div><div class="dssub" style="margin:0">'+esc(ILIMITS)+'<br><br>'+esc(IWHAT)+'</div>'+
@@ -1291,12 +1292,23 @@
       }
     });
   }
+  // What the car remembers about its last code clear, shown after the questions as in the apps
+  // (InspectionReport.resetLines): the counters, then the self-tests not finished.
+  var IRESET='Since the codes were last cleared',INOTREP='not reported by this car';
+  function resetLines(){
+    var p=CAR.pid,open=MONS.filter(function(m){return m[1]==='no';}).map(function(m){return m[0];});
+    return ['Distance: '+(p[0x31]?(CLEARED?'0 miles':'1,284 miles'):INOTREP),
+      'Engine running time: '+(p[0x4E]?(CLEARED?'0 min':'41 h 0 min'):INOTREP),
+      'Warm-ups: '+(p[0x30]?(CLEARED?'0':'87'):INOTREP),
+      open.length?'Monitors not finished: '+open.join(', '):'All supported self-tests have finished.'];
+  }
   function inspText(){
     var r=INSP,L=[iname()+': '+CAR.name+' (demo)','VIN (from the car): '+V.vin].concat(IST.sell?['Made by: The seller']:[]).concat(['Result: '+r.v[0]+' (score '+r.score+' of 100'+(r.full?'':' so far')+')','What the score covers: '+icover(r),'Trouble codes: '+r.codes,'',r.v[0]+'. '+vsum(r.v)]);
     if(r.notChecked.length){L.push('',IMISS.toUpperCase(),IMISSNOTE);r.notChecked.forEach(function(x){L.push('  • '+icap(x));});}
     var qs=r.f.filter(function(f){return f.ask;});
     L.push('',ITDT.toUpperCase(),ITD);
     if(qs.length){L.push('',IST.sell?'QUESTIONS A BUYER IS LIKELY TO ASK':'QUESTIONS TO ASK THE SELLER');qs.forEach(function(f){L.push('  • '+f.ask);});}
+    L.push('',IRESET.toUpperCase());resetLines().forEach(function(l){L.push('  '+l);});
     ISECT.forEach(function(s){
       var l=inspSorted(s[0]);if(!l.length)return;
       L.push('',s[1].toUpperCase());
@@ -1713,6 +1725,7 @@
   // ---- Tools tab ----
   var TOOLS=[
     {icon:'shield',c:'var(--igrn)',n:'Pre-Purchase Report',s:'Buying used? One tap checks for hidden problems, then save a PDF',go:function(){inspectStart('Tools',tools);}},
+    {icon:'car',c:'var(--ia)',n:'Lot list',s:'Your cars by VIN, with every saved report',go:function(){lotList();}},
     {icon:'steth',c:'var(--ired)',n:'Full Health Report',s:'One tap: every system, codes, parts, readiness',go:function(){report();}},
     {icon:'wrench',c:'#a2845e',n:'Maintenance',s:'Oil changes and more, with reminders',go:function(){maint();}},
     {icon:'oil',c:'var(--iorg)',n:'Oil / Service Light Reset',s:'Step-by-step for your cars',go:function(){oilReset();}},
@@ -2065,6 +2078,13 @@
           '<div class="dtxt" style="margin:6px 0">'+esc(M06X[g[0]]||'')+'</div>'+
           g[1].map(function(t){return '<div class="dfnd"><span style="color:'+LBL[t[3]][1]+'">'+ic(t[3]==='pass'?'ok':'tri',17)+'</span><div>'+esc(t[0])+' · '+esc(t[4])+(t[2]==='no limit'?'<small>Counted: '+esc(t[1])+' (no pass/fail limit for this)'+(t[3]==='close'?' · Worth watching':'')+'</small>':'<small>Result: '+esc(t[1])+'  •  Allowed: '+esc(t[2])+' · '+LBL[t[3]][0]+'</small>')+'</div></div>';}).join('')+'</details>';}).join('')+
       '<div class="dacthint">Your car keeps testing its own emissions parts while you drive. These results can show a part getting weak before the check engine light comes on. Results come from the last time each test ran.</div>');
+  }
+  // The seller's lot list (LotListView). The demo saves nothing, so it shows the app's empty list.
+  function lotList(){
+    toolScreen('Lot list',
+      '<div class="dssub" style="margin:0 0 10px">Your lot list, its reports and VINs stay on this device. They aren’t sent anywhere unless you share or export them.</div>'+
+      '<div class="dcard"><div class="dtxt">No cars yet. In the inspection, choose “I’m selling”, then Save to lot list.</div></div>'+
+      '<div class="dacthint">The demo doesn’t keep a lot list. In the app, every report you save for a car is kept by its VIN: compare a car’s two latest reports, see what’s left on the Ready to list? checklist, and export the list as a spreadsheet (CSV).</div>');
   }
   function softInfo(read){
     toolScreen('Vehicle Software Info',
