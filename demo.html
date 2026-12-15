@@ -2039,7 +2039,7 @@
     function rows(a){return a.map(function(x){return '<div class="dfnd"><span style="color:var(--ia)">'+ic('arrow',18)+'</span><div>'+esc(x[0])+'<small>'+esc(x[1])+'</small></div></div>';}).join('');}
     toolScreen('Relearns & Tests',
       '<div class="dcard"><div class="dslbl">Guided relearns</div><div class="dssub" style="margin:0 0 6px">Step-by-step, with live readings from the car where they help you see it worked.</div>'+rows(R)+'</div>'+
-      '<div class="dcard"><div class="dslbl">Tests</div>'+rows([['Drive Cycle Helper','Get readiness monitors done before an inspection'],['EVAP Leak Test','Seal the fuel vapor system for a smoke test']])+'</div>'+
+      '<div class="dcard"><div class="dslbl">Tests</div>'+rows([['Drive Cycle Helper','Finish the emissions self-checks before an inspection'],['EVAP Leak Test','Seal the fuel vapor system for a smoke test']])+'</div>'+
       '<div class="dacthint">Dealer-only jobs such as ABS bleeding, injector coding, electronic parking brake service mode and battery registration on European cars need each carmaker’s own secured commands. This app doesn’t guess at those, because a wrong command can disable a part.</div>');
   }
   function capab(done){
