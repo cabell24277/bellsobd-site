@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "3.1.0+48",
+      "latest": "3.1.1+50",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-48/BellsOBD-Beta-Update.apk",
-      "sha256": "45ddaeb69f4598ce3bb3acff64109e68763a819eacb9ab56c294f5edfc0e3fb5",
-      "notes": "please update. 3.1 beta adds tools for car lots (a lot list, Ready to list?, your business name, dealer licence and stock number on the report), what the car remembers since its codes were last cleared, a smog pre-check, hybrid battery life, Watch this car for new recalls, Connect by itself, a faster Pre-Purchase Report (the new name for the Pre-Purchase Inspection), a clearer score, help with the first scan, printing and Save as, up to four sensors on one graph, more Ford values, 193 more manufacturer code meanings, Saab and Isuzu as their own makes, more CANsub support (new, still being tested), clearer wording and fixes. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-50/BellsOBD-Beta-Update.apk",
+      "sha256": "e8cfb44835455b8e815ea827022b4ce2916c7ccc8e586318a3a8f8cd57bbdd9a",
+      "notes": "please update. 3.1.1 beta is a security update: the app accepts update files only from the Bell's OBD download releases, and on Windows an update never starts until you tap Update."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "3.1.0+48",
+      "latest": "3.1.1+50",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-48/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "c67ae03281c139ce300d2750fa1810c5801a4f0b02006996fcc84de6207ffe83",
-      "notes": "please update. 3.1 beta adds tools for car lots (a lot list, Ready to list?, your business name, dealer licence and stock number on the report), what the car remembers since its codes were last cleared, a smog pre-check, hybrid battery life, Watch this car for new recalls, Connect by itself, a faster Pre-Purchase Report (the new name for the Pre-Purchase Inspection), a clearer score, help with the first scan, printing and Save as, up to four sensors on one graph, more Ford values, 193 more manufacturer code meanings, Saab and Isuzu as their own makes, more CANsub support (new, still being tested), clearer wording and fixes. Tap Update now."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-50/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "4007c58c2ab4eea681f28d1efed66747beae852ef60658ba1e11949df73f94c4",
+      "notes": "please update. 3.1.1 beta is a security update: the app accepts update files only from the Bell's OBD download releases, and on Windows an update never starts until you tap Update."
     },
     "ios": {
       "latest": "1.0.0",
