@@ -1,0 +1,93 @@
+name: Tell Bing about changed pages (IndexNow)
+
+# IndexNow is how a site tells Bing (and Yandex, Seznam, Naver and Yep, which
+# share the submissions) that pages are new or changed, so they crawl them soon
+# instead of whenever they get around to it. Google doesn't use IndexNow: for
+# Google, use Search Console and its Sitemaps page.
+#
+# The key below is not a secret. IndexNow proves we own bellsobd.com by fetching
+# https://bellsobd.com/<key>.txt, the file at the root of this repo holding the
+# same key. Don't delete or rename that file, or submissions stop counting.
+#
+# On a push to main, it sends only the pages in sitemap.xml that the push
+# changed. Run it by hand (Actions, this workflow, Run workflow) to send every
+# page in sitemap.xml, for example after a big rewrite.
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+env:
+  HOST: bellsobd.com
+  KEY: 153250ba7c5eddade6d88a9875e61b7e
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: Work out which pages to send
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's|</\?loc>||g' > all-urls.txt
+          if [ "$EVENT" = "push" ] && [ -n "${BEFORE:-}" ] && ! echo "$BEFORE" | grep -q '^0*$' \
+             && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            : > urls.txt
+            if git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qx 'sitemap.xml'; then
+              cp all-urls.txt urls.txt
+            else
+              git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- '*.html' | while read -r f; do
+                case "$f" in */*) continue ;; esac
+                if [ "$f" = "index.html" ]; then u="https://$HOST/"; else u="https://$HOST/$f"; fi
+                if grep -qxF "$u" all-urls.txt; then echo "$u" >> urls.txt; fi
+              done
+            fi
+          else
+            cp all-urls.txt urls.txt
+          fi
+          echo "Pages to send: $(wc -l < urls.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
+          sed 's/^/- /' urls.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Wait for GitHub Pages to publish the change
+        run: |
+          set -euo pipefail
+          [ -s urls.txt ] || exit 0
+          # The key file has to be live before IndexNow checks it, and the
+          # changed pages should be live before Bing crawls them.
+          for i in $(seq 1 30); do
+            if [ "$(curl -fsS --max-time 15 "https://$HOST/$KEY.txt" 2>/dev/null | tr -d '[:space:]')" = "$KEY" ]; then
+              echo "Key file is live."; sleep 60; exit 0
+            fi
+            sleep 20
+          done
+          echo "The key file https://$HOST/$KEY.txt never came online." | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      - name: Send to IndexNow
+        run: |
+          set -euo pipefail
+          [ -s urls.txt ] || { echo "No sitemap pages changed; nothing to send." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+          jq -n --arg host "$HOST" --arg key "$KEY" --arg loc "https://$HOST/$KEY.txt" \
+            --rawfile urls urls.txt \
+            '{host:$host, key:$key, keyLocation:$loc, urlList:($urls | split("\n") | map(select(length>0)))}' > body.json
+          code=$(curl -sS -o resp.txt -w '%{http_code}' --max-time 30 \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data @body.json https://api.indexnow.org/indexnow)
+          echo "IndexNow answered HTTP $code" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat resp.txt || true
+          # 200 = received, 202 = received, key check still pending.
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
