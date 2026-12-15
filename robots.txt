@@ -1,4 +1,6 @@
 User-agent: *
+# The release feed holds download links for the apps' own updates; crawlers have no use for it.
+Disallow: /releases/
 Allow: /
 
 Sitemap: https://bellsobd.com/sitemap.xml
