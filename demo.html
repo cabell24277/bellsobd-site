@@ -2172,7 +2172,7 @@
     var n=protoNote(CAR);noteEl.textContent=n;noteEl.hidden=!n;
     if(nameEl)nameEl.textContent=CAR.name;
     var fit=document.getElementById('dcFit');
-    if(fit){var f=adapterFor(CAR);fit.innerHTML='Adapter to get for a '+esc(CAR.year+' '+CAR.make)+': <b>'+esc(f.n)+'</b>. '+esc(f.why)+' <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">Why, and where to buy →</a>';}
+    if(fit){var f=adapterFor(CAR);fit.innerHTML='Adapter to get for a '+esc(CAR.year+' '+CAR.make)+': <b>'+esc(f.n)+'</b>. '+esc(f.why)+' <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">Why, and other choices →</a> <a class="dc-amz" href="'+(f.id==='mx-plus'?'https://www.amazon.com/stores/page/61193995-044A-4256-8487-EC1E879C80F1?tag=bellsobd-20':'https://www.amazon.com/stores/page/B5182D07-F30E-4D51-9308-D45E8FC30D76?tag=bellsobd-20')+'" target="_blank" rel="sponsored noopener">View on Amazon →</a> <span class="dc-disc">As an Amazon Associate I earn from qualifying purchases.</span>';}
   }
   function pickCar(y,make,model){
     var car=buildCar(y,make,model);
