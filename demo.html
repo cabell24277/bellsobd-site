@@ -72,7 +72,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h1>Try the scanner, right here.</h1>
-      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, then <b>Scan My Car</b>, and open a code. Each scan makes up different problems. Pick a heavy-duty pickup to see the diesel checks. (The app's own Demo Mode is a gas engine; on a real diesel the app runs these checks for real.)</p>
+      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code.</p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -82,14 +82,15 @@
         <label class="cp-f cp-m"><span>Model</span><select id="dcModel"></select></label>
       </div>
       <p class="cp-note" id="dcNote" hidden></p>
-      <p class="cp-note">Made-up results; it doesn't connect to your car. Fully electric cars aren't in the demo: many answer few standard OBD-II requests.</p>
-      <p class="cp-fit" id="dcFit"></p>
+      <p class="cp-note">Made-up results; it doesn't connect to your car.</p>
     </form>
     <div class="demo-stage">
       <div class="demo-phone">
         <div class="demo-screen" id="demoScreen"></div>
       </div>
     </div>
+    <p class="cp-note" style="max-width:56ch;margin:16px auto 0;text-align:center">Each scan makes up different problems. Fully electric cars aren't in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app's own Demo Mode is a gas engine; on a real diesel the app runs them for real).</p>
+    <p class="cp-fit" id="dcFit" style="max-width:56ch;margin:18px auto 0"></p>
   </div>
 </section>
 
@@ -518,10 +519,10 @@
   function start(){
     LINKED=false;
     render({title:'My Car',lg:true,body:
-      '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996 with no 16-pin plug under the dash? Read its check engine light instead</span></button>'+
-      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
-      '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'
+      '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'+
+      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
+      '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996 with no 16-pin plug under the dash? Read its check engine light instead</span></button>'
     });
     on('dBlinkStart',function(){blink('My Car',start);});
     on('dSim',function(){count('web-demo-start');home();});
