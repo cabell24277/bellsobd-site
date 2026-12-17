@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "3.1.2+51",
+      "latest": "3.1.2+52",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-51/BellsOBD-Beta-Update.apk",
-      "sha256": "8c72970866c903b8b34cb6134fe8dae48ecf0ad1c7c4cde0de278f790599133c",
-      "notes": "please update. 3.1.2 beta makes the first scan easier: if the car doesn't answer, the app tells you to turn the key to ON and push the adapter all the way in; a car that didn't answer is never shown as all clear; opening Live Data or the Dashboard during a scan no longer stops it; and you can ask for a reminder to plug in when your adapter arrives."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-52/BellsOBD-Beta-Update.apk",
+      "sha256": "ca1ea9e9c52dac02e01990854711e1e9174b291fdbf4dd2bfbbc21e5fad2ca93",
+      "notes": "please update. Build 52: the app finds your adapter type by itself: leave Adapter type on Automatic, it remembers the kind that worked, and if a type you picked doesn't connect, it tries the others. It also makes the first scan easier: if the car doesn't answer, the app tells you to turn the key to ON and push the adapter all the way in; a car that didn't answer is never shown as all clear; opening Live Data or the Dashboard during a scan no longer stops it; and you can ask for a reminder to plug in when your adapter arrives."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "3.1.2+51",
+      "latest": "3.1.2+52",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-51/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "835780c2491b0bee29eb824f8128c3a83c3b0df9f2da15497f2c94390ee8c744",
-      "notes": "please update. 3.1.2 beta makes the first scan easier: if the car doesn't answer, the app tells you to turn the key to ON and push the adapter all the way in; a car that didn't answer is never shown as all clear; opening Live Data or the Dashboard during a scan no longer stops it; and you can ask for a reminder to plug in when your adapter arrives."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-52/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "13e5086a41e3bb444f4688d25b9d5cc34c1c3696a741756c3b0848ef610d7c49",
+      "notes": "please update. Build 52: Bluetooth LE adapters such as the Vgate iCar Pro BLE now connect without pairing them in Windows Settings first (if yours isn't found, pair it there and try again), and the app finds your adapter type by itself: leave Adapter type on Automatic, it remembers the kind that worked, and if a type you picked doesn't connect, it tries the others. It also makes the first scan easier: if the car doesn't answer, the app tells you to turn the key to ON and push the adapter all the way in; a car that didn't answer is never shown as all clear; opening Live Data or the Dashboard during a scan no longer stops it; and you can ask for a reminder to plug in when your adapter arrives."
     },
     "ios": {
       "latest": "1.0.0",
