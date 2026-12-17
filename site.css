@@ -695,3 +695,4 @@ ul.ticks.hp-cols{display:grid;grid-template-columns:1fr 1fr;gap:11px 28px}
 .shots-row figure{margin:0}
 .shots-row figcaption{margin-top:6px}
 .shots>figcaption{font-size:.85rem;color:var(--muted);margin-top:10px;max-width:660px;line-height:1.45}
+.app-shot a,.shots-row a{display:block;border-radius:14px}
