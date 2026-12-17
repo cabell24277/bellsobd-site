@@ -317,5 +317,19 @@
   if(first&&first.parentNode===box)box.insertBefore(first,box.firstChild);
 })();
 </script>
+<!-- Microsoft Store button count: one tiny image each time the Windows "Get it from the
+     Microsoft Store" button is clicked (see privacy.html). Skipped where the visit count is turned off. -->
+<script>
+(function(){
+  var a = document.querySelector('#dl-windows a.btn-primary');
+  if (!a) return;
+  a.addEventListener('click', function(){
+    try { if (localStorage.getItem('bellsobd.noCount') === '1') return; } catch (e) {}
+    var i = new Image(1, 1);
+    i.referrerPolicy = 'no-referrer';
+    i.src = 'https://github.com/cabell24277/bellsobd-site/releases/download/usage/web-store-windows.gif';
+  });
+})();
+</script>
 </body>
 </html>
