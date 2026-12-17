@@ -25,6 +25,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<style>
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:1.7em;text-indent:-1.7em}
+.checklist li::before{content:"\2610";display:inline-block;width:1.7em;text-indent:0;font-size:1.05em}
+.guide h3.cl{margin-top:20px}
+@media print{
+  body *{visibility:hidden}
+  #checklist,#checklist *{visibility:visible}
+  #checklist{position:absolute;left:0;top:0;width:100%;color:#000}
+  #checklist .noprint{display:none}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,7 +92,7 @@
       <h1>How to check a used car before you buy</h1>
     </div>
     <div class="answer">
-      <p><strong>Short answer:</strong> check the title history and open recalls by VIN (the car's ID number), make sure the VINs match, and read the dealer's Buyers Guide. Look for signs of rolled-back mileage or flood damage, test drive it, and scan its computers for cleared codes. Then have an independent mechanic inspect it before you pay.</p>
+      <p><strong>Short answer:</strong> check the title history and open recalls by VIN (the car's ID number), make sure the VINs match, and read the dealer's Buyers Guide. Look for signs of rolled-back mileage or flood damage, test drive it, and scan its computers for cleared codes. Then have an independent mechanic inspect it before you pay. There&#8217;s a <a href="#checklist">printable checklist</a> below.</p>
     </div>
 
     <h2>1. Check the title history and recalls</h2>
@@ -94,7 +106,7 @@
     <p>Dealers that sell more than five used cars a year must post a Buyers Guide in each one. It says whether the car is sold "as is" or with a warranty, and it overrides anything in your sales contract that says otherwise. Private sales don't have one. Some states limit or ban "as is" sales; your state attorney general can tell you the rules.</p>
 
     <h2>4. Have an independent mechanic inspect it</h2>
-    <p>Pay a mechanic you choose to inspect the car before you buy, even if it's "certified" or the dealer inspected it. If a seller won't allow an inspection, go elsewhere.</p>
+    <p>Pay a mechanic you choose to inspect the car before you buy, even if it's "certified" or the dealer inspected it. If a seller won't allow an inspection, go elsewhere. <a href="scan-vs-history-vs-mechanic.html">What a scan, a history report and a mechanic each catch</a>.</p>
 
     <h2>5. Check the mileage</h2>
     <p>NHTSA estimates that more than 450,000 vehicles are sold each year with false odometer readings. Look for wear on the pedals, seats and steering wheel that doesn't fit the miles, and compare the odometer with service records and the title. Federal law requires the seller to give you a written odometer statement when ownership changes; cars from the 2011 model year on need one until they are 20 years old. Many newer cars also store their mileage in their computers: see <a href="guide-mileage.html">the mileage a car's computers remember</a>.</p>
@@ -104,7 +116,7 @@
 
     <h2>7. Test drive it</h2>
     <ul>
-      <li>Before you start the engine, turn the key to ON: the dashboard warning lights, including the check engine light, should all light up for a few seconds, then go out once the engine starts. A light that never comes on, or stays on, needs checking.</li>
+      <li>Before you start the engine, turn the key to ON: the dashboard warning lights, including the check engine light, should all light up for a few seconds, then go out once the engine starts. A light that never comes on, or stays on, needs checking: see <a href="guide-check-engine-light-used-car.html">buying a car with the check engine light on</a>.</li>
       <li>The car should brake smoothly without pulling to one side, grinding or pulsing.</li>
       <li>Shifts should be smooth, without slipping, hard shifts or hesitation.</li>
     </ul>
@@ -112,8 +124,45 @@
     <h2>8. Check whether codes were cleared</h2>
     <p>Clearing trouble codes, or disconnecting the battery, turns the check engine light off and resets the car's emissions self-checks to "not ready". Many state emissions inspections turn away a car with too many unfinished self-checks. A light that was cleared just before a sale is a warning sign: see <a href="guide-cleared-codes.html">how to tell if a seller cleared the check engine light</a>.</p>
 
+    <section id="checklist" aria-labelledby="checklist-h">
+    <h2 id="checklist-h">Printable checklist</h2>
+    <p class="noprint">Take this with you. Printing this page prints just the checklist: use your browser&#8217;s Print command (Ctrl+P on a computer, or Share then Print on a phone).</p>
+    <h3 class="cl">Before you go</h3>
+    <ul class="checklist">
+      <li>Check the VIN for open safety recalls at nhtsa.gov/recalls (free).</li>
+      <li>Get a title history report through vehiclehistory.gov.</li>
+      <li>Bring your phone, your adapter and a flashlight.</li>
+    </ul>
+    <h3 class="cl">At the car</h3>
+    <ul class="checklist">
+      <li>The VIN on the dashboard matches the door sticker, the title and the registration.</li>
+      <li>Dealer car: read the Buyers Guide in the window. Is it &#8220;as is&#8221; or under warranty?</li>
+      <li>Key on, engine off: every warning light comes on, then goes out once the engine starts.</li>
+      <li>Wear on the pedals, seat and steering wheel fits the miles.</li>
+      <li>No mud under the seats, no musty smell, no damp or mismatched carpet.</li>
+      <li>Scan the car: trouble codes, signs codes were cleared, and the mileage in its computers.</li>
+    </ul>
+    <h3 class="cl">On the test drive</h3>
+    <ul class="checklist">
+      <li>Brakes are smooth, with no pulling, grinding or pulsing.</li>
+      <li>Shifts are smooth, with no slipping, hard shifts or hesitation.</li>
+      <li>No warning light comes on while you drive.</li>
+    </ul>
+    <h3 class="cl">Before you pay</h3>
+    <ul class="checklist">
+      <li>An independent mechanic you chose has inspected it.</li>
+      <li>You have the written odometer statement.</li>
+      <li>Every promise the seller made is in writing.</li>
+    </ul>
+    </section>
+
     <h2>How Bell's OBD helps</h2>
     <p>The app's Pre-Purchase Report reads the car's computers for steps 2, 5 and 8: the VIN stored in each computer, the mileage they remember, past and current trouble codes, and signs that codes were cleared recently. It walks you through the checks a scan can't do, in the order you walk around the car, and lists anything it couldn't check on its own. It doesn't replace a mechanic. <a href="sample-report.html">See a full sample report</a>.</p>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="download.html">Get the free app (Android, Windows)</a>
+      <a class="btn-second" href="demo.html">Try the demo first</a>
+    </div>
 
     <div class="buybox">
       <h3>What you need to scan the car</h3>
