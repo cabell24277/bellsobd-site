@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "3.1.1+50",
+      "latest": "3.1.2+51",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-50/BellsOBD-Beta-Update.apk",
-      "sha256": "e8cfb44835455b8e815ea827022b4ce2916c7ccc8e586318a3a8f8cd57bbdd9a",
-      "notes": "please update. 3.1.1 beta is a security update: the app accepts update files only from the Bell's OBD download releases, and on Windows an update never starts until you tap Update."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-51/BellsOBD-Beta-Update.apk",
+      "sha256": "8c72970866c903b8b34cb6134fe8dae48ecf0ad1c7c4cde0de278f790599133c",
+      "notes": "please update. 3.1.2 beta makes the first scan easier: if the car doesn't answer, the app tells you to turn the key to ON and push the adapter all the way in; a car that didn't answer is never shown as all clear; opening Live Data or the Dashboard during a scan no longer stops it; and you can ask for a reminder to plug in when your adapter arrives."
     },
     "windows": {
       "latest": "1.0.0",
@@ -21,11 +21,11 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "3.1.1+50",
+      "latest": "3.1.2+51",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-50/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "4007c58c2ab4eea681f28d1efed66747beae852ef60658ba1e11949df73f94c4",
-      "notes": "please update. 3.1.1 beta is a security update: the app accepts update files only from the Bell's OBD download releases, and on Windows an update never starts until you tap Update."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-51/BellsOBD-Beta-Update-Setup.exe",
+      "sha256": "835780c2491b0bee29eb824f8128c3a83c3b0df9f2da15497f2c94390ee8c744",
+      "notes": "please update. 3.1.2 beta makes the first scan easier: if the car doesn't answer, the app tells you to turn the key to ON and push the adapter all the way in; a car that didn't answer is never shown as all clear; opening Live Data or the Dashboard during a scan no longer stops it; and you can ask for a reminder to plug in when your adapter arrives."
     },
     "ios": {
       "latest": "1.0.0",
