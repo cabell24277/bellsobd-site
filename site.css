@@ -139,7 +139,7 @@
   @media (max-width:720px){.split{grid-template-columns:1fr}}
   .col{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
   .col.pro{border-color:var(--accent)}
-  .col h3{font-size:1.2rem;display:flex;align-items:center;gap:10px}
+  .col h3,.col h2.h3-size{font-size:1.2rem;display:flex;align-items:center;gap:10px}
   .tag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
   .tag.free{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
   .tag.pro{background:var(--accent-fill);color:var(--bg)}
@@ -492,7 +492,7 @@
   .beta-dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:20px 22px}
   /* Beta sign-up step before the download */
   .beta-dl>div{flex:1 1 320px;min-width:0}
-  .beta-dl h3{font-size:1.1rem}
+  .beta-dl h3,.beta-dl h2{font-size:1.1rem}
   .beta-dl p{margin-top:6px}
 
   /* footer */
