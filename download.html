@@ -25,6 +25,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<style>
+  .install-steps{margin-top:12px;padding:12px 14px;background:var(--surface-2);border-radius:12px;font-size:.9rem}
+  .install-steps h3{font-size:.95rem;margin:0}
+  .install-steps ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+  .install-steps p{margin-top:8px}
+  .qr-box{display:none;align-items:center;gap:14px;margin-top:12px}
+  .qr-box svg{flex:none;border-radius:6px}
+  .qr-box p{margin:0;font-size:.9rem}
+  @media (hover:hover) and (pointer:fine){.qr-box{display:flex}}
+  .opts{margin:8px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .label-shot{margin:4px 0 12px;max-width:260px}
+  .label-shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+  .label-shot figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bell's OBD","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 7 or newer, Windows 10 and 11","description":"A plain-English OBD-II scanner app: what the check engine light means, and a one-tap check of a used car before you buy. Free beta; needs an OBD-II adapter.","url":"https://bellsobd.com/","downloadUrl":"https://bellsobd.com/download.html"}</script>
 </head>
 <body>
@@ -79,8 +93,9 @@
     <div class="sec-head" style="max-width:54ch">
       <span class="eyebrow">Free beta</span>
       <h1>Get Bell's OBD.</h1>
+      <p>Check a used car before you pay for it, or find out why your own check engine light is on. You need two things: this free app and a low-cost OBD-II adapter that plugs in under the dashboard.</p>
       <p><span id="betaLine">Everything is free during the beta. We're looking for vehicle owners with different makes, models and years: <a href="beta.html">how to help test →</a></span></p>
-      <p><strong>Already have an OBD2 adapter?</strong> No need to buy one first: most adapters sold for phone apps work. Install, plug it in, turn the key to On and tap <strong>Connect &amp; scan</strong>. The app tests your adapter and tells you what it can reach. No adapter yet? <a href="adapter.html">Which one for your car →</a></p>
+      <p><strong>Already have an OBD2 adapter?</strong> No need to buy another one first: adapters built on the common ELM327 command set usually work. On iPhone, the adapter must be Bluetooth LE or Wi-Fi. Install, plug it in, turn the key to On and tap <strong>Connect &amp; scan</strong>. The app tests your adapter and tells you what it can reach. No adapter yet? <a href="#no-adapter">Here&#8217;s the plan →</a></p>
       <p class="beta-note">Beta software, provided as is. By installing, you agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
     <figure class="shots" aria-labelledby="shots-cap">
@@ -97,14 +112,16 @@
         <h2>Windows beta: download now</h2>
         <p>Windows 10 and 11 (64-bit). No administrator password needed. It downloads its own updates and installs one when you tap Restart to update.</p>
         <p class="beta-note" style="max-width:none">About a minute to install.<span class="dlver" data-k="windows-beta" hidden></span></p>
-        <details class="why-warn">
-          <summary>Why do I see a security warning?</summary>
-          <p>Bell's OBD is an independent beta and isn't in the Microsoft Store yet. Windows doesn't recognize it, so it asks before running it, as it does for any new app downloaded from a website. Builds are <a href="#build-checks">tested and virus-scanned</a> before they're posted.</p>
+        <div class="install-steps">
+          <h3>You&#8217;ll see 1 or 2 warning screens first</h3>
+          <p>Windows warns you because Bell&#8217;s OBD is new and not in the Microsoft Store yet, not because of anything in the file. <a href="#build-checks">How each build is checked</a>.</p>
+          <!-- Screenshot goes here: the owner's own cropped "Windows protected your PC" box, WebP under 60 KB, captioned with the device. -->
           <ol>
-            <li>On the blue <em>“Windows protected your PC”</em> box, click <strong>More info</strong>.</li>
-            <li>Click <strong>Run anyway</strong>.</li>
+            <li>If your browser says the file isn&#8217;t commonly downloaded, choose <strong>Keep</strong>. (Microsoft Edge may ask once more: choose <strong>Keep anyway</strong>.)</li>
+            <li>On the blue <em>&#8220;Windows protected your PC&#8221;</em> box, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
           </ol>
-        </details>
+          <p>If Windows says <strong>Smart App Control</strong> blocked it, there&#8217;s no Run anyway button: Windows doesn&#8217;t let you allow just one app. Use the <a href="#dl-android">Android app</a> or the <a href="demo.html">browser demo</a> instead. Turning Smart App Control off in Windows Security turns it off for every app.</p>
+        </div>
       </div>
       <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" data-dl="Windows">Download for Windows</a>
     </div>
@@ -113,28 +130,46 @@
         <h2>Android beta: download now</h2>
         <p>Android 7 and newer. Tap the button on your phone, then open the downloaded file.</p>
         <p class="beta-note" style="max-width:none">About a minute to install.<span class="dlver" data-k="android-beta" hidden></span></p>
-        <details class="why-warn">
-          <summary>Why do I see a security warning?</summary>
-          <p>Bell's OBD is an independent beta that isn't in Google Play yet, so Android asks before installing it, the same as for any app downloaded from a website. Builds are <a href="#build-checks">tested and virus-scanned</a> before they're posted.</p>
+        <div class="install-steps">
+          <h3>You&#8217;ll see 1 to 3 warning screens first</h3>
+          <p>Android warns you because Bell&#8217;s OBD is new and not in Google Play yet, not because of anything in the file. <a href="#build-checks">How each build is checked</a>.</p>
+          <!-- Screenshot goes here: the owner's own cropped "Allow from this source" screen, WebP under 60 KB, captioned with the phone model. -->
           <ol>
-            <li>When Android asks, tap <strong>Settings</strong> and turn on <strong>Allow from this source</strong>. (On Android 7, turn on <strong>Settings › Security › Unknown sources</strong> instead.)</li>
-            <li>Go back and tap <strong>Install</strong>.</li>
+            <li>If your browser says this type of file can harm your device, choose to download it anyway.</li>
+            <li>When Android asks, tap <strong>Settings</strong> and turn on <strong>Allow from this source</strong>. (On Android 7, turn on <strong>Settings › Security › Unknown sources</strong> instead.) Go back and tap <strong>Install</strong>.</li>
             <li>If Google Play Protect (Android&#8217;s app checker) asks, tap <strong>Install anyway</strong>.</li>
           </ol>
-        </details>
+        </div>
+        <div class="qr-box">
+          <svg class="qr-code" viewBox="0 0 41 41" width="132" height="132" role="img" aria-label="QR code that opens this page&#8217;s Android download on your phone" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h3v1h-3zM22 4h4v1h-4zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h3v1h-3zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h3v1h-3zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM18 6h3v1h-3zM23 6h3v1h-3zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM22 7h2v1h-2zM25 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h7v1h-7zM24 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h4v1h-4zM23 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM22 11h5v1h-5zM28 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h4v1h-4zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h2v1h-2zM30 12h5v1h-5zM7 13h1v1h-1zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h3v1h-3zM17 14h5v1h-5zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM8 15h1v1h-1zM13 15h5v1h-5zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM29 15h1v1h-1zM32 15h4v1h-4zM5 16h2v1h-2zM8 16h3v1h-3zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h3v1h-3zM23 16h7v1h-7zM31 16h3v1h-3zM35 16h2v1h-2zM5 17h5v1h-5zM12 17h1v1h-1zM16 17h2v1h-2zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h1v1h-1zM27 17h1v1h-1zM30 17h1v1h-1zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h2v1h-2zM7 18h5v1h-5zM13 18h3v1h-3zM18 18h4v1h-4zM24 18h1v1h-1zM29 18h2v1h-2zM34 18h2v1h-2zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h1v1h-1zM15 19h2v1h-2zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM29 19h2v1h-2zM32 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM26 20h4v1h-4zM31 20h2v1h-2zM36 20h1v1h-1zM4 21h3v1h-3zM8 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h3v1h-3zM27 21h1v1h-1zM30 21h2v1h-2zM33 21h2v1h-2zM36 21h1v1h-1zM4 22h4v1h-4zM9 22h5v1h-5zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM28 22h5v1h-5zM34 22h2v1h-2zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM23 23h4v1h-4zM30 23h5v1h-5zM5 24h2v1h-2zM10 24h2v1h-2zM15 24h4v1h-4zM22 24h2v1h-2zM25 24h1v1h-1zM27 24h3v1h-3zM31 24h3v1h-3zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h4v1h-4zM14 25h1v1h-1zM18 25h3v1h-3zM24 25h4v1h-4zM30 25h2v1h-2zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM7 26h1v1h-1zM9 26h3v1h-3zM16 26h2v1h-2zM21 26h1v1h-1zM23 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h3v1h-3zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h2v1h-2zM30 27h1v1h-1zM32 27h4v1h-4zM4 28h1v1h-1zM9 28h5v1h-5zM15 28h4v1h-4zM21 28h1v1h-1zM23 28h1v1h-1zM28 28h5v1h-5zM35 28h2v1h-2zM12 29h2v1h-2zM18 29h1v1h-1zM20 29h5v1h-5zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h3v1h-3zM4 30h7v1h-7zM13 30h1v1h-1zM17 30h3v1h-3zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h2v1h-2zM18 31h6v1h-6zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h4v1h-4zM17 32h1v1h-1zM20 32h1v1h-1zM24 32h3v1h-3zM28 32h6v1h-6zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h3v1h-3zM18 33h2v1h-2zM21 33h2v1h-2zM27 33h3v1h-3zM32 33h3v1h-3zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h3v1h-3zM19 34h3v1h-3zM24 34h1v1h-1zM26 34h3v1h-3zM30 34h2v1h-2zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h4v1h-4zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h4v1h-4zM19 36h1v1h-1zM21 36h1v1h-1zM26 36h3v1h-3zM31 36h1v1h-1zM35 36h1v1h-1z"/></svg>
+          <p><strong>On a computer?</strong> Point your Android phone&#8217;s camera at this code to open this download on the phone.</p>
+        </div>
       </div>
       <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta.apk" data-dl="Android">Download for Android</a>
     </div>
     <div class="beta-dl" id="iphone">
       <div>
-        <h2>Attention iPhone users</h2>
-        <p>The iPhone app is in private beta right now. If you want Bell&#8217;s OBD on your iPhone, email <a href="mailto:support@bellsobd.com?subject=iPhone">support@bellsobd.com</a> for instructions.</p>
-        <p>It isn&#8217;t on the App Store yet, so it&#8217;s installed from a computer: you need a Windows PC or Mac, a cable for your iPhone and a free Apple ID. The first install takes about 15 minutes, and with a free Apple ID you reinstall it every 7 days. Need it today? The Android and Windows apps install in about a minute.</p>
-        <p class="beta-note" style="max-width:none">iOS 16 or newer. Not on the App Store yet.</p>
+        <h2>On an iPhone or Mac?</h2>
+        <p id="macNote" hidden><strong>No Mac app yet.</strong> On this Mac, try it in your browser, or send yourself the link for a Windows PC or Android phone.</p>
+        <ol class="opts">
+          <li><strong>Try it now in your browser.</strong> The <a href="demo.html">free demo</a> runs a made-up used-car check, and the <a href="sample-report.html">sample report</a> shows a full report. Nothing to install.</li>
+          <li><strong>Have a Windows PC or Android phone too?</strong> <a href="mailto:?subject=Bell%27s%20OBD%20download%20link&amp;body=https%3A%2F%2Fbellsobd.com%2Fdownload.html">Email myself the link</a>. It opens your own email app with the link filled in, so we don&#8217;t see or keep your address.</li>
+          <li><strong>Want it on your iPhone?</strong> The iPhone app is in private beta. <a href="mailto:support@bellsobd.com?subject=iPhone%20beta&amp;body=iPhone%20model%3A%20%0AiOS%20version%3A%20%0AComputer%20(Windows%20PC%20or%20Mac)%3A%20%0A">Email us for the iPhone beta</a>, and fill in your iPhone model, iOS version and computer. It isn&#8217;t on the App Store yet, so you install it from a Windows PC or Mac with a cable and a free Apple ID. The first install takes about 15 minutes, and with a free Apple ID you reinstall it every 7 days. On iPhone, the adapter must be Bluetooth LE or Wi-Fi.</li>
+        </ol>
+        <p class="beta-note" style="max-width:none">iPhone app: iOS 16 or newer. <a href="iphone.html">More about the iPhone beta</a>.</p>
       </div>
-      <a class="btn-primary" href="mailto:support@bellsobd.com?subject=iPhone">Email us for iPhone</a>
+      <a class="btn-primary" href="demo.html">Try it in your browser</a>
     </div>
     </div>
+    <section id="no-adapter" aria-labelledby="no-adapter-h" style="margin-top:28px">
+      <h2 id="no-adapter-h">No adapter yet? Here&#8217;s the plan.</h2>
+      <ol style="padding-left:1.3em;display:flex;flex-direction:column;gap:8px">
+        <li><strong>Order an adapter now.</strong> It&#8217;s the only thing you buy. See <a href="#buy-adapter">our budget pick</a> below, or <a href="adapter.html">pick one for your car</a>.</li>
+        <li><strong>Try the demo while you wait.</strong> The <a href="demo.html">free demo</a> runs a made-up used-car check in your browser, and the <a href="sample-report.html">sample report</a> shows every line the app writes.</li>
+        <li><strong>Practice on your own car when it arrives.</strong> Install the app, plug in the adapter and run a scan at home. Then you&#8217;ll know how it works before you&#8217;re standing next to a car you might buy.</li>
+        <li><strong>Before you go look at a car, open the app once with a signal</strong> (Wi-Fi or mobile data). The beta checks for updates every 20 uses, and some car lots have no signal. <a href="faq.html#internet">Why it needs this</a>.</li>
+      </ol>
+    </section>
     <section id="first-scan" aria-labelledby="first-scan-h" style="margin-top:28px">
       <h2 id="first-scan-h">Your first scan</h2>
       <ol style="padding-left:1.3em;display:flex;flex-direction:column;gap:8px">
@@ -159,9 +194,13 @@
         <li>Still stuck? Tap <strong>Send feedback</strong> in the app to send us its diagnostic log, or email <a href="mailto:support@bellsobd.com?subject=Won%27t%20connect">support@bellsobd.com</a>.</li>
       </ul>
     </section>
-    <div class="buybox">
+    <div class="buybox" id="buy-adapter">
       <h3>You&#8217;ll also need an adapter</h3>
-      <p>The app talks to the car through a small OBD-II adapter that plugs in under the dashboard. Our budget pick is the <strong>Vgate iCar Pro Bluetooth 4.0 (BLE)</strong>: it&#8217;s the low-cost adapter we&#8217;ve tested ourselves. On one car it dropped some readings at highway speed, and the app got them back; <a href="adapter.html#tested">details on the adapter page</a>. On its listing, choose the Bluetooth 4.0 (BLE) version.</p>
+      <p>The app talks to the car through a small OBD-II adapter that plugs in under the dashboard. Our budget pick is the <strong>Vgate iCar Pro Bluetooth 4.0 (BLE)</strong>: it&#8217;s the low-cost adapter we&#8217;ve tested ourselves, so far with the iPhone app. We haven&#8217;t checked it on Android or Windows yet. On one car it dropped some readings at highway speed, and the app got them back; <a href="adapter.html#tested">details on the adapter page</a>. On its listing, choose the Bluetooth 4.0 (BLE) version.</p>
+      <figure class="label-shot">
+        <img src="img/vgate-icar-pro-ble-label.webp" width="720" height="540" loading="lazy" decoding="async" alt="Label on the box: iCar Pro BLE, Designed and Assembled by Vgate">
+        <figcaption>Our photo of the box label: look for &#8220;iCar Pro BLE&#8221;. The Bluetooth 3.0 version won&#8217;t work with iPhone.</figcaption>
+      </figure>
       <p class="buyrow"><a class="amz" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a> <a href="adapter.html">Compare all adapters</a></p>
       <p class="disc">As an Amazon Associate I earn from qualifying purchases. Vgate sent us two free iCar Pro adapters; that doesn&#8217;t change what we recommend. Check the listing for the current price.</p>
     </div>
@@ -187,7 +226,7 @@
   <div class="wrap">
     <div class="more-grid">
       <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>You'll need one to connect to the car.</span></a>
-      <a class="more" href="iphone.html"><strong>iPhone: private beta</strong><span>Email us for instructions.</span></a>
+      <a class="more" href="iphone.html"><strong>iPhone: private beta</strong><span>What it takes, and how to ask for it.</span></a>
       <a class="more beta-recruit" href="beta.html"><strong>Help test the beta</strong><span>What testers get, and what we ask.</span></a>
     </div>
   </div>
@@ -270,12 +309,14 @@
 })();
 </script>
 <script>
-// Show the visitor's own kind of device first. Reads only the browser's user agent; nothing is sent or stored.
+// Show the visitor's own kind of device first, and the "No Mac app yet" line on a Mac computer.
+// Reads only the browser's user agent and touch support; nothing is sent or stored.
 (function(){
   var ua=navigator.userAgent||'',box=document.getElementById('dlcards'),first=null;
   if(!box)return;
   if(/Android/i.test(ua))first=document.getElementById('dl-android');
   else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))first=document.getElementById('iphone');
+  else if(/Macintosh/.test(ua)){first=document.getElementById('iphone');var mac=document.getElementById('macNote');if(mac)mac.hidden=false;}
   if(first&&first.parentNode===box)box.insertBefore(first,box.firstChild);
 })();
 </script>
