@@ -42,31 +42,33 @@
       Bell's OBD
     </a>
     <nav class="top" aria-label="Main">
-      <a href="demo.html">Demo</a>
       <a href="inspection.html">Used-car check</a>
-      <a href="features.html">Features</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="demo.html">Demo</a>
       <a href="adapter.html">Adapter</a>
+      <a href="guides.html">Guides</a>
       <a href="pricing.html">Pricing</a>
       <a href="download.html">Download</a>
-      <a href="updates.html">What's new</a>
     </nav>
     <details class="menu">
       <summary>Menu</summary>
       <nav aria-label="All pages">
       <a href="/" aria-current="page">Home</a>
-      <a href="demo.html">Demo</a>
       <a href="inspection.html">Used-car check</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="demo.html">Demo</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="guides.html">Guides</a>
+      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
+      <a href="download.html">Download</a>
+      <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
       <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="pricing.html">Pricing</a>
       <a href="compare.html">How we compare</a>
-      <a href="download.html">Download</a>
       <a href="updates.html">What's new</a>
       <a href="beta.html">Help test the beta</a>
       <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="guides.html">Guides</a>
       <a href="faq.html">Questions</a>
       <a href="about.html">Why I built this</a>
       </nav>
@@ -78,15 +80,31 @@
 <section class="hero hero-shot">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Used-car check · OBD2 scanner for Android and Windows</span>
+      <span class="eyebrow">The used-car check you run yourself</span>
       <h1>Before you buy that used car, scan it.</h1>
-      <p class="lede">Don&#8217;t go on the seller&#8217;s word alone. Plug a low-cost OBD2 adapter into the port under the dashboard, tap <strong>Check This Car</strong>, and get a plain-English report: trouble codes, signs the codes were cleared recently, mileage that doesn&#8217;t add up (on cars that store it), what couldn&#8217;t be checked, and questions to ask before you buy.</p>
+      <p class="lede">Don&#8217;t go on the seller&#8217;s word alone. Plug a low-cost adapter into the port under the dashboard and tap <strong>Check This Car</strong>. You get a report in plain English: trouble codes, signs the codes were cleared not long ago, mileage that doesn&#8217;t add up (on cars that store it), what it couldn&#8217;t check, and questions to ask the seller.</p>
+      <p class="hp-big">Scan the cars you&#8217;re serious about. Pay a mechanic for the one you&#8217;re about to buy.</p>
       <div class="cta-row">
-        <a class="btn-primary" href="inspection.html">Check a used car</a>
-        <a class="btn-second" href="download.html">Get the free app <span class="cta-sub">Android, Windows</span></a>
-        <a class="btn-second" href="demo.html">Try the free demo <span class="cta-sub">in your browser</span></a>
+        <a class="btn-primary" id="heroGet" href="download.html">Get the free app</a>
+        <a class="btn-second" id="heroDemo" href="demo.html">Try the free demo <span class="cta-sub">in your browser</span></a>
       </div>
-      <p class="platforms-note">Free to scan on <a href="download.html">Android and Windows</a>. On an iPhone? Use a Windows laptop, as in <a href="#video">the video below</a>, or <a href="iphone.html">email us for the iPhone beta</a>, which you install from a computer. An OBD2 adapter is required and sold separately. No Bell&#8217;s OBD account needed.</p>
+      <script>
+      // Names the main button for this kind of device. Reads only the browser's user agent
+      // and touch support. Nothing is sent or stored.
+      (function(){
+        var a=document.getElementById('heroGet'),d=document.getElementById('heroDemo'),ua=navigator.userAgent||'';
+        if(!a)return;
+        if(/Android/i.test(ua)){a.textContent='Download for Android';a.href='download.html#dl-android';}
+        else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){
+          a.textContent='Try it in your browser';a.href='demo.html';
+          if(d){d.textContent='See a sample report';d.href='sample-report.html';}
+        }
+        else if(/Windows/i.test(ua)){a.textContent='Download for Windows';a.href='download.html#dl-windows';}
+      })();
+      </script>
+      <p class="platforms-note"><a href="inspection.html">See everything the report checks →</a></p>
+      <p class="platforms-note">You need two things: this free app on an <a href="download.html">Android phone or Windows PC</a>, and a low-cost OBD2 adapter, sold separately. No Bell&#8217;s OBD account needed.</p>
+      <p class="platforms-note"><strong>On an iPhone?</strong> Try the <a href="demo.html">demo</a> and the <a href="sample-report.html">sample report</a> in your browser now. The iPhone app is a private beta that you install from a computer: <a href="iphone.html">email us to join</a>. Or use a Windows laptop, as in <a href="#video">the video below</a>.</p>
       <p class="platforms-note"><strong>Check engine light on your own car?</strong> <a href="#owners">The same app explains it in plain English →</a></p>
     </div>
     <div class="hero-side">
@@ -151,6 +169,7 @@
     <span class="eyebrow">At the lot or the driveway</span>
     <h2 id="how-h">How to use it on a car you&#8217;re thinking of buying</h2>
     <ol class="hsteps">
+      <li><strong>Before you go, practice at home.</strong> No adapter yet? Order one now (<a href="adapter.html">which one to get</a>) and try the <a href="demo.html">demo</a> while you wait. When it arrives, scan your own car first. Then open the app once with a signal (Wi-Fi or mobile data): the beta checks for updates every 20 uses, and some car lots have no signal. <a href="download.html#no-adapter">The full plan</a>.</li>
       <li><strong>Ask the seller if you can plug in a scanner.</strong> Most will say yes. If they say no, that tells you something too.</li>
       <li><strong>Test drive it until the engine is warm,</strong> then leave it running.</li>
       <li><strong>Tap &#8220;Check This Car&#8221;.</strong> It takes a minute or two.</li>
@@ -192,7 +211,7 @@
     <div class="prereq prereq-wide" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7zM12 16v5"/></svg>
       <div class="prereq-body">
-      <p><strong>Already have an OBD2 adapter? Try it first.</strong> Most adapters sold for phone apps (the common ELM327 kind, Bluetooth, Wi-Fi or USB) work with Bell's OBD on Android and Windows. A few work only with their maker's own app. When it connects, the app tests it and tells you what it can reach on your car. <a href="download.html">Download the free beta →</a></p>
+      <p><strong>Already have an OBD2 adapter? Try it first.</strong> Adapters built on the common ELM327 command set (Bluetooth, Wi-Fi or USB) usually work with Bell's OBD on Android and Windows. On iPhone, the adapter must be Bluetooth LE or Wi-Fi. A few adapters work only with their maker's own app. When it connects, the app tests it and tells you what it can reach on your car. <a href="download.html">Download the free beta →</a></p>
       <p><strong>To scan your own car, you'll need an adapter</strong>, a small plug for the port under the dashboard (not included). A budget one reads engine codes. How far it reaches into ABS (anti-lock brakes), airbags and other systems depends on your car and adapter. The app tells you what it can't reach. <a href="adapter.html">Which one for your car →</a></p>
       <ul class="tiers"><li><span class="tier">Budget</span><a href="adapter.html#g-vgate-ble">Vgate iCar Pro Bluetooth 4.0</a><span class="tdesc">The cheapest pick from a known brand.</span><span class="badges">iPhone · Android · PC</span></li><li><span class="tier">Mid-range</span><a href="adapter.html#g-obdlink-cx">OBDLink CX</a><span class="tdesc">Faster, and reaches more manufacturer modules, says OBDLink.</span><span class="badges">iPhone · Android · PC</span></li><li><span class="tier">Every system</span><a href="adapter.html#g-mx-plus">OBDLink MX+</a><span class="tdesc">By OBDLink&#8217;s specifications, everything the app reaches, including the extra body networks on some Ford, Mazda, GM, Jaguar and Land Rover models. On iPhone, see the <a href="adapter.html#g-vlinker-mc">vLinker MC+</a>.</span><span class="badges">Android · PC</span></li></ul>
       <p style="margin-top:10px">We&#8217;ve tested the Vgate ourselves. The OBDLink and vLinker picks aren&#8217;t tested by us yet: they come from their makers&#8217; specifications. <a href="adapter.html#tested">Our tests →</a></p>
@@ -250,6 +269,7 @@
     <div class="more-grid">
       <a class="more" href="guide-check-used-car.html"><strong>How to check a used car</strong><span>A step-by-step list for the lot or the driveway.</span></a>
       <a class="more" href="guide-cleared-codes.html"><strong>Did the seller clear the codes?</strong><span>How to tell, and what to ask.</span></a>
+      <a class="more" href="scan-vs-history-vs-mechanic.html"><strong>Scan, history report or mechanic?</strong><span>What each one catches, and what it misses.</span></a>
       <a class="more" href="guide-mileage.html"><strong>Mileage the computers remember</strong><span>Next to the odometer, on cars that store it.</span></a>
       <a class="more" href="sellers.html"><strong>Selling a car?</strong><span>A condition report to show buyers.</span></a>
       <a class="more" href="how-it-works.html"><strong>How it works</strong><span>A one-minute animated tour.</span></a>
@@ -273,23 +293,25 @@
   <div class="wrap">
     <div class="fcol">
       <div class="brand">Bell's OBD</div>
-      <p class="legal">The honest, plain-English OBD-II scanner. An OBD-II adapter is required and sold separately.</p>
+      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
     </div>
     <nav aria-label="Footer">
       <a href="/" aria-current="page">Home</a>
-      <a href="demo.html">Demo</a>
       <a href="inspection.html">Used-car check</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="demo.html">Demo</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="guides.html">Guides</a>
+      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
+      <a href="download.html">Download</a>
+      <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
       <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="pricing.html">Pricing</a>
       <a href="compare.html">How we compare</a>
-      <a href="download.html">Download</a>
       <a href="updates.html">What's new</a>
       <a href="beta.html">Help test the beta</a>
       <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="guides.html">Guides</a>
       <a href="faq.html">Questions</a>
       <a href="about.html">Why I built this</a>
       <a href="privacy.html">Privacy Policy</a>
