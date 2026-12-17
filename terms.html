@@ -6,6 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Terms of Use · Bell's OBD</title>
 <meta name="description" content="Bell's OBD terms of use: the app is provided as is; by downloading and using it you agree to these terms.">
 <link rel="canonical" href="https://bellsobd.com/terms.html">
@@ -71,9 +74,17 @@
   .menu[open] summary{border-color:var(--accent)}
   .menu nav{position:absolute;left:0;right:0;top:100%;z-index:30;margin:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;padding:6px 20px 14px}
   .menu nav a{padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;font-size:.95rem}
+  /* Skip link, filled-button color with readable contrast, footer link touch size. */
+  :root{--accent-fill:#a85c0c}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-fill:var(--accent)}}
+  :root[data-theme="dark"]{--accent-fill:var(--accent)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--surface,#fff);color:var(--fg,#191b1e);padding:10px 16px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
+  .skip:focus{left:0}
+  footer nav a{display:inline-block;padding-block:2px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="/" style="text-decoration:none;color:inherit">
@@ -109,6 +120,7 @@
       <a href="updates.html">What's new</a>
       <a href="beta.html">Help test the beta</a>
       <a href="older-cars.html">1981 to 1995 cars</a>
+      <a href="guides.html">Guides</a>
       <a href="faq.html">Questions</a>
       <a href="about.html">Why I built this</a>
       </nav>
@@ -116,7 +128,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
     <h1>Terms of Use</h1>
     <p class="updated">Last updated: December 16, 2026</p>
@@ -194,6 +206,7 @@
   <div class="wrap">
     <span>© 2026 Bell's OBD</span>
     <nav>
+      <a href="guides.html">Guides</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>

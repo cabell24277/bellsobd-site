@@ -20,13 +20,16 @@
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#cf7718">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root{
     --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
     --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
     --accent:#cf7718; --accent-ink:#8a4b08; --on-accent:#ffffff;
-    --good:#1f9d57;
+    --good:#177a43;
     --display:"Space Grotesk",system-ui,sans-serif;
     --body:"Inter",system-ui,-apple-system,sans-serif;
   }
@@ -69,7 +72,7 @@
   .detail{color:var(--muted);font-size:.93rem;margin:0 0 14px}
   .works{font-size:.86rem;color:var(--muted);margin:0 0 16px}
   .works b{color:var(--good);font-weight:600}
-  .buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
+  .buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;background:var(--accent-fill);color:var(--on-accent);font-weight:700;text-decoration:none}
   .buy:hover{filter:brightness(1.05)}
   .buy.soft{background:var(--surface-2);color:var(--fg);min-height:40px;padding:8px 14px;font-weight:600;font-size:.92rem}
   .mk-list{display:grid;gap:10px}
@@ -118,9 +121,17 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
 .mktbl td.mn{font-size:.88rem}
 @media (min-width:700px){.mktbl td.ct{width:34%}}
 @media (max-width:520px){.devtbl th,.devtbl td{padding:8px 6px;font-size:.85rem}}
+  /* Skip link, filled-button color with readable contrast, footer link touch size. */
+  :root{--accent-fill:#a85c0c}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-fill:var(--accent)}}
+  :root[data-theme="dark"]{--accent-fill:var(--accent)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--surface,#fff);color:var(--fg,#191b1e);padding:10px 16px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
+  .skip:focus{left:0}
+  footer nav a{display:inline-block;padding-block:2px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="/" style="text-decoration:none;color:inherit">
@@ -156,6 +167,7 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
       <a href="updates.html">What's new</a>
       <a href="beta.html">Help test the beta</a>
       <a href="older-cars.html">1981 to 1995 cars</a>
+      <a href="guides.html">Guides</a>
       <a href="faq.html">Questions</a>
       <a href="about.html">Why I built this</a>
       </nav>
@@ -163,7 +175,7 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap">
     <h1 id="title">The right adapter for your car</h1>
     <p class="lead" id="lead">Every feature in Bell's OBD works through the adapter you plug in. Some cars need a better one to reach every module, the separate computers that run things like the brakes, airbags and doors. Pick your make to see what we recommend, and why.</p>
@@ -266,6 +278,7 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
   <div class="wrap">
     <span>© 2026 Bell's OBD</span>
     <nav>
+      <a href="guides.html">Guides</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>
