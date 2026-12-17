@@ -7,12 +7,12 @@
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manufacturer readings and their sources — Bell's OBD</title>
-<meta name="description" content="Every manufacturer-specific reading Bell's OBD asks a car for: make, module, request, formula and unit, with the public sources each one comes from. Shared under CC BY-SA 4.0.">
+<meta name="description" content="Every manufacturer-specific reading Bell's OBD asks a car for, with the public sources each one comes from. Shared under CC BY-SA 4.0.">
 <meta name="theme-color" content="#cf7718">
 <link rel="canonical" href="https://bellsobd.com/maker-readings.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Manufacturer readings and their sources — Bell's OBD">
-<meta property="og:description" content="Every manufacturer-specific reading Bell's OBD asks a car for: make, module, request, formula and unit, with the public sources each one comes from. Shared under CC BY-SA 4.0.">
+<meta property="og:description" content="Every manufacturer-specific reading Bell's OBD asks a car for, with the public sources each one comes from. Shared under CC BY-SA 4.0.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/maker-readings.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-home.png">
@@ -79,88 +79,47 @@
 
     <h2>How to read the tables</h2>
     <ul>
-      <li><strong>Read-only.</strong> Every request reads a value (service 22, or Toyota&#8217;s older service 21). None changes anything in the car.</li>
-      <li><strong>Confirmed</strong> means at least two independent public sources agree on the module, the request, the bytes and the formula. Entries marked <em>not yet confirmed</em> are shown in the app with &#8220;(unconfirmed)&#8221; after the name.</li>
-      <li><strong>Formula:</strong> A, B, C are the data bytes after the reply&#8217;s service byte and identifier; &#8220;byte 26&#8221; counts from 0 in the same place. 29-bit headers such as 18DA1DF1 are written in full.</li>
+      <li><strong>Read-only.</strong> Every reading only reads a value. None changes anything in the car.</li>
+      <li><strong>Confirmed</strong> means at least two independent public sources agree on it. Entries marked <em>not yet confirmed</em> are shown in the app with &#8220;(unconfirmed)&#8221; after the name.</li>
       <li>The app shows a value only when the car answers and the result is believable, and converts it to the units you chose. The raw reply goes to the diagnostic log, so it can be checked against the dashboard.</li>
-      <li>The Ford values and the tire pressures are in the current apps. The GM, Toyota and Lexus, Honda and Acura, Ram, Jeep and Dodge, Subaru, and Volkswagen and Audi readings come with version 3.2.</li>
+      <li>The Ford values and the tire pressures are in the current apps.</li>
     </ul>
 
     <h2 id="ford">Ford, Lincoln and Mercury: extra values</h2>
     <div class="tbl"><table>
-      <tr><th>Reading</th><th>Module (request &#8594; reply)</th><th>Request</th><th>Formula</th><th>Unit</th></tr>
-      <tr><td>Coolant temperature (path check, mirrors PID 05). Confirmed</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 F405</code></td><td>A &#8722; 40</td><td>&#176;C</td></tr>
-      <tr><td>Engine speed (path check, mirrors PID 0C). Confirmed</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 F40C</code></td><td>(A&#183;256 + B) / 4</td><td>rpm</td></tr>
-      <tr><td>Fuel level (path check, mirrors PID 2F). Confirmed</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 F42F</code></td><td>A &#215; 100 / 255</td><td>%</td></tr>
-      <tr><td>Transmission fluid temperature. Confirmed</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 1E1C</code></td><td>signed (A&#183;256 + B) / 16</td><td>&#176;C</td></tr>
-      <tr><td>Transmission fluid temperature (transmission module). <em>Not yet confirmed</em></td><td>Transmission 7E1 &#8594; 7E9</td><td><code>22 1E1C</code></td><td>signed (A&#183;256 + B) / 16</td><td>&#176;C</td></tr>
-      <tr><td>Transmission fluid temperature (alt.). <em>Not yet confirmed</em></td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 1674</code></td><td>(A&#183;256 + B) / 8</td><td>&#176;F</td></tr>
-      <tr><td>Engine oil life remaining. Confirmed</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 054B</code></td><td>A</td><td>%</td></tr>
-      <tr><td>Odometer. Confirmed</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 DD01</code></td><td>A&#183;65536 + B&#183;256 + C</td><td>km</td></tr>
-      <tr><td>Odometer (body module). Confirmed</td><td>Body module 726 &#8594; 72E</td><td><code>22 DD01</code></td><td>A&#183;65536 + B&#183;256 + C</td><td>km</td></tr>
-      <tr><td>Battery state of charge (12-volt). Confirmed</td><td>Body module 726 &#8594; 72E</td><td><code>22 4028</code></td><td>A</td><td>%</td></tr>
-      <tr><td>Battery temperature (12-volt). Confirmed</td><td>Body module 726 &#8594; 72E</td><td><code>22 4029</code></td><td>A &#8722; 40</td><td>&#176;C</td></tr>
+      <tr><th>Reading</th><th>Unit</th></tr>
+      <tr><td>Coolant temperature. Confirmed</td><td>&#176;C</td></tr>
+      <tr><td>Engine speed. Confirmed</td><td>rpm</td></tr>
+      <tr><td>Fuel level. Confirmed</td><td>%</td></tr>
+      <tr><td>Transmission fluid temperature. Confirmed</td><td>&#176;C</td></tr>
+      <tr><td>Transmission fluid temperature (transmission module). <em>Not yet confirmed</em></td><td>&#176;C</td></tr>
+      <tr><td>Transmission fluid temperature (alt.). <em>Not yet confirmed</em></td><td>&#176;F</td></tr>
+      <tr><td>Engine oil life remaining. Confirmed</td><td>%</td></tr>
+      <tr><td>Odometer. Confirmed</td><td>km</td></tr>
+      <tr><td>Odometer (body module). Confirmed</td><td>km</td></tr>
+      <tr><td>Battery state of charge (12-volt). Confirmed</td><td>%</td></tr>
+      <tr><td>Battery temperature (12-volt). Confirmed</td><td>&#176;C</td></tr>
     </table></div>
     <p>Sources: OBDLink support article &#8220;Display transmission temperature gauge&#8221; (support.obdlink.com), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi Ford PID list</a>, <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_ PID reference</a>, <a href="https://github.com/dheera/python-fordreader/blob/master/fordreader.py" target="_blank" rel="noopener">python-fordreader</a> and OBDb (<a href="https://github.com/OBDb/Ford-F-150" target="_blank" rel="noopener">F-150</a>, <a href="https://github.com/OBDb/Ford-Edge" target="_blank" rel="noopener">Edge</a>, <a href="https://github.com/OBDb/Ford-Escape" target="_blank" rel="noopener">Escape</a>, <a href="https://github.com/OBDb/Ford" target="_blank" rel="noopener">Ford</a>).</p>
 
-    <h2 id="other-makes">Other makes: extra values (version 3.2)</h2>
-    <p>All confirmed by two independent sources, named under each table.</p>
-    <h3>GM (Chevrolet, GMC, Buick, Cadillac)</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Module (request &#8594; reply)</th><th>Request</th><th>Formula</th><th>Unit</th></tr>
-      <tr><td>Transmission fluid temperature</td><td>Transmission 7E2 &#8594; 7EA; if it doesn&#8217;t answer, engine computer 7E0 &#8594; 7E8</td><td><code>22 1940</code></td><td>A &#8722; 40</td><td>&#176;C</td></tr>
-      <tr><td>Engine oil temperature</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 1154</code></td><td>A &#8722; 40</td><td>&#176;C</td></tr>
-      <tr><td>Engine oil pressure</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 1470</code></td><td>A &#215; 4</td><td>kPa</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Chevrolet-Tahoe" target="_blank" rel="noopener">Chevrolet Tahoe</a>, <a href="https://github.com/OBDb/Chevrolet-Colorado" target="_blank" rel="noopener">Chevrolet Colorado</a>) and <a href="https://github.com/janimm/RealDash-extras/blob/master/OBD2/realdash_obd2_gm_ls.xml" target="_blank" rel="noopener">RealDash-extras GM LS</a>. GM&#8217;s newer trucks and SUVs (about 2021 on) use different addresses that only one source lists, so the app doesn&#8217;t ask them yet.</p>
-    <h3>Toyota and Lexus</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Module (request &#8594; reply)</th><th>Request</th><th>Formula</th><th>Unit</th></tr>
-      <tr><td>Transmission fluid temperature (pan)</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>21 82</code></td><td>(A&#183;256 + B) / 256 &#8722; 40</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Toyota-4Runner" target="_blank" rel="noopener">Toyota 4Runner</a>) and the TacomaWorld forum thread &#8220;Transmission fluid temperature PIDs for Torque Pro&#8221; (page 5).</p>
-    <h3>Honda and Acura</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Module (request &#8594; reply)</th><th>Request</th><th>Formula</th><th>Unit</th></tr>
-      <tr><td>Transmission fluid temperature</td><td>29-bit 18DA1DF1 &#8594; 18DAF11D</td><td><code>22 2201</code></td><td>byte 26 &#8722; 40</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: the OBDLink support article &#8220;Display transmission temperature gauge&#8221; (support.obdlink.com) and OBDb (<a href="https://github.com/OBDb/Honda-Odyssey" target="_blank" rel="noopener">Honda Odyssey</a>).</p>
-    <h3>Ram, Jeep and Dodge</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Module (request &#8594; reply)</th><th>Request</th><th>Formula</th><th>Unit</th></tr>
-      <tr><td>Transmission fluid temperature</td><td>Transmission 7E1 &#8594; 7E9 (to 2024); 29-bit 18DA18F1 &#8594; 18DAF118 (2025 on). Both when the model year isn&#8217;t known</td><td><code>22 04FE</code></td><td>A &#8722; 40</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Ram-1500" target="_blank" rel="noopener">Ram 1500</a>) and the <a href="https://github.com/PowerBroker2/ELMduino/blob/master/examples/ESP32_CustomHeader/ESP32_CustomHeader.ino" target="_blank" rel="noopener">ELMduino custom-header example</a>.</p>
-    <h3>Subaru</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Module (request &#8594; reply)</th><th>Request</th><th>Formula</th><th>Unit</th></tr>
-      <tr><td>CVT fluid temperature</td><td>7A3 &#8594; 7AB</td><td><code>22 10D2</code></td><td>A &#8722; 50</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Subaru-Outback" target="_blank" rel="noopener">Subaru Outback</a>) and the <a href="https://github.com/meatpiHQ/wican-fw/blob/main/vehicle_profiles/subaru/outback_gen6.json" target="_blank" rel="noopener">WiCAN Outback profile</a>.</p>
-    <h3>Volkswagen and Audi</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Module (request &#8594; reply)</th><th>Request</th><th>Formula</th><th>Unit</th></tr>
-      <tr><td>Engine oil temperature</td><td>Engine computer 7E0 &#8594; 7E8</td><td><code>22 11BD</code></td><td>(A&#183;256 + B) / 10 &#8722; 273.15</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Volkswagen-Atlas" target="_blank" rel="noopener">Volkswagen Atlas</a>) and the <a href="https://github.com/mival/carscanner-manual/blob/main/torque/octavia-dkza-pids.csv" target="_blank" rel="noopener">Car Scanner manual (Octavia)</a>.</p>
     <h2 id="tires">Tire pressures</h2>
-    <p>The app asks the car&#8217;s tire-pressure computer what each tire reads. Every request below has at least two independent public sources.</p>
+    <p>The app asks the car&#8217;s tire-pressure computer what each tire reads. Every reading below has at least two independent public sources.</p>
     <div class="tbl"><table>
-      <tr><th>Reading</th><th>Module (request &#8594; reply)</th><th>Request</th><th>Formula</th><th>Unit</th></tr>
-      <tr><td>Ford and Lincoln: left front, right front, right rear, left rear, then the inner rear tires on dual-wheel trucks</td><td>Body module 726 &#8594; 72E</td><td><code>22 2813</code> to <code>22 2818</code></td><td>(A&#183;256 + B) / 20; 0 means no sensor</td><td>psi</td></tr>
-      <tr><td>GM: tires 1 to 4 (the sources disagree which is which wheel)</td><td>Body module 241 &#8594; 641</td><td><code>22 5005</code> to <code>22 5008</code></td><td>(A&#183;256 + B) / 16; FFFF means no reading</td><td>kPa</td></tr>
-      <tr><td>Honda and Acura (CAN units, 2013 on): pressures</td><td>29-bit 18DA26F1 &#8594; 18DAF126</td><td><code>22 6001</code></td><td>16-bit at bytes 8 (right front), 10 (left front), 12 (right rear), 14 (left rear)</td><td>kPa</td></tr>
-      <tr><td>Honda and Acura: tire temperatures</td><td>29-bit 18DA26F1 &#8594; 18DAF126</td><td><code>22 6001</code></td><td>signed byte 24 (right front), 25 (left front), 26 (right rear), 27 (left rear)</td><td>&#176;C</td></tr>
-      <tr><td>Hyundai, Kia and Genesis: pressure and temperature, a tire every 4 or 5 bytes from byte 4</td><td>7A0 &#8594; 7A8</td><td><code>22 C00B</code></td><td>pressure byte / 5; the next byte &#8722; 50 is the temperature</td><td>psi, &#176;C</td></tr>
-      <tr><td>Subaru: four tires, bytes 0 to 3</td><td>753 &#8594; 75B</td><td><code>22 1022</code></td><td>A / 5</td><td>psi</td></tr>
-      <tr><td>Jaguar and Land Rover: pressures</td><td>751 &#8594; 759</td><td><code>22 2076</code> to <code>22 2079</code></td><td>(A&#183;256 + B) &#215; 0.01373</td><td>bar</td></tr>
-      <tr><td>Jaguar and Land Rover: temperatures</td><td>751 &#8594; 759</td><td><code>22 2A0A</code> to <code>22 2A0D</code></td><td>A &#8722; 50</td><td>&#176;C</td></tr>
+      <tr><th>Reading</th><th>Unit</th></tr>
+      <tr><td>Ford and Lincoln: left front, right front, right rear, left rear, then the inner rear tires on dual-wheel trucks</td><td>psi</td></tr>
+      <tr><td>GM: tires 1 to 4 (the sources disagree which is which wheel)</td><td>kPa</td></tr>
+      <tr><td>Honda and Acura (CAN units, 2013 on): pressures</td><td>kPa</td></tr>
+      <tr><td>Honda and Acura: tire temperatures</td><td>&#176;C</td></tr>
+      <tr><td>Hyundai, Kia and Genesis: pressure and temperature</td><td>psi, &#176;C</td></tr>
+      <tr><td>Subaru: four tires</td><td>psi</td></tr>
+      <tr><td>Jaguar and Land Rover: pressures</td><td>bar</td></tr>
+      <tr><td>Jaguar and Land Rover: temperatures</td><td>&#176;C</td></tr>
     </table></div>
     <p>Sources: <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a> (several models per make), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi</a> and <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_</a> (Ford), <a href="https://github.com/meatpiHQ/wican-fw/tree/main/vehicle_profiles" target="_blank" rel="noopener">WiCAN vehicle profiles</a> (Ford, GM, Hyundai and Kia, Subaru), <a href="https://github.com/jtn0123/VoltTracker/blob/main/mobile/android/app/src/main/kotlin/com/volttracker/obdpoc/BcmTirePressure.kt" target="_blank" rel="noopener">VoltTracker</a> (GM), <a href="https://github.com/huhwhatbruh/HondaDiagnosticSuite" target="_blank" rel="noopener">HondaDiagnosticSuite</a> (Honda), <a href="https://github.com/nickn17/evDash/blob/master/src/CarKiaEniro.cpp" target="_blank" rel="noopener">evDash</a> (Kia) and <a href="https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3" target="_blank" rel="noopener">OVMS</a> (Hyundai and Kia, Jaguar and Land Rover). Where the sources disagree which rear tire is which, the app doesn&#8217;t name the side.</p>
 
     <h2 id="license">License and credit</h2>
     <p>Some manufacturer readings use data from <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a>, the open community database of vehicle signals, licensed CC BY-SA 4.0. Thank you to OBDb and to everyone who shared the other sources named above.</p>
-    <p>This list is shared under the same license, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0): you may copy and adapt it if you credit Bell&#8217;s OBD and OBDb and share your version under the same terms. The rest of this website and the apps are not covered by this license.</p>
+    <p>This list, and the readings in the app that come from OBDb, are shared under the same license, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0): you may copy and adapt it if you credit Bell&#8217;s OBD and OBDb and share your version under the same terms. The rest of this website and the apps are not covered by this license.</p>
     <p>Spotted a reading that&#8217;s wrong for your car? Turn on the diagnostic log, read the values, and send the log to <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</p>
   </div>
 </section>
