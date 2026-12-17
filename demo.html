@@ -1096,7 +1096,11 @@
       n?[IDRIVEMORE+' Then check it again.']:[]);
     // Mileage and identity: only newer cars keep the mileage and VIN in several computers.
     if(CAR.can){
-      add('mileage','good','The odometers in '+(CAR.modules>=8?3:2)+' computers agree');
+      // As the real app: the engine computer's odometer (mostly 2019 and newer) and the Ford/Mazda body computer.
+      var odoEng=CAR.year>=2019,odoBody=/^(Ford|Mazda)$/.test(CAR.make);
+      if(odoEng&&odoBody)add('mileage','good','The odometers in 2 computers agree');
+      else if(odoEng||odoBody)add('mileage','good','The mileage the '+(odoEng?'engine':'body')+' computer remembers matches the dashboard');
+      else notChecked.push('mileage: this car doesn\u2019t keep it in a computer the app can read (type in the mileage from a history report to compare)');
       add('identity','good','The '+Math.max(2,CAR.modules-2)+' computers that store a VIN all match');
       if(CAR.pid[0x7F]){
         var hrs=CAR.hours.toLocaleString('en-US'),mi=CAR.miles.toLocaleString('en-US')+' miles';
