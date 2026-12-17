@@ -662,3 +662,17 @@
 .cp-fit .dc-disc{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
   .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--surface);color:var(--fg);padding:10px 16px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
   .skip:focus{left:0}
+/* Homepage: used-car-first sections */
+.hsteps{list-style:none;counter-reset:s;padding:0;margin:18px 0 0;max-width:62ch}
+.hsteps>li{counter-increment:s;position:relative;padding:4px 0 0 46px;margin:0 0 16px;min-height:32px}
+.hsteps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent-fill);color:var(--bg);font-family:var(--display);font-weight:700;display:flex;align-items:center;justify-content:center}
+ul.ticks.hp-cols{display:grid;grid-template-columns:1fr 1fr;gap:11px 28px}
+@media (max-width:760px){ul.ticks.hp-cols{grid-template-columns:1fr}}
+.hp-cols li span,.hsteps li{min-width:0}
+.hp-note{color:var(--muted);max-width:62ch;margin-top:4px}
+.hp-wide{max-width:62ch;margin-top:12px}
+.hp-big{font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,3vw,1.45rem);max-width:40ch;margin-top:22px}
+.hp-owners{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+@media (max-width:800px){.hp-owners{grid-template-columns:1fr}}
+.hero .rep{justify-self:center;width:min(480px,100%)}
+.hero .rep .example-tag{margin-top:12px}
