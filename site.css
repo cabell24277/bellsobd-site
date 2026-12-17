@@ -676,3 +676,22 @@ ul.ticks.hp-cols{display:grid;grid-template-columns:1fr 1fr;gap:11px 28px}
 @media (max-width:800px){.hp-owners{grid-template-columns:1fr}}
 .hero .rep{justify-self:center;width:min(480px,100%)}
 .hero .rep .example-tag{margin-top:12px}
+/* Real app screenshots: beside the homepage report card, and above the download cards */
+.hero-side{min-width:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero-pair{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.app-shot{margin:0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;width:min(480px,100%)}
+.app-shot img,.shots-row img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(0,0,0,.55)}
+.app-shot figcaption,.shots-row figcaption{font-size:.8rem;color:var(--muted);line-height:1.4}
+.hero-side .cta-row{justify-content:center;margin-top:0}
+@media (min-width:1000px){
+  .hero-shot .wrap{grid-template-columns:1fr 1.15fr;gap:36px}
+  .hero-pair{flex-direction:row;align-items:center;gap:16px}
+  .hero-pair .rep{flex:1 1 auto;width:auto}
+  .hero .app-shot{display:block;flex:0 0 150px;width:150px}
+  .hero .app-shot figcaption{margin-top:8px;font-size:.74rem}
+}
+.shots{margin:26px 0 6px}
+.shots-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:660px}
+.shots-row figure{margin:0}
+.shots-row figcaption{margin-top:6px}
+.shots>figcaption{font-size:.85rem;color:var(--muted);margin-top:10px;max-width:660px;line-height:1.45}
