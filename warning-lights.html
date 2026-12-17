@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard warning lights: what each symbol means — Bell's OBD</title>
+<meta name="description" content="Twenty common dashboard warning lights in plain English: what each one means, how urgent it is and what to do. Every meaning checked against at least two sources, mostly carmakers' owner's manuals.">
+<meta name="theme-color" content="#cf7718">
+<link rel="canonical" href="https://bellsobd.com/warning-lights.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dashboard warning lights: what each symbol means — Bell's OBD">
+<meta property="og:description" content="Twenty common dashboard warning lights in plain English: what each one means, how urgent it is and what to do. Every meaning checked against at least two sources, mostly carmakers' owner's manuals.">
+<meta property="og:site_name" content="Bell's OBD">
+<meta property="og:url" content="https://bellsobd.com/warning-lights.html">
+<meta property="og:image" content="https://bellsobd.com/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" style="text-decoration:none;color:inherit">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
+        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
+        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
+      </svg>
+      Bell's OBD
+    </a>
+    <nav class="top" aria-label="Main">
+      <a href="demo.html">Demo</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="features.html">Features</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="download.html">Download</a>
+      <a href="updates.html">What's new</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All pages">
+      <a href="/">Home</a>
+      <a href="demo.html">Demo</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="sellers.html">For sellers</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="features.html">Features</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="compare.html">How we compare</a>
+      <a href="download.html">Download</a>
+      <a href="updates.html">What's new</a>
+      <a href="beta.html">Help test the beta</a>
+      <a href="older-cars.html">1981 to 1995 cars</a>
+      <a href="faq.html">Questions</a>
+      <a href="about.html">Why I built this</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+.lights-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:18px;max-width:none}
+.lights-grid a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid var(--line,#d0d5dd);border-radius:12px;text-align:center;font-size:.85rem;line-height:1.25;text-decoration:none;color:inherit;background:var(--card,transparent)}
+.lights-grid a:hover,.lights-grid a:focus-visible{border-color:currentColor}
+.lights-grid svg{width:44px;height:44px;background:#16181d;border-radius:8px;padding:4px}
+.light{margin-top:30px;padding-top:6px;scroll-margin-top:80px}
+.light-head{display:flex;align-items:center;gap:12px}
+.light-head svg{width:52px;height:52px;flex:none;background:#16181d;border-radius:10px;padding:5px}
+.light-head h2{margin:0}
+.urg{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:.85rem;font-weight:700}
+.urg.stop{background:#fde2e1;color:#8f1d16}.urg.check{background:#fff0cc;color:#6b4700}.urg.info{background:#e3ebf5;color:#22415f}
+.light .src{font-size:.85rem;margin-top:10px;opacity:.85}
+.light .src a{margin-right:10px}
+</style>
+<section id="guide">
+  <div class="wrap guide">
+    <div class="sec-head">
+      <span class="eyebrow">Car guide</span>
+      <h1>Dashboard warning lights: what each symbol means</h1>
+    </div>
+    <div class="answer">
+      <p><strong>Short answer:</strong> red usually means stop safely soon, amber (yellow or orange) means get it checked soon, and green or blue lights just tell you something is on. A flashing check engine light is the exception to remember: slow down and stop safely.</p>
+    </div>
+    <p>Find the symbol you see below. Symbols and colors vary a little between makes, so your owner's manual has the final word for your car. Most warning lights also come on for a moment when you switch the car on, as a self-check; that is normal.</p>
+    <nav class="lights-grid" aria-label="Pick a light">
+      <a href="#check_engine_flashing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Check engine (flashing)"><path d="M4 9 L7 9 L7 7 L13 7 L13 9 L16 9 L18 11 L20 11 L20 17 L18 17 L16 19 L8 19 L6 17 L4 17 Z"/><path d="M1.5 11 L1.5 15 M1.5 13 L4 13 M8 5 L12 5 M10 5 L10 7"/><path d="M21 3 L23 1 M21.5 6 L23.5 5.5 M3 3 L1 1"/></svg><span>Check engine (flashing)</span></a>
+      <a href="#oil_pressure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oil pressure"><path d="M4 9.5 L13 9.5 L17.5 7 L21.5 8.5 L15 17 L4 17 Z M4 10.5 L1.5 8 L1.5 12 M7 9.5 L7 7 L10.5 7"/><circle cx="21.5" cy="13" r="1" fill="#d32f2f" stroke="none"/></svg><span>Oil pressure</span></a>
+      <a href="#coolant_temp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Engine temperature"><path d="M12 3 L12 14 M12 6 L15 6 M12 9 L15 9 M12 12 L15 12"/><circle cx="12" cy="16.5" r="2.4"/><path d="M3 21 Q6 19 9 21 Q12 23 15 21 Q18 19 21 21"/></svg><span>Engine temperature</span></a>
+      <a href="#charging"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Battery / charging"><path d="M3 7 L21 7 L21 19 L3 19 Z M6 7 L6 5 L9 5 L9 7 M15 7 L15 5 L18 5 L18 7"/><path d="M6 13 L9 13 M15 13 L18 13 M16.5 11.5 L16.5 14.5"/></svg><span>Battery / charging</span></a>
+      <a href="#brake"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Brake system"><circle cx="12" cy="12" r="6.5"/><path d="M5 5.5 Q1.5 12 5 18.5 M19 5.5 Q22.5 12 19 18.5"/><path d="M12 8 L12 12.5"/><circle cx="12" cy="15.2" r="0.9" fill="#d32f2f" stroke="none"/></svg><span>Brake system</span></a>
+      <a href="#airbag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Airbag"><circle cx="8" cy="5" r="2"/><path d="M8 8.5 L8 14.5 L13 14.5 L14 20 M8 10.5 L11 13"/><circle cx="16.5" cy="9" r="3.5"/></svg><span>Airbag</span></a>
+      <a href="#check_engine"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Check engine (steady)"><path d="M4 9 L7 9 L7 7 L13 7 L13 9 L16 9 L18 11 L20 11 L20 17 L18 17 L16 19 L8 19 L6 17 L4 17 Z"/><path d="M1.5 11 L1.5 15 M1.5 13 L4 13 M8 5 L12 5 M10 5 L10 7"/></svg><span>Check engine (steady)</span></a>
+      <a href="#abs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ABS (anti-lock brakes)"><circle cx="12" cy="12" r="8"/><path d="M2.5 5 Q-0.5 12 2.5 19 M21.5 5 Q24.5 12 21.5 19"/><path d="M6 15 L8 9 L10 15 M6.7 13 L9.3 13"/><path d="M11.5 9 L11.5 15 L13.3 15 Q14.8 15 14.8 13.5 Q14.8 12 13.3 12 L11.5 12 M11.5 9 L13.1 9 Q14.4 9 14.4 10.5 Q14.4 12 13.1 12"/><path d="M18.5 9.6 Q18 9 17 9 Q15.9 9 15.9 10.5 Q15.9 12 17.2 12 Q18.6 12 18.6 13.5 Q18.6 15 17.2 15 Q16.2 15 15.8 14.4"/></svg><span>ABS (anti-lock brakes)</span></a>
+      <a href="#tpms"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tire pressure (TPMS)"><path d="M7 4.5 Q2.5 11.5 6 18 L18 18 Q21.5 11.5 17 4.5"/><path d="M6 18 L6 20.5 M10 18 L10 20.5 M14 18 L14 20.5 M18 18 L18 20.5"/><path d="M12 8 L12 12.5"/><circle cx="12" cy="15.2" r="0.9" fill="#e69500" stroke="none"/></svg><span>Tire pressure (TPMS)</span></a>
+      <a href="#eps"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Power steering"><circle cx="10" cy="12" r="7"/><circle cx="10" cy="12.8" r="2"/><path d="M3 11 L8 12.2 M17 11 L12 12.2 M10 14.8 L10 19"/><path d="M21 7.5 L21 13"/><circle cx="21" cy="16" r="0.9" fill="#e69500" stroke="none"/></svg><span>Power steering</span></a>
+      <a href="#traction"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Traction / stability control"><path d="M5 10 L7 5 L17 5 L19 10 L19 13 L5 13 Z M7 13 L7 15 M17 13 L17 15"/><path d="M7 17 Q5 19 7 21 M12 17 Q10 19 12 21 M17 17 Q15 19 17 21"/></svg><span>Traction / stability control</span></a>
+      <a href="#dpf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Diesel particulate filter (DPF)"><path d="M5 7 L19 7 L19 17 L5 17 Z M1 12 L5 12 M19 12 L23 12"/><circle cx="9" cy="10" r="0.9" fill="#e69500" stroke="none"/><circle cx="12" cy="13" r="0.9" fill="#e69500" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="#e69500" stroke="none"/><circle cx="9" cy="14.5" r="0.9" fill="#e69500" stroke="none"/><circle cx="15" cy="14.5" r="0.9" fill="#e69500" stroke="none"/></svg><span>Diesel particulate filter (DPF)</span></a>
+      <a href="#def"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Diesel exhaust fluid (DEF / AdBlue)"><path d="M12 3 Q17.5 10 17.5 13.5 Q17.5 18.5 12 18.5 Q6.5 18.5 6.5 13.5 Q6.5 10 12 3 Z"/><path d="M2 21 L22 21 M9.5 14 Q9.5 16 12 16"/></svg><span>Diesel exhaust fluid (DEF / AdBlue)</span></a>
+      <a href="#traction_off"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Traction control OFF"><path d="M5 8 L7 3 L17 3 L19 8 L19 11 L5 11 Z"/><path d="M7 12.5 Q5.5 14 7 15.5 M12 12.5 Q10.5 14 12 15.5 M17 12.5 Q15.5 14 17 15.5"/><circle cx="7.5" cy="19.5" r="2"/><path d="M11.5 21.5 L11.5 17.5 L14.5 17.5 M11.5 19.5 L14 19.5"/><path d="M16.5 21.5 L16.5 17.5 L19.5 17.5 M16.5 19.5 L19 19.5"/></svg><span>Traction control OFF</span></a>
+      <a href="#glow_plug"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Glow plug (diesel)"><path d="M2 12 C2 6 8 6 7 12 C6 18 12 18 12 12 C12 6 18 6 17 12 C16 18 22 18 22 12"/></svg><span>Glow plug (diesel)</span></a>
+      <a href="#low_fuel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Low fuel"><path d="M4 4 L13 4 L13 20 L4 20 Z M6 7 L11 7 L11 11 L6 11 Z M3 20 L14 20"/><path d="M13 9 L16 9 L18 11 L18 17 Q18 19 19.5 19 Q21 19 21 17 L21 8 L19 6"/></svg><span>Low fuel</span></a>
+      <a href="#seat_belt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Seat belt"><circle cx="12" cy="5" r="2.4"/><path d="M5.5 21 L5.5 14 Q5.5 9.5 12 9.5 Q18.5 9.5 18.5 14 L18.5 21"/><path d="M8.5 10.5 L16 20.5"/></svg><span>Seat belt</span></a>
+      <a href="#door"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Door open"><path d="M8 3 L16 3 L17 6 L17 21 L7 21 L7 6 Z M8.5 8 L15.5 8"/><path d="M7 10 L3 13 M17 10 L21 13"/></svg><span>Door open</span></a>
+      <a href="#washer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Washer fluid low"><path d="M3 18 Q12 13.5 21 18 L19 7 Q12 4.5 5 7 Z"/><path d="M12 17 L8 9.5"/><circle cx="13" cy="10" r="0.8" fill="#e69500" stroke="none"/><circle cx="15.5" cy="11.5" r="0.8" fill="#e69500" stroke="none"/><circle cx="17" cy="9" r="0.8" fill="#e69500" stroke="none"/><path d="M9.5 21 Q12 19.5 14.5 21"/></svg><span>Washer fluid low</span></a>
+      <a href="#high_beam"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#1565c0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="High beam"><path d="M11 5.5 Q3 5.5 3 12 Q3 18.5 11 18.5 Z"/><path d="M14 7 L21 7 M14 10.3 L21 10.3 M14 13.7 L21 13.7 M14 17 L21 17"/></svg><span>High beam</span></a>
+    </nav>
+
+    <div class="light" id="check_engine_flashing">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Check engine (flashing)"><path d="M4 9 L7 9 L7 7 L13 7 L13 9 L16 9 L18 11 L20 11 L20 17 L18 17 L16 19 L8 19 L6 17 L4 17 Z"/><path d="M1.5 11 L1.5 15 M1.5 13 L4 13 M8 5 L12 5 M10 5 L10 7"/><path d="M21 3 L23 1 M21.5 6 L23.5 5.5 M3 3 L1 1"/></svg><h2>Check engine (flashing)</h2></div>
+      <span class="urg stop">Stop safely soon</span>
+      <p>The engine is misfiring badly enough to damage the catalytic converter (an expensive exhaust part). Unburned fuel is reaching the exhaust.</p>
+      <ul>
+        <li>Slow down and avoid hard acceleration.</li>
+        <li>Stop somewhere safe and let the engine cool.</li>
+        <li>Have it checked as soon as possible. Avoid long drives until it is fixed.</li>
+      </ul>
+      <p>This light usually comes with a stored trouble code. Any OBD-II scan tool, including <a href="download.html">Bell's OBD</a>, can read it so you know what the car found.</p>
+      <p class="src">Checked against: <a href="https://www.honda.ca/Content/ownermanuals/htmlPublication/a7354496a48d4610286a7a2f261086de020a____/20180926/GUID-F55CE315-6AF3-4A95-93B5-FDDE6A874B89.html" rel="noopener">Honda owner&#x27;s manual</a><a href="https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/2500_3500/om_html/GUID-F1C2D92A-05FC-41AF-B9A0-287CE3AC362F.html" rel="noopener">Ram owner&#x27;s manual</a><a href="https://www.manualslib.com/manual/143471/Saab-9-7x.html?page=155" rel="noopener">Saab 9-7X owner&#x27;s manual (manualslib.com)</a></p>
+    </div>
+
+    <div class="light" id="oil_pressure">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Oil pressure"><path d="M4 9.5 L13 9.5 L17.5 7 L21.5 8.5 L15 17 L4 17 Z M4 10.5 L1.5 8 L1.5 12 M7 9.5 L7 7 L10.5 7"/><circle cx="21.5" cy="13" r="1" fill="#d32f2f" stroke="none"/></svg><h2>Oil pressure</h2></div>
+      <span class="urg stop">Stop safely soon</span>
+      <p>Engine oil pressure is too low. Driving on can wreck the engine in minutes.</p>
+      <ul>
+        <li>Pull over somewhere safe and switch the engine off.</li>
+        <li>When cool, check the oil level and top up if low.</li>
+        <li>If the light stays on with enough oil, do not drive: have it towed or checked.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.toyota.com/owners/warning-lights" rel="noopener">Toyota: warning lights</a><a href="https://assets.sia.toyota.com/publications/en/om-x/OM04011U/topics/chapter7/ch07se020404.html" rel="noopener">Toyota owner&#x27;s manual</a><a href="https://www.honda.co.uk/engineroom/cars/understanding-the-honda-cars-warning-lights/" rel="noopener">Honda: understanding warning lights</a></p>
+    </div>
+
+    <div class="light" id="coolant_temp">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Engine temperature"><path d="M12 3 L12 14 M12 6 L15 6 M12 9 L15 9 M12 12 L15 12"/><circle cx="12" cy="16.5" r="2.4"/><path d="M3 21 Q6 19 9 21 Q12 23 15 21 Q18 19 21 21"/></svg><h2>Engine temperature</h2></div>
+      <span class="urg stop">Stop safely soon</span>
+      <p>The engine is overheating (coolant temperature is too high).</p>
+      <ul>
+        <li>Pull over somewhere safe, put the hazard lights on and switch the engine off.</li>
+        <li>Never open the radiator or coolant cap while the engine is hot: it can spray scalding coolant.</li>
+        <li>Once cool, check the coolant level. Do not keep driving while it overheats.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8dw2eo14k/contents/05020412.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://www.mazdausa.com/static/manuals/2024/mx-5/contents/68140900.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://m.hondacarindia.com/ownersmanual/webom/eng/wr-v/2017/details/106350046-15253" rel="noopener">Honda owner&#x27;s manual</a></p>
+    </div>
+
+    <div class="light" id="charging">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Battery / charging"><path d="M3 7 L21 7 L21 19 L3 19 Z M6 7 L6 5 L9 5 L9 7 M15 7 L15 5 L18 5 L18 7"/><path d="M6 13 L9 13 M15 13 L18 13 M16.5 11.5 L16.5 14.5"/></svg><h2>Battery / charging</h2></div>
+      <span class="urg stop">Stop safely soon</span>
+      <p>The charging system (alternator, belt or battery wiring) is not charging the battery. The car is running on battery power and will stop when it runs out. Steering can also get heavy on cars with electric power steering.</p>
+      <ul>
+        <li>Switch off things you do not need (heater fan, heated seats, radio).</li>
+        <li>Stop somewhere safe and have it checked right away.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.toyota.com/owners/warning-lights" rel="noopener">Toyota: warning lights</a><a href="https://techinfo.honda.com/rjanisis/pubs/OM/AH/AT202222IOM/enu/details/131229047-3664.html" rel="noopener">Honda owner&#x27;s manual</a><a href="https://www.ford.ca/support/how-tos/more-vehicle-topics/lights-and-bulbs/what-do-the-warning-and-indicator-lights-in-my-ford-mean" rel="noopener">Ford: warning and indicator lights</a></p>
+    </div>
+
+    <div class="light" id="brake">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Brake system"><circle cx="12" cy="12" r="6.5"/><path d="M5 5.5 Q1.5 12 5 18.5 M19 5.5 Q22.5 12 19 18.5"/><path d="M12 8 L12 12.5"/><circle cx="12" cy="15.2" r="0.9" fill="#d32f2f" stroke="none"/></svg><h2>Brake system</h2></div>
+      <span class="urg stop">Stop safely soon</span>
+      <p>Either the parking brake is on, or (with the parking brake fully released) the brake fluid is low or the brake system has a fault. Braking may need more pedal force.</p>
+      <ul>
+        <li>Check the parking brake is fully released.</li>
+        <li>If the light stays on, stop somewhere safe and check the brake fluid. Do not drive if it is below MIN.</li>
+        <li>If this light and the ABS light are on together, the wheels can lock sooner: stop safely and get help.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.mazdausa.com/static/manuals/2025/mx-5/contents/68140200.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/2500_3500/om_html/GUID-C9C79CFF-154D-4818-90D9-CF23D3A8A3C6.html" rel="noopener">Ram owner&#x27;s manual</a></p>
+    </div>
+
+    <div class="light" id="airbag">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Airbag"><circle cx="8" cy="5" r="2"/><path d="M8 8.5 L8 14.5 L13 14.5 L14 20 M8 10.5 L11 13"/><circle cx="16.5" cy="9" r="3.5"/></svg><h2>Airbag</h2></div>
+      <span class="urg check">Get it checked soon</span>
+      <p>The airbag system found a fault (the light stays on, flashes, or does not light at start-up). The airbags may not go off in a crash.</p>
+      <ul>
+        <li>You can usually drive, but have it checked by a dealer or qualified shop as soon as possible.</li>
+        <li>Do not try to repair airbag parts yourself.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.mazdausa.com/static/manuals/2021/mazda3/contents/08070317.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://www.mazdausa.com/static/manuals/2016/cx5/contents/05020417.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://www.ford.ca/support/how-tos/more-vehicle-topics/lights-and-bulbs/what-do-the-warning-and-indicator-lights-in-my-ford-mean" rel="noopener">Ford: warning and indicator lights</a></p>
+    </div>
+
+    <div class="light" id="check_engine">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Check engine (steady)"><path d="M4 9 L7 9 L7 7 L13 7 L13 9 L16 9 L18 11 L20 11 L20 17 L18 17 L16 19 L8 19 L6 17 L4 17 Z"/><path d="M1.5 11 L1.5 15 M1.5 13 L4 13 M8 5 L12 5 M10 5 L10 7"/></svg><h2>Check engine (steady)</h2></div>
+      <span class="urg check">Get it checked soon</span>
+      <p>The engine computer found a problem with the engine or emissions system and stored a trouble code. It can be minor (like a loose fuel cap) or something that needs repair.</p>
+      <ul>
+        <li>Keep driving gently; avoid high speed and hard acceleration.</li>
+        <li>Read the stored code to see what it is, then have it checked soon.</li>
+        <li>If the light starts flashing, slow down and stop safely (see Check engine, flashing).</li>
+      </ul>
+      <p>This light usually comes with a stored trouble code. Any OBD-II scan tool, including <a href="download.html">Bell's OBD</a>, can read it so you know what the car found.</p>
+      <p class="src">Checked against: <a href="https://owners-manual.mazda.com/gen/en/mazda3/mazda3_8hc8ee19b/contents/08070314.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://manuals.honda.co.uk/prelude/2026/details/67973c16811be6-46487235.html" rel="noopener">Honda owner&#x27;s manual</a><a href="https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/2500_3500/om_html/GUID-F1C2D92A-05FC-41AF-B9A0-287CE3AC362F.html" rel="noopener">Ram owner&#x27;s manual</a></p>
+    </div>
+
+    <div class="light" id="abs">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ABS (anti-lock brakes)"><circle cx="12" cy="12" r="8"/><path d="M2.5 5 Q-0.5 12 2.5 19 M21.5 5 Q24.5 12 21.5 19"/><path d="M6 15 L8 9 L10 15 M6.7 13 L9.3 13"/><path d="M11.5 9 L11.5 15 L13.3 15 Q14.8 15 14.8 13.5 Q14.8 12 13.3 12 L11.5 12 M11.5 9 L13.1 9 Q14.4 9 14.4 10.5 Q14.4 12 13.1 12"/><path d="M18.5 9.6 Q18 9 17 9 Q15.9 9 15.9 10.5 Q15.9 12 17.2 12 Q18.6 12 18.6 13.5 Q18.6 15 17.2 15 Q16.2 15 15.8 14.4"/></svg><h2>ABS (anti-lock brakes)</h2></div>
+      <span class="urg check">Get it checked soon</span>
+      <p>The anti-lock brake system has a fault and is switched off. Normal braking still works, but the wheels can lock in a hard stop.</p>
+      <ul>
+        <li>Drive carefully and leave extra stopping distance.</li>
+        <li>Have it checked soon.</li>
+        <li>If the red brake light is on too, stop safely and get help.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.mazdausa.com/static/manuals/2022/mazda3/contents/08070311.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://www.ford.com/support/how-tos/more-vehicle-topics/lights-and-bulbs/warning-and-indicator-lights" rel="noopener">Ford: warning and indicator lights</a></p>
+    </div>
+
+    <div class="light" id="tpms">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tire pressure (TPMS)"><path d="M7 4.5 Q2.5 11.5 6 18 L18 18 Q21.5 11.5 17 4.5"/><path d="M6 18 L6 20.5 M10 18 L10 20.5 M14 18 L14 20.5 M18 18 L18 20.5"/><path d="M12 8 L12 12.5"/><circle cx="12" cy="15.2" r="0.9" fill="#e69500" stroke="none"/></svg><h2>Tire pressure (TPMS)</h2></div>
+      <span class="urg check">Get it checked soon</span>
+      <p>Steady: one or more tires is low on air. Flashes for about a minute then stays on: the tire pressure monitoring system itself has a fault.</p>
+      <ul>
+        <li>Check all tire pressures (when cold) and fill to the pressure on the driver&#x27;s door label.</li>
+        <li>If it flashes then stays on, have the tire sensors checked.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.mazdausa.com/static/manuals/2017/cx9/contents/05120100.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2022/2500_3500/om_html/GUID-F1707C05-FA05-4E07-812C-B484AFEE5D8B.html" rel="noopener">Ram owner&#x27;s manual</a><a href="https://www.mwg.aaa.com/via/car/tpms-light-meaning" rel="noopener">AAA: TPMS light</a></p>
+    </div>
+
+    <div class="light" id="eps">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Power steering"><circle cx="10" cy="12" r="7"/><circle cx="10" cy="12.8" r="2"/><path d="M3 11 L8 12.2 M17 11 L12 12.2 M10 14.8 L10 19"/><path d="M21 7.5 L21 13"/><circle cx="21" cy="16" r="0.9" fill="#e69500" stroke="none"/></svg><h2>Power steering</h2></div>
+      <span class="urg check">Get it checked soon</span>
+      <p>The electric power steering has a fault. You can still steer, but it may feel much heavier than normal.</p>
+      <ul>
+        <li>Stop somewhere safe and switch the car off, then restart.</li>
+        <li>If the light goes out, it may have been brief; if it stays on, have it inspected.</li>
+        <li>Drive slowly and allow for heavier steering on the way.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://ownersmanual.kia.com/full_webhelp/CD/2024/en_GB/topics/t00172.html" rel="noopener">Kia owner&#x27;s manual</a><a href="https://www.mazdausa.com/static/manuals/2025/mx-5/contents/68141000.html" rel="noopener">Mazda owner&#x27;s manual</a></p>
+    </div>
+
+    <div class="light" id="traction">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Traction / stability control"><path d="M5 10 L7 5 L17 5 L19 10 L19 13 L5 13 Z M7 13 L7 15 M17 13 L17 15"/><path d="M7 17 Q5 19 7 21 M12 17 Q10 19 12 21 M17 17 Q15 19 17 21"/></svg><h2>Traction / stability control</h2></div>
+      <span class="urg check">Get it checked soon</span>
+      <p>Flashing while you drive: the system is working, stopping a wheel from spinning or the car from sliding. Normal on slippery roads. Staying on: the system may have a fault.</p>
+      <ul>
+        <li>If it flashes, ease off the accelerator and drive for the conditions.</li>
+        <li>If it stays on after restarting the engine, have it inspected.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.mazdausa.com/static/manuals/2024/cx-5/contents/05060202.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://www.manualslib.com/manual/552595/Honda-2011-Fit.html?page=241" rel="noopener">Honda Fit owner&#x27;s manual (manualslib.com)</a></p>
+    </div>
+
+    <div class="light" id="dpf">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Diesel particulate filter (DPF)"><path d="M5 7 L19 7 L19 17 L5 17 Z M1 12 L5 12 M19 12 L23 12"/><circle cx="9" cy="10" r="0.9" fill="#e69500" stroke="none"/><circle cx="12" cy="13" r="0.9" fill="#e69500" stroke="none"/><circle cx="15" cy="10" r="0.9" fill="#e69500" stroke="none"/><circle cx="9" cy="14.5" r="0.9" fill="#e69500" stroke="none"/><circle cx="15" cy="14.5" r="0.9" fill="#e69500" stroke="none"/></svg><h2>Diesel particulate filter (DPF)</h2></div>
+      <span class="urg check">Get it checked soon</span>
+      <p>Diesels only. The exhaust soot filter is getting full and could not clean itself (regenerate) during your recent driving, often after many short trips.</p>
+      <ul>
+        <li>When safe, take a longer steady drive at road speed so the filter can clean itself. Your owner&#x27;s manual gives the exact speed and time for your car.</li>
+        <li>If the light flashes, or stays on, or the engine loses power, have it checked: the car may limit power to protect the filter.</li>
+      </ul>
+      <p>This light usually comes with a stored trouble code. Any OBD-II scan tool, including <a href="download.html">Bell's OBD</a>, can read it so you know what the car found.</p>
+      <p class="src">Checked against: <a href="https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8dw2eo14k/contents/05020429.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://www.kia.com/content/dam/kia2/in/en/content/new-seltos-manual/topics/t00712.html" rel="noopener">Kia owner&#x27;s manual</a><a href="https://volvocars.com/uk/support/car/v90/16w46/article/fd7d37ed8977e80bc0a801512dffd264" rel="noopener">Volvo support</a></p>
+    </div>
+
+    <div class="light" id="def">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Diesel exhaust fluid (DEF / AdBlue)"><path d="M12 3 Q17.5 10 17.5 13.5 Q17.5 18.5 12 18.5 Q6.5 18.5 6.5 13.5 Q6.5 10 12 3 Z"/><path d="M2 21 L22 21 M9.5 14 Q9.5 16 12 16"/></svg><h2>Diesel exhaust fluid (DEF / AdBlue)</h2></div>
+      <span class="urg check">Get it checked soon</span>
+      <p>Diesels only. Diesel exhaust fluid is low (or the system has a fault). If it runs out, the engine will lose power and may not restart.</p>
+      <ul>
+        <li>Refill with diesel exhaust fluid (DEF, also sold as AdBlue) soon.</li>
+        <li>If the light stays on after refilling, have the system checked.</li>
+      </ul>
+      <p>This light usually comes with a stored trouble code. Any OBD-II scan tool, including <a href="download.html">Bell's OBD</a>, can read it so you know what the car found.</p>
+      <p class="src">Checked against: <a href="https://www.cummins.com/sites/default/files/files/brochures/Cummins%20Driver%20Lamp%20Identification%20Card%204971518.pdf" rel="noopener">Cummins driver lamp card (PDF)</a><a href="https://static.nhtsa.gov/odi/tsbs/2019/MC-10161147-9999.pdf" rel="noopener">NHTSA service bulletin (PDF)</a></p>
+    </div>
+
+    <div class="light" id="traction_off">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Traction control OFF"><path d="M5 8 L7 3 L17 3 L19 8 L19 11 L5 11 Z"/><path d="M7 12.5 Q5.5 14 7 15.5 M12 12.5 Q10.5 14 12 15.5 M17 12.5 Q15.5 14 17 15.5"/><circle cx="7.5" cy="19.5" r="2"/><path d="M11.5 21.5 L11.5 17.5 L14.5 17.5 M11.5 19.5 L14 19.5"/><path d="M16.5 21.5 L16.5 17.5 L19.5 17.5 M16.5 19.5 L19 19.5"/></svg><h2>Traction control OFF</h2></div>
+      <span class="urg info">Information</span>
+      <p>Traction or stability control has been switched off, usually with its button.</p>
+      <ul>
+        <li>Press the button again (or restart the car) to switch it back on.</li>
+        <li>Leave it on for normal driving.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://mazda.ca/en/digital-owners-manual/2023/mx-30/contents/05060300.html" rel="noopener">Mazda owner&#x27;s manual</a><a href="https://www.manualslib.com/manual/552595/Honda-2011-Fit.html?page=241" rel="noopener">Honda Fit owner&#x27;s manual (manualslib.com)</a></p>
+    </div>
+
+    <div class="light" id="glow_plug">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Glow plug (diesel)"><path d="M2 12 C2 6 8 6 7 12 C6 18 12 18 12 12 C12 6 18 6 17 12 C16 18 22 18 22 12"/></svg><h2>Glow plug (diesel)</h2></div>
+      <span class="urg info">Information</span>
+      <p>Diesels only. When you turn the key, this means the engine is pre-heating for an easier start.</p>
+      <ul>
+        <li>Wait for the light to go out, then start the engine.</li>
+      </ul>
+      <p>If it stays on or flashes while driving, check your owner&#x27;s manual: makes use it differently.</p>
+      <p class="src">Checked against: <a href="https://www.manualowl.com/am/Ford/2001-F250/Manual/1916?page=7" rel="noopener">Ford F-250 owner&#x27;s manual (manualowl.com)</a><a href="https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8hy2ee19l/contents/05020831.html" rel="noopener">Mazda owner&#x27;s manual</a></p>
+    </div>
+
+    <div class="light" id="low_fuel">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Low fuel"><path d="M4 4 L13 4 L13 20 L4 20 Z M6 7 L11 7 L11 11 L6 11 Z M3 20 L14 20"/><path d="M13 9 L16 9 L18 11 L18 17 Q18 19 19.5 19 Q21 19 21 17 L21 8 L19 6"/></svg><h2>Low fuel</h2></div>
+      <span class="urg info">Information</span>
+      <p>The fuel tank is close to empty.</p>
+      <ul>
+        <li>Refuel as soon as you can.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.manualslib.com/manual/974811/Acura-2016-Ilx.html?page=69" rel="noopener">Acura ILX owner&#x27;s manual (manualslib.com)</a><a href="https://kitchen.manualsonline.com/manuals/mfg/dodge/2004_stratus_coupe.html?p=15" rel="noopener">Dodge Stratus owner&#x27;s manual (kitchen.manualsonline.com)</a></p>
+    </div>
+
+    <div class="light" id="seat_belt">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Seat belt"><circle cx="12" cy="5" r="2.4"/><path d="M5.5 21 L5.5 14 Q5.5 9.5 12 9.5 Q18.5 9.5 18.5 14 L18.5 21"/><path d="M8.5 10.5 L16 20.5"/></svg><h2>Seat belt</h2></div>
+      <span class="urg info">Information</span>
+      <p>A seat belt (usually the driver&#x27;s) is not fastened. A chime may sound too.</p>
+      <ul>
+        <li>Fasten the belt. If it stays on with every belt fastened, have the belt sensor checked.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://ownersmanual.kia.com/full_webhelp/KA4/2027/en_US/topics/t00252.html" rel="noopener">Kia owner&#x27;s manual</a><a href="https://www.manualslib.com/manual/975954/Acura-Mdx-2016.html?page=77" rel="noopener">Acura MDX owner&#x27;s manual (manualslib.com)</a></p>
+    </div>
+
+    <div class="light" id="door">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#d32f2f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Door open"><path d="M8 3 L16 3 L17 6 L17 21 L7 21 L7 6 Z M8.5 8 L15.5 8"/><path d="M7 10 L3 13 M17 10 L21 13"/></svg><h2>Door open</h2></div>
+      <span class="urg info">Information</span>
+      <p>A door (or on some cars the trunk, hatch or hood) is not fully closed.</p>
+      <ul>
+        <li>Stop safely and close every door firmly until the light goes out.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.manualsdir.com/manuals/661828/buick-2007-lacrosse.html?page=197" rel="noopener">Buick LaCrosse owner&#x27;s manual (manualsdir.com)</a><a href="https://www.manualslib.com/manual/1189696/Mazda-Mx5.html?page=500" rel="noopener">Mazda MX-5 owner&#x27;s manual (manualslib.com)</a></p>
+    </div>
+
+    <div class="light" id="washer">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Washer fluid low"><path d="M3 18 Q12 13.5 21 18 L19 7 Q12 4.5 5 7 Z"/><path d="M12 17 L8 9.5"/><circle cx="13" cy="10" r="0.8" fill="#e69500" stroke="none"/><circle cx="15.5" cy="11.5" r="0.8" fill="#e69500" stroke="none"/><circle cx="17" cy="9" r="0.8" fill="#e69500" stroke="none"/><path d="M9.5 21 Q12 19.5 14.5 21"/></svg><h2>Washer fluid low</h2></div>
+      <span class="urg info">Information</span>
+      <p>The windshield washer fluid is low.</p>
+      <ul>
+        <li>Top up the washer reservoir with washer fluid.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.manualsdir.com/manuals/744015/pontiac-2005-bonneville.html?page=166" rel="noopener">Pontiac Bonneville owner&#x27;s manual (manualsdir.com)</a><a href="https://www.manualsdir.com/manuals/103165/ford-2000-crown-victoria.html?page=14" rel="noopener">Ford Crown Victoria owner&#x27;s manual (manualsdir.com)</a></p>
+    </div>
+
+    <div class="light" id="high_beam">
+      <div class="light-head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#1565c0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="High beam"><path d="M11 5.5 Q3 5.5 3 12 Q3 18.5 11 18.5 Z"/><path d="M14 7 L21 7 M14 10.3 L21 10.3 M14 13.7 L21 13.7 M14 17 L21 17"/></svg><h2>High beam</h2></div>
+      <span class="urg info">Information</span>
+      <p>Your high beam (full beam) headlights are on.</p>
+      <ul>
+        <li>Switch to low beam when there is oncoming traffic or a car ahead, so you do not dazzle them.</li>
+      </ul>
+      <p class="src">Checked against: <a href="https://www.nissan.ie/ownership/car-owner-manual/manuals/iom/juke/0f16/e1/2024/high-beam-indicator-light-1.shtml" rel="noopener">Nissan owner&#x27;s manual</a><a href="https://ownersmanual.hyundai.com/full_webhelp/LX3/2026/en_US/id7146d58f8a1.html" rel="noopener">Hyundai owner&#x27;s manual</a></p>
+    </div>
+
+    <h2>Lights left out</h2>
+    <p>Cruise control is not listed: makes use different symbols and colors for "on" and "set", so one answer would be wrong for many cars. Check your owner's manual for that one.</p>
+
+    <div class="sources">
+      <p>The icons on this page are our own simple drawings, not copies of any maker's artwork. Meanings were checked against carmakers' owner's manuals and the other sources linked under each light. General information, not mechanical advice: when in doubt, stop somewhere safe and ask a qualified mechanic.</p>
+    </div>
+  </div>
+</section>
+
+<section class="next" aria-label="Where to go next">
+  <div class="wrap">
+    <div class="more-grid">
+      <a class="more" href="older-cars.html"><strong>Cars from 1981 to 1995</strong><span>Read the codes the check engine light flashes.</span></a>
+      <a class="more" href="download.html"><strong>Get the free beta</strong><span>Android and Windows. iPhone by email.</span></a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="fcol">
+      <div class="brand">Bell's OBD</div>
+      <p class="legal">The honest, plain-English OBD-II scanner. An OBD-II adapter is required and sold separately.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="demo.html">Demo</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="sellers.html">For sellers</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="features.html">Features</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="compare.html">How we compare</a>
+      <a href="download.html">Download</a>
+      <a href="updates.html">What's new</a>
+      <a href="beta.html">Help test the beta</a>
+      <a href="older-cars.html">1981 to 1995 cars</a>
+      <a href="faq.html">Questions</a>
+      <a href="about.html">Why I built this</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:support@bellsobd.com">Support</a>
+    </nav>
+    <p class="built">© 2026 Christopher A Bell, independent developer. Your VIN, codes and readings stay on your device unless you choose to share or look them up. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, Amazon, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given us free adapters (see the <a href="adapter.html">adapter page</a>).</p>
+  </div>
+</footer>
+</body>
+</html>
