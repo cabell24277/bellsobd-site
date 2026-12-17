@@ -90,6 +90,11 @@
       </div>
     </div>
     <p class="cp-note" style="max-width:56ch;margin:16px auto 0;text-align:center">Each scan makes up different problems. Fully electric cars aren't in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app's own Demo Mode is a gas engine; on a real diesel the app runs them for real).</p>
+    <div id="dcNext" hidden style="max-width:56ch;margin:18px auto 0;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:center">
+      <p style="margin:0 0 6px;font-weight:600">Try it on your own car</p>
+      <p class="cp-note" id="dcNextFit" style="margin:0 0 12px"></p>
+      <a class="btn-primary" href="download.html">Get the free beta</a>
+    </div>
     <p class="cp-fit" id="dcFit" style="max-width:56ch;margin:18px auto 0"></p>
   </div>
 </section>
@@ -607,8 +612,19 @@
     return codes.join(', ')+(n===1?' is a permanent code':' are permanent codes')+'. A scan tool can’t erase '+(n===1?'a permanent code':'permanent codes')+
       '; the car removes '+(n===1?'it':'them')+' by itself once it re-tests that problem and it passes, which takes some normal driving. If the problem isn’t fixed, the code comes back as a stored code and the check engine light turns on again.';
   }
+  // After a finished scan, a panel under the phone leads to a real scan of the visitor's own car.
+  function showNext(){
+    var box=document.getElementById('dcNext'),t=document.getElementById('dcNextFit');
+    if(!box||!t)return;
+    var f=adapterFor(CAR);
+    t.innerHTML='Already have an OBD2 adapter? Most work: install the free Android or Windows beta, plug in and tap Connect &amp; scan. '+
+      'No adapter yet? For a '+esc(CAR.year+' '+CAR.make)+', get the <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">'+esc(f.n)+'</a>. '+
+      'iPhone is in private beta: <a href="download.html#iphone">email us</a>.';
+    box.hidden=false;
+  }
   function results(){
     count('web-demo-done');
+    showNext();
     var tiles=SYS.map(function(s,idx){
       var faults=s.codes.length>0, perm=!faults&&permOnly(s).length>0, col=s.na?'var(--imut)':faults?'var(--ired)':perm?'var(--iorg)':'var(--ia)';
       var badge=s.na?'<span style="color:var(--imut)">'+ic('info',21)+'</span>':faults?'<span style="color:var(--ired)">'+ic('tri',21)+'</span>':perm?'<span style="color:var(--iorg)">'+ic('tri',21)+'</span>':'<span style="color:var(--igrn)">'+ic('ok',21)+'</span>';
