@@ -73,7 +73,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h1>Try the scanner, right here.</h1>
-      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code. To see the used-car report, tap <b>Buying this car? Check it</b>.</p>
+      <p>The app's Demo mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code. To see the used-car report, tap <b>Buying this car? Check it</b>.</p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -90,7 +90,7 @@
         <div class="demo-screen" id="demoScreen"></div>
       </div>
     </div>
-    <p class="cp-note" style="max-width:56ch;margin:16px auto 0;text-align:center">Each scan makes up different problems. Fully electric cars aren't in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app's own Demo Mode is a gas engine; on a real diesel the app runs them for real).</p>
+    <p class="cp-note" style="max-width:56ch;margin:16px auto 0;text-align:center">Each scan makes up different problems. Fully electric cars aren't in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app's own Demo mode is a gas engine; on a real diesel the app runs them for real).</p>
     <div id="dcNext" hidden style="max-width:56ch;margin:18px auto 0;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:center">
       <p style="margin:0 0 6px;font-weight:600">Try it on your own car</p>
       <p class="cp-note" id="dcNextFit" style="margin:0 0 12px"></p>
@@ -105,7 +105,7 @@
     <div class="sec-head" style="max-width:56ch">
       <span class="eyebrow">Before you buy an adapter</span>
       <h2>See which adapter to buy, in the app.</h2>
-      <p>The app's Demo Mode also names the adapter to buy for the car you pick.</p>
+      <p>The app's Demo mode also names the adapter to buy for the car you pick.</p>
     </div>
     <div class="howto-grid">
       <div class="howto-card">
@@ -213,7 +213,7 @@
 
   // Under every "Can I drive?" answer, as in the apps (PlainLanguage.driveNote).
   var DRIVE_NOTE='General guidance from the code alone, not a safety inspection: it can’t see the car’s condition, and you decide whether it’s safe to drive. If the car drives, sounds or smells wrong, or a red warning light comes on, stop where it’s safe and have it checked.';
-  // The app's built-in Demo Mode, with a simulated, fully featured adapter plugged in. Pick a year, make and
+  // The app's built-in Demo mode, with a simulated, fully featured adapter plugged in. Pick a year, make and
   // model like in the apps: the catalog, the network each car uses, the modules that answer,
   // and the VIN follow the same rules as the apps' demo (demo_vehicle.dart). Like the apps, each scan
   // picks a fresh, made-up set of fault codes.
@@ -549,7 +549,7 @@
     F.push(['Standard OBD-II (engine & emissions)','yes','']);
     F.push(['All-module scan (ABS, airbag, transmission, body)',can?'yes':'limited',can?'':'This car uses an older network (not CAN, the standard on most cars from 2008 on), so some modules may be out of reach for any adapter.']);
     F.push(['Safe to change things on the car (clear codes, tests, resets)','yes','Its replies were steady. The app checks again right before anything is sent.']);
-    F.push(['Bidirectional controls (switch a part on to test it)',can?'yes':'no',can?'Runs tests you add from the car’s service information, on the modules this adapter reaches.':'This car uses an older non-CAN network. The app only runs bidirectional controls on CAN cars (most from 2008 on), so a different adapter would not change this.']);
+    F.push(['Bidirectional tests (switch a part on to test it)',can?'yes':'no',can?'Runs tests you add from the car’s service information, on the modules this adapter reaches.':'This car uses an older non-CAN network. The app only runs bidirectional tests on CAN cars (most from 2008 on), so a different adapter would not change this.']);
     if(CAR.proto==='pwm'||CAR.proto==='vpw')F.push(['Older GM/Ford network (J1850, before about 2008)','yes','']);
     if(g==='ford'||g==='mazda'||g==='jaguarLandRover')F.push(['Ford/Mazda/Jaguar/Land Rover body bus (MS-CAN)','yes','Switches automatically — no hardware switch needed.']);
     if(g==='gm')F.push(['GM single-wire body bus (SW-CAN)','yes','Reaches GM radio, climate and keyless-entry modules on pin 1 by itself.']);
@@ -1869,12 +1869,12 @@
   // "Send Feedback to Developer", the same screen and email as the apps (feedback.dart / Feedback.swift).
   var NOTES={w:'',d:'',c:''};
   function notesDetails(){
-    return ['App: Website demo','Car: Demo Mode (simulated '+CAR.name+')',
+    return ['App: Website demo','Car: Demo mode (simulated '+CAR.name+')',
       'Last scan: '+CAR.modules+' module'+(CAR.modules===1?'':'s')+' answered, '+totalFaults+' code'+(totalFaults===1?'':'s')+' found'];
   }
   function notesEmail(){
     function sec(t,v){v=v.trim();return t+'\n'+(v||'-')+'\n';}
-    return {subject:'Bell\u2019s OBD notes: Website demo \u00b7 Demo Mode',
+    return {subject:'Bell\u2019s OBD notes: Website demo \u00b7 Demo mode',
       body:[sec('What worked?',NOTES.w),sec('What didn\u2019t work?',NOTES.d),sec('Anything confusing or missing?',NOTES.c),'---'].concat(notesDetails()).join('\n')};
   }
   function notes(back,onBack){
@@ -2088,7 +2088,7 @@
   }
   var M06=[["Catalytic converter",[["Manufacturer test $80","0.812","at most 0.750","fail","Catalyst (Bank 1)"]]],["Misfire counts",[["Average misfires (last 10 drives)","0 counts","no limit","pass","Misfire cylinder 1"],["Misfires (this or last drive)","0 counts","no limit","pass","Misfire cylinder 1"],["Average misfires (last 10 drives)","0 counts","no limit","pass","Misfire cylinder 2"],["Misfires (this or last drive)","0 counts","no limit","pass","Misfire cylinder 2"],["Average misfires (last 10 drives)","3 counts","no limit","close","Misfire cylinder 3"],["Misfires (this or last drive)","12 counts","no limit","close","Misfire cylinder 3"],["Average misfires (last 10 drives)","0 counts","no limit","pass","Misfire cylinder 4"],["Misfires (this or last drive)","0 counts","no limit","pass","Misfire cylinder 4"]]],["Fuel vapor (EVAP) leak tests",[["Manufacturer test $80","336","at most 360","close","EVAP leak test (0.040\")"]]],["Oxygen sensors",[["Rich-to-lean switch time","80 ms","at most 300 ms","pass","O2 sensor (Bank 1 Sensor 1)"],["Lean-to-rich switch time","70 ms","at most 300 ms","pass","O2 sensor (Bank 1 Sensor 1)"],["Minimum sensor voltage","0.050 V","at most 0.400 V","pass","O2 sensor (Bank 1 Sensor 2)"]]],["Oxygen sensor heaters",[["Manufacturer test $81","4 Ω","2 Ω – 10 Ω","pass","O2 sensor heater (Bank 1 Sensor 1)"],["Manufacturer test $81","5 Ω","2 Ω – 10 Ω","pass","O2 sensor heater (Bank 1 Sensor 2)"]]]];
   var M06X={'Catalytic converter':'Checks how well the converter cleans the exhaust. A weak converter fails smog tests.','Misfire counts':'Counts misfires for each cylinder. Rising counts can mean a bad spark plug or coil, before the light comes on.','Fuel vapor (EVAP) leak tests':'Looks for leaks in the fuel vapor system, like a loose gas cap.','Oxygen sensors':'Checks that the oxygen sensors react quickly. Slow sensors waste fuel.','Oxygen sensor heaters':'Checks the heaters that warm the oxygen sensors after a cold start.'};
-  // The app's Demo Mode results (Mode 06), fitted to this scan's engine story so they agree with the codes.
+  // The app's Demo mode results (Mode 06), fitted to this scan's engine story so they agree with the codes.
   function selfTests(){
     if(CAR.proto!=='can'||CAR.diesel){toolScreen('Emissions Self-Tests','<div class="dcard"><div class="dtxt">This car doesn’t share its self-test results with scan tools.</div></div>');return;}
     var codes=(SYS[0]&&SYS[0].codes)||[],cyl=0;codes.forEach(function(c){var m=/^P030([0-8])$/.exec(c);if(m)cyl=+m[1]||3;});
