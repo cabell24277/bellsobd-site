@@ -72,16 +72,9 @@
       <a href="demo.html">Demo</a>
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
       <a href="download.html" aria-current="page">Download</a>
       <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
-      <a href="compare.html">How we compare</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
       <a href="faq.html">Questions</a>
       <a href="about.html">Why I built this</a>
       </nav>
@@ -96,18 +89,11 @@
       <span class="eyebrow">Free beta</span>
       <h1>Get Bell's OBD.</h1>
       <p>Check a used car before you pay for it, or find out why your own check engine light is on. You need two things: this free app and a low-cost OBD-II adapter that plugs in under the dashboard.</p>
+      <p id="dlJumpRow" hidden><a class="btn-primary" id="dlJump" href="#dlcards">Go to the download ↓</a></p>
       <p><span id="betaLine">Everything is free during the beta. We're looking for vehicle owners with different makes, models and years: <a href="beta.html">how to help test →</a></span></p>
       <p><strong>Already have an OBD2 adapter?</strong> No need to buy another one first: adapters built on the common ELM327 command set usually work. On iPhone, the adapter must be Bluetooth LE or Wi-Fi. Install, plug it in, turn the key to On and tap <strong>Connect &amp; scan</strong>. The app tests your adapter and tells you what it can reach. No adapter yet? <a href="#no-adapter">Here&#8217;s the plan →</a></p>
       <p class="beta-note">Beta software, provided as is. By installing, you agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
-    <figure class="shots" aria-labelledby="shots-cap">
-      <div class="shots-row">
-        <figure><a href="img/app-mycar.webp"><img src="img/app-mycar.webp" loading="lazy" decoding="async" width="800" height="1777" alt="Screenshot of the Android app&#8217;s My Car screen after a Demo-mode scan: a yellow note that the results are simulated for a 2025 Ford F-150, not your car, then 9 trouble codes and the first few, each rated."></a><figcaption>My Car after a scan (VIN hidden by us)</figcaption></figure>
-        <figure><a href="img/app-report.webp"><img src="img/app-report.webp" loading="lazy" decoding="async" width="800" height="1678" alt="Screenshot of the Android app&#8217;s Pre-Purchase Report: 34 of 100, Serious concerns, and how the score was worked out, starting from 100."></a><figcaption>The Pre-Purchase Report</figcaption></figure>
-        <figure><a href="img/app-code.webp"><img src="img/app-code.webp" loading="lazy" decoding="async" width="800" height="1777" alt="Screenshot of one trouble code explained in the Android app: C0035-13, left front wheel speed sensor circuit, with what it means, what it affects, whether you can drive, the most likely cause and the usual fixes."></a><figcaption>One trouble code explained</figcaption></figure>
-      </div>
-      <figcaption id="shots-cap">Screens from the Android app, version 3.1.2, in Demo mode. The 2025 Ford F-150 and its codes are simulated, not a real car.</figcaption>
-    </figure>
     <div id="dlcards">
     <div class="beta-dl" id="dl-windows">
       <div>
@@ -157,6 +143,14 @@
       <a class="btn-primary" href="demo.html">Try it in your browser</a>
     </div>
     </div>
+    <figure class="shots" style="margin-top:28px" aria-labelledby="shots-cap">
+      <div class="shots-row">
+        <figure><a href="img/app-mycar.webp"><img src="img/app-mycar.webp" loading="lazy" decoding="async" width="800" height="1777" alt="Screenshot of the Android app&#8217;s My Car screen after a Demo-mode scan: a yellow note that the results are simulated for a 2025 Ford F-150, not your car, then 9 trouble codes and the first few, each rated."></a><figcaption>My Car after a scan (VIN hidden by us)</figcaption></figure>
+        <figure><a href="img/app-report.webp"><img src="img/app-report.webp" loading="lazy" decoding="async" width="800" height="1678" alt="Screenshot of the Android app&#8217;s Pre-Purchase Report: 34 of 100, Serious concerns, and how the score was worked out, starting from 100."></a><figcaption>The Pre-Purchase Report</figcaption></figure>
+        <figure><a href="img/app-code.webp"><img src="img/app-code.webp" loading="lazy" decoding="async" width="800" height="1777" alt="Screenshot of one trouble code explained in the Android app: C0035-13, left front wheel speed sensor circuit, with what it means, what it affects, whether you can drive, the most likely cause and the usual fixes."></a><figcaption>One trouble code explained</figcaption></figure>
+      </div>
+      <figcaption id="shots-cap">Screens from the Android app, version 3.1.2, in Demo mode. The 2025 Ford F-150 and its codes are simulated, not a real car.</figcaption>
+    </figure>
     <section id="no-adapter" aria-labelledby="no-adapter-h" style="margin-top:28px">
       <h2 id="no-adapter-h">No adapter yet? Here&#8217;s the plan.</h2>
       <ol style="padding-left:1.3em;display:flex;flex-direction:column;gap:8px">
@@ -315,6 +309,12 @@
   else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))first=document.getElementById('iphone');
   else if(/Macintosh/.test(ua)){first=document.getElementById('iphone');var mac=document.getElementById('macNote');if(mac)mac.hidden=false;}
   if(first&&first.parentNode===box)box.insertBefore(first,box.firstChild);
+  // A button at the top of the page that jumps to this device's card.
+  var row=document.getElementById('dlJumpRow'),jump=document.getElementById('dlJump'),to=null;
+  if(first&&first.id==='dl-android')to=['#dl-android','Go to the Android download ↓'];
+  else if(first)to=['#iphone',/Macintosh/.test(ua)&&!(navigator.maxTouchPoints>1)?'See your options on a Mac ↓':'See your iPhone options ↓'];
+  else if(/Windows/i.test(ua))to=['#dl-windows','Go to the Windows download ↓'];
+  if(to&&row&&jump){jump.href=to[0];jump.textContent=to[1];row.hidden=false;}
 })();
 </script>
 <!-- Microsoft Store button count: one tiny image each time the Windows "Get it from the

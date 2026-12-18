@@ -68,7 +68,7 @@
     "Gas mileage and emissions right after a cold start"
    ],
    "urgency": "low",
-   "drive": "Safe to drive.",
+   "drive": "Usually safe to drive.",
    "fixes": [
     "Oxygen sensor (the heater is built in)",
     "Heater fuse or wiring"
@@ -124,7 +124,7 @@
     "Heater output and gas mileage"
    ],
    "urgency": "low",
-   "drive": "Safe to drive.",
+   "drive": "Usually safe to drive.",
    "fixes": [
     "Thermostat stuck open (most common)",
     "Coolant temperature sensor"
@@ -136,7 +136,7 @@
     "Gas mileage and cold starts"
    ],
    "urgency": "low",
-   "drive": "Safe to drive.",
+   "drive": "Usually safe to drive.",
    "fixes": [
     "Air temperature sensor",
     "Its connector or wiring"
@@ -282,7 +282,7 @@
     "Undetected knock can damage the engine"
    ],
    "urgency": "medium",
-   "drive": "OK to drive gently. Use the recommended fuel and avoid hard acceleration until fixed.",
+   "drive": "Usually OK to drive gently. Use the recommended fuel and avoid hard acceleration until fixed.",
    "fixes": [
     "Knock sensor or its wiring",
     "Low-octane fuel",
@@ -349,7 +349,7 @@
     "Possibly a fuel smell"
    ],
    "urgency": "low",
-   "drive": "Safe to drive.",
+   "drive": "Usually safe to drive.",
    "fixes": [
     "Purge solenoid or its wiring",
     "Cracked vacuum hose",
@@ -362,7 +362,7 @@
     "Emissions"
    ],
    "urgency": "low",
-   "drive": "Safe to drive.",
+   "drive": "Usually safe to drive.",
    "fixes": [
     "Air pump or its belt",
     "Air diverter valve or hoses",
@@ -413,7 +413,7 @@
     "Power at high RPM"
    ],
    "urgency": "medium",
-   "drive": "OK to drive, with less power at high RPM.",
+   "drive": "Usually OK to drive, with less power at high RPM.",
    "fixes": [
     "Low or dirty engine oil (check first)",
     "VTEC solenoid or its screen",
@@ -451,7 +451,7 @@
     "Idle with lights or A/C on"
    ],
    "urgency": "low",
-   "drive": "Safe to drive.",
+   "drive": "Usually safe to drive.",
    "fixes": [
     "Electrical load detector (in the under-hood fuse box)",
     "Its wiring"
@@ -473,7 +473,7 @@
     "The maintenance reminder light"
    ],
    "urgency": "low",
-   "drive": "Safe to drive.",
+   "drive": "Usually safe to drive.",
    "fixes": [
     "Clear the code and see if it comes back",
     "The engine computer, if it keeps coming back"

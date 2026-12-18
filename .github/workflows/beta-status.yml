@@ -43,6 +43,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CLOSE_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.close == 'yes' }}
+          # The owner's own iPhone install scanned a real car, so it isn't a tester.
+          OWN_TESTERS: '1'
         run: |
           closed() { grep -q '<html lang="en" data-beta="closed">' index.html; }
           # Assets are listed a page at a time, so a release with many counters is read in full.
@@ -50,7 +52,7 @@ jobs:
             id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/usage" --jq .id 2>/dev/null) || { echo 0; return; }
             gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" \
               --jq '.[] | select(.name|test("^tester-(android|windows|iphone)\\.gif$")) | .download_count' 2>/dev/null \
-              | awk '{s+=$1} END {print s+0}'
+              | awk -v own="$OWN_TESTERS" '{s+=$1} END {s-=own; print (s>0 ? s : 0)}'
           }
           close_beta() {
             # Start from the latest site, so edits made while this run watched don't block the push.
