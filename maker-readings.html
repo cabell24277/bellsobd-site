@@ -84,7 +84,7 @@
       <li><strong>Read-only.</strong> Every reading only reads a value. None changes anything in the car.</li>
       <li><strong>Confirmed</strong> means at least two independent public sources agree on it. Entries marked <em>not yet confirmed</em> are shown in the app with &#8220;(unconfirmed)&#8221; after the name.</li>
       <li>The app shows a value only when the car answers and the result is believable, and converts it to the units you chose. The raw reply goes to the diagnostic log, so it can be checked against the dashboard.</li>
-      <li>The Ford values and the tire pressures are in the current apps.</li>
+      <li>The Ford values and the tire pressures are in every current version. The values for other makes need version 3.2 or newer on Android or Windows.</li>
     </ul>
 
     <h2 id="ford">Ford, Lincoln and Mercury: extra values</h2>
@@ -118,6 +118,47 @@
       <tr><td>Jaguar and Land Rover: temperatures</td><td>&#176;C</td></tr>
     </table></div>
     <p>Sources: <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a> (several models per make), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi</a> and <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_</a> (Ford), <a href="https://github.com/meatpiHQ/wican-fw/tree/main/vehicle_profiles" target="_blank" rel="noopener">WiCAN vehicle profiles</a> (Ford, GM, Hyundai and Kia, Subaru), <a href="https://github.com/jtn0123/VoltTracker/blob/main/mobile/android/app/src/main/kotlin/com/volttracker/obdpoc/BcmTirePressure.kt" target="_blank" rel="noopener">VoltTracker</a> (GM), <a href="https://github.com/huhwhatbruh/HondaDiagnosticSuite" target="_blank" rel="noopener">HondaDiagnosticSuite</a> (Honda), <a href="https://github.com/nickn17/evDash/blob/master/src/CarKiaEniro.cpp" target="_blank" rel="noopener">evDash</a> (Kia) and <a href="https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3" target="_blank" rel="noopener">OVMS</a> (Hyundai and Kia, Jaguar and Land Rover). Where the sources disagree which rear tire is which, the app doesn&#8217;t name the side.</p>
+
+    <h2 id="other-makes">Other makes: extra values (version 3.2)</h2>
+    <p>All confirmed by two independent sources, named under each table.</p>
+    <h3>GM (Chevrolet, GMC, Buick, Cadillac)</h3>
+    <div class="tbl"><table>
+      <tr><th>Reading</th><th>Unit</th></tr>
+      <tr><td>Transmission fluid temperature</td><td>&#176;C</td></tr>
+      <tr><td>Engine oil temperature</td><td>&#176;C</td></tr>
+      <tr><td>Engine oil pressure</td><td>kPa</td></tr>
+    </table></div>
+    <p>Sources: OBDb (<a href="https://github.com/OBDb/Chevrolet-Tahoe" target="_blank" rel="noopener">Chevrolet Tahoe</a>, <a href="https://github.com/OBDb/Chevrolet-Colorado" target="_blank" rel="noopener">Chevrolet Colorado</a>) and <a href="https://github.com/janimm/RealDash-extras/blob/master/OBD2/realdash_obd2_gm_ls.xml" target="_blank" rel="noopener">RealDash-extras GM LS</a>. GM&#8217;s newer trucks and SUVs (about 2021 on) use different addresses that only one source lists, so the app doesn&#8217;t ask them yet.</p>
+    <h3>Toyota and Lexus</h3>
+    <div class="tbl"><table>
+      <tr><th>Reading</th><th>Unit</th></tr>
+      <tr><td>Transmission fluid temperature (pan)</td><td>&#176;C</td></tr>
+    </table></div>
+    <p>Sources: OBDb (<a href="https://github.com/OBDb/Toyota-4Runner" target="_blank" rel="noopener">Toyota 4Runner</a>) and the TacomaWorld forum thread &#8220;Transmission fluid temperature PIDs for Torque Pro&#8221; (page 5).</p>
+    <h3>Honda and Acura</h3>
+    <div class="tbl"><table>
+      <tr><th>Reading</th><th>Unit</th></tr>
+      <tr><td>Transmission fluid temperature</td><td>&#176;C</td></tr>
+    </table></div>
+    <p>Sources: the OBDLink support article &#8220;Display transmission temperature gauge&#8221; (support.obdlink.com) and OBDb (<a href="https://github.com/OBDb/Honda-Odyssey" target="_blank" rel="noopener">Honda Odyssey</a>).</p>
+    <h3>Ram, Jeep and Dodge</h3>
+    <div class="tbl"><table>
+      <tr><th>Reading</th><th>Unit</th></tr>
+      <tr><td>Transmission fluid temperature</td><td>&#176;C</td></tr>
+    </table></div>
+    <p>Sources: OBDb (<a href="https://github.com/OBDb/Ram-1500" target="_blank" rel="noopener">Ram 1500</a>) and the <a href="https://github.com/PowerBroker2/ELMduino/blob/master/examples/ESP32_CustomHeader/ESP32_CustomHeader.ino" target="_blank" rel="noopener">ELMduino custom-header example</a>.</p>
+    <h3>Subaru</h3>
+    <div class="tbl"><table>
+      <tr><th>Reading</th><th>Unit</th></tr>
+      <tr><td>CVT fluid temperature</td><td>&#176;C</td></tr>
+    </table></div>
+    <p>Sources: OBDb (<a href="https://github.com/OBDb/Subaru-Outback" target="_blank" rel="noopener">Subaru Outback</a>) and the <a href="https://github.com/meatpiHQ/wican-fw/blob/main/vehicle_profiles/subaru/outback_gen6.json" target="_blank" rel="noopener">WiCAN Outback profile</a>.</p>
+    <h3>Volkswagen and Audi</h3>
+    <div class="tbl"><table>
+      <tr><th>Reading</th><th>Unit</th></tr>
+      <tr><td>Engine oil temperature</td><td>&#176;C</td></tr>
+    </table></div>
+    <p>Sources: OBDb (<a href="https://github.com/OBDb/Volkswagen-Atlas" target="_blank" rel="noopener">Volkswagen Atlas</a>) and the <a href="https://github.com/mival/carscanner-manual/blob/main/torque/octavia-dkza-pids.csv" target="_blank" rel="noopener">Car Scanner manual (Octavia)</a>.</p>
 
     <h2 id="license">License and credit</h2>
     <p>Some manufacturer readings use data from <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a>, the open community database of vehicle signals, licensed CC BY-SA 4.0. Thank you to OBDb and to everyone who shared the other sources named above.</p>
@@ -165,7 +206,7 @@
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>
     </nav>
-    <p class="built">© 2026 Bell's OBD, built by an independent developer. Your VIN, codes and readings stay on your device unless you choose to share or look them up. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given us free adapters (see the <a href="adapter.html">adapter page</a>).</p>
+    <p class="built">© 2026 Bell's OBD, built by an independent developer. Your codes and readings stay on your device unless you share them. To name the model, the app sends the first 11 characters of the VIN to NHTSA; the full VIN leaves only if you share it or look it up. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given us free adapters (see the <a href="adapter.html">adapter page</a>).</p>
   </div>
 </footer>
 </body>
