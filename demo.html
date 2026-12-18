@@ -57,16 +57,9 @@
       <a href="demo.html" aria-current="page">Demo</a>
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
       <a href="download.html">Download</a>
       <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
-      <a href="compare.html">How we compare</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
       <a href="faq.html">Questions</a>
       <a href="about.html">Why I built this</a>
       </nav>
@@ -80,7 +73,7 @@
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
       <h1>Try the scanner, right here.</h1>
-      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code.</p>
+      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code. To see the used-car report, tap <b>Buying this car? Check it</b>.</p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -400,6 +393,7 @@
     {id:'dpf',w:2,diesel:1},{id:'scr',w:2,diesel:1}
   ];
   var ENG;  // the current engine story
+  var SCANNED=false;  // true once a scan has been started on this visit
   // The all-clear bell: the same four tones the iPhone app plays, made in the browser (no sound
   // file). A browser only allows sound after a tap, so it is switched on when a scan is started.
   var BELL=null,RING=false;
@@ -419,9 +413,10 @@
     }catch(e){}
   }
   function rollFaults(car){
-    // About one scan in four finds nothing wrong anywhere, so the all-clear screen (and its bell) turns up.
-    var allClear=chance(.25);
-    var list=STORIES.filter(function(x){return car.diesel?!x.gas:!x.diesel;});
+    // The first scan of a visit always finds something, so there is a code to open. After that, about
+    // one scan in four finds nothing wrong anywhere, so the all-clear screen (and its bell) turns up.
+    var allClear=SCANNED&&chance(.25);
+    var list=STORIES.filter(function(x){return (car.diesel?!x.gas:!x.diesel)&&(SCANNED||x.id!=='clean');});
     var tot=0,r,i;list.forEach(function(x){tot+=x.w;});
     r=Math.random()*tot;for(i=0;i<list.length;i++){r-=list[i].w;if(r<0)break;}
     if(allClear){do{ENG=story('clean',car);}while(ENG.deleted);}
@@ -597,6 +592,7 @@
     on('dInspect',function(){inspectStart('My Car',home);});
   }
   function scanning(next,erase){
+    if(!erase)SCANNED=true;
     armBell();RING=!erase&&(!next||next===results);
     render({title:'My Car',lg:true,body:
       '<div class="dctr">'+
@@ -1238,6 +1234,7 @@
   }
   function runInspection(){
     if(!CLEARED)rollFaults(CAR);
+    SCANNED=true;
     var steps=['Checking when codes were last cleared…','Reading the odometer and engine readings…','Reading the engine’s self-test results…'];
     SYS.forEach(function(s){if(!s.na)steps.push('Checking '+(s.name==='Body & Electrical'?'body modules':lowerSys(s.name))+'…');});
     busy(iname(),INSP_BACK.label,INSP_BACK.fn,steps,function(){INSP=inspect();inspectView();});
