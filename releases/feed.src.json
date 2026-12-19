@@ -21,11 +21,10 @@
       "notes": ""
     },
     "windows-beta": {
-      "latest": "3.1.2+52",
+      "latest": "3.2.56",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-52/BellsOBD-Beta-Update-Setup.exe",
-      "sha256": "13e5086a41e3bb444f4688d25b9d5cc34c1c3696a741756c3b0848ef610d7c49",
-      "notes": "please update. Build 52: Bluetooth LE adapters such as the Vgate iCar Pro BLE now connect without pairing them in Windows Settings first (if yours isn't found, pair it there and try again), and the app finds your adapter type by itself: leave Adapter type on Automatic, it remembers the kind that worked, and if a type you picked doesn't connect, it tries the others. It also makes the first scan easier: if the car doesn't answer, the app tells you to turn the key to ON and push the adapter all the way in; a car that didn't answer is never shown as all clear; opening Live Data or the Dashboard during a scan no longer stops it; and you can ask for a reminder to plug in when your adapter arrives."
+      "url": "https://apps.microsoft.com/detail/9NQHCLK5XWJB",
+      "notes": "Get it from the Microsoft Store: tap Update now and install it there, then remove this beta in Control Panel › Programs and Features. The Store keeps Bell's OBD up to date for you."
     },
     "ios": {
       "latest": "1.0.0",

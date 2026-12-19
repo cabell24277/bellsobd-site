@@ -77,7 +77,7 @@
     </div>
     <div class="prereq prereq-sm beta-fresh" id="update" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
-      <p><strong>Beta testers: please update to the newest build.</strong> Builds older than 2.8 don&#8217;t have the protection against a look-alike adapter that 2.8 added. Open the app and tap <strong>Update now</strong> at the bottom (then <strong>Install update</strong> on Android or <strong>Restart to update</strong> on Windows once it has downloaded), or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. From December 22, planned releases come out on Tuesdays (Eastern time); fixes are posted as soon as they&#8217;re ready. The iPhone app is in private beta; we email iPhone testers when there&#8217;s a new build.<span id="latestBeta" hidden></span></p>
+      <p><strong>Beta testers: please update to the newest build.</strong> Builds older than 2.8 don&#8217;t have the protection against a look-alike adapter that 2.8 added. Open the app and tap <strong>Update now</strong> at the bottom (on Android, then <strong>Install update</strong> once it has downloaded), or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. <strong>Windows beta:</strong> the Windows app now comes from the Microsoft Store, so <strong>Update now</strong> opens Bell&#8217;s OBD there. Install it from the Store, then remove the beta in Control Panel &#8250; Programs and Features (<a href="download.html#dl-windows">more on the download page</a>). From December 22, planned releases come out on Tuesdays (Eastern time); fixes are posted as soon as they&#8217;re ready. The iPhone app is in private beta; we email iPhone testers when there&#8217;s a new build.<span id="latestBeta" hidden></span></p>
     </div>
     <div class="rels">
     <details class="rel" id="whats-new" open>
@@ -242,18 +242,17 @@
   </div>
 </footer>
 <script>
-// Show the newest Android/Windows beta build next to the "check for updates" notice,
+// Show the newest Android beta build next to the "check for updates" notice,
 // read from the same update feed the apps use. Stays hidden if anything goes wrong.
 (function(){
   var el=document.getElementById('latestBeta');
   if(!el||!window.fetch||!window.atob)return;
   fetch('releases/feed.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(f){
     if(!f||typeof f.payload!=='string')return;
-    var p=JSON.parse(atob(f.payload)),a=p.platforms&&p.platforms['android-beta'],w=p.platforms&&p.platforms['windows-beta'];
+    var p=JSON.parse(atob(f.payload)),a=p.platforms&&p.platforms['android-beta'];
     function n(x){var m=x&&typeof x.latest==='string'&&/^([0-9.]+)\+([0-9]+)$/.exec(x.latest);return m?{v:m[1],b:+m[2]}:null;}
-    var x=n(a)||n(w),y=n(w)||x;if(!x)return;
-    var t=x.b===y.b?'build '+x.b:'Android build '+x.b+', Windows build '+y.b;
-    el.textContent='Latest Android and Windows beta: '+x.v+' ('+t+')';el.hidden=false;
+    var x=n(a);if(!x)return;
+    el.textContent='Latest Android beta: '+x.v+' (build '+x.b+')';el.hidden=false;
   }).catch(function(){});
 })();
 </script>
