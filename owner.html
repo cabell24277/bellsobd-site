@@ -46,6 +46,8 @@
   p{margin:0}
   a{color:var(--accent-ink)}
   a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* Headings and notices that focus is moved to (after Unlock, Lock or a problem) */
+  [tabindex="-1"]:focus{outline:none}
 
   /* header */
   header.top{background:var(--surface);border-bottom:1px solid var(--line)}
@@ -56,7 +58,7 @@
   .actions{display:flex;gap:8px;flex:none}
   button{font:inherit;font-weight:600;font-size:.95rem;border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;border:1px solid transparent;background:var(--accent-fill);color:var(--bg)}
   button.quiet{background:var(--surface);color:var(--fg);border-color:var(--line)}
-  button:disabled{opacity:.55;cursor:default}
+  button:disabled,button[aria-disabled="true"]{opacity:.55;cursor:default}
 
   /* locked view */
   .gate{max-width:540px;margin:28px auto 48px}
@@ -83,6 +85,7 @@
   /* dashboard */
   .dash{padding-bottom:48px}
   .banner{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:12px;padding:12px 14px}
+  .banner.warn{border-left-color:var(--accent)}
   .data{transition:opacity .2s}
   .dash.busy .data{opacity:.55}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px;min-width:0}
@@ -110,10 +113,10 @@
   .tile .s{color:var(--muted);font-size:.8rem;margin-top:2px}
   .tile.lead{border-left:3px solid var(--accent)}
   .jump{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:24px;font-size:.88rem}
-  .jump a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+  .jump a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--surface)}
   .sec{margin-top:30px;min-width:0}
   .sec h2{font-size:1.15rem;margin-bottom:10px}
-  .sec>.note:first-of-type{margin-top:0;margin-bottom:10px}
+  .sec>h2+.note{margin-top:0;margin-bottom:10px}
   .tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--line);border-radius:14px}
   table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -125,6 +128,8 @@
   td.none{color:var(--muted);white-space:normal}
   tbody tr:last-child>*{border-bottom:0}
   .sec h3.h3{font-size:1rem;margin:18px 0 8px}
+  .sec h3.h3 + .note{margin-top:0}
+  .note + .tablebox{margin-top:10px}
   table.tight tbody th{min-width:0;white-space:nowrap}
   @media (max-width:560px){
     table{font-size:.86rem}
@@ -153,14 +158,14 @@
 <main>
   <div class="wrap">
     <section class="gate" id="gate" aria-labelledby="gatehead">
-      <h2 id="gatehead" class="lead">This page is for the site owner.</h2>
+      <h2 id="gatehead" class="lead" tabindex="-1">This page is for the site owner.</h2>
       <p class="fine">Paste your GitHub key to see the numbers. The key goes only to GitHub, to check that it’s yours and to read the counts.</p>
       <noscript><p class="msg bad">This page needs JavaScript.</p></noscript>
       <div class="keyrow">
         <label class="k" for="key">Your GitHub key</label>
         <input class="k" id="key" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Paste it here" aria-describedby="gatemsg">
         <label class="check"><input type="checkbox" id="remember" checked> Remember on this device</label>
-        <p class="fine">Untick this on a computer other people use.</p>
+        <p class="fine">Untick this on a computer other people use. The key and the numbers you mark as seen are then forgotten when you leave the page.</p>
         <button type="button" id="unlock">Unlock</button>
         <p class="msg" id="gatemsg" role="status" aria-live="polite"></p>
       </div>
@@ -169,16 +174,17 @@
         <ol>
           <li>On github.com, go to Settings, Developer settings, Personal access tokens, Fine-grained tokens, then Generate new token. (Or open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.)</li>
           <li>Name it “Bell's OBD dashboard”.</li>
-          <li>Pick the longest expiration offered.</li>
+          <li>Expiration: choose No expiration if it’s offered. Otherwise choose Custom and the latest date it allows.</li>
           <li>Repository access: Public repositories (read-only).</li>
           <li>No permissions are needed, so leave them as they are.</li>
           <li>Tap Generate token, copy it, and paste it here.</li>
+          <li>Also save it in your Passwords app, in case this device forgets it.</li>
         </ol>
-        <p>It can only read public information, so it can’t change anything. GitHub shows it only once. When it expires, make a new one the same way.</p>
+        <p>It can only read public information, so it can’t change anything. Other kinds of GitHub key aren’t accepted here. GitHub shows the key only once. Safari can forget it if you don’t open this page for about a week; then paste it again from your Passwords app. When it expires, make a new one the same way.</p>
       </details>
     </section>
     <div class="dash" id="dash" hidden>
-      <div class="banner" id="banner" role="alert" hidden></div>
+      <div class="banner" id="banner" role="alert" tabindex="-1" hidden></div>
       <div class="data" id="data"></div>
     </div>
   </div>
@@ -190,8 +196,15 @@
   // ---- Who may see the numbers ----
   // GitHub accounts whose key unlocks this page (compared without regard to case).
   var ALLOWED = ['cabell24277'];
+  // Only a fine-grained key is used: made as the steps on the page say, it can read public
+  // information and nothing else. Other kinds of GitHub key (classic keys, app keys) can be
+  // allowed to change things, so they are turned away before they are sent anywhere, and so is
+  // any key that GitHub says has scopes (see verify()).
+  var FINE_KEY = /^github_pat_[A-Za-z0-9_]{20,240}$/;
+  var OTHER_KEY = /^(?:gh[pousr]_[A-Za-z0-9_]{20,250}|[0-9a-f]{40})$/;
   // Saved in this browser only: the key (when "Remember on this device" is ticked), the numbers
-  // last marked as seen (numbers only), and the home page's "don't count me" setting.
+  // last marked as seen (numbers only, and only while the key is remembered here), and the home
+  // page's "don't count me" setting.
   var KEY_NAME = 'bellsobd.ownerKey', SEEN_NAME = 'bellsobd.ownerSeen', NOCOUNT_NAME = 'bellsobd.noCount';
   var STALE_MS = 5 * 60 * 1000;
 
@@ -267,8 +280,28 @@
                hyundaikia: 'Hyundai/Kia', subaru: 'Subaru', mazda: 'Mazda', vw: 'VW/Audi', bmw: 'BMW/MINI', mercedes: 'Mercedes-Benz', mitsubishi: 'Mitsubishi',
                volvo: 'Volvo', tesla: 'Tesla', jaguarlandrover: 'Jaguar/Land Rover', suzuki: 'Suzuki', other: 'Other'};
   var YEAR_FROM = 1996, YEAR_TO = 2030;
-  // Website counters shown by name (as download-stats.yml shows them).
-  var WEB = [['web-demo-start', 'Website demo started', ['website demo started', 'website demos started']],
+  // Problems and slow steps, counted per platform from the 3.2 apps (the problems list in the
+  // apps' usage_stats.dart / UsageStats.swift): [name, row label, [one, more than one]].
+  var PROBLEMS = [
+    ['slow-connect', 'Connecting was slow', ['slow connection', 'slow connections']],
+    ['slow-scan', 'A scan was slow', ['slow scan', 'slow scans']],
+    ['slow-inspect', 'Pre-purchase readings were slow', ['slow pre-purchase reading', 'slow pre-purchase readings']],
+    ['slow-clear', 'Clearing codes was slow', ['slow clearing of codes', 'slow clearings of codes']],
+    ['slow-live', 'Live data was slow', ['slow live data run', 'slow live data runs']],
+    ['fail-inspect', 'Pre-purchase readings failed', ['failed pre-purchase reading', 'failed pre-purchase readings']],
+    ['fail-clear', 'Clearing codes failed', ['failed clearing of codes', 'failed clearings of codes']],
+    ['fail-control', 'A bidirectional test failed', ['failed bidirectional test', 'failed bidirectional tests']],
+    ['fail-read', 'Another reading failed (self-tests, freeze frame, battery test and so on)', ['failed reading (self-tests, freeze frame, battery test and so on)', 'failed readings (self-tests, freeze frame, battery test and so on)']],
+    ['fail-live', 'Live data stopped: the car stopped answering', ['live data stop: the car stopped answering', 'live data stops: the car stopped answering']],
+    ['prob-locked', 'Trouble: the adapter works only with its maker’s app', ['problem: adapter works only with its maker’s app', 'problems: adapter works only with its maker’s app']],
+    ['prob-notelm', 'Trouble: the adapter didn’t answer like an ELM327', ['problem: adapter didn’t answer like an ELM327', 'problems: adapter didn’t answer like an ELM327']],
+    ['prob-refused', 'Trouble: the adapter refused a command', ['problem: adapter refused a command', 'problems: adapter refused a command']],
+    ['prob-dropped', 'Trouble: the link was lost or timed out during a step', ['problem: link lost or timed out during a step', 'problems: link lost or timed out during a step']],
+    ['prob-unread', 'Trouble: a scan found a module it couldn’t read', ['problem: a module a scan couldn’t read', 'problems: a module a scan couldn’t read']]];
+  // Website counters shown by name (download-stats.yml shows the first three by name; the home
+  // page's video counter is in its "Everything else counted").
+  var WEB = [['web-video-play', 'Home page video played', ['home page video play', 'home page video plays']],
+             ['web-demo-start', 'Website demo started', ['website demo started', 'website demos started']],
              ['web-demo-done', 'Website demo finished (reached a scan)', ['website demo finished', 'website demos finished']],
              ['web-store-windows', '“Get it from the Microsoft Store” clicks', ['“Get it from the Microsoft Store” click on the website', '“Get it from the Microsoft Store” clicks on the website']]];
   var DL = [['w', 'Windows (website)'], ['a', 'Android (website)'], ['i', 'iPhone (website)'], ['uw', 'Windows updates'], ['ua', 'Android updates']];
@@ -328,7 +361,9 @@
     if (r.status === 401) return problem('key');
     if (r.status === 403 || r.status === 429) {
       var left = r.headers.get('x-ratelimit-remaining'), reset = +r.headers.get('x-ratelimit-reset') || 0, wait = +r.headers.get('retry-after') || 0;
-      if (r.status === 429 || left === null || left === '0' || wait) return problem('busy', r.status, reset ? reset * 1000 : wait ? Date.now() + wait * 1000 : 0);
+      // GitHub's short-term limit says how long to wait (Retry-After); the hourly limit, when it
+      // resets. The reset time counts only when the hourly limit is the one used up.
+      if (r.status === 429 || left === null || left === '0' || wait) return problem('busy', r.status, wait ? Date.now() + wait * 1000 : left === '0' && reset ? reset * 1000 : 0);
       return problem('refused', r.status);
     }
     return problem('http', r.status);
@@ -338,6 +373,8 @@
     switch (p && p.problem) {
       case 'key': return 'That key didn’t work or has expired. Make a new one (steps below).';
       case 'account': return 'That key belongs to a different GitHub account.';
+      case 'kind': return 'That isn’t a fine-grained key. Other kinds of GitHub key can change things, so this page doesn’t take them. Make a fine-grained key (steps below).';
+      case 'scopes': return 'That key can change things on GitHub, so this page won’t use it. Make a fine-grained key (steps below).';
       case 'busy': return 'GitHub has had too many requests for now, so it isn’t answering. ' + (p.retryAt ? 'Try again after ' + clock(p.retryAt) + ' ET.' : 'Try again in a few minutes.');
       case 'refused': return 'GitHub turned the key away. Try again later, or make a new key (steps below).';
       case 'net': return 'Couldn’t reach GitHub. Check the connection and try again.';
@@ -346,29 +383,43 @@
       default: return 'Something went wrong showing the numbers. Try again.';
     }
   }
-  // GitHub must say the key belongs to an allowed account before anything else is asked.
+  // GitHub must say the key belongs to an allowed account, and that it has no scopes (a
+  // fine-grained key has none; a classic key lists what it may do), before anything else is asked.
   function verify(key, signal){
-    return ask('https://api.github.com/user', key, signal).then(json).then(function(u){
-      var login = u && typeof u.login === 'string' ? u.login.toLowerCase() : '';
-      if (!login || !ALLOWED.some(function(a){ return a.toLowerCase() === login; })) throw problem('account');
+    return ask('https://api.github.com/user', key, signal).then(function(r){
+      var scopes = r.ok ? String(r.headers.get('x-oauth-scopes') || '').trim() : '';
+      return json(r).then(function(u){
+        if (scopes) throw problem('scopes');
+        var login = u && typeof u.login === 'string' ? u.login.toLowerCase() : '';
+        if (!login || !ALLOWED.some(function(a){ return a.toLowerCase() === login; })) throw problem('account');
+      });
     });
   }
-  function assetsPage(id, page, got, key, signal){
-    return ask(SITE_RELEASES + id + '/assets?per_page=100&page=' + page, key, signal).then(json).then(function(list){
-      got = got.concat(Array.isArray(list) ? list : []);
-      return Array.isArray(list) && list.length === 100 && page < 10 ? assetsPage(id, page + 1, got, key, signal) : got;
+  // GitHub lists 100 at a time, so pages are read until a short one. The caps only stop a runaway;
+  // reaching one is said on the page. missingOk: a missing repo (404) counts as an empty list.
+  var RELEASE_PAGES = 10, ASSET_PAGES = 50;
+  function pages(url, cap, missingOk, key, signal, page, got){
+    page = page || 1; got = got || [];
+    return ask(page > 1 ? url + '&page=' + page : url, key, signal).then(function(r){
+      if (missingOk && page === 1 && r.status === 404) return {list: [], capped: false};   // the downloads repo before its first build
+      return json(r).then(function(list){
+        list = Array.isArray(list) ? list : [];
+        got = got.concat(list);
+        if (list.length < 100) return {list: got, capped: false};
+        if (page >= cap) return {list: got, capped: true};
+        return pages(url, cap, missingOk, key, signal, page + 1, got);
+      });
     });
   }
   function gather(key, signal){
-    return Promise.all(APIS.map(function(u){
-      return ask(u, key, signal).then(function(r){
-        if (r.status === 404) return [];   // the downloads repo before its first build
-        return json(r);
-      });
-    })).then(function(lists){
-      var d = tally(lists);
+    return Promise.all(APIS.map(function(u){ return pages(u, RELEASE_PAGES, true, key, signal); })).then(function(lists){
+      var d = tally(lists.map(function(x){ return x.list; }));
+      d.moreReleases = lists.some(function(x){ return x.capped; });
       if (d.usageId == null) return d;
-      return assetsPage(d.usageId, 1, [], key, signal).then(function(assets){ d.c = counters(assets); return d; });
+      return pages(SITE_RELEASES + d.usageId + '/assets?per_page=100', ASSET_PAGES, false, key, signal).then(function(a){
+        d.c = counters(a.list); d.moreCounters = a.capped;
+        return d;
+      });
     });
   }
 
@@ -376,8 +427,9 @@
   function tally(lists){
     var releases = [];
     lists.forEach(function(list, i){ (Array.isArray(list) ? list : []).forEach(function(r){ if (r && Array.isArray(r.assets)) releases.push({rel: r, site: i === 1}); }); });
-    // Newest first, like the job's sort_by(.published_at) | reverse.
-    releases.sort(function(x, y){ var a = String(x.rel.published_at || ''), b = String(y.rel.published_at || ''); return a < b ? 1 : a > b ? -1 : 0; });
+    // Newest first, in the same order as the job's sort_by(.published_at) | reverse: oldest first
+    // (the sort is stable, so releases published at the same moment keep GitHub's order), then reversed.
+    releases.sort(function(x, y){ var a = String(x.rel.published_at || ''), b = String(y.rel.published_at || ''); return a < b ? -1 : a > b ? 1 : 0; }).reverse();
     var d = {rows: [], totals: {w: 0, a: 0, i: 0, uw: 0, ua: 0}, fresh: 0, visits: 0, up: 0, down: 0, rated: map(), usageId: null, c: null};
     releases.forEach(function(x){
       var rel = x.rel, tag = String(rel.tag_name || '');
@@ -430,6 +482,7 @@
   var SHOWN = (function(){
     var s = map();
     EVENTS.forEach(function(e){ if (e[0] !== 'found') PLATS.forEach(function(p){ s[e[0] + '-' + p[0]] = 1; }); });
+    PROBLEMS.forEach(function(q){ PLATS.forEach(function(p){ s[q[0] + '-' + p[0]] = 1; }); });
     FEATURES.forEach(function(f){ PLATS.forEach(function(p){ s['use-' + f[0] + '-' + p[0]] = 1; }); s['did-' + f[0]] = 1; s['demo-' + f[0]] = 1; });
     Object.keys(BRANDS).forEach(function(k){ s['adapter-' + k] = 1; s['conn-' + k] = 1; });
     Object.keys(LINKS).forEach(function(k){ s['link-' + k] = 1; });
@@ -453,7 +506,12 @@
     if (d.c) Object.keys(d.c).forEach(function(k){ put('use:' + k, d.c[k]); });
     return f;
   }
+  // The numbers are saved on this device only while the key is remembered here (keepHere). With
+  // "Remember on this device" unticked, or when the browser can't save, they are kept for this
+  // visit only (memSeen), and Lock forgets them.
+  var keepHere = false, memSeen = null;
   function readSeen(){
+    if (memSeen) return memSeen;
     var s = null;
     try { s = JSON.parse(load(SEEN_NAME) || 'null'); } catch (e) { s = null; }
     if (!s || typeof s !== 'object' || typeof s.t !== 'number' || !s.n || typeof s.n !== 'object') return null;
@@ -461,11 +519,12 @@
     Object.keys(s.n).forEach(function(k){ var v = s.n[k]; if (typeof v === 'number' && isFinite(v)) n[k] = v; });
     return {t: s.t, n: n};
   }
-  function markSeen(f){
-    var n = {};
+  // at: when the numbers on the screen were loaded, not when the button was tapped.
+  function markSeen(f, at){
+    var n = map();
     Object.keys(f).forEach(function(k){ if (f[k]) n[k] = f[k]; });
-    var t = Date.now();
-    return save(SEEN_NAME, JSON.stringify({t: t, n: n})) ? t : 0;
+    if (keepHere && save(SEEN_NAME, JSON.stringify({t: at, n: n}))) { memSeen = null; return; }
+    memSeen = {t: at, n: n, visit: true};
   }
   // Plain words for one number, and where it sorts in the list.
   function describe(k, order){
@@ -485,6 +544,7 @@
     if ((m = /^tester-(.+)$/.exec(c)) && BETA_PLATS.indexOf(m[1]) >= 0) return {r: [0, platRank(m[1])], w: ['outside tester on ' + platName(m[1]), 'outside testers on ' + platName(m[1])]};
     for (i = 0; i < WEB.length; i++) if (c === WEB[i][0]) return {r: [2, i], w: WEB[i][2]};
     for (i = 0; i < EVENTS.length; i++) for (j = 0; j < PLATS.length; j++) if (EVENTS[i][0] !== 'found' && c === EVENTS[i][0] + '-' + PLATS[j][0]) return {r: [5, i, j], w: [PLATS[j][1] + ' ' + SAY[EVENTS[i][0]][0], PLATS[j][1] + ' ' + SAY[EVENTS[i][0]][1]]};
+    for (i = 0; i < PROBLEMS.length; i++) for (j = 0; j < PLATS.length; j++) if (c === PROBLEMS[i][0] + '-' + PLATS[j][0]) return {r: [5, EVENTS.length + i, j], w: [PLATS[j][1] + ' ' + PROBLEMS[i][2][0], PLATS[j][1] + ' ' + PROBLEMS[i][2][1]]};
     for (i = 0; i < FEATURES.length; i++) {
       var f = FEATURES[i];
       for (j = 0; j < PLATS.length; j++) if (c === 'use-' + f[0] + '-' + PLATS[j][0]) return {r: [6, i, j], w: [f[1] + ' · ' + PLATS[j][1] + ' use', f[1] + ' · ' + PLATS[j][1] + ' uses']};
@@ -568,12 +628,17 @@
   }
   function pct(a, b){ return b ? Math.round(100 * a / b) + '%' : '–'; }
 
-  function render(d){
+  // at: when these numbers were loaded.
+  function render(d, at){
     var frag = document.createDocumentFragment(), u = use(d.c), tt = testers(d.c), now = facts(d);
+
+    // A page cap was reached (see pages()): say so rather than leave numbers out quietly.
+    if (d.moreReleases) frag.appendChild(el('p', 'banner warn', 'A repository has more than ' + fmt(RELEASE_PAGES * 100) + ' releases, and this page reads only that many, so the oldest may be missing from the download numbers.'));
+    if (d.moreCounters) frag.appendChild(el('p', 'banner warn', 'There are more than ' + fmt(ASSET_PAGES * 100) + ' usage counters, and this page reads only that many, so some may be missing below.'));
 
     // Beta progress
     var beta = el('section', 'card'); beta.id = 'beta'; beta.setAttribute('aria-labelledby', 'beta-h');
-    var bh = el('h2', null, 'Beta progress'); bh.id = 'beta-h'; beta.appendChild(bh);
+    var bh = el('h2', null, 'Beta progress'); bh.id = 'beta-h'; bh.tabIndex = -1; beta.appendChild(bh);
     if (!d.c) beta.appendChild(el('p', 'note', 'The usage counters haven’t been set up yet (the “Set up usage counters” action creates them).'));
     else {
       var hero = el('p', 'hero'); hero.appendChild(el('span', 'big', fmt(tt.outside))); hero.appendChild(el('span', 'of', 'of ' + LIMIT + ' outside testers')); beta.appendChild(hero);
@@ -582,12 +647,14 @@
       meter.setAttribute('role', 'progressbar'); meter.setAttribute('aria-label', 'Outside testers');
       meter.setAttribute('aria-valuemin', '0'); meter.setAttribute('aria-valuemax', String(LIMIT)); meter.setAttribute('aria-valuenow', String(Math.min(tt.outside, LIMIT)));
       meter.appendChild(fill); beta.appendChild(meter);
+      // Each platform's count as GitHub has it, then your own iPhone taken off, so the chips
+      // always add up to the number above (beta-status.yml takes it off the total the same way).
       var chips = el('div', 'chips');
-      BETA_PLATS.forEach(function(p){
-        var v = u.n('tester-' + p) - (p === 'iphone' ? Math.min(OWN_TESTERS, u.n('tester-iphone')) : 0);
-        var chip = el('span', 'chip', platName(p) + ' '); chip.appendChild(el('b', null, fmt(v))); chips.appendChild(chip);
-      });
-      if (u.n('tester-msstore')) { var sc = el('span', 'chip', 'Windows Store '); sc.appendChild(el('b', null, fmt(u.n('tester-msstore')))); sc.appendChild(document.createTextNode(' (not part of the beta count)')); chips.appendChild(sc); }
+      function chip(label, value, after){ var c = el('span', 'chip', label + ' '); c.appendChild(el('b', null, value)); if (after) c.appendChild(document.createTextNode(after)); chips.appendChild(c); }
+      BETA_PLATS.forEach(function(p){ chip(platName(p), fmt(u.n('tester-' + p))); });
+      var own = Math.min(OWN_TESTERS, tt.total);
+      if (own) chip('Your own iPhone', '−' + fmt(own));
+      if (u.n('tester-msstore')) chip('Windows Store', fmt(u.n('tester-msstore')), ' (not part of the beta count)');
       beta.appendChild(chips);
       beta.appendChild(el('p', 'note', 'Your own iPhone is left out of this number but still appears in the iPhone column of the tables. An outside tester is an install that finished a scan of a real car through a real adapter. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
     }
@@ -596,7 +663,7 @@
     // Since you last looked
     var sinceBox = el('section', 'card'); sinceBox.id = 'since'; sinceBox.setAttribute('aria-labelledby', 'since-h');
     frag.appendChild(sinceBox);
-    drawSince(sinceBox, d, now);
+    drawSince(sinceBox, d, now, at);
 
     // At a glance
     var tiles = el('div', 'tiles'); tiles.id = 'tiles';
@@ -630,6 +697,11 @@
       var s1 = section('sec-platform', 'By platform', 'Anonymous counts from beta builds 2.9 and newer, plus the Windows Store app. Testers who turn the counts off aren’t in them. Problems are the “failed” rows.');
       s1.appendChild(table(['What was counted'].concat(platHeads).concat(['Total']),
         EVENTS.map(function(e){ return [e[1]].concat(PLATS.map(function(p){ return u.per(e[0], p[0]); })).concat([u.all(e[0])]); })));
+      s1.appendChild(el('h3', 'h3', 'Problems and slow steps (from 3.2)'));
+      s1.appendChild(el('p', 'note', '“Slow” means a step took longer than the app expects. The “Trouble” rows say what kind of trouble a failure was, so one failure can be in two rows. Only rows with a count are shown.'));
+      s1.appendChild(table(['What went wrong'].concat(platHeads).concat(['Total']),
+        PROBLEMS.map(function(q){ return [q[1]].concat(PLATS.map(function(p){ return u.n(q[0] + '-' + p[0]); })).concat([PLATS.reduce(function(s, p){ return s + u.n(q[0] + '-' + p[0]); }, 0)]); })
+          .filter(function(r){ return r[r.length - 1] > 0; })));
       frag.appendChild(s1);
 
       var s2 = section('sec-features', 'What testers did (from 3.0 beta)');
@@ -670,6 +742,7 @@
     s9.appendChild(table(['Downloads from the website', 'Count'], [['Website installs since beta ' + FIRST, d.fresh]].concat(DL.map(function(x){ return [x[1], d.totals[x[0]]]; }))));
     s9.appendChild(el('p', 'note', 'Windows (Microsoft Store) installs aren’t here: the Store keeps its own count, in Partner Center, Analytics, Acquisitions. The Windows Store column in the app tables shows Store installs that share usage counts.'));
     s9.appendChild(el('h3', 'h3', 'By release, newest first'));
+    s9.appendChild(el('p', 'note', 'Published dates are Eastern time. The Actions summary uses UTC, so a release published in the evening can show the next day there.'));
     s9.appendChild(table([{text: 'Release', num: false}, {text: 'Published', num: false}, 'Windows', 'Android', 'iPhone', 'Windows updates', 'Android updates', {text: 'Left out (developer)', num: false}],
       d.rows.map(function(r){ return [r.tag, {text: r.date}, r.w, r.a, r.i, r.uw, r.ua, {text: r.mine, cls: 'mine'}]; }), 'No public downloads have been published yet.', 'tight'));
     frag.appendChild(s9);
@@ -682,7 +755,7 @@
     var notes = section('sec-notes', 'Notes'); notes.classList.add('notes');
     ['Each download number is how many times a file was downloaded from GitHub. From beta ' + FIRST + ' on, the apps’ updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). Earlier releases mixed updates into the same counts.',
      'Every download number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column.',
-     'The iPhone file is replaced at the same link by each new build (from December 13, 2026), so its count covers every iPhone build together, new installs and updates alike.',
+     'The iPhone file is replaced at the same link by each new build (from December 12, 2026, Eastern time), so its count covers every iPhone build together, new installs and updates alike.',
      'Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice). Your own visits count too, unless you turn them off for this device below.',
      'Thumbs up and down count the apps’ one-tap “How’s Bell’s OBD working for you?” (asked once per install). The setup check and your own iPhone thumbs up are left out.',
      'App counts: each number is how many times a tiny image was downloaded, so the counts can’t be tied to a person or to each other. Only the outside-tester number leaves out your own iPhone. The apps know a car’s make group and model year, not its model, so models aren’t counted.',
@@ -696,7 +769,7 @@
       var off = false;
       try { off = localStorage.getItem(NOCOUNT_NAME) === '1'; } catch (e) { ncState.textContent = 'This browser can’t remember the setting (private window?).'; nc.disabled = true; return; }
       nc.textContent = off ? 'Count my visits again' : 'Don’t count my visits on this device';
-      ncState.textContent = off ? 'In this browser, your home page visits, website demos and “Get it from the Microsoft Store” clicks aren’t counted.' : 'In this browser, your home page visits, website demos and “Get it from the Microsoft Store” clicks are counted.';
+      ncState.textContent = off ? 'In this browser, your home page visits and video plays, website demos and “Get it from the Microsoft Store” clicks aren’t counted.' : 'In this browser, your home page visits and video plays, website demos and “Get it from the Microsoft Store” clicks are counted.';
     }
     nc.addEventListener('click', function(){
       try { if (localStorage.getItem(NOCOUNT_NAME) === '1') localStorage.removeItem(NOCOUNT_NAME); else localStorage.setItem(NOCOUNT_NAME, '1'); } catch (e) {}
@@ -709,7 +782,8 @@
   }
 
   var SHOW_FIRST = 12;
-  function drawSince(box, d, now){
+  // at: when the numbers on the screen were loaded ("Mark as seen" saves that time with them).
+  function drawSince(box, d, now, at){
     box.replaceChildren();
     var head = el('div', 'cardhead'), left = el('div'), h = el('h2', null, 'Since you last looked'); h.id = 'since-h';
     left.appendChild(h);
@@ -721,7 +795,7 @@
       sub.textContent = 'Nothing to compare yet.';
       box.appendChild(el('p', 'note', 'Tap “Mark as seen” to remember today’s numbers on this device. Next time, what changed since then shows here.'));
     } else {
-      sub.textContent = 'since ' + since(seen.t);
+      sub.textContent = 'since ' + since(seen.t) + (seen.visit ? ' (this visit only)' : '');
       var list = changes(seen, now, d);
       if (!list.length) box.appendChild(el('p', 'note', 'No changes since ' + since(seen.t) + '.'));
       else {
@@ -740,10 +814,9 @@
       }
     }
     mark.addEventListener('click', function(){
-      var t = markSeen(now);
-      drawSince(box, d, now);
-      var p = box.querySelector('.sub');
-      if (!t && p) p.textContent = 'This browser can’t save them (private window?).';
+      markSeen(now, at);
+      drawSince(box, d, now, at);
+      var b = box.querySelector('button'); if (b) b.focus();   // the button was redrawn: keep the place
     });
   }
 
@@ -756,12 +829,18 @@
     unlockBtn.disabled = false; keyInput.disabled = false;
   }
   function clearNumbers(){ dataBox.replaceChildren(); banner.hidden = true; banner.textContent = ''; when.textContent = ''; }
-  function stop(){ run++; if (ctrl) { try { ctrl.abort(); } catch (e) {} } ctrl = null; busy = false; dash.classList.remove('busy'); refreshBtn.disabled = false; }
-  // Lock: forget the key here and in this browser, and take every number off the screen.
-  function lock(msg, bad){
-    stop(); key = null; loadedAt = 0; triedAt = 0;
+  // Loading: the numbers fade and Refresh shows it can't be used yet. Refresh isn't disabled, so
+  // keyboard and screen-reader focus stays on it (its click does nothing while busy).
+  function waiting(on){ dash.classList.toggle('busy', on); refreshBtn.setAttribute('aria-disabled', on ? 'true' : 'false'); }
+  function stop(){ run++; if (ctrl) { try { ctrl.abort(); } catch (e) {} } ctrl = null; busy = false; waiting(false); }
+  // Lock: forget the key here and in this browser, and take every number off the screen (with
+  // the numbers marked as seen when they were kept for this visit only). focusTo: where keyboard
+  // and screen-reader focus goes next.
+  function lock(msg, bad, focusTo){
+    stop(); key = null; loadedAt = 0; triedAt = 0; keepHere = false; memSeen = null;
     drop(KEY_NAME); keyInput.value = '';
     clearNumbers(); showGate(msg, bad);
+    if (focusTo) focusTo.focus();
   }
   // Checks the key with GitHub, then loads and shows the numbers. remember: true/false from the
   // Unlock button; undefined for a refresh (nothing saved or removed).
@@ -772,51 +851,57 @@
     var signal = ctrl ? ctrl.signal : null;
     busy = true; triedAt = Date.now();
     if (fromGate) { gateMsg.className = 'msg'; gateMsg.textContent = 'Checking your key…'; unlockBtn.disabled = true; keyInput.disabled = true; }
-    else { dash.classList.add('busy'); refreshBtn.disabled = true; when.hidden = false; when.textContent = loadedAt ? 'Updating…' : 'Loading…'; }
+    else { waiting(true); when.hidden = false; when.textContent = loadedAt ? 'Updating…' : 'Loading…'; }
     verify(k, signal)
       .then(function(){
         if (mine !== run) return null;
         key = k;
-        if (rememberIt === true) save(KEY_NAME, k); else if (rememberIt === false) drop(KEY_NAME);
-        if (fromGate) { gate.hidden = true; dash.hidden = false; actions.hidden = false; when.hidden = false; when.textContent = 'Loading…'; dash.classList.add('busy'); refreshBtn.disabled = true; gateMsg.textContent = ''; }
+        if (rememberIt === true) keepHere = save(KEY_NAME, k); else if (rememberIt === false) { drop(KEY_NAME); keepHere = false; }
+        if (fromGate) { gate.hidden = true; dash.hidden = false; actions.hidden = false; when.hidden = false; when.textContent = 'Loading…'; waiting(true); gateMsg.textContent = ''; }
         return gather(k, signal);
       })
       .then(function(d){
         if (mine !== run || !d) return;
-        busy = false; ctrl = null; dash.classList.remove('busy'); refreshBtn.disabled = false;
+        busy = false; ctrl = null; waiting(false);
         banner.hidden = true; banner.textContent = '';
-        render(d);
-        loadedAt = Date.now();
-        when.textContent = 'Updated ' + stamp(loadedAt) + ' ET';
+        var at = Date.now();
+        render(d, at);
+        loadedAt = at;
+        when.textContent = 'Updated ' + stamp(at) + ' ET';
+        if (fromGate) { var h = $('beta-h'); if (h) h.focus(); }   // the Unlock button is gone: start at the numbers
       })
       .catch(function(p){
         if (mine !== run) return;
-        busy = false; ctrl = null; dash.classList.remove('busy'); refreshBtn.disabled = false;
+        busy = false; ctrl = null; waiting(false);
         if (!p || !p.problem) p = problem('bug');
-        if (p.problem === 'key' || p.problem === 'account') {
-          lock(words(p), true);
-          if (p.problem === 'key') howto.open = true;
+        if (p.problem === 'key' || p.problem === 'account' || p.problem === 'scopes') {
+          lock(words(p), true, keyInput);
+          if (p.problem !== 'account') howto.open = true;
           return;
         }
-        if (fromGate && key !== k) { showGate(words(p), true); return; }
+        if (fromGate && key !== k) { showGate(words(p), true); keyInput.focus(); return; }
         // Keep any numbers already on screen, and say why they weren't refreshed.
         gate.hidden = true; dash.hidden = false; actions.hidden = false; when.hidden = false;
         banner.textContent = (loadedAt ? 'Couldn’t refresh. ' : 'Couldn’t load the numbers. ') + words(p) + (loadedAt ? ' The numbers below are from ' + stamp(loadedAt) + ' ET.' : '');
         banner.hidden = false;
         when.textContent = loadedAt ? 'Updated ' + stamp(loadedAt) + ' ET' : 'Not loaded yet';
+        if (fromGate) banner.focus();
       });
   }
   function unlockFromInput(){
     var k = keyInput.value.trim();
     keyInput.value = '';   // the key never stays on the page
-    if (!k) { gateMsg.className = 'msg bad'; gateMsg.textContent = 'Paste your key first.'; return; }
-    if (!/^[A-Za-z0-9_]{20,255}$/.test(k)) { gateMsg.className = 'msg bad'; gateMsg.textContent = 'That doesn’t look like a GitHub key. Copy it again from GitHub and paste it here.'; return; }
+    function no(p, msg){ gateMsg.className = 'msg bad'; gateMsg.textContent = msg || words(p); if (p) howto.open = true; keyInput.focus(); }
+    if (!k) return no(null, 'Paste your key first.');
+    if (OTHER_KEY.test(k)) return no(problem('kind'));   // never sent: not a fine-grained key
+    if (!FINE_KEY.test(k)) return no(null, 'That doesn’t look like a GitHub key. Copy it again from GitHub and paste it here.');
     begin(k, remember.checked, true);
   }
   unlockBtn.addEventListener('click', unlockFromInput);
   keyInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); unlockFromInput(); } });
   refreshBtn.addEventListener('click', function(){ if (key && !busy) begin(key); });
-  lockBtn.addEventListener('click', function(){ lock('Locked. The key is forgotten on this device.'); });
+  // Focus goes to the gate's heading, not the key box: on a phone, the key box would open the keyboard.
+  lockBtn.addEventListener('click', function(){ lock('Locked. The key is forgotten on this device.', false, $('gatehead')); });
   // Back on the page after a while: refresh numbers more than 5 minutes old (no refreshing in the background).
   function freshen(){ if (key && !busy && document.visibilityState !== 'hidden' && Date.now() - loadedAt > STALE_MS && Date.now() - triedAt > 60000) begin(key); }
   document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') freshen(); });
@@ -825,9 +910,9 @@
   window.addEventListener('storage', function(e){ if (e.key === KEY_NAME && !e.newValue && key && load(KEY_NAME) === null) lock('Locked in another tab.'); });
 
   var stored = load(KEY_NAME);
-  if (stored && /^[A-Za-z0-9_]{20,255}$/.test(stored)) {
+  if (stored && FINE_KEY.test(stored)) {
     // Remembered from an earlier unlock: it is checked with GitHub again before any number is asked for.
-    key = stored;
+    key = stored; keepHere = true;
     gate.hidden = true; dash.hidden = false; actions.hidden = false;
     begin(stored);
   } else {
