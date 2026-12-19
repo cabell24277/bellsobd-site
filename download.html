@@ -6,16 +6,16 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Download the free beta — Bell's OBD</title>
-<meta name="description" content="Download the free Bell's OBD beta for Android and Windows, with a first-scan guide. The iPhone app is in private beta. Builds are tested and virus-scanned.">
+<title>Get the free app — Bell's OBD</title>
+<meta name="description" content="Get Bell's OBD free: Windows from the Microsoft Store, the Android beta and a first-scan guide. The iPhone app is in private beta. Builds are tested and virus-scanned.">
 <meta name="theme-color" content="#cf7718">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://bellsobd.com/download.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Download the free beta — Bell's OBD">
-<meta property="og:description" content="Download the free Bell's OBD beta for Android and Windows, with a first-scan guide. The iPhone app is in private beta. Builds are tested and virus-scanned.">
+<meta property="og:title" content="Get the free app — Bell's OBD">
+<meta property="og:description" content="Get Bell's OBD free: Windows from the Microsoft Store, the Android beta and a first-scan guide. The iPhone app is in private beta. Builds are tested and virus-scanned.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/download.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-home.png">
@@ -97,21 +97,15 @@
     <div id="dlcards">
     <div class="beta-dl" id="dl-windows">
       <div>
-        <h2>Windows beta: download now</h2>
-        <p>Windows 10 and 11 (64-bit). No administrator password needed. It downloads its own updates and installs one when you tap Restart to update.</p>
-        <p class="beta-note" style="max-width:none">About a minute to install.<span class="dlver" data-k="windows-beta" hidden></span></p>
+        <h2>Windows: get it from the Microsoft Store</h2>
+        <p>Windows 10 and 11 (64-bit). Free. The Microsoft Store installs it and keeps it up to date.</p>
+        <p class="beta-note" style="max-width:none">No warning screens: Microsoft checks every version before it reaches the Store and signs it.</p>
         <div class="install-steps">
-          <h3>You&#8217;ll see 1 or 2 warning screens first</h3>
-          <p>Windows warns you because Bell&#8217;s OBD is new, isn&#8217;t in the Microsoft Store yet and isn&#8217;t code-signed yet, not because anything harmful was found in the file. <a href="#build-checks">How each build is checked</a>.</p>
-          <!-- Screenshot goes here: the owner's own cropped "Windows protected your PC" box, WebP under 60 KB, captioned with the device. -->
-          <ol>
-            <li>If your browser says the file isn&#8217;t commonly downloaded, choose <strong>Keep</strong>. (Microsoft Edge may ask once more: choose <strong>Keep anyway</strong>.)</li>
-            <li>On the blue <em>&#8220;Windows protected your PC&#8221;</em> box, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-          </ol>
-          <p>If Windows says <strong>Smart App Control</strong> blocked it, there&#8217;s no Run anyway button: Windows doesn&#8217;t let you allow just one app. Use the <a href="#dl-android">Android app</a> or the <a href="demo.html">browser demo</a> instead. Turning Smart App Control off in Windows Security turns it off for every app.</p>
+          <h3>Already using the Windows beta?</h3>
+          <p>The Store version installs as a separate app. Install it from the Store, then remove the beta in <strong>Control Panel › Programs and Features</strong>. Only the beta is listed there, so you can&#8217;t remove the wrong one.</p>
         </div>
       </div>
-      <a class="btn-primary" href="https://github.com/cabell24277/bellsobd-downloads/releases/latest/download/BellsOBD-Beta-Setup.exe" data-dl="Windows">Download for Windows</a>
+      <a class="btn-primary" href="https://apps.microsoft.com/detail/9NQHCLK5XWJB?mode=full" data-dl="Windows" target="_blank" rel="noopener">Get it from the Microsoft Store</a>
     </div>
     <div class="beta-dl" id="dl-android">
       <div>
@@ -203,15 +197,14 @@
     <div class="prereq prereq-sm" id="build-checks" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
       <div class="prereq-body">
-      <p><strong>How builds are checked and scanned.</strong> Before an Android or Windows build is posted, it runs all of the app&#8217;s automated tests (more than 400), a check of every outside package against a public list of known security flaws, and a virus scan of the finished installers with that day&#8217;s virus definitions. A build that fails a test or the package check, or that the virus scan flags, isn&#8217;t posted. If the scanner can&#8217;t fetch that day&#8217;s definitions or stops with an error, the build is still posted, without a scan; that hasn&#8217;t happened to the current build, which scanned clean. The virus scan was added in 2.8 and runs on every build since. We scanned the 2.7 downloads by hand on December 12, and they came back clean. The iPhone app uses no outside packages and runs all its tests too. Before each update to this website, we scan its files for outside scripts and hidden code. The Android and Windows apps install an update only if it exactly matches the list of releases we&#8217;ve digitally signed. On iPhone, you install each update yourself.</p>
+      <p><strong>How builds are checked and scanned.</strong> Before an Android build is posted here, it runs all of the app&#8217;s automated tests (more than 400), a check of every outside package against a public list of known security flaws, and a virus scan of the finished file with that day&#8217;s virus definitions. A build that fails a test or the package check, or that the virus scan flags, isn&#8217;t posted. If the scanner can&#8217;t fetch that day&#8217;s definitions or stops with an error, the build is still posted, without a scan; that hasn&#8217;t happened to the current build, which scanned clean. The virus scan was added in 2.8 and runs on every build since. We scanned the 2.7 downloads by hand on December 12, and they came back clean. The Windows app runs the same automated tests before we send it to the Microsoft Store, and Microsoft checks it again before it reaches the Store. The iPhone app uses no outside packages and runs all its tests too. Before each update to this website, we scan its files for outside scripts and hidden code. The Android app installs an update only if it exactly matches the list of releases we&#8217;ve digitally signed. The Microsoft Store installs Windows updates. On iPhone, you install each update yourself.</p>
       </div>
     </div>
     <div class="prereq prereq-sm" id="checksums" role="note" hidden>
       <div class="prereq-body">
-      <p><strong>Check your download (optional).</strong> Each file&#8217;s SHA-256 fingerprint, from the same digitally signed list the apps use to check their updates. If the fingerprint of the file you downloaded matches, it&#8217;s exactly the file we posted.</p>
-      <p class="sum"><span id="sumWinLbl">Windows</span>: <code id="sumWin"></code></p>
+      <p><strong>Check your download (optional).</strong> The Android file&#8217;s SHA-256 fingerprint, from the same digitally signed list the apps use to check their updates. If the fingerprint of the file you downloaded matches, it&#8217;s exactly the file we posted.</p>
       <p class="sum"><span id="sumAndLbl">Android</span>: <code id="sumAnd"></code></p>
-      <p>On Windows, open PowerShell in your Downloads folder and run <code>Get-FileHash .\BellsOBD-Beta-Setup.exe</code>. For the Android file, run <code>Get-FileHash .\BellsOBD-Beta.apk</code> on a PC, or <code>shasum -a 256 BellsOBD-Beta.apk</code> on a Mac. The Windows installer isn&#8217;t signed with a code-signing certificate yet, which is why Windows warns before running it.</p>
+      <p>On a Windows PC, open PowerShell in your Downloads folder and run <code>Get-FileHash .\BellsOBD-Beta.apk</code>. On a Mac, run <code>shasum -a 256 BellsOBD-Beta.apk</code>.</p>
       </div>
     </div>
     <p style="margin-top:18px;font-weight:600"><a href="updates.html">What's new in the latest build →</a></p>
@@ -287,8 +280,8 @@
 })();
 </script>
 <script>
-// SHA-256 fingerprints from the signed update feed. The installers on this page are
-// byte-for-byte the same files as the feed's update files. Stays hidden if anything fails.
+// SHA-256 fingerprint from the signed update feed. The Android file on this page is
+// byte-for-byte the same file as the feed's update file. Stays hidden if anything fails.
 (function(){
   var box=document.getElementById('checksums');
   if(!box||!window.fetch||!window.atob)return;
@@ -298,7 +291,7 @@
     function put(key,id,lbl,name){var x=p[key];if(!x||!/^[0-9a-f]{64}$/.test(x.sha256||''))return;
       var m=/\+([0-9]+)$/.exec(x.latest||'');document.getElementById(id).textContent=x.sha256;
       document.getElementById(lbl).textContent=name+(m?' (build '+m[1]+')':'');ok=true;}
-    put('windows-beta','sumWin','sumWinLbl','Windows');put('android-beta','sumAnd','sumAndLbl','Android');
+    put('android-beta','sumAnd','sumAndLbl','Android');
     // The version next to each download button.
     var vs=document.querySelectorAll('.dlver');for(var i=0;i<vs.length;i++){var x=p[vs[i].getAttribute('data-k')],v=/^([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$/.exec((x&&x.latest)||'');
       if(v){vs[i].textContent=' Version '+v[1]+' (build '+v[2]+').';vs[i].hidden=false;}}
@@ -322,6 +315,20 @@
   else if(first)to=['#iphone',/Macintosh/.test(ua)&&!(navigator.maxTouchPoints>1)?'See your options on a Mac ↓':'See your iPhone options ↓'];
   else if(/Windows/i.test(ua))to=['#dl-windows','Go to the Windows download ↓'];
   if(to&&row&&jump){jump.href=to[0];jump.textContent=to[1];row.hidden=false;}
+})();
+</script>
+<!-- Microsoft Store button count: one tiny image each time the Windows "Get it from the
+     Microsoft Store" button is clicked (see privacy.html). Skipped where the visit count is turned off. -->
+<script>
+(function(){
+  var a = document.querySelector('#dl-windows a.btn-primary');
+  if (!a) return;
+  a.addEventListener('click', function(){
+    try { if (localStorage.getItem('bellsobd.noCount') === '1') return; } catch (e) {}
+    var i = new Image(1, 1);
+    i.referrerPolicy = 'no-referrer';
+    i.src = 'https://github.com/cabell24277/bellsobd-site/releases/download/usage/web-store-windows.gif';
+  });
 })();
 </script>
 </body>
