@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard — Bell's OBD</title>
+<meta name="theme-color" content="#cf7718">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<!-- The owner's private dashboard. It is not linked from any page and is kept out of search.
+     The page holds no numbers: it shows them only after GitHub confirms that the key pasted
+     here belongs to an allowed account, and the key is sent nowhere but api.github.com. -->
+<style>
+  :root{
+    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
+    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
+    --accent:#cf7718; --accent-ink:#8a4b08; --accent-fill:#a85c0c; --track:#f5e4d1;
+    --good:#177a43; --danger:#cf3a31;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,-apple-system,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
+    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
+    --accent:#eea648; --accent-ink:#f2bd72; --accent-fill:#eea648; --track:#493b2a;
+    --good:#43cf82; --danger:#f05a50; color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
+    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
+    --accent:#eea648; --accent-ink:#f2bd72; --accent-fill:#eea648; --track:#493b2a;
+    --good:#43cf82; --danger:#f05a50; color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+  p{margin:0}
+  a{color:var(--accent-ink)}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* header */
+  header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:14px}
+  .titles{flex:1 1 220px;min-width:0}
+  h1{font-size:1.35rem}
+  .when{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .actions{display:flex;gap:8px;flex:none}
+  button{font:inherit;font-weight:600;font-size:.95rem;border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;border:1px solid transparent;background:var(--accent-fill);color:var(--bg)}
+  button.quiet{background:var(--surface);color:var(--fg);border-color:var(--line)}
+  button:disabled{opacity:.55;cursor:default}
+
+  /* locked view */
+  .gate{max-width:540px;margin:28px auto 48px}
+  .gate .lead{font-size:1.02rem}
+  .gate .fine{color:var(--muted);font-size:.88rem;margin-top:6px}
+  .keyrow{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .keyrow label.k{display:block;font-weight:600;margin-bottom:6px}
+  .keyrow input.k{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;cursor:pointer}
+  .check input{width:20px;height:20px;margin:0;accent-color:var(--accent-fill)}
+  .keyrow button{margin-top:6px;width:100%}
+  .msg{margin-top:12px;font-size:.95rem}
+  .msg:empty{display:none}
+  .msg.bad{border-left:3px solid var(--danger);padding-left:10px}
+  details.howto{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 16px}
+  details.howto summary{cursor:pointer;font-weight:600;padding:13px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  details.howto summary::-webkit-details-marker{display:none}
+  details.howto summary::after{content:"+";font-size:1.3rem;color:var(--accent);flex:none}
+  details.howto[open] summary::after{content:"\2212"}
+  details.howto ol{margin:0 0 12px;padding-left:1.3em}
+  details.howto li{margin:6px 0}
+  details.howto p{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+
+  /* dashboard */
+  .dash{padding-bottom:48px}
+  .banner{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:12px;padding:12px 14px}
+  .data{transition:opacity .2s}
+  .dash.busy .data{opacity:.55}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px;min-width:0}
+  .card h2{font-size:1.05rem}
+  .hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:8px}
+  .hero .big{font-weight:650;font-size:3.4rem;line-height:1;letter-spacing:-.01em}
+  .hero .of{font-size:1.1rem;font-weight:600}
+  .meter{height:10px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:12px}
+  .meter span{display:block;height:100%;border-radius:999px;background:var(--accent-fill);min-width:0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px}
+  .chip{background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:.9rem}
+  .chip b{font-weight:650}
+  .note{color:var(--muted);font-size:.88rem;margin-top:10px}
+  .cardhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+  .cardhead .sub{color:var(--muted);font-size:.9rem}
+  .changes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+  .changes li{display:grid;grid-template-columns:4.2em 1fr;gap:10px;align-items:baseline;min-width:0}
+  .changes .d{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .changes .t{min-width:0;overflow-wrap:anywhere}
+  .more{margin-top:10px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+  .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+  .tile .n{font-weight:650;font-size:1.9rem;line-height:1.05;overflow-wrap:anywhere}
+  .tile .l{color:var(--fg);font-size:.88rem;margin-top:6px}
+  .tile .s{color:var(--muted);font-size:.8rem;margin-top:2px}
+  .tile.lead{border-left:3px solid var(--accent)}
+  .jump{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:24px;font-size:.88rem}
+  .jump a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+  .sec{margin-top:30px;min-width:0}
+  .sec h2{font-size:1.15rem;margin-bottom:10px}
+  .sec>.note:first-of-type{margin-top:0;margin-bottom:10px}
+  .tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  thead th{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;vertical-align:bottom}
+  tbody th{font-weight:500;white-space:normal;min-width:10em;overflow-wrap:anywhere}
+  thead th:first-child,tbody th{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  td.mine{color:var(--muted);font-size:.85rem}
+  td.none{color:var(--muted);white-space:normal}
+  tbody tr:last-child>*{border-bottom:0}
+  .sec h3.h3{font-size:1rem;margin:18px 0 8px}
+  table.tight tbody th{min-width:0;white-space:nowrap}
+  @media (max-width:560px){
+    table{font-size:.86rem}
+    th,td{padding:8px 10px}
+    tbody th{min-width:8.5em}
+  }
+  .notes p{color:var(--muted);font-size:.88rem;margin-top:10px}
+  .device{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .device span{color:var(--muted);font-size:.9rem}
+  @media (prefers-reduced-motion:reduce){.data{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="titles">
+      <h1>Bell's OBD dashboard</h1>
+      <p class="when" id="when" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div class="actions" id="actions" hidden>
+      <button type="button" id="refresh">Refresh</button>
+      <button type="button" id="lock" class="quiet">Lock</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section class="gate" id="gate" aria-labelledby="gatehead">
+      <h2 id="gatehead" class="lead">This page is for the site owner.</h2>
+      <p class="fine">Paste your GitHub key to see the numbers. The key goes only to GitHub, to check that it’s yours and to read the counts.</p>
+      <noscript><p class="msg bad">This page needs JavaScript.</p></noscript>
+      <div class="keyrow">
+        <label class="k" for="key">Your GitHub key</label>
+        <input class="k" id="key" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Paste it here" aria-describedby="gatemsg">
+        <label class="check"><input type="checkbox" id="remember" checked> Remember on this device</label>
+        <p class="fine">Untick this on a computer other people use.</p>
+        <button type="button" id="unlock">Unlock</button>
+        <p class="msg" id="gatemsg" role="status" aria-live="polite"></p>
+      </div>
+      <details class="howto" id="howto">
+        <summary>How to make your key</summary>
+        <ol>
+          <li>On github.com, go to Settings, Developer settings, Personal access tokens, Fine-grained tokens, then Generate new token. (Or open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.)</li>
+          <li>Name it “Bell's OBD dashboard”.</li>
+          <li>Pick the longest expiration offered.</li>
+          <li>Repository access: Public repositories (read-only).</li>
+          <li>No permissions are needed, so leave them as they are.</li>
+          <li>Tap Generate token, copy it, and paste it here.</li>
+        </ol>
+        <p>It can only read public information, so it can’t change anything. GitHub shows it only once. When it expires, make a new one the same way.</p>
+      </details>
+    </section>
+    <div class="dash" id="dash" hidden>
+      <div class="banner" id="banner" role="alert" hidden></div>
+      <div class="data" id="data"></div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  'use strict';
+
+  // ---- Who may see the numbers ----
+  // GitHub accounts whose key unlocks this page (compared without regard to case).
+  var ALLOWED = ['cabell24277'];
+  // Saved in this browser only: the key (when "Remember on this device" is ticked), the numbers
+  // last marked as seen (numbers only), and the home page's "don't count me" setting.
+  var KEY_NAME = 'bellsobd.ownerKey', SEEN_NAME = 'bellsobd.ownerSeen', NOCOUNT_NAME = 'bellsobd.noCount';
+  var STALE_MS = 5 * 60 * 1000;
+
+  // ---- What is counted, and how. Ported from the app repo's private/stats.html and
+  // .github/workflows/download-stats.yml; the numbers here must match that job's. ----
+  // Builds 6 and 7 were published on the website repo; later builds on the downloads repo.
+  var APIS = ['https://api.github.com/repos/cabell24277/bellsobd-downloads/releases?per_page=100',
+              'https://api.github.com/repos/cabell24277/bellsobd-site/releases?per_page=100'];
+  var SITE_RELEASES = 'https://api.github.com/repos/cabell24277/bellsobd-site/releases/';
+  // "-Update" copies are what the apps' updater downloads; the rest are people installing from the website.
+  function kind(name){ return /\.ipa$/i.test(name) ? 'iPhone' : !/\.(apk|exe)$/i.test(name) ? 'Other' : /update/i.test(name) ? (/\.apk$/i.test(name) ? 'UpdateA' : 'UpdateW') : /\.apk$/i.test(name) ? 'Android' : 'Windows'; }
+  var FIRST = 19, LIMIT = 75;
+  // Downloads by the developer (checksum checks before the release notes carried
+  // checksums, one website test click, and the developer’s PC
+  // updating to build 35), left out of every count here.
+  // OWN and OWN_RATED must be kept in step with OWN / OWN_RATED in the app repo's
+  // private/stats.html and with own / ownrated in its .github/workflows/download-stats.yml.
+  var OWN = {'beta-10': {w: 1, a: 1}, 'beta-11': {w: 1, a: 1}, 'beta-12': {w: 1, a: 1}, 'beta-16': {w: 1, a: 1},
+             'beta-19': {uw: 1, ua: 1}, 'beta-20': {uw: 1, ua: 1}, 'beta-21': {uw: 1, ua: 1}, 'beta-22': {uw: 1, ua: 1}, 'beta-23': {uw: 1, ua: 1}, 'beta-24': {uw: 1, ua: 1},
+             'beta-25': {w: 1, a: 2, uw: 1, ua: 1}, 'beta-26': {w: 1, a: 1, uw: 1, ua: 1},
+             'beta-35': {uw: 1}};
+  // One check that the rating counter answered, made when it was set up (before any
+  // iPhone build could rate).
+  var OWN_RATED = {'up-iphone': 2}; // setup check + the developer's own iPhone thumbs up (2026-12-17)
+  // The owner's own iPhone install scanned a real car, so it isn't a tester (confirmed Dec 18).
+  // Left out of the outside-tester number only. Keep in step with OWN_TESTERS in this
+  // site's .github/workflows/beta-status.yml.
+  var OWN_TESTERS = 1;
+  // The platforms whose tester-<platform>.gif counts toward closing the beta (as beta-status.yml counts them).
+  var BETA_PLATS = ['android', 'windows', 'iphone'];
+  function less(n, m){ return Math.max(0, n - (m || 0)); }
+
+  // ---- How the beta is used: the "usage" release. Each image's download count is one tally. ----
+  // msstore is the Windows app from the Microsoft Store, counted apart from the Windows beta.
+  var PLATS = [['android', 'Android'], ['windows', 'Windows beta'], ['iphone', 'iPhone'], ['msstore', 'Windows Store']];
+  var EVENTS = [
+    ['install', 'Installs'], ['day', 'Days used (one per install per day)'], ['week', 'Weeks used'], ['month', 'Months used'],
+    ['demo-start', 'Demo Mode started'], ['demo-done', 'Demo Mode scan finished'],
+    ['found', 'Adapter reached (connected, or failed after finding one)'], ['connect-ok', 'Adapter connected'],
+    ['cfail-none', 'Connect failed: no adapter found'], ['cfail-bluetooth', 'Connect failed: Bluetooth off or not allowed'],
+    ['cfail-silent', 'Connect failed: adapter didn’t answer properly'], ['cfail-dropped', 'Connect failed: link dropped or timed out'],
+    ['cfail-other', 'Connect failed: other'],
+    ['scan-start', 'Scans started'], ['scan-done', 'Scans finished'], ['vehicle-id', 'Scans that identified the vehicle'],
+    ['scan-cancel', 'Scans cancelled'], ['sfail-nocar', 'Scan failed: the car didn’t answer'],
+    ['sfail-dropped', 'Scan failed: link dropped'], ['sfail-adapter', 'Scan failed: adapter problem'], ['sfail-other', 'Scan failed: other'],
+    ['tester', 'Real testers (installs that finished a scan of a real car)']];
+  // The same events in plain words, for "Since you last looked" (one, more than one).
+  var SAY = {'install': ['install', 'installs'], 'day': ['day used', 'days used'], 'week': ['week used', 'weeks used'], 'month': ['month used', 'months used'],
+    'demo-start': ['Demo Mode start', 'Demo Mode starts'], 'demo-done': ['Demo Mode scan finished', 'Demo Mode scans finished'],
+    'connect-ok': ['adapter connection', 'adapter connections'],
+    'cfail-none': ['failed connection: no adapter found', 'failed connections: no adapter found'],
+    'cfail-bluetooth': ['failed connection: Bluetooth off or not allowed', 'failed connections: Bluetooth off or not allowed'],
+    'cfail-silent': ['failed connection: adapter didn’t answer properly', 'failed connections: adapter didn’t answer properly'],
+    'cfail-dropped': ['failed connection: link dropped or timed out', 'failed connections: link dropped or timed out'],
+    'cfail-other': ['failed connection: other', 'failed connections: other'],
+    'scan-start': ['scan started', 'scans started'], 'scan-done': ['scan finished', 'scans finished'],
+    'vehicle-id': ['scan that identified the vehicle', 'scans that identified the vehicle'], 'scan-cancel': ['scan cancelled', 'scans cancelled'],
+    'sfail-nocar': ['failed scan: the car didn’t answer', 'failed scans: the car didn’t answer'],
+    'sfail-dropped': ['failed scan: link dropped', 'failed scans: link dropped'],
+    'sfail-adapter': ['failed scan: adapter problem', 'failed scans: adapter problem'], 'sfail-other': ['failed scan: other', 'failed scans: other'],
+    'tester': ['install that finished a scan of a real car', 'installs that finished a scan of a real car']};
+  var FEATURES = [['inspect', 'Pre-purchase inspection finished'], ['seller', 'Inspection made in seller mode'], ['walk', 'Walk-through started'],
+    ['history', 'History report details added'], ['model', 'Inspection fitted to the exact model'], ['carfax', 'Carfax link opened'],
+    ['pdf', 'Report saved as a PDF'], ['share', 'Report shared as text'], ['clear', 'Trouble codes cleared'], ['live', 'Live data started'],
+    ['hud', 'Heads-up display opened'], ['health', 'Full health report opened'], ['readiness', 'Smog check readiness'],
+    ['selftest', 'Engine self-tests'], ['freeze', 'Freeze frame'], ['battery', 'Battery and charging test'], ['control', 'Bidirectional test run'],
+    ['recalls', 'Recall check opened'], ['maint', 'Maintenance schedule'], ['service', 'Oil light reset or relearn guide'],
+    ['timer', 'Performance timer'], ['adapters', 'Adapter guide'], ['blink', 'Blink codes'], ['feedback', 'Feedback sent']];
+  var BRANDS = {obdlink: 'OBDLink', vlinker: 'vLinker', vgate: 'Vgate', veepeak: 'Veepeak', konnwei: 'Konnwei', lelink: 'LELink', carista: 'Carista',
+                kiwi: 'Kiwi', viecar: 'Viecar', stn: 'Other STN-based', passthru: 'Pass-through tool', clone: 'ELM327 copy', elm: 'Other ELM327'};
+  var LINKS = {ble: 'Bluetooth LE', classic: 'Classic Bluetooth', wifi: 'Wi-Fi', usb: 'USB', passthru: 'Pass-through'};
+  var MAKES = {ford: 'Ford', gm: 'GM', chrysler: 'Chrysler/Dodge/Jeep/Ram', toyota: 'Toyota/Lexus', honda: 'Honda/Acura', nissan: 'Nissan/Infiniti',
+               hyundaikia: 'Hyundai/Kia', subaru: 'Subaru', mazda: 'Mazda', vw: 'VW/Audi', bmw: 'BMW/MINI', mercedes: 'Mercedes-Benz', mitsubishi: 'Mitsubishi',
+               volvo: 'Volvo', tesla: 'Tesla', jaguarlandrover: 'Jaguar/Land Rover', suzuki: 'Suzuki', other: 'Other'};
+  var YEAR_FROM = 1996, YEAR_TO = 2030;
+  // Website counters shown by name (as download-stats.yml shows them).
+  var WEB = [['web-demo-start', 'Website demo started', ['website demo started', 'website demos started']],
+             ['web-demo-done', 'Website demo finished (reached a scan)', ['website demo finished', 'website demos finished']],
+             ['web-store-windows', '“Get it from the Microsoft Store” clicks', ['“Get it from the Microsoft Store” click on the website', '“Get it from the Microsoft Store” clicks on the website']]];
+  var DL = [['w', 'Windows (website)'], ['a', 'Android (website)'], ['i', 'iPhone (website)'], ['uw', 'Windows updates'], ['ua', 'Android updates']];
+
+  // ---- Small helpers ----
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function has(o, k){ return o != null && Object.prototype.hasOwnProperty.call(o, k); }
+  function map(){ return Object.create(null); }
+  var NUM = null;
+  try { NUM = new Intl.NumberFormat('en-US'); } catch (e) {}
+  function fmt(n){ return NUM ? NUM.format(n) : String(n); }
+  function plural(n, two){ return Math.abs(n) === 1 ? two[0] : two[1]; }
+  function platName(p){ for (var i = 0; i < PLATS.length; i++) if (PLATS[i][0] === p) return PLATS[i][1]; return p; }
+  function platRank(p){ for (var i = 0; i < PLATS.length; i++) if (PLATS[i][0] === p) return i; return PLATS.length; }
+
+  // Times are shown in Eastern time.
+  var ET = 'America/New_York';
+  function etParts(t, opts){
+    var o = {}, f = {timeZone: ET};
+    Object.keys(opts).forEach(function(k){ f[k] = opts[k]; });
+    try { new Intl.DateTimeFormat('en-US', f).formatToParts(new Date(t)).forEach(function(p){ o[p.type] = p.value; }); } catch (e) { return null; }
+    return o;
+  }
+  function clock(t){
+    var p = etParts(t, {hour: 'numeric', minute: '2-digit', hour12: true});
+    return p && p.dayPeriod ? p.hour + ':' + p.minute + ' ' + p.dayPeriod.toLowerCase() : new Date(t).toLocaleTimeString();
+  }
+  function stamp(t){ var p = etParts(t, {weekday: 'short', month: 'short', day: 'numeric'}); return p ? p.weekday + ' ' + p.month + ' ' + p.day + ', ' + clock(t) : new Date(t).toLocaleString(); }
+  function since(t){
+    var p = etParts(t, {weekday: 'short', month: 'short', day: 'numeric'});
+    if (!p) return new Date(t).toLocaleString();
+    return Date.now() - t < 6 * 864e5 ? p.weekday + ' ' + clock(t) : p.weekday + ' ' + p.month + ' ' + p.day + ', ' + clock(t);
+  }
+  function day(iso){
+    var t = Date.parse(iso || '');
+    if (!t) return '';
+    var p = etParts(t, {month: 'short', day: 'numeric', year: 'numeric'}), q = etParts(Date.now(), {year: 'numeric'});
+    return p ? p.month + ' ' + p.day + (q && q.year !== p.year ? ', ' + p.year : '') : new Date(t).toLocaleDateString();
+  }
+
+  // Browser storage can be missing or blocked (private windows), so every use is guarded.
+  function load(name){ try { return localStorage.getItem(name); } catch (e) { return null; } }
+  function save(name, value){ try { localStorage.setItem(name, value); return true; } catch (e) { return false; } }
+  function drop(name){ try { localStorage.removeItem(name); } catch (e) {} }
+
+  // ---- Talking to GitHub ----
+  // Failures are plain objects with fixed messages, so no message ever repeats a request or the key.
+  function problem(what, status, retryAt){ return {problem: what, status: status || 0, retryAt: retryAt || 0}; }
+  function ask(url, key, signal){
+    var opts = {headers: {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + key},
+                cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'};
+    if (signal) opts.signal = signal;
+    return fetch(url, opts).catch(function(){ throw problem('net'); });
+  }
+  function refusal(r){
+    if (r.status === 401) return problem('key');
+    if (r.status === 403 || r.status === 429) {
+      var left = r.headers.get('x-ratelimit-remaining'), reset = +r.headers.get('x-ratelimit-reset') || 0, wait = +r.headers.get('retry-after') || 0;
+      if (r.status === 429 || left === null || left === '0' || wait) return problem('busy', r.status, reset ? reset * 1000 : wait ? Date.now() + wait * 1000 : 0);
+      return problem('refused', r.status);
+    }
+    return problem('http', r.status);
+  }
+  function json(r){ if (!r.ok) throw refusal(r); return r.json().catch(function(){ throw problem('odd'); }); }
+  function words(p){
+    switch (p && p.problem) {
+      case 'key': return 'That key didn’t work or has expired. Make a new one (steps below).';
+      case 'account': return 'That key belongs to a different GitHub account.';
+      case 'busy': return 'GitHub has had too many requests for now, so it isn’t answering. ' + (p.retryAt ? 'Try again after ' + clock(p.retryAt) + ' ET.' : 'Try again in a few minutes.');
+      case 'refused': return 'GitHub turned the key away. Try again later, or make a new key (steps below).';
+      case 'net': return 'Couldn’t reach GitHub. Check the connection and try again.';
+      case 'odd': return 'GitHub sent something unexpected. Try again in a few minutes.';
+      case 'http': return 'GitHub had a problem (it answered ' + p.status + '). Try again in a few minutes.';
+      default: return 'Something went wrong showing the numbers. Try again.';
+    }
+  }
+  // GitHub must say the key belongs to an allowed account before anything else is asked.
+  function verify(key, signal){
+    return ask('https://api.github.com/user', key, signal).then(json).then(function(u){
+      var login = u && typeof u.login === 'string' ? u.login.toLowerCase() : '';
+      if (!login || !ALLOWED.some(function(a){ return a.toLowerCase() === login; })) throw problem('account');
+    });
+  }
+  function assetsPage(id, page, got, key, signal){
+    return ask(SITE_RELEASES + id + '/assets?per_page=100&page=' + page, key, signal).then(json).then(function(list){
+      got = got.concat(Array.isArray(list) ? list : []);
+      return Array.isArray(list) && list.length === 100 && page < 10 ? assetsPage(id, page + 1, got, key, signal) : got;
+    });
+  }
+  function gather(key, signal){
+    return Promise.all(APIS.map(function(u){
+      return ask(u, key, signal).then(function(r){
+        if (r.status === 404) return [];   // the downloads repo before its first build
+        return json(r);
+      });
+    })).then(function(lists){
+      var d = tally(lists);
+      if (d.usageId == null) return d;
+      return assetsPage(d.usageId, 1, [], key, signal).then(function(assets){ d.c = counters(assets); return d; });
+    });
+  }
+
+  // ---- Counting (same rules as download-stats.yml and the private stats page) ----
+  function tally(lists){
+    var releases = [];
+    lists.forEach(function(list, i){ (Array.isArray(list) ? list : []).forEach(function(r){ if (r && Array.isArray(r.assets)) releases.push({rel: r, site: i === 1}); }); });
+    // Newest first, like the job's sort_by(.published_at) | reverse.
+    releases.sort(function(x, y){ var a = String(x.rel.published_at || ''), b = String(y.rel.published_at || ''); return a < b ? 1 : a > b ? -1 : 0; });
+    var d = {rows: [], totals: {w: 0, a: 0, i: 0, uw: 0, ua: 0}, fresh: 0, visits: 0, up: 0, down: 0, rated: map(), usageId: null, c: null};
+    releases.forEach(function(x){
+      var rel = x.rel, tag = String(rel.tag_name || '');
+      // The website's visit counter: the home page loads v.gif from this release.
+      if (tag === 'visits') {
+        rel.assets.forEach(function(as){ if (as && as.name === 'v.gif') d.visits += +as.download_count || 0; });
+        return;
+      }
+      // The apps' anonymous usage counts (read from the website repo, as the job reads them).
+      if (tag === 'usage') { if (x.site && /^\d+$/.test(String(rel.id))) d.usageId = String(rel.id); return; }
+      // The apps' one-tap rating: up-<platform>.gif / down-<platform>.gif download counts.
+      if (tag === 'ratings') {
+        rel.assets.forEach(function(as){
+          var name = String(as && as.name || ''), m = /^(up|down)-/.exec(name);
+          if (!m) return;
+          var base = name.replace(/\.gif$/, ''), n = less(+as.download_count || 0, has(OWN_RATED, base) ? OWN_RATED[base] : 0);
+          var p = base.slice(m[0].length), b = d.rated[p] || (d.rated[p] = {up: 0, down: 0});
+          d[m[1]] += n; b[m[1]] += n;
+        });
+        return;
+      }
+      var o = has(OWN, tag) ? OWN[tag] : {};
+      var w = 0, a = 0, ip = 0, uw = 0, ua = 0, m = /^beta-(\d+)$/.exec(tag), counted = (!!m && +m[1] >= FIRST) || tag === 'iphone';
+      rel.assets.forEach(function(as){
+        var k = kind(String(as && as.name || '')), n = +(as && as.download_count) || 0;
+        if (k === 'Windows') w += n; else if (k === 'Android') a += n; else if (k === 'iPhone') ip += n; else if (k === 'UpdateW') uw += n; else if (k === 'UpdateA') ua += n;
+      });
+      w = less(w, o.w); a = less(a, o.a); uw = less(uw, o.uw); ua = less(ua, o.ua);
+      d.totals.w += w; d.totals.a += a; d.totals.i += ip; d.totals.uw += uw; d.totals.ua += ua;
+      if (counted) d.fresh += w + a + ip;
+      var mine = [];
+      if (o.w) mine.push(o.w + ' Windows'); if (o.a) mine.push(o.a + ' Android'); if (o.uw) mine.push(o.uw + ' Windows update'); if (o.ua) mine.push(o.ua + ' Android update');
+      d.rows.push({tag: tag, date: day(rel.published_at), w: w, a: a, i: ip, uw: uw, ua: ua, mine: mine.join(', ')});
+    });
+    return d;
+  }
+  // Every image in the usage release, by name without ".gif" (as the job names them).
+  function counters(assets){
+    var c = map();
+    assets.forEach(function(as){ if (as && typeof as.name === 'string') c[as.name.replace(/\.gif$/, '')] = +as.download_count || 0; });
+    return c;
+  }
+  function use(c){
+    function n(k){ return c && has(c, k) ? c[k] : 0; }
+    function per(ev, p){ return ev === 'found' ? n('connect-ok-' + p) + n('cfail-silent-' + p) + n('cfail-dropped-' + p) + n('cfail-other-' + p) : n(ev + '-' + p); }
+    function all(ev){ return PLATS.reduce(function(s, p){ return s + per(ev, p[0]); }, 0); }
+    return {n: n, per: per, all: all};
+  }
+  // Counter names that have a place in the tables; any other counter is listed under "Everything else counted".
+  var SHOWN = (function(){
+    var s = map();
+    EVENTS.forEach(function(e){ if (e[0] !== 'found') PLATS.forEach(function(p){ s[e[0] + '-' + p[0]] = 1; }); });
+    FEATURES.forEach(function(f){ PLATS.forEach(function(p){ s['use-' + f[0] + '-' + p[0]] = 1; }); s['did-' + f[0]] = 1; s['demo-' + f[0]] = 1; });
+    Object.keys(BRANDS).forEach(function(k){ s['adapter-' + k] = 1; s['conn-' + k] = 1; });
+    Object.keys(LINKS).forEach(function(k){ s['link-' + k] = 1; });
+    Object.keys(MAKES).forEach(function(k){ s['make-' + k] = 1; s['scans-' + k] = 1; });
+    for (var y = YEAR_FROM; y <= YEAR_TO; y++) s['year-' + y] = 1;
+    WEB.forEach(function(w){ s[w[0]] = 1; });
+    return s;
+  })();
+  function testers(c){
+    var u = use(c), total = BETA_PLATS.reduce(function(s, p){ return s + u.n('tester-' + p); }, 0);
+    return {total: total, outside: Math.max(0, total - OWN_TESTERS), u: u};
+  }
+
+  // ---- "Since you last looked": every number, compared with the ones last marked as seen ----
+  function facts(d){
+    var f = map();
+    function put(k, v){ f[k] = (f[k] || 0) + v; }
+    put('visits', d.visits);
+    Object.keys(d.rated).forEach(function(p){ put('rate:up:' + p, d.rated[p].up); put('rate:down:' + p, d.rated[p].down); });
+    d.rows.forEach(function(r){ DL.forEach(function(x){ put('dl:' + r.tag + ':' + x[0], r[x[0]]); }); });
+    if (d.c) Object.keys(d.c).forEach(function(k){ put('use:' + k, d.c[k]); });
+    return f;
+  }
+  function readSeen(){
+    var s = null;
+    try { s = JSON.parse(load(SEEN_NAME) || 'null'); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object' || typeof s.t !== 'number' || !s.n || typeof s.n !== 'object') return null;
+    var n = map();
+    Object.keys(s.n).forEach(function(k){ var v = s.n[k]; if (typeof v === 'number' && isFinite(v)) n[k] = v; });
+    return {t: s.t, n: n};
+  }
+  function markSeen(f){
+    var n = {};
+    Object.keys(f).forEach(function(k){ if (f[k]) n[k] = f[k]; });
+    var t = Date.now();
+    return save(SEEN_NAME, JSON.stringify({t: t, n: n})) ? t : 0;
+  }
+  // Plain words for one number, and where it sorts in the list.
+  function describe(k, order){
+    var m, i, j;
+    if (k === 'visits') return {r: [1], w: ['home page visit', 'home page visits']};
+    if ((m = /^rate:(up|down):(.*)$/.exec(k))) { var t = (m[1] === 'up' ? 'thumbs up from ' : 'thumbs down from ') + platName(m[2]); return {r: [3, m[1] === 'up' ? 0 : 1, platRank(m[2])], w: [t, t]}; }
+    if ((m = /^dl:(.*):(w|a|i|uw|ua)$/.exec(k))) {
+      var tag = m[1], b = /^beta-(\d+)$/.exec(tag), build = b ? 'build ' + b[1] : 'release “' + tag + '”';
+      var w = {w: ['Windows download of ' + build + ' from the website', 'Windows downloads of ' + build + ' from the website'],
+               a: ['Android download of ' + build + ' from the website', 'Android downloads of ' + build + ' from the website'],
+               i: tag === 'iphone' ? ['iPhone download from the website', 'iPhone downloads from the website'] : ['iPhone download of ' + build + ' from the website', 'iPhone downloads of ' + build + ' from the website'],
+               uw: ['Windows update to ' + build, 'Windows updates to ' + build], ua: ['Android update to ' + build, 'Android updates to ' + build]}[m[2]];
+      return {r: [4, has(order, tag) ? order[tag] : 1e6, 'w a i uw ua'.split(' ').indexOf(m[2])], w: w};
+    }
+    if (k.indexOf('use:') !== 0) return {r: [12, k], w: [k, k]};
+    var c = k.slice(4);
+    if ((m = /^tester-(.+)$/.exec(c)) && BETA_PLATS.indexOf(m[1]) >= 0) return {r: [0, platRank(m[1])], w: ['outside tester on ' + platName(m[1]), 'outside testers on ' + platName(m[1])]};
+    for (i = 0; i < WEB.length; i++) if (c === WEB[i][0]) return {r: [2, i], w: WEB[i][2]};
+    for (i = 0; i < EVENTS.length; i++) for (j = 0; j < PLATS.length; j++) if (EVENTS[i][0] !== 'found' && c === EVENTS[i][0] + '-' + PLATS[j][0]) return {r: [5, i, j], w: [PLATS[j][1] + ' ' + SAY[EVENTS[i][0]][0], PLATS[j][1] + ' ' + SAY[EVENTS[i][0]][1]]};
+    for (i = 0; i < FEATURES.length; i++) {
+      var f = FEATURES[i];
+      for (j = 0; j < PLATS.length; j++) if (c === 'use-' + f[0] + '-' + PLATS[j][0]) return {r: [6, i, j], w: [f[1] + ' · ' + PLATS[j][1] + ' use', f[1] + ' · ' + PLATS[j][1] + ' uses']};
+      if (c === 'did-' + f[0]) return {r: [6, i, 8], w: [f[1] + ' · install that used it', f[1] + ' · installs that used it']};
+      if (c === 'demo-' + f[0]) return {r: [6, i, 9], w: [f[1] + ' · use in Demo Mode', f[1] + ' · uses in Demo Mode']};
+    }
+    var keys = Object.keys(BRANDS);
+    for (i = 0; i < keys.length; i++) {
+      if (c === 'adapter-' + keys[i]) return {r: [7, i, 0], w: [BRANDS[keys[i]] + ' adapter · install that used one', BRANDS[keys[i]] + ' adapter · installs that used one']};
+      if (c === 'conn-' + keys[i]) return {r: [7, i, 1], w: [BRANDS[keys[i]] + ' adapter connection', BRANDS[keys[i]] + ' adapter connections']};
+    }
+    keys = Object.keys(LINKS);
+    for (i = 0; i < keys.length; i++) if (c === 'link-' + keys[i]) return {r: [8, i], w: [LINKS[keys[i]] + ' connection', LINKS[keys[i]] + ' connections']};
+    keys = Object.keys(MAKES);
+    for (i = 0; i < keys.length; i++) {
+      if (c === 'make-' + keys[i]) return {r: [9, i, 0], w: [MAKES[keys[i]] + ' · install that scanned one', MAKES[keys[i]] + ' · installs that scanned one']};
+      if (c === 'scans-' + keys[i]) return {r: [9, i, 1], w: [MAKES[keys[i]] + ' scan', MAKES[keys[i]] + ' scans']};
+    }
+    if ((m = /^year-(\d{4})$/.exec(c)) && +m[1] >= YEAR_FROM && +m[1] <= YEAR_TO) return {r: [10, -m[1]], w: ['model year ' + m[1] + ' · install that scanned one', 'model year ' + m[1] + ' · installs that scanned one']};
+    return {r: [11, c], w: ['counted as “' + c + '”', 'counted as “' + c + '”']};
+  }
+  function before(a, b){
+    for (var i = 0; i < Math.max(a.length, b.length); i++) {
+      var x = a[i], y = b[i];
+      if (x === y) continue;
+      if (x === undefined) return -1; if (y === undefined) return 1;
+      return typeof x === 'number' && typeof y === 'number' ? x - y : String(x) < String(y) ? -1 : 1;
+    }
+    return 0;
+  }
+  function changes(seen, now, d){
+    var order = map(), out = [], keys = map();
+    d.rows.forEach(function(r, i){ if (!has(order, r.tag)) order[r.tag] = i; });
+    Object.keys(now).forEach(function(k){ keys[k] = 1; });
+    Object.keys(seen.n).forEach(function(k){ keys[k] = 1; });
+    Object.keys(keys).forEach(function(k){
+      var diff = (has(now, k) ? now[k] : 0) - (has(seen.n, k) ? seen.n[k] : 0);
+      if (diff) { var x = describe(k, order); out.push({d: diff, text: plural(diff, x.w), r: x.r}); }
+    });
+    return out.sort(function(a, b){ return before(a.r, b.r); });
+  }
+
+  // ---- Showing the numbers ----
+  var gate = $('gate'), dash = $('dash'), dataBox = $('data'), banner = $('banner'), when = $('when'), actions = $('actions');
+  var keyInput = $('key'), remember = $('remember'), unlockBtn = $('unlock'), gateMsg = $('gatemsg'), howto = $('howto');
+  var refreshBtn = $('refresh'), lockBtn = $('lock');
+
+  function tile(value, label, sub, lead){
+    var t = el('div', 'tile' + (lead ? ' lead' : ''));
+    t.appendChild(el('div', 'n', value)); t.appendChild(el('div', 'l', label));
+    if (sub) t.appendChild(el('div', 's', sub));
+    return t;
+  }
+  function section(id, title, note){
+    var s = el('section', 'sec'); s.id = id; s.setAttribute('aria-labelledby', id + '-h');
+    var h = el('h2', null, title); h.id = id + '-h'; s.appendChild(h);
+    if (note) s.appendChild(el('p', 'note', note));
+    return s;
+  }
+  // A table that scrolls sideways inside its own box. Cells are text; numbers line up on the right.
+  function table(heads, rows, empty, cls){
+    var box = el('div', 'tablebox'), t = el('table', cls || null), head = el('thead'), tr = el('tr');
+    heads.forEach(function(h, i){ var th = el('th', i && h.num !== false ? 'num' : null, h.text || h); th.scope = 'col'; tr.appendChild(th); });
+    head.appendChild(tr); t.appendChild(head);
+    var body = el('tbody');
+    if (!rows.length) {
+      var r0 = el('tr'), th0 = el('th', null, empty || 'None counted yet'); th0.scope = 'row'; r0.appendChild(th0);
+      var td0 = el('td', 'none'); td0.colSpan = heads.length - 1; r0.appendChild(td0); body.appendChild(r0);
+    }
+    rows.forEach(function(r){
+      var row = el('tr');
+      r.forEach(function(c, i){
+        if (!i) { var th = el('th', null, String(c)); th.scope = 'row'; row.appendChild(th); return; }
+        var td = typeof c === 'number' ? el('td', 'num', fmt(c)) : el('td', c && c.cls || null, c && c.text != null ? c.text : String(c));
+        row.appendChild(td);
+      });
+      body.appendChild(row);
+    });
+    t.appendChild(body); box.appendChild(t);
+    return box;
+  }
+  function pct(a, b){ return b ? Math.round(100 * a / b) + '%' : '–'; }
+
+  function render(d){
+    var frag = document.createDocumentFragment(), u = use(d.c), tt = testers(d.c), now = facts(d);
+
+    // Beta progress
+    var beta = el('section', 'card'); beta.id = 'beta'; beta.setAttribute('aria-labelledby', 'beta-h');
+    var bh = el('h2', null, 'Beta progress'); bh.id = 'beta-h'; beta.appendChild(bh);
+    if (!d.c) beta.appendChild(el('p', 'note', 'The usage counters haven’t been set up yet (the “Set up usage counters” action creates them).'));
+    else {
+      var hero = el('p', 'hero'); hero.appendChild(el('span', 'big', fmt(tt.outside))); hero.appendChild(el('span', 'of', 'of ' + LIMIT + ' outside testers')); beta.appendChild(hero);
+      var meter = el('div', 'meter'), fill = el('span');
+      fill.style.width = Math.min(100, 100 * tt.outside / LIMIT) + '%';
+      meter.setAttribute('role', 'progressbar'); meter.setAttribute('aria-label', 'Outside testers');
+      meter.setAttribute('aria-valuemin', '0'); meter.setAttribute('aria-valuemax', String(LIMIT)); meter.setAttribute('aria-valuenow', String(Math.min(tt.outside, LIMIT)));
+      meter.appendChild(fill); beta.appendChild(meter);
+      var chips = el('div', 'chips');
+      BETA_PLATS.forEach(function(p){
+        var v = u.n('tester-' + p) - (p === 'iphone' ? Math.min(OWN_TESTERS, u.n('tester-iphone')) : 0);
+        var chip = el('span', 'chip', platName(p) + ' '); chip.appendChild(el('b', null, fmt(v))); chips.appendChild(chip);
+      });
+      if (u.n('tester-msstore')) { var sc = el('span', 'chip', 'Windows Store '); sc.appendChild(el('b', null, fmt(u.n('tester-msstore')))); sc.appendChild(document.createTextNode(' (not part of the beta count)')); chips.appendChild(sc); }
+      beta.appendChild(chips);
+      beta.appendChild(el('p', 'note', 'Your own iPhone is left out of this number but still appears in the iPhone column of the tables. An outside tester is an install that finished a scan of a real car through a real adapter. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
+    }
+    frag.appendChild(beta);
+
+    // Since you last looked
+    var sinceBox = el('section', 'card'); sinceBox.id = 'since'; sinceBox.setAttribute('aria-labelledby', 'since-h');
+    frag.appendChild(sinceBox);
+    drawSince(sinceBox, d, now);
+
+    // At a glance
+    var tiles = el('div', 'tiles'); tiles.id = 'tiles';
+    var tries = d.c ? u.all('connect-ok') + u.all('cfail-none') + u.all('cfail-bluetooth') + u.all('cfail-silent') + u.all('cfail-dropped') + u.all('cfail-other') : 0;
+    var ups = [], downs = [];
+    Object.keys(d.rated).sort(function(a, b){ return platRank(a) - platRank(b) || (a < b ? -1 : 1); }).forEach(function(p){
+      if (d.rated[p].up) ups.push(platName(p) + ' ' + fmt(d.rated[p].up));
+      if (d.rated[p].down) downs.push(platName(p) + ' ' + fmt(d.rated[p].down));
+    });
+    tiles.appendChild(tile(d.c ? fmt(tt.outside) : '–', 'Outside testers', 'of ' + LIMIT + ' to close the beta', true));
+    tiles.appendChild(tile(d.c ? fmt(u.all('install')) : '–', 'App installs', 'counted by the apps'));
+    tiles.appendChild(tile(d.c ? pct(u.all('connect-ok'), tries) : '–', 'Connections that worked', d.c ? fmt(u.all('connect-ok')) + ' of ' + fmt(tries) + ' tries' : null));
+    tiles.appendChild(tile(d.c ? pct(u.all('scan-done'), u.all('scan-start')) : '–', 'Scans that finished', d.c ? fmt(u.all('scan-done')) + ' of ' + fmt(u.all('scan-start')) + ' started' : null));
+    tiles.appendChild(tile(fmt(d.visits), 'Home page visits'));
+    tiles.appendChild(tile(d.c ? fmt(u.n('web-demo-start')) + ' / ' + fmt(u.n('web-demo-done')) : '–', 'Website demo started / finished'));
+    tiles.appendChild(tile(fmt(d.fresh), 'Website installs since beta ' + FIRST));
+    tiles.appendChild(tile(fmt(d.up) + ' / ' + fmt(d.down), 'Thumbs up / down', [ups.length ? 'Up: ' + ups.join(', ') : '', downs.length ? 'Down: ' + downs.join(', ') : ''].filter(Boolean).join(' · ') || null));
+    frag.appendChild(tiles);
+
+    // Jump links to the detailed sections
+    var jump = el('nav', 'jump'); jump.setAttribute('aria-label', 'Sections');
+    [['sec-platform', 'By platform'], ['sec-features', 'What testers did'], ['sec-adapters', 'Adapters'], ['sec-links', 'How adapters connect'],
+     ['sec-makes', 'Makes'], ['sec-years', 'Model years'], ['sec-website', 'Website'], ['sec-thumbs', 'Thumbs'], ['sec-downloads', 'Downloads'],
+     ['sec-other', 'Everything else'], ['sec-notes', 'Notes']].forEach(function(j){ var a = el('a', null, j[1]); a.href = '#' + j[0]; jump.appendChild(a); });
+    frag.appendChild(jump);
+
+    var platHeads = PLATS.map(function(p){ return p[1]; });
+    if (!d.c) {
+      var s0 = section('sec-platform', 'How the beta is used'); s0.appendChild(el('p', 'note', 'The usage counters haven’t been set up yet (the “Set up usage counters” action creates them).')); frag.appendChild(s0);
+    } else {
+      var s1 = section('sec-platform', 'By platform', 'Anonymous counts from beta builds 2.9 and newer, plus the Windows Store app. Testers who turn the counts off aren’t in them. Problems are the “failed” rows.');
+      s1.appendChild(table(['What was counted'].concat(platHeads).concat(['Total']),
+        EVENTS.map(function(e){ return [e[1]].concat(PLATS.map(function(p){ return u.per(e[0], p[0]); })).concat([u.all(e[0])]); })));
+      frag.appendChild(s1);
+
+      var s2 = section('sec-features', 'What testers did (from 3.0 beta)');
+      s2.appendChild(table(['Feature'].concat(platHeads).concat(['Total uses', 'Installs that used it', 'Uses in Demo Mode']),
+        FEATURES.map(function(f){ return [f[1]].concat(PLATS.map(function(p){ return u.n('use-' + f[0] + '-' + p[0]); })).concat([PLATS.reduce(function(s, p){ return s + u.n('use-' + f[0] + '-' + p[0]); }, 0), u.n('did-' + f[0]), u.n('demo-' + f[0])]); })));
+      frag.appendChild(s2);
+
+      var by = function(names, a, b){ return Object.keys(names).map(function(k){ return [names[k], u.n(a + k), u.n(b + k)]; }).filter(function(r){ return r[1] || r[2]; }).sort(function(x, y){ return y[2] - x[2] || y[1] - x[1]; }); };
+      var s3 = section('sec-adapters', 'Adapters');
+      s3.appendChild(table(['Brand', 'Installs that used one', 'Connections'], by(BRANDS, 'adapter-', 'conn-')));
+      frag.appendChild(s3);
+
+      var s4 = section('sec-links', 'How adapters connect');
+      s4.appendChild(table(['Connection', 'Connections'], Object.keys(LINKS).map(function(k){ return [LINKS[k], u.n('link-' + k)]; }).filter(function(r){ return r[1]; })));
+      frag.appendChild(s4);
+
+      var s5 = section('sec-makes', 'Vehicle makes');
+      s5.appendChild(table(['Make', 'Installs that scanned one', 'Scans'], by(MAKES, 'make-', 'scans-')));
+      frag.appendChild(s5);
+
+      var years = [];
+      for (var y = YEAR_TO; y >= YEAR_FROM; y--) if (u.n('year-' + y)) years.push([String(y), u.n('year-' + y)]);
+      var s6 = section('sec-years', 'Model years');
+      s6.appendChild(table(['Model year', 'Installs that scanned one'], years));
+      frag.appendChild(s6);
+    }
+
+    var s7 = section('sec-website', 'Website');
+    s7.appendChild(table(['What was counted', 'Count'], [['Home page visits', d.visits]].concat(WEB.map(function(w){ return [w[1], d.c ? u.n(w[0]) : 0]; }))));
+    frag.appendChild(s7);
+
+    var s8 = section('sec-thumbs', 'Thumbs up and down');
+    var rated = Object.keys(d.rated).sort(function(a, b){ return platRank(a) - platRank(b) || (a < b ? -1 : 1); });
+    s8.appendChild(table(['App', 'Thumbs up', 'Thumbs down'], rated.map(function(p){ return [platName(p), d.rated[p].up, d.rated[p].down]; }).concat(rated.length ? [['Total', d.up, d.down]] : []), 'No ratings counter yet'));
+    frag.appendChild(s8);
+
+    var s9 = section('sec-downloads', 'Downloads');
+    s9.appendChild(table(['Downloads from the website', 'Count'], [['Website installs since beta ' + FIRST, d.fresh]].concat(DL.map(function(x){ return [x[1], d.totals[x[0]]]; }))));
+    s9.appendChild(el('p', 'note', 'Windows (Microsoft Store) installs aren’t here: the Store keeps its own count, in Partner Center, Analytics, Acquisitions. The Windows Store column in the app tables shows Store installs that share usage counts.'));
+    s9.appendChild(el('h3', 'h3', 'By release, newest first'));
+    s9.appendChild(table([{text: 'Release', num: false}, {text: 'Published', num: false}, 'Windows', 'Android', 'iPhone', 'Windows updates', 'Android updates', {text: 'Left out (developer)', num: false}],
+      d.rows.map(function(r){ return [r.tag, {text: r.date}, r.w, r.a, r.i, r.uw, r.ua, {text: r.mine, cls: 'mine'}]; }), 'No public downloads have been published yet.', 'tight'));
+    frag.appendChild(s9);
+
+    var other = d.c ? Object.keys(d.c).filter(function(k){ return d.c[k] > 0 && !has(SHOWN, k); }).sort().map(function(k){ return [k, d.c[k]]; }) : [];
+    var s10 = section('sec-other', 'Everything else counted', 'Usage counters this page has no row for yet, by their names in GitHub.');
+    s10.appendChild(table(['Counter', 'Count'], other, 'Nothing else yet'));
+    frag.appendChild(s10);
+
+    var notes = section('sec-notes', 'Notes'); notes.classList.add('notes');
+    ['Each download number is how many times a file was downloaded from GitHub. From beta ' + FIRST + ' on, the apps’ updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). Earlier releases mixed updates into the same counts.',
+     'Every download number leaves out the developer’s own downloads (checksum checks, one website test click, and the developer’s PC updating to build 35), listed in the last column.',
+     'The iPhone file is replaced at the same link by each new build (from December 13, 2026), so its count covers every iPhone build together, new installs and updates alike.',
+     'Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice). Your own visits count too, unless you turn them off for this device below.',
+     'Thumbs up and down count the apps’ one-tap “How’s Bell’s OBD working for you?” (asked once per install). The setup check and your own iPhone thumbs up are left out.',
+     'App counts: each number is how many times a tiny image was downloaded, so the counts can’t be tied to a person or to each other. Only the outside-tester number leaves out your own iPhone. The apps know a car’s make group and model year, not its model, so models aren’t counted.',
+     'Totals only: GitHub keeps no history, so these are since the counts began. “Since you last looked” compares them with the numbers you last marked as seen on this device.'].forEach(function(t){ notes.appendChild(el('p', null, t)); });
+    frag.appendChild(notes);
+
+    // This device: the home page's "don't count me" setting (the same one the private stats page had).
+    var dev = section('sec-device', 'This device'), row = el('div', 'device'), nc = el('button', 'quiet'), ncState = el('span');
+    nc.type = 'button';
+    function ncShow(){
+      var off = false;
+      try { off = localStorage.getItem(NOCOUNT_NAME) === '1'; } catch (e) { ncState.textContent = 'This browser can’t remember the setting (private window?).'; nc.disabled = true; return; }
+      nc.textContent = off ? 'Count my visits again' : 'Don’t count my visits on this device';
+      ncState.textContent = off ? 'In this browser, your home page visits, website demos and “Get it from the Microsoft Store” clicks aren’t counted.' : 'In this browser, your home page visits, website demos and “Get it from the Microsoft Store” clicks are counted.';
+    }
+    nc.addEventListener('click', function(){
+      try { if (localStorage.getItem(NOCOUNT_NAME) === '1') localStorage.removeItem(NOCOUNT_NAME); else localStorage.setItem(NOCOUNT_NAME, '1'); } catch (e) {}
+      ncShow();
+    });
+    ncShow(); row.appendChild(nc); row.appendChild(ncState); dev.appendChild(row);
+    frag.appendChild(dev);
+
+    dataBox.replaceChildren(frag);
+  }
+
+  var SHOW_FIRST = 12;
+  function drawSince(box, d, now){
+    box.replaceChildren();
+    var head = el('div', 'cardhead'), left = el('div'), h = el('h2', null, 'Since you last looked'); h.id = 'since-h';
+    left.appendChild(h);
+    var seen = readSeen(), sub = el('p', 'sub');
+    left.appendChild(sub);
+    var mark = el('button', 'quiet', 'Mark as seen'); mark.type = 'button';
+    head.appendChild(left); head.appendChild(mark); box.appendChild(head);
+    if (!seen) {
+      sub.textContent = 'Nothing to compare yet.';
+      box.appendChild(el('p', 'note', 'Tap “Mark as seen” to remember today’s numbers on this device. Next time, what changed since then shows here.'));
+    } else {
+      sub.textContent = 'since ' + since(seen.t);
+      var list = changes(seen, now, d);
+      if (!list.length) box.appendChild(el('p', 'note', 'No changes since ' + since(seen.t) + '.'));
+      else {
+        var ul = el('ul', 'changes');
+        list.forEach(function(c, i){
+          var li = el('li'); if (i >= SHOW_FIRST) li.hidden = true;
+          li.appendChild(el('span', 'd', (c.d > 0 ? '+' : '−') + fmt(Math.abs(c.d)))); li.appendChild(el('span', 't', c.text));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        if (list.length > SHOW_FIRST) {
+          var more = el('button', 'quiet more', 'Show all ' + list.length + ' changes'); more.type = 'button';
+          more.addEventListener('click', function(){ Array.prototype.forEach.call(ul.children, function(li){ li.hidden = false; }); more.remove(); });
+          box.appendChild(more);
+        }
+      }
+    }
+    mark.addEventListener('click', function(){
+      var t = markSeen(now);
+      drawSince(box, d, now);
+      var p = box.querySelector('.sub');
+      if (!t && p) p.textContent = 'This browser can’t save them (private window?).';
+    });
+  }
+
+  // ---- Locking and unlocking ----
+  var key = null, run = 0, ctrl = null, busy = false, loadedAt = 0, triedAt = 0;
+
+  function showGate(msg, bad){
+    dash.hidden = true; actions.hidden = true; when.hidden = true; gate.hidden = false;
+    gateMsg.textContent = msg || ''; gateMsg.className = 'msg' + (bad ? ' bad' : '');
+    unlockBtn.disabled = false; keyInput.disabled = false;
+  }
+  function clearNumbers(){ dataBox.replaceChildren(); banner.hidden = true; banner.textContent = ''; when.textContent = ''; }
+  function stop(){ run++; if (ctrl) { try { ctrl.abort(); } catch (e) {} } ctrl = null; busy = false; dash.classList.remove('busy'); refreshBtn.disabled = false; }
+  // Lock: forget the key here and in this browser, and take every number off the screen.
+  function lock(msg, bad){
+    stop(); key = null; loadedAt = 0; triedAt = 0;
+    drop(KEY_NAME); keyInput.value = '';
+    clearNumbers(); showGate(msg, bad);
+  }
+  // Checks the key with GitHub, then loads and shows the numbers. remember: true/false from the
+  // Unlock button; undefined for a refresh (nothing saved or removed).
+  function begin(k, rememberIt, fromGate){
+    stop();
+    var mine = run;
+    ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var signal = ctrl ? ctrl.signal : null;
+    busy = true; triedAt = Date.now();
+    if (fromGate) { gateMsg.className = 'msg'; gateMsg.textContent = 'Checking your key…'; unlockBtn.disabled = true; keyInput.disabled = true; }
+    else { dash.classList.add('busy'); refreshBtn.disabled = true; when.hidden = false; when.textContent = loadedAt ? 'Updating…' : 'Loading…'; }
+    verify(k, signal)
+      .then(function(){
+        if (mine !== run) return null;
+        key = k;
+        if (rememberIt === true) save(KEY_NAME, k); else if (rememberIt === false) drop(KEY_NAME);
+        if (fromGate) { gate.hidden = true; dash.hidden = false; actions.hidden = false; when.hidden = false; when.textContent = 'Loading…'; dash.classList.add('busy'); refreshBtn.disabled = true; gateMsg.textContent = ''; }
+        return gather(k, signal);
+      })
+      .then(function(d){
+        if (mine !== run || !d) return;
+        busy = false; ctrl = null; dash.classList.remove('busy'); refreshBtn.disabled = false;
+        banner.hidden = true; banner.textContent = '';
+        render(d);
+        loadedAt = Date.now();
+        when.textContent = 'Updated ' + stamp(loadedAt) + ' ET';
+      })
+      .catch(function(p){
+        if (mine !== run) return;
+        busy = false; ctrl = null; dash.classList.remove('busy'); refreshBtn.disabled = false;
+        if (!p || !p.problem) p = problem('bug');
+        if (p.problem === 'key' || p.problem === 'account') {
+          lock(words(p), true);
+          if (p.problem === 'key') howto.open = true;
+          return;
+        }
+        if (fromGate && key !== k) { showGate(words(p), true); return; }
+        // Keep any numbers already on screen, and say why they weren't refreshed.
+        gate.hidden = true; dash.hidden = false; actions.hidden = false; when.hidden = false;
+        banner.textContent = (loadedAt ? 'Couldn’t refresh. ' : 'Couldn’t load the numbers. ') + words(p) + (loadedAt ? ' The numbers below are from ' + stamp(loadedAt) + ' ET.' : '');
+        banner.hidden = false;
+        when.textContent = loadedAt ? 'Updated ' + stamp(loadedAt) + ' ET' : 'Not loaded yet';
+      });
+  }
+  function unlockFromInput(){
+    var k = keyInput.value.trim();
+    keyInput.value = '';   // the key never stays on the page
+    if (!k) { gateMsg.className = 'msg bad'; gateMsg.textContent = 'Paste your key first.'; return; }
+    if (!/^[A-Za-z0-9_]{20,255}$/.test(k)) { gateMsg.className = 'msg bad'; gateMsg.textContent = 'That doesn’t look like a GitHub key. Copy it again from GitHub and paste it here.'; return; }
+    begin(k, remember.checked, true);
+  }
+  unlockBtn.addEventListener('click', unlockFromInput);
+  keyInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); unlockFromInput(); } });
+  refreshBtn.addEventListener('click', function(){ if (key && !busy) begin(key); });
+  lockBtn.addEventListener('click', function(){ lock('Locked. The key is forgotten on this device.'); });
+  // Back on the page after a while: refresh numbers more than 5 minutes old (no refreshing in the background).
+  function freshen(){ if (key && !busy && document.visibilityState !== 'hidden' && Date.now() - loadedAt > STALE_MS && Date.now() - triedAt > 60000) begin(key); }
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') freshen(); });
+  window.addEventListener('pageshow', function(e){ if (e.persisted) freshen(); });
+  // Locked in another tab: lock here too.
+  window.addEventListener('storage', function(e){ if (e.key === KEY_NAME && !e.newValue && key && load(KEY_NAME) === null) lock('Locked in another tab.'); });
+
+  var stored = load(KEY_NAME);
+  if (stored && /^[A-Za-z0-9_]{20,255}$/.test(stored)) {
+    // Remembered from an earlier unlock: it is checked with GitHub again before any number is asked for.
+    key = stored;
+    gate.hidden = true; dash.hidden = false; actions.hidden = false;
+    begin(stored);
+  } else {
+    if (stored) drop(KEY_NAME);
+    showGate('');
+  }
+})();
+</script>
+</body>
+</html>
