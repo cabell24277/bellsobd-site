@@ -298,6 +298,21 @@
     ['prob-refused', 'Trouble: the adapter refused a command', ['problem: adapter refused a command', 'problems: adapter refused a command']],
     ['prob-dropped', 'Trouble: the link was lost or timed out during a step', ['problem: link lost or timed out during a step', 'problems: link lost or timed out during a step']],
     ['prob-unread', 'Trouble: a scan found a module it couldn’t read', ['problem: a module a scan couldn’t read', 'problems: a module a scan couldn’t read']]];
+  // The Pre-Purchase Report from start to finish, per platform: inspect-start is counted from 3.2.63
+  // (a report started on a real car, seller mode too), use-inspect and fail-inspect as above.
+  var REPORT = [['inspect-start', 'Reports started'], ['use-inspect', 'Reports finished'], ['fail-inspect', 'Reports whose readings failed']];
+  // From 3.2.63, per platform: mods-<platform> is a finished scan of a real car whose computers were
+  // counted, and mod-<group>-<platform> one of those scans where a computer of that kind answered
+  // (the groups list in the apps' usage_stats.dart / UsageStats.swift): [group, row label, in words].
+  var GROUPS = [['engine', 'Engine', 'engine'], ['transmission', 'Transmission', 'transmission'], ['drivetrain', '4WD/AWD', '4WD/AWD'],
+                ['brakes', 'Brakes/ABS', 'brakes/ABS'], ['airbags', 'Airbags', 'airbags'], ['body', 'Body and other computers', 'body or other']];
+  // From 3.2.63, once per install for each value: ver-<v> is the version number an adapter's chip
+  // reports (the elmVersions list in the apps). STN chips and pass-through tools aren't counted.
+  var VERSIONS = [['1-0', 'ELM327 v1.0'], ['1-1', 'ELM327 v1.1'], ['1-2', 'ELM327 v1.2'], ['1-3', 'ELM327 v1.3'], ['1-4', 'ELM327 v1.4'],
+                  ['1-5', 'ELM327 v1.5'], ['1-6', 'ELM327 v1.6'], ['1-7', 'ELM327 v1.7'], ['1-8', 'ELM327 v1.8'], ['1-9', 'ELM327 v1.9'],
+                  ['2-0', 'ELM327 v2.0'], ['2-1', 'ELM327 v2.1'], ['2-2', 'ELM327 v2.2'], ['2-3', 'ELM327 v2.3'],
+                  ['other', 'Other version'], ['none', 'No version reported']];
+  function chipWords(v){ return /^\d/.test(v[0]) ? v[1] + ' chip' : 'Adapter chip: ' + v[1].toLowerCase(); }
   // Website counters shown by name (download-stats.yml shows the first three by name; the home
   // page's video counter is in its "Everything else counted").
   var WEB = [['web-video-play', 'Home page video played', ['home page video play', 'home page video plays']],
@@ -489,6 +504,8 @@
     Object.keys(MAKES).forEach(function(k){ s['make-' + k] = 1; s['scans-' + k] = 1; });
     for (var y = YEAR_FROM; y <= YEAR_TO; y++) s['year-' + y] = 1;
     WEB.forEach(function(w){ s[w[0]] = 1; });
+    PLATS.forEach(function(p){ s['inspect-start-' + p[0]] = 1; s['mods-' + p[0]] = 1; GROUPS.forEach(function(g){ s['mod-' + g[0] + '-' + p[0]] = 1; }); });
+    VERSIONS.forEach(function(v){ s['ver-' + v[0]] = 1; });
     return s;
   })();
   function testers(c){
@@ -545,6 +562,11 @@
     for (i = 0; i < WEB.length; i++) if (c === WEB[i][0]) return {r: [2, i], w: WEB[i][2]};
     for (i = 0; i < EVENTS.length; i++) for (j = 0; j < PLATS.length; j++) if (EVENTS[i][0] !== 'found' && c === EVENTS[i][0] + '-' + PLATS[j][0]) return {r: [5, i, j], w: [PLATS[j][1] + ' ' + SAY[EVENTS[i][0]][0], PLATS[j][1] + ' ' + SAY[EVENTS[i][0]][1]]};
     for (i = 0; i < PROBLEMS.length; i++) for (j = 0; j < PLATS.length; j++) if (c === PROBLEMS[i][0] + '-' + PLATS[j][0]) return {r: [5, EVENTS.length + i, j], w: [PLATS[j][1] + ' ' + PROBLEMS[i][2][0], PLATS[j][1] + ' ' + PROBLEMS[i][2][1]]};
+    for (j = 0; j < PLATS.length; j++) {
+      if (c === 'mods-' + PLATS[j][0]) return {r: [5, EVENTS.length + PROBLEMS.length, j], w: [PLATS[j][1] + ' scan counted for the computers that answered', PLATS[j][1] + ' scans counted for the computers that answered']};
+      for (i = 0; i < GROUPS.length; i++) if (c === 'mod-' + GROUPS[i][0] + '-' + PLATS[j][0]) return {r: [5, EVENTS.length + PROBLEMS.length + 1 + i, j], w: [PLATS[j][1] + ' scan where a computer answered: ' + GROUPS[i][2], PLATS[j][1] + ' scans where a computer answered: ' + GROUPS[i][2]]};
+      if (c === 'inspect-start-' + PLATS[j][0]) return {r: [6, -1, j], w: [PLATS[j][1] + ' Pre-Purchase Report started', PLATS[j][1] + ' Pre-Purchase Reports started']};
+    }
     for (i = 0; i < FEATURES.length; i++) {
       var f = FEATURES[i];
       for (j = 0; j < PLATS.length; j++) if (c === 'use-' + f[0] + '-' + PLATS[j][0]) return {r: [6, i, j], w: [f[1] + ' · ' + PLATS[j][1] + ' use', f[1] + ' · ' + PLATS[j][1] + ' uses']};
@@ -556,6 +578,7 @@
       if (c === 'adapter-' + keys[i]) return {r: [7, i, 0], w: [BRANDS[keys[i]] + ' adapter · install that used one', BRANDS[keys[i]] + ' adapter · installs that used one']};
       if (c === 'conn-' + keys[i]) return {r: [7, i, 1], w: [BRANDS[keys[i]] + ' adapter connection', BRANDS[keys[i]] + ' adapter connections']};
     }
+    for (i = 0; i < VERSIONS.length; i++) if (c === 'ver-' + VERSIONS[i][0]) return {r: [7, keys.length, i], w: [chipWords(VERSIONS[i]) + ' · install that used one', chipWords(VERSIONS[i]) + ' · installs that used one']};
     keys = Object.keys(LINKS);
     for (i = 0; i < keys.length; i++) if (c === 'link-' + keys[i]) return {r: [8, i], w: [LINKS[keys[i]] + ' connection', LINKS[keys[i]] + ' connections']};
     keys = Object.keys(MAKES);
@@ -627,6 +650,8 @@
     return box;
   }
   function pct(a, b){ return b ? Math.round(100 * a / b) + '%' : '–'; }
+  // A share in the 3.2.63 tables, as a right-aligned cell: "n/a" when there is nothing to divide by.
+  function rate(a, b){ return {text: b ? pct(a, b) : 'n/a', cls: 'num'}; }
 
   // at: when these numbers were loaded.
   function render(d, at){
@@ -685,8 +710,9 @@
 
     // Jump links to the detailed sections
     var jump = el('nav', 'jump'); jump.setAttribute('aria-label', 'Sections');
-    [['sec-platform', 'By platform'], ['sec-features', 'What testers did'], ['sec-adapters', 'Adapters'], ['sec-links', 'How adapters connect'],
-     ['sec-makes', 'Makes'], ['sec-years', 'Model years'], ['sec-website', 'Website'], ['sec-thumbs', 'Thumbs'], ['sec-downloads', 'Downloads'],
+    [['sec-platform', 'By platform'], ['sec-features', 'What testers did'], ['sec-report', 'Pre-Purchase Report'], ['sec-adapters', 'Adapters'],
+     ['sec-chips', 'Adapter chip version'], ['sec-links', 'How adapters connect'], ['sec-makes', 'Makes'], ['sec-years', 'Model years'],
+     ['sec-modules', 'Computers that answered'], ['sec-website', 'Website'], ['sec-thumbs', 'Thumbs'], ['sec-downloads', 'Downloads'],
      ['sec-other', 'Everything else'], ['sec-notes', 'Notes']].forEach(function(j){ var a = el('a', null, j[1]); a.href = '#' + j[0]; jump.appendChild(a); });
     frag.appendChild(jump);
 
@@ -709,10 +735,23 @@
         FEATURES.map(function(f){ return [f[1]].concat(PLATS.map(function(p){ return u.n('use-' + f[0] + '-' + p[0]); })).concat([PLATS.reduce(function(s, p){ return s + u.n('use-' + f[0] + '-' + p[0]); }, 0), u.n('did-' + f[0]), u.n('demo-' + f[0])]); })));
       frag.appendChild(s2);
 
+      var s2r = section('sec-report', 'Pre-Purchase Report', 'Reports on a real car (not Demo Mode), seller reports included. A report can also stop at its scan or be cancelled, so finished and failed don’t always add up to started.');
+      s2r.appendChild(table(['What was counted'].concat(platHeads).concat(['Total']),
+        REPORT.map(function(x){ return [x[1]].concat(PLATS.map(function(p){ return u.per(x[0], p[0]); })).concat([u.all(x[0])]); })
+          .concat([['Finished, of those started'].concat(PLATS.map(function(p){ return rate(u.per('use-inspect', p[0]), u.per('inspect-start', p[0])); }))
+            .concat([rate(u.all('use-inspect'), u.all('inspect-start'))])])));
+      s2r.appendChild(el('p', 'note', 'Reports from builds before 3.2.63 have no start count, so early percentages read high.'));
+      frag.appendChild(s2r);
+
       var by = function(names, a, b){ return Object.keys(names).map(function(k){ return [names[k], u.n(a + k), u.n(b + k)]; }).filter(function(r){ return r[1] || r[2]; }).sort(function(x, y){ return y[2] - x[2] || y[1] - x[1]; }); };
       var s3 = section('sec-adapters', 'Adapters');
       s3.appendChild(table(['Brand', 'Installs that used one', 'Connections'], by(BRANDS, 'adapter-', 'conn-')));
       frag.appendChild(s3);
+
+      var s3v = section('sec-chips', 'Adapter chip version', 'The version number the adapter’s chip reports, counted once per install for each version, from 3.2.63. Adapters with an STN chip (such as OBDLink) and pass-through tools aren’t counted.');
+      s3v.appendChild(table(['Chip version', 'Installs that used one'], VERSIONS.map(function(v){ return [v[1], u.n('ver-' + v[0])]; }).filter(function(r){ return r[1]; })));
+      s3v.appendChild(el('p', 'note', 'v1.5 was never made by Elm Electronics, so a chip that reports v1.5 is a copy.'));
+      frag.appendChild(s3v);
 
       var s4 = section('sec-links', 'How adapters connect');
       s4.appendChild(table(['Connection', 'Connections'], Object.keys(LINKS).map(function(k){ return [LINKS[k], u.n('link-' + k)]; }).filter(function(r){ return r[1]; })));
@@ -727,6 +766,14 @@
       var s6 = section('sec-years', 'Model years');
       s6.appendChild(table(['Model year', 'Installs that scanned one'], years));
       frag.appendChild(s6);
+
+      // Each kind of computer: how many scans it answered, and that as a share of the platform's scans counted.
+      var share = function(n, of){ return {text: fmt(n) + ' (' + rate(n, of).text + ')', cls: 'num'}; };
+      var s6m = section('sec-modules', 'Computers that answered a scan', 'From 3.2.63: each finished scan of a real car, and which kinds of computer answered it (their codes were read, or they answered with no code service). Each row is the scans where at least one computer of that kind answered, with its share of that platform’s scans counted. Body and other computers is every computer that isn’t one of the kinds above it (body, dash, radio, climate and so on).');
+      s6m.appendChild(table(['Kind of computer'].concat(platHeads).concat(['Total']),
+        [['Scans counted'].concat(PLATS.map(function(p){ return u.per('mods', p[0]); })).concat([u.all('mods')])]
+          .concat(GROUPS.map(function(g){ return [g[1]].concat(PLATS.map(function(p){ return share(u.per('mod-' + g[0], p[0]), u.per('mods', p[0])); })).concat([share(u.all('mod-' + g[0]), u.all('mods'))]); }))));
+      frag.appendChild(s6m);
     }
 
     var s7 = section('sec-website', 'Website');
