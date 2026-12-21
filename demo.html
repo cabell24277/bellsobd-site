@@ -161,7 +161,7 @@
       <a href="sellers.html">For sellers</a>
       <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
-      <a href="compare.html">How we compare</a>
+      <a href="compare.html">How it compares</a>
       <a href="updates.html">What's new</a>
       <a href="beta.html">Help test the beta</a>
       <a href="older-cars.html">1981 to 1995 cars</a>
@@ -171,7 +171,7 @@
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>
     </nav>
-    <p class="built">© 2026 Bell's OBD, built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given us free adapters (see the <a href="adapter.html">adapter page</a>).</p>
+    <p class="built">© 2026 Bell's OBD, built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
   </div>
 </footer>
 
@@ -628,7 +628,7 @@
     var f=adapterFor(CAR);
     t.innerHTML='Already have an OBD2 adapter? Most work: install the free Android beta or the Windows app from the Microsoft Store, plug in and tap Connect &amp; scan. '+
       'No adapter yet? For a '+esc(CAR.year+' '+CAR.make)+', get the <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">'+esc(f.n)+'</a>. '+
-      'iPhone is in private beta: <a href="download.html#iphone">email us</a>.';
+      'iPhone is in private beta: <a href="download.html#iphone">email me</a>.';
     box.hidden=false;
   }
   function results(){
@@ -1807,7 +1807,7 @@
   function blinkMake(){for(var i=0;i<BLINK.makes.length;i++)if(BLINK.makes[i].id===BLINKMAKE)return BLINK.makes[i];return BLINK.makes[0];}
   function blinkExplain(m,code){
     var e=m.codes[code],t=e&&BLINK.topics[e.topic];
-    if(!e||!t)return {code:code,known:false,fault:false,h:'This isn’t a '+m.name+' code we know.',a:[],u:'medium',
+    if(!e||!t)return {code:code,known:false,fault:false,h:'This isn’t a '+m.name+' code I know.',a:[],u:'medium',
       d:'Count the flashes again: a long pause separates codes, a short pause separates digits.',f:['Check a service manual for your exact car']};
     var f=t.fixes||[];return {code:code,known:true,fault:!e.info,meaning:e.meaning,h:e.headline||t.headline,a:t.affects||[],u:t.urgency,d:t.drive,f:f,l:f.length?f[0].replace(/\s*\([^)]*\)/g,'').trim():''};
   }
@@ -1880,11 +1880,11 @@
   function notes(back,onBack){
     function box(id,label,hint,v){return '<label class="dslbl" for="'+id+'" style="display:block">'+esc(label)+'</label><textarea class="dnotebox" id="'+id+'" rows="2" placeholder="'+esc(hint)+'">'+esc(v)+'</textarea>';}
     render({title:'Send Feedback',back:back,onBack:onBack,body:
-      '<div class="dcard"><div class="dtxt">Tell us how the app did on your car. Fill in whatever applies; you\u2019ll see the email before it goes, and it comes from your own email app.</div></div>'+
+      '<div class="dcard"><div class="dtxt">Tell me how the app did on your car. Fill in whatever applies; you\u2019ll see the email before it goes, and it comes from your own email app.</div></div>'+
       '<div class="dcard">'+box('dNw','What worked?','e.g. It read all 9 modules and the ABS code',NOTES.w)+
         box('dNd','What didn\u2019t work?','e.g. Live data froze after a minute',NOTES.d)+
         box('dNc','Anything confusing or missing?','e.g. I wasn\u2019t sure what \u201cpending\u201d meant',NOTES.c)+'</div>'+
-      '<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--ia)">'+ic('info',18)+'</span><div><b>In the app: the diagnostic log is attached</b><div class="dssub" style="margin:2px 0 0">What the app asked your adapter and what the car answered, so we can see what happened. No full VIN, location or personal details. The web demo has no log to attach.</div></div></div></div>'+
+      '<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--ia)">'+ic('info',18)+'</span><div><b>In the app: the diagnostic log is attached</b><div class="dssub" style="margin:2px 0 0">What the app asked your adapter and what the car answered, so I can see what happened. No full VIN, location or personal details. The web demo has no log to attach.</div></div></div></div>'+
       '<div class="dseclbl">Added for you</div><div class="dcard">'+notesDetails().map(function(l){return '<div class="dssub" style="margin:2px 0">'+esc(l)+'</div>';}).join('')+'</div>'+
       '<a class="dbtn" id="dNsend" href="#" aria-disabled="true" style="text-decoration:none;opacity:.45">Write the Email</a>'+
       '<button class="dbtn soft" id="dNcopy" style="margin-top:8px">Copy the Email</button>'+
@@ -2181,12 +2181,12 @@
   // that unlocks the most on it. Older J1850 cars get an MX+, which reads that network fully.
   function adapterFor(car){
     var g=car.group;
-    if(car.proto==='pwm'||car.proto==='vpw')return {id:'mx-plus',n:'OBDLink MX+',why:'A '+car.year+' uses the older J1850 network, which OBDLink says the MX+ reads, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; we haven’t tested one with Bell’s OBD yet.'};
-    if(g==='ford'||g==='mazda'||car.ms)return {id:'mx-plus',n:'OBDLink MX+',why:'OBDLink says it also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; we haven’t tested one with Bell’s OBD yet.'};
-    if(car.sw)return {id:'mx-plus',n:'OBDLink MX+',why:'OBDLink says it also reaches the radio, climate and keyless-entry modules on GM’s single-wire network, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; we haven’t tested one with Bell’s OBD yet.'};
+    if(car.proto==='pwm'||car.proto==='vpw')return {id:'mx-plus',n:'OBDLink MX+',why:'A '+car.year+' uses the older J1850 network, which OBDLink says the MX+ reads, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; I haven’t tested one with Bell’s OBD yet.'};
+    if(g==='ford'||g==='mazda'||car.ms)return {id:'mx-plus',n:'OBDLink MX+',why:'OBDLink says it also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; I haven’t tested one with Bell’s OBD yet.'};
+    if(car.sw)return {id:'mx-plus',n:'OBDLink MX+',why:'OBDLink says it also reaches the radio, climate and keyless-entry modules on GM’s single-wire network, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; I haven’t tested one with Bell’s OBD yet.'};
     if(g==='volvo')return {id:'obdlink-cx',n:'OBDLink CX',why:'OBDLink says it reads what Volvo shares the standard way, quickly. (Volvo’s own VIDA/DiCE tool reaches every module in Volvo’s private language; no regular adapter does.)'};
     if(g==='bmw'||g==='toyota'||g==='subaru'||g==='vw'||g==='mercedes'||g==='jaguarLandRover')return {id:'obdlink-cx',n:'OBDLink CX',why:'OBDLink says it reaches the manufacturer modules that cheap adapters often miss on '+GROUPNAME[g]+' cars.'};
-    if(g==='saab'||g==='isuzu')return {id:'mx-plus',n:'OBDLink MX+',why:'By OBDLink’s specifications, it works with every car this app supports, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; we haven’t tested one with Bell’s OBD yet.'};
+    if(g==='saab'||g==='isuzu')return {id:'mx-plus',n:'OBDLink MX+',why:'By OBDLink’s specifications, it works with every car this app supports, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; I haven’t tested one with Bell’s OBD yet.'};
     return {id:'obdlink-cx',n:'OBDLink CX',why:'By OBDLink’s specifications, it reads every system the app reaches on '+GROUPNAME[g]+' cars. A budget Veepeak should read the same systems, more slowly.'};
   }
 
@@ -2203,7 +2203,7 @@
     var n=protoNote(CAR);noteEl.textContent=n;noteEl.hidden=!n;
     if(nameEl)nameEl.textContent=CAR.name;
     var fit=document.getElementById('dcFit');
-    if(fit){var f=adapterFor(CAR);fit.innerHTML='Adapter to get for a '+esc(CAR.year+' '+CAR.make)+': <b>'+esc(f.n)+'</b>. '+esc(f.why)+' Not yet tested by us: from the maker’s specifications. <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">Why, and other choices →</a> <a class="dc-amz" href="'+(f.id==='mx-plus'?'https://www.amazon.com/stores/page/61193995-044A-4256-8487-EC1E879C80F1?tag=bellsobd-20':'https://www.amazon.com/stores/page/B5182D07-F30E-4D51-9308-D45E8FC30D76?tag=bellsobd-20')+'" target="_blank" rel="sponsored noopener">View on Amazon →</a> <span class="dc-disc">As an Amazon Associate I earn from qualifying purchases.</span>';}
+    if(fit){var f=adapterFor(CAR);fit.innerHTML='Adapter to get for a '+esc(CAR.year+' '+CAR.make)+': <b>'+esc(f.n)+'</b>. '+esc(f.why)+' Not yet tested by me: from the maker’s specifications. <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">Why, and other choices →</a> <a class="dc-amz" href="'+(f.id==='mx-plus'?'https://www.amazon.com/stores/page/61193995-044A-4256-8487-EC1E879C80F1?tag=bellsobd-20':'https://www.amazon.com/stores/page/B5182D07-F30E-4D51-9308-D45E8FC30D76?tag=bellsobd-20')+'" target="_blank" rel="sponsored noopener">View on Amazon →</a> <span class="dc-disc">As an Amazon Associate I earn from qualifying purchases.</span>';}
   }
   function pickCar(y,make,model){
     var car=buildCar(y,make,model);
