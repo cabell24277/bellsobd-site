@@ -35,6 +35,8 @@
   .qr-box p{margin:0;font-size:.9rem}
   @media (hover:hover) and (pointer:fine){.qr-box{display:flex}}
   .opts{margin:8px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .pc-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  @media (max-width:560px){.pc-row{grid-template-columns:1fr}}
   .label-shot{margin:4px 0 12px;max-width:260px}
   .label-shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
   .label-shot figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
@@ -143,6 +145,13 @@
       <a class="btn-primary" href="demo.html">Try it in your browser</a>
     </div>
     </div>
+    <figure class="shots" style="margin-top:28px" aria-labelledby="pc-shots-cap">
+      <div class="shots-row pc-row">
+        <figure><a href="img/pc-report.webp"><img src="img/pc-report.webp" loading="lazy" decoding="async" width="1200" height="955" alt="Photo of the Windows app on a laptop: the last used-car report on a 2010 Honda found no red flags, 92 of 100. Below it, the adapter is connected with 33 sensors supported, and the scan buttons."></a><figcaption>Connected to the car, with its last used-car report</figcaption></figure>
+        <figure><a href="img/pc-can-do.webp"><img src="img/pc-can-do.webp" loading="lazy" decoding="async" width="1200" height="664" alt="Photo of the Windows app listing what the adapter can do, each with a green check: standard OBD-II, all-module scan, reliable enough to change things on the car, and bidirectional tests. Below it, the buttons Scan again, Deep scan, Check for cleared codes and Clear all codes."></a><figcaption>What the app says this adapter can do</figcaption></figure>
+      </div>
+      <figcaption id="pc-shots-cap">The Windows app on my own laptop, connected to a real 2010 Honda Civic with a Vgate iCar Pro Bluetooth adapter, December 21, 2026. These are photos of the screen, straightened and cropped.</figcaption>
+    </figure>
     <figure class="shots" style="margin-top:28px" aria-labelledby="shots-cap">
       <div class="shots-row">
         <figure><a href="img/app-mycar.webp"><img src="img/app-mycar.webp" loading="lazy" decoding="async" width="800" height="1777" alt="Screenshot of the Android app&#8217;s My Car screen after a Demo-mode scan: a yellow note that the results are simulated for a 2025 Ford F-150, not your car, then 9 trouble codes and the first few, each rated."></a><figcaption>My Car after a scan (VIN hidden by me)</figcaption></figure>
@@ -186,7 +195,7 @@
     </section>
     <div class="buybox" id="buy-adapter">
       <h3>You&#8217;ll also need an adapter</h3>
-      <p>The app talks to the car through a small OBD-II adapter that plugs in under the dashboard. My budget pick is the <strong>Vgate iCar Pro Bluetooth 4.0 (BLE)</strong>: it&#8217;s the low-cost adapter I&#8217;ve tested myself, so far with the iPhone app. I haven&#8217;t checked it on Android or Windows yet. On one car it dropped some readings at highway speed, and the app got them back; <a href="adapter.html#tested">details on the adapter page</a>. On its listing, choose the Bluetooth 4.0 (BLE) version.</p>
+      <p>The app talks to the car through a small OBD-II adapter that plugs in under the dashboard. My budget pick is the <strong>Vgate iCar Pro Bluetooth 4.0 (BLE)</strong>: it&#8217;s the low-cost adapter I&#8217;ve tested myself, with the iPhone app and the Windows app. I haven&#8217;t checked it on Android yet. On one car it dropped some readings at highway speed, and the app got them back; <a href="adapter.html#tested">details on the adapter page</a>. On its listing, choose the Bluetooth 4.0 (BLE) version.</p>
       <figure class="label-shot">
         <img src="img/vgate-icar-pro-ble-label.webp" width="720" height="540" loading="lazy" decoding="async" alt="Label on the box: iCar Pro BLE, Designed and Assembled by Vgate">
         <figcaption>My photo of the box label: look for &#8220;iCar Pro BLE&#8221;. The Bluetooth 3.0 version won&#8217;t work with iPhone.</figcaption>
