@@ -7,7 +7,7 @@
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free and Pro pricing — Bell's OBD</title>
-<meta name="description" content="Checking a used car is free, and so is scanning your own. Pro is $14.99 once, and the Car Shopper Pass is $6.99 for 30 days. Everything is free until Pro goes on sale, and beta installs stay free forever.">
+<meta name="description" content="Checking a used car is free, and so is scanning your own. Pro Yearly is $14.99 a year, Lifetime Pro is $29.99 once, and the Car Shopper Pass is $6.99 for 30 days. Everything is free until Pro goes on sale, and beta installs stay free forever.">
 <meta name="theme-color" content="#cf7718">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://bellsobd.com/pricing.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free and Pro pricing — Bell's OBD">
-<meta property="og:description" content="Checking a used car is free, and so is scanning your own. Pro is $14.99 once, and the Car Shopper Pass is $6.99 for 30 days. Everything is free until Pro goes on sale, and beta installs stay free forever.">
+<meta property="og:description" content="Checking a used car is free, and so is scanning your own. Pro Yearly is $14.99 a year, Lifetime Pro is $29.99 once, and the Car Shopper Pass is $6.99 for 30 days. Everything is free until Pro goes on sale, and beta installs stay free forever.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/pricing.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-home.png">
@@ -25,6 +25,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<style>
+  .prices.four{grid-template-columns:repeat(4,1fr)}
+  .prices.four .amt{line-height:1.15}
+  .prices.four .amt span{white-space:nowrap}
+  @media (max-width:1000px){.prices.four{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:760px){.prices.four{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,11 +81,11 @@
       <span class="eyebrow">Pricing</span>
       <h1>Checking a used car is free. So is scanning your own.</h1>
       <p>I&#8217;m a small, one-person developer, and the app is free during the beta. In fact, every feature, Pro included, stays free until Pro goes on sale. I&#8217;ll pick that date; it isn&#8217;t automatically the day the beta closes.</p>
-      <p>Once Pro is on sale, the Pre-Purchase Report, scanning and the plain-English code meanings stay free, and you get 6 free uses of the Pro features in total. After that, Pro features need Pro, $14.99 once, or the Car Shopper Pass, $6.99 for 30 days, for when you&#8217;re shopping for a car right now. Pro adds repair guides, live data, saving the report and the tools that change things in the car.</p>
+      <p>Once Pro is on sale, the Pre-Purchase Report, scanning and the plain-English code meanings stay free, and you get 6 free uses of the Pro features in total. After that, Pro features need one of three plans: Pro Yearly at $14.99 a year, which renews automatically until you cancel; Lifetime Pro at $29.99 once; or the Car Shopper Pass at $6.99 for 30 days, for when you&#8217;re shopping for a car right now, which never renews. Pro adds repair guides, live data, saving the report and the tools that change things in the car.</p>
       <p><strong>Install during the beta, and every feature stays free forever.</strong> That includes everything in Pro, and it includes iPhone beta testers after the iPhone app is on the App Store. The beta closes once 75 people have plugged in an OBD-II adapter and scanned a real car (<a href="beta.html">about the beta</a>). If your app ever asks you to pay after you installed it during the beta, email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a> and I&#8217;ll send you an unlock code.</p>
-      <p>Neither Pro nor the pass is a subscription, and nothing renews. After the beta, Bell&#8217;s OBD comes from the app stores: the Microsoft Store for Windows (it&#8217;s already there), Google Play for Android and, later, the App Store for iPhone. You buy Pro or the pass through the store you got the app from. Pro is tied to that store: the app has no accounts, so buying it on iPhone doesn&#8217;t unlock it on Android or Windows. Restore Pro on a new device with the same store account.</p>
+      <p>Only Pro Yearly renews. Lifetime Pro and the Car Shopper Pass are one-off purchases that never renew. After the beta, Bell&#8217;s OBD comes from the app stores: the Microsoft Store for Windows (it&#8217;s already there), Google Play for Android and, later, the App Store for iPhone. You buy any plan through the store you got the app from. Pro is tied to that store: the app has no accounts, so buying it on iPhone doesn&#8217;t unlock it on Android or Windows. Restore Pro on a new device with the same store account.</p>
     </div>
-    <div class="prices">
+    <div class="prices four">
       <div class="price">
         <span class="eyebrow">Free</span>
         <div class="amt">$0</div>
@@ -86,10 +93,16 @@
         <p class="note">Once Pro is on sale, you also get 6 free uses of the Pro features in total, shared across all of them.</p>
       </div>
       <div class="price feature">
-        <span class="eyebrow">Pro</span>
-        <div class="amt">$14.99<span> once</span></div>
+        <span class="eyebrow">Pro · Yearly</span>
+        <div class="amt">$14.99<span> a year</span></div>
+        <p class="who">Everything in the Pro list. Renews automatically each year until you cancel.</p>
+        <p class="note">Free until Pro goes on sale. Then bought through the store you got the app from. Cancel anytime in that store&#8217;s subscription settings; to stop the next yearly charge, cancel at least 24 hours before it renews.</p>
+      </div>
+      <div class="price">
+        <span class="eyebrow">Lifetime Pro</span>
+        <div class="amt">$29.99<span> once</span></div>
         <p class="who">Everything in the Pro list. Pay once and keep it. It isn&#8217;t a subscription and never renews.</p>
-        <p class="note">Free until Pro goes on sale. Then a one-time purchase through the store you got the app from. If you installed during the beta, you already have it forever.</p>
+        <p class="note">Free until Pro goes on sale. Then a one-time purchase through the store you got the app from. If you installed during the beta, you already have every feature forever.</p>
       </div>
       <div class="price">
         <span class="eyebrow">Car Shopper Pass</span>
@@ -132,7 +145,7 @@
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> Send your own commands to the car&#8217;s computers, plus a screen on iPhone for typing commands straight to the adapter</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> New Pro features as they're added</li>
         </ul>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">Once Pro is on sale, you get 6 free uses of the features on this list in total, shared across all of them. After that, they need Pro, or the Car Shopper Pass, which unlocks everything on this list for 30 days. Clearing codes in ABS, airbags and other computers needs a capable adapter; a basic budget adapter often can't reach them. The app tells you before you buy Pro.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">Once Pro is on sale, you get 6 free uses of the features on this list in total, shared across all of them. After that, they need Pro Yearly, Lifetime Pro or the Car Shopper Pass, which unlocks everything on this list for 30 days. Clearing codes in ABS, airbags and other computers needs a capable adapter; a basic budget adapter often can't reach them. The app tells you before you buy Pro.</p>
       </div>
     </div>
   </div>
