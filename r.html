@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Check a report — Bell's OBD</title>
+<meta name="description" content="See what the Bell's OBD app wrote when it made a report, and compare it with the copy you were given.">
+<meta name="theme-color" content="#cf7718">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  .rc{border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;background:var(--surface)}
+  .rc.ok{border-color:#177a43}.rc.bad{border-color:#cf3a31}
+  .rc h2{margin:0 0 6px;font-size:1.25rem}
+  .rc-num{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.04em}
+  .rc dl{margin:14px 0 0}.rc dt{color:var(--muted);font-size:.88rem}.rc dd{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+  .rc pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.92rem;margin:10px 0 0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" style="text-decoration:none;color:inherit">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
+        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
+        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
+      </svg>
+      Bell's OBD
+    </a>
+    <nav class="top" aria-label="Main">
+      <a href="inspection.html">Used-car check</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="demo.html">Demo</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="guides.html">Guides</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="All pages">
+      <a href="/">Home</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="demo.html">Demo</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="guides.html">Guides</a>
+      <a href="download.html">Download</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="features.html">Features</a>
+      <a href="faq.html">Questions</a>
+      <a href="about.html">Why I built this</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap guide">
+    <div class="sec-head">
+      <span class="eyebrow">Check a report</span>
+      <h1>Is this report the way the app made it?</h1>
+    </div>
+
+    <div id="none">
+      <p>Scan the code on a Bell&#8217;s OBD report with your phone&#8217;s camera, or tap the link in the PDF. This page then shows what the app wrote, so you can compare it with the copy you were given.</p>
+      <p>A report number alone can&#8217;t be looked up. I don&#8217;t keep copies of anyone&#8217;s reports: the report is inside the code itself.</p>
+    </div>
+
+    <div id="ok" class="rc ok" role="status" hidden>
+      <h2>Now compare it with your copy</h2>
+      <p>This is what was sealed when the report was made. <strong>If anything here is different from your copy, your copy was changed.</strong></p>
+      <p style="margin-top:12px">Report number<br><span class="rc-num" id="num"></span></p>
+      <dl id="facts"></dl>
+      <details id="full" hidden><summary>Every word of the report</summary><pre id="text"></pre></details>
+    </div>
+
+    <div id="bad" class="rc bad" role="alert" hidden>
+      <h2 id="badT"></h2>
+      <p id="badP"></p>
+    </div>
+
+    <div id="limits" hidden>
+      <h2>What this can&#8217;t show</h2>
+      <ul>
+        <li><strong>That the scan came from this car.</strong> Compare the VIN above with the plate on the dashboard and the title.</li>
+        <li><strong>That it&#8217;s recent.</strong> Look at the date. An old report can still check out.</li>
+        <li><strong>That the seller&#8217;s own answers are true.</strong> The walk-through and history details are what the person typed in.</li>
+        <li><strong>That it can&#8217;t be faked at all.</strong> The seal makes changes easy to spot. A skilled person could still make a false one, and photos aren&#8217;t covered by it.</li>
+      </ul>
+      <p>The surest check is your own scan. <a href="inspection.html">Run it yourself with the free app</a>.</p>
+    </div>
+
+    <p class="fine">Private: the report is in the part of the link after &#8220;#&#8221;, which your browser doesn&#8217;t send to this site. It is read and checked on your own device. Anyone you give the link or the PDF to can read the report, including the VIN.</p>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="fcol">
+      <div class="brand">Bell's OBD</div>
+      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="inspection.html">Used-car check</a>
+      <a href="sample-report.html">Sample report</a>
+      <a href="demo.html">Demo</a>
+      <a href="adapter.html">Adapter</a>
+      <a href="guides.html">Guides</a>
+      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
+      <a href="download.html">Download</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="sellers.html">For sellers</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="features.html">Features</a>
+      <a href="compare.html">How it compares</a>
+      <a href="updates.html">What's new</a>
+      <a href="beta.html">Help test the beta</a>
+      <a href="older-cars.html">1981 to 1995 cars</a>
+      <a href="faq.html">Questions</a>
+      <a href="about.html">Why I built this</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:support@bellsobd.com">Support</a>
+    </nav>
+    <p class="built">© 2026 Bell's OBD, built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  // The public half of each report key (base64, 32 bytes). Made with tools/report-keygen.mjs.
+  var KEYS={/*REPORT-KEYS*/};
+  var DOMAIN="BellsOBD-report-v1\n", MAX=400000, DIGITS="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  function $(i){return document.getElementById(i)}
+  function bytes(s){
+    s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";
+    var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;
+  }
+  function fail(t,p){$("none").hidden=true;$("ok").hidden=true;$("limits").hidden=true;$("badT").textContent=t;$("badP").textContent=p;$("bad").hidden=false}
+  var WRONG=["This code doesn\u2019t check out","Don\u2019t rely on this copy. The code was changed, damaged or cut short, or it wasn\u2019t made by Bell\u2019s OBD. Ask for the original PDF, or scan the car yourself."];
+  var OLD=["This browser can\u2019t check it","That says nothing about the report. Update the browser, or open the link in a current Chrome, Edge, Firefox or Safari."];
+  // Stops at MAX: a tiny code can be made to unpack into something huge.
+  async function unpack(u){
+    var r=new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader(),parts=[],n=0,x;
+    while(!(x=await r.read()).done){n+=x.value.length;if(n>MAX){r.cancel();throw new Error("too big")}parts.push(x.value)}
+    var out=new Uint8Array(n),at=0;parts.forEach(function(p){out.set(p,at);at+=p.length});return out;
+  }
+  function number(h){
+    var s="";for(var i=0;i<10;i++){var bit=i*5,b=bit>>3;s+=DIGITS[(((h[b]<<8)|h[b+1])>>(11-(bit&7)))&31];if(i===4)s+="-"}return s;
+  }
+  function row(k,v){var t=document.createElement("dt"),d=document.createElement("dd");t.textContent=k;d.textContent=v;$("facts").append(t,d)}
+  async function check(){
+    var f=location.hash.slice(1);
+    $("bad").hidden=$("ok").hidden=$("limits").hidden=$("full").hidden=true;$("facts").textContent="";$("text").textContent="";
+    if(!f){$("none").hidden=false;return}
+    $("none").hidden=true;
+    var p=f.split("."),key,json,m,sig,hash;
+    if(p.length!==4||p[0]!=="1"||f.length>300000)return fail(WRONG[0],WRONG[1]);
+    if(!Object.prototype.hasOwnProperty.call(KEYS,p[1]))return fail("This page can\u2019t check that report yet","It was made with a key this page doesn\u2019t know. If the report is from a new version of the app, reload the page. Otherwise, don\u2019t rely on it.");
+    if(!window.crypto||!crypto.subtle||typeof DecompressionStream==="undefined")return fail(OLD[0],OLD[1]);
+    try{key=await crypto.subtle.importKey("raw",bytes(KEYS[p[1]]),{name:"Ed25519"},false,["verify"])}catch(e){return fail(OLD[0],OLD[1])}
+    try{
+      json=await unpack(bytes(p[2]));sig=bytes(p[3]);
+      var d=new TextEncoder().encode(DOMAIN),all=new Uint8Array(d.length+json.length);all.set(d);all.set(json,d.length);
+      if(!await crypto.subtle.verify({name:"Ed25519"},key,sig,all))throw new Error("signature");
+      m=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(json));
+      hash=bytes(m.hash);if(hash.length!==32)throw new Error("hash");
+      if(typeof m.text==="string"){
+        var h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(m.text)));
+        if(h.some(function(x,i){return x!==hash[i]}))throw new Error("text");
+      }
+    }catch(e){return fail(WRONG[0],WRONG[1])}
+    $("num").textContent=number(hash);
+    row("Report",String(m.title||""));row("Made on",String(m.made||""));
+    if(m.headline)row("What it says",String(m.headline));
+    (Array.isArray(m.facts)?m.facts:[]).forEach(function(x){if(Array.isArray(x))row(String(x[0]),String(x[1]))});
+    var c=Array.isArray(m.codes)?m.codes:[],n=Number(m.count)||0;
+    row("Trouble codes named in the report",n===0?"None":n>c.length?n+" in all"+(c.length?", including "+c.join(", "):""):c.join(", "));
+    if(typeof m.text==="string"){$("text").textContent=m.text;$("full").hidden=false}
+    $("ok").hidden=false;$("limits").hidden=false;
+  }
+  window.addEventListener("hashchange",check);check();
+})();
+</script>
+</body>
+</html>
