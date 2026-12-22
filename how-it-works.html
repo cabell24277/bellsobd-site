@@ -149,8 +149,11 @@
   });
   function cmd(t){ try{ f.contentWindow.postMessage({__bellsTourCmd:true,t:t},location.origin==='null'?'*':location.origin); }catch(_){} }
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(en){ cmd(en.isIntersecting?'play':'pause'); }); },{threshold:0.35}).observe(f);
-  } else { cmd('play'); }
+    // The tour loads late (loading="lazy"), so say it again once it's there to listen.
+    var vis=false;
+    new IntersectionObserver(function(es){ es.forEach(function(en){ vis=en.isIntersecting; cmd(vis?'play':'pause'); }); },{threshold:0.35}).observe(f);
+    f.addEventListener('load',function(){ if(vis)cmd('play'); });
+  } else { cmd('play'); f.addEventListener('load',function(){ cmd('play'); }); }
 })();
 </script>
 </body>
