@@ -1228,7 +1228,7 @@
           .map(function(x){return '<div class="dln"><span style="color:var(--igrn)">'+ic('ok',17)+'</span><div>'+esc(x)+'</div></div>';}).join('')+
         '<div class="dssub">'+(IST.sell?'Drive it first':'Test drive it first')+', with some city and some highway driving, until the temperature gauge reads normal. Then check it with the engine still running, so the sensors and self-checks have a chance to report. It takes a minute or two. '+
           (IST.sell?'When it’s done you can add your own checks and a history report, and save a PDF for buyers.':'When it’s done you can save a PDF to show the seller.')+'</div></div>'+
-      '<button class="dbtn" id="dInspGo" style="background:var(--igrn)">Check This Car</button>',
+      '<button class="dbtn" id="dInspGo" style="background:var(--igrn)">Check this car</button>',
       after:function(){on('dInspGo',runInspection);onSeg('dMode',function(v){IST.sell=v==='sell';inspectStart(back,onBack);});}
     });
   }

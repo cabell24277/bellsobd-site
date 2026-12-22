@@ -682,7 +682,31 @@ ul.ticks.hp-cols{display:grid;grid-template-columns:1fr 1fr;gap:11px 28px}
 .app-shot{margin:0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:center;width:min(480px,100%)}
 .app-shot img,.shots-row img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(0,0,0,.55)}
 .app-shot figcaption,.shots-row figcaption{font-size:.8rem;color:var(--muted);line-height:1.4}
-.hero-side .cta-row{justify-content:center;margin-top:0}
+/* Hero: two lanes (the demo, then the app), with what you need folded away */
+.btn-primary .cta-sub{color:inherit}
+.hero-need{margin-top:18px;max-width:58ch}
+.hero-need summary{padding:12px 0;font-size:.96rem;line-height:1.35}
+.hero-need summary:focus-visible,#build-checks>summary:focus-visible,.paper details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.hero-need ol{margin:0 0 12px;padding-left:1.2em;display:grid;gap:8px;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.hero-need li strong{color:var(--fg)}
+.hero-need p{font-size:.92rem;padding:0 0 12px}
+@media (max-width:480px){.hero-lanes a{flex:1 1 100%;justify-content:center;flex-wrap:wrap}}
+/* The P0420 card's link to the sample report, and the report preview beside the list */
+.ba .ba-score{grid-column:1/-1;margin-top:0;background:var(--surface)}
+.ba .ba-score:hover{border-color:var(--accent-ink)}
+.pdf-page{margin:22px 0 0;max-width:520px}
+.pdf-page a{display:block;border-radius:10px}
+.pdf-page img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(0,0,0,.55)}
+.pdf-page figcaption{font-size:.8rem;color:var(--muted);line-height:1.4;margin-top:8px}
+.paper .lvw{font-size:.66rem;font-weight:700;letter-spacing:.05em}
+.paper .it:has(>.lvw){display:grid;grid-template-columns:4.2rem minmax(0,1fr);column-gap:6px;align-items:baseline}
+.paper .item:has(>.it>.lvw)>.ln{margin-left:calc(4.2rem + 6px)}
+.paper .hl-note{margin:0 0 6px;font-size:.86rem}
+.paper details{margin-top:14px;padding:2px 14px}
+.paper details summary{padding:10px 0;font-size:.9rem}
+.paper .tag-top{font-size:.72rem;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+#report .rep-grid{margin-top:22px}
+#report .paper{margin:0}
 @media (min-width:1000px){
   .hero-shot .wrap{grid-template-columns:1fr 1.15fr;gap:36px}
   .hero-pair{flex-direction:row;align-items:center;gap:16px}

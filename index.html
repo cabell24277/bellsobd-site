@@ -75,30 +75,39 @@
     <div>
       <span class="eyebrow">The used-car check you run yourself</span>
       <h1>Before you buy that used car, scan it.</h1>
-      <p class="lede">Don&#8217;t go on the seller&#8217;s word alone. Plug a low-cost adapter into the port under the dashboard and tap <strong>Check This Car</strong>. You get a report in plain English: trouble codes, signs the codes were cleared not long ago, mileage that doesn&#8217;t add up (on cars that store it), what it couldn&#8217;t check, and questions to ask the seller.</p>
-      <p class="hp-big">Scan the cars you&#8217;re serious about. Pay a mechanic for the one you&#8217;re about to buy.</p>
-      <div class="cta-row">
-        <a class="btn-primary" id="heroGet" href="download.html">Get the free app</a>
-        <a class="btn-second" id="heroDemo" href="demo.html">Try the free demo <span class="cta-sub">in your browser</span></a>
+      <p class="lede">Don&#8217;t go on the seller&#8217;s word alone. Get a report in plain English: trouble codes, signs the codes were cleared not long ago, mileage that doesn&#8217;t add up (on cars that store it), what it couldn&#8217;t check, and questions to ask the seller.</p>
+      <div class="cta-row hero-lanes">
+        <a class="btn-primary" id="heroDemo" href="demo.html">Try the free demo <span class="cta-sub">in your browser</span></a>
+        <a class="btn-second" id="heroGet" href="download.html">Get the free app <span class="cta-sub">Windows or Android</span></a>
       </div>
       <p class="hp-note" style="margin-top:14px"><strong>Free during the beta:</strong> every feature, with no payment and no card. A paid version comes with the final release, and if you install during the beta, you keep every feature free forever. <a href="pricing.html">What&#8217;s free</a></p>
+      <details class="hero-need" id="heroNeed">
+        <summary>What you need: an Android phone or Windows PC, and a low-cost OBD2 adapter</summary>
+        <ol>
+          <li><strong>The app.</strong> On Windows, get it from the <a href="download.html#dl-windows">Microsoft Store</a>: Microsoft checks every version before it reaches the Store, and the Store keeps it up to date. On Android, the beta <a href="download.html#dl-android">downloads from this site</a>. The first time, Android shows 1 to 3 warning screens because the app isn&#8217;t in Google Play yet; the download page shows what to tap. No Bell&#8217;s OBD account needed.</li>
+          <li><strong>An OBD2 adapter</strong>, a small plug for the port under the dashboard, sold separately. Already have one? Try it first: adapters built on the common ELM327 command set (Bluetooth, Wi-Fi or USB) usually work. No adapter yet? See <a href="adapter.html">which one to get</a>, and try the demo while you wait.</li>
+          <li><strong>On Android, open the app once with a signal before you go.</strong> The beta from this site must check for updates at least once every 20 uses, and some car lots have no signal. The Windows app from the Microsoft Store doesn&#8217;t need this.</li>
+        </ol>
+        <p id="heroIph"><strong>On an iPhone?</strong> Try the <a href="demo.html">demo</a> and the <a href="sample-report.html">sample report</a> in your browser now. The iPhone app is a private beta that you install from a computer: <a href="iphone.html">email me to join</a>. Or use a Windows laptop, as in <a href="#video">the video below</a>.</p>
+        <p><a href="download.html#first-scan">Your first scan, step by step →</a></p>
+      </details>
       <script>
-      // Names the main button for this kind of device. Reads only the browser's user agent
-      // and touch support. Nothing is sent or stored.
+      // Names the second button for this kind of device, and on an iPhone opens "What you need"
+      // with the iPhone line first. Reads only the browser's user agent and touch support.
+      // Nothing is sent or stored.
       (function(){
-        var a=document.getElementById('heroGet'),d=document.getElementById('heroDemo'),ua=navigator.userAgent||'';
+        var a=document.getElementById('heroGet'),ua=navigator.userAgent||'';
         if(!a)return;
-        if(/Android/i.test(ua)){a.textContent='Download for Android';a.href='download.html#dl-android';}
+        function set(t,s,h){a.textContent=t+' ';var x=document.createElement('span');x.className='cta-sub';x.textContent=s;a.appendChild(x);a.href=h;}
+        if(/Android/i.test(ua))set('Get it for Android','free beta','download.html#dl-android');
         else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){
-          a.textContent='Try it in your browser';a.href='demo.html';
-          if(d){d.textContent='See a sample report';d.href='sample-report.html';}
+          set('See a sample report','in your browser','sample-report.html');
+          var n=document.getElementById('heroNeed'),p=document.getElementById('heroIph'),l=n&&n.querySelector('ol');
+          if(n){n.open=true;if(p&&l)n.insertBefore(p,l);}
         }
-        else if(/Windows/i.test(ua)){a.textContent='Download for Windows';a.href='download.html#dl-windows';}
+        else if(/Windows/i.test(ua))set('Get it for Windows','Microsoft Store','download.html#dl-windows');
       })();
       </script>
-      <p class="platforms-note"><a href="inspection.html">See everything the report checks →</a></p>
-      <p class="platforms-note">You need two things: this free app on an <a href="download.html">Android phone or Windows PC</a>, and a low-cost OBD2 adapter, sold separately. No Bell&#8217;s OBD account needed.</p>
-      <p class="platforms-note"><strong>On an iPhone?</strong> Try the <a href="demo.html">demo</a> and the <a href="sample-report.html">sample report</a> in your browser now. The iPhone app is a private beta that you install from a computer: <a href="iphone.html">email me to join</a>. Or use a Windows laptop, as in <a href="#video">the video below</a>.</p>
       <p class="platforms-note"><strong>Check engine light on your own car?</strong> <a href="#owners">The same app explains it in plain English →</a></p>
     </div>
     <div class="hero-side">
@@ -117,10 +126,6 @@
       <a href="img/app-report.webp"><img src="img/app-report.webp" width="800" height="1678" decoding="async" alt="Screenshot of the Bell&#8217;s OBD Android app: Pre-Purchase Report for a simulated 2025 Ford F-150, 34 of 100, Serious concerns, with how the score was worked out."></a>
       <figcaption>A screen from the Android app, version 3.1.2, in Demo mode. The 2025 Ford F-150 is simulated.</figcaption>
     </figure>
-    </div>
-    <div class="cta-row">
-      <a class="btn-primary" href="download.html">Get the free app</a>
-      <a class="btn-second" href="demo.html">Try the demo first</a>
     </div>
     </div>
   </div>
@@ -160,7 +165,9 @@
   <div class="wrap">
     <span class="eyebrow">What the report shows</span>
     <h2 id="report-h">What a test drive can&#8217;t tell you</h2>
-    <ul class="ticks hp-cols">
+    <div class="rep-grid">
+    <div>
+    <ul class="ticks">
       <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span>Trouble codes from the computers your adapter can reach, each explained in plain English and rated for a buyer</span></li>
       <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span>Signs the codes were cleared recently: unfinished emissions self-checks, miles and warm-ups since the clear, and codes already coming back</span></li>
       <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span>Mileage that doesn&#8217;t add up between the dashboard, the car&#8217;s computers (on cars that store it) and your history report</span></li>
@@ -169,6 +176,31 @@
       <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span>Questions to ask the seller, and a PDF to show a mechanic</span></li>
     </ul>
     <p style="margin-top:16px">The score counts the problems found. It isn&#8217;t a grade, and it never tells you to buy. <a href="inspection.html">More about the used-car check →</a></p>
+    </div>
+    <figure class="paper" id="report-preview" aria-label="Shortened sample Pre-Purchase Report">
+      <p class="tag-top">SAMPLE REPORT · DEMO MODE · SHORTENED</p>
+      <p class="p-title">Pre-Purchase Report: 2025 Ford F-150</p>
+      <table class="facts"><tr><td class="k">VIN (from the car)</td><td>hidden on this website</td></tr><tr><td class="k">Result</td><td>Serious concerns (score 34 of 100 so far)</td></tr><tr><td class="k">Trouble codes</td><td>3 found (3 concerns), plus 5 past codes</td></tr><tr><td class="k">Your own walk-through</td><td>Not done</td></tr><tr><td class="k">History report</td><td>Not added</td></tr></table>
+      <p class="p-h">What matters most</p>
+      <div class="item"><div class="it lv-bad"><span class="lvw">PROBLEM</span> 1 of the engine&#39;s own self-tests failed: catalytic converter</div></div>
+      <div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Brakes / ABS: 1 code (C0035-13)</div></div>
+      <div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Engine: 2 codes (P0420, P0300)</div></div>
+      <p class="p-h">Not checked: missing information</p>
+      <div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> These couldn&#39;t be read on this car or haven&#39;t been entered yet. Missing information is neither good nor bad, and it doesn&#39;t change the score. A computer that didn&#39;t answer may still have faults: it just couldn&#39;t be read.</div></div>
+      <div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Fuel trims, how much the engine computer is adjusting the fuel (start the engine and let it warm up)</div></div>
+      <div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Your own walk-through (title, body, tires, brakes, frame, test drive and more)</div></div>
+      <div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> A vehicle history report (add what a Carfax or other report says)</div></div>
+      <p class="p-h">Questions to ask the seller</p>
+      <div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> What is being done about the engine codes (P0420, P0300)? Can the price reflect the repair?</div></div>
+      <div class="item"><div class="it lv-bad"><span class="lvw">PROBLEM</span> Has the car passed its last emissions test? Any work on the catalytic converter?</div></div>
+      <details>
+        <summary>How the score of 34 was worked out</summary>
+        <div class="item"><div class="ln">Start: 100</div><div class="ln">− 30 Serious: 1 of the engine&#39;s own self-tests failed: catalytic converter</div><div class="ln">− 12 Concern: Brakes / ABS: 1 code (C0035-13)</div><div class="ln">− 12 Concern: Engine: 2 codes (P0420, P0300)</div><div class="ln">− 4 Watch: The check engine light has been on for 73 miles</div><div class="ln">− 4 Watch: 5 past codes a computer still remembers (U0121, B1318, P0299, P0715, P1741)</div><div class="ln">− 4 Watch: 1 self-test is close to failing: fuel vapor (EVAP) leak tests</div><div class="ln">− 0 4 good results</div><div class="ln">Score: 100 − 66 = 34 of 100</div></div>
+        <div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The result is &quot;Serious concerns&quot; because of 1 serious finding. One is enough, whatever the score.</div></div>
+      </details>
+      <figcaption>Shortened from the report the app makes in Demo mode, word for word: a few of its sections, and some of the lines in each. The 2025 Ford F-150 and its faults are simulated, and the VIN is hidden on this website. The full report also covers the test drive, codes cleared recently, mileage, the VIN and software in the car&#8217;s computers, each trouble code explained, engine and emissions health, battery and charging, safety recalls and what a scan can&#8217;t see. <a href="sample-report.html">Read the full sample report →</a> <a href="sample-report.html#pdf-page-1">See page 1 of the PDF →</a></figcaption>
+    </figure>
+    </div>
   </div>
 </section>
 
@@ -177,10 +209,10 @@
     <span class="eyebrow">At the lot or the driveway</span>
     <h2 id="how-h">How to use it on a car you&#8217;re thinking of buying</h2>
     <ol class="hsteps">
-      <li><strong>Before you go, practice at home.</strong> No adapter yet? Order one now (<a href="adapter.html">which one to get</a>) and try the <a href="demo.html">demo</a> while you wait. When it arrives, scan your own car first. Then open the app once with a signal (Wi-Fi or mobile data): the beta must check for updates at least once every 20 uses, and some car lots have no signal. <a href="download.html#no-adapter">The full plan</a>.</li>
+      <li><strong>Before you go, practice at home.</strong> No adapter yet? Order one now (<a href="adapter.html">which one to get</a>) and try the <a href="demo.html">demo</a> while you wait. When it arrives, scan your own car first. Then, on Android, open the app once with a signal (Wi-Fi or mobile data): the beta from this site must check for updates at least once every 20 uses, and some car lots have no signal. The Windows app from the Microsoft Store doesn&#8217;t need this. <a href="download.html#no-adapter">The full plan</a>.</li>
       <li><strong>Ask the seller if you can plug in a scanner.</strong> Most will say yes. If they say no, that tells you something too.</li>
       <li><strong>Test drive it until the engine is warm,</strong> then leave it running.</li>
-      <li><strong>Tap &#8220;Check This Car&#8221;.</strong> It takes a minute or two.</li>
+      <li><strong>Tap &#8220;Buying this car? Check it&#8221;, then &#8220;Check this car&#8221;.</strong> It takes a minute or two.</li>
       <li><strong>Read the questions,</strong> then take the report to a mechanic you choose.</li>
     </ol>
     <p class="hp-note">Coming back to buy? Scan it again with the same phone or PC. On cars that report it, the app can tell you if the codes were cleared in between.</p>
@@ -261,6 +293,7 @@
       </div>
       </div>
       <p class="example-tag">EXAMPLE RESULT</p>
+      <a class="ba-score" href="#report-preview"><span><strong>Buying a used car with P0420?</strong> See how it shows up in a sample Pre-Purchase Report, with the questions to ask the seller →</span></a>
     </div>
   </div>
 </section>
