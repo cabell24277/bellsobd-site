@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "3.1.2+52",
+      "latest": "3.2.65+65",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-52/BellsOBD-Beta-Update.apk",
-      "sha256": "ca1ea9e9c52dac02e01990854711e1e9174b291fdbf4dd2bfbbc21e5fad2ca93",
-      "notes": "please update. Build 52: the app finds your adapter type by itself: leave Adapter type on Automatic, it remembers the kind that worked, and if a type you picked doesn't connect, it tries the others. It also makes the first scan easier: if the car doesn't answer, the app tells you to turn the key to ON and push the adapter all the way in; a car that didn't answer is never shown as all clear; opening Live Data or the Dashboard during a scan no longer stops it; and you can ask for a reminder to plug in when your adapter arrives."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-65/BellsOBD-Beta-Update.apk",
+      "sha256": "2e566c8523b67dcb6b9ec7d978a4a7c0b5b7d7463684b8ff6d5557bbb3918f05",
+      "notes": "please update. 3.2.65 corrects more than 100 code answers, including brake, steering and airbag codes, and says what it couldn't read instead of all clear. The Pre-Purchase Report is clearer, one page finds your adapter by itself, and there's a tire check, a speed alert and a shift light. You'll be asked once to accept the terms again. If you checked a car with an older version, check it again before you buy."
     },
     "windows": {
       "latest": "1.0.0",
