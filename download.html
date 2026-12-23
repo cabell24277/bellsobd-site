@@ -98,7 +98,7 @@
       <div class="prereq-body">
         <h2 id="which-way-h" style="font-size:1.1rem">Pick your platform</h2>
         <ul class="tiers">
-          <li><span class="tier">Windows</span><a href="#dl-windows">Microsoft Store</a><span class="tdesc">The Windows app comes from the Microsoft Store now, not from this site. Microsoft checks and signs every version, so there are no warning screens, and the Store keeps it up to date.</span><span class="badges">Windows 10 and 11 (64-bit) · Free</span></li>
+          <li><span class="tier">Windows</span><a href="#dl-windows">Microsoft Store</a><span class="tdesc">The Windows app comes from the Microsoft Store now, not from this site. Microsoft checks and signs every version, so there are no warning screens, and the Store keeps it up to date.</span><span class="badges">Windows 10 and 11 (64-bit) · United States only · Free</span></li>
           <li><span class="tier">Android</span><a href="#dl-android">Beta from this site</a><span class="tdesc">It isn&#8217;t in Google Play yet, so you download it here. Android shows 1 to 3 warning screens the first time.</span><span class="badges">Android 7 and newer · Free</span></li>
           <li><span class="tier">iPhone</span><a href="#iphone">Private beta, by email</a><span class="tdesc">It isn&#8217;t on the App Store yet. Email me to ask for it, or try the free demo now.</span><span class="badges">iOS 16 or newer</span></li>
         </ul>
@@ -114,7 +114,7 @@
     <div class="beta-dl" id="dl-windows">
       <div>
         <h2>Windows: get it from the Microsoft Store</h2>
-        <p>Windows 10 and 11 (64-bit). Free. The Microsoft Store installs it and keeps it up to date.</p>
+        <p>Windows 10 and 11 (64-bit). United States only. Free. The Microsoft Store installs it and keeps it up to date.</p>
         <p class="beta-note" style="max-width:none">No warning screens: Microsoft checks every version before it reaches the Store and signs it.</p>
         <details class="why-warn">
           <summary>Have the older Windows beta from this site?</summary>
@@ -127,7 +127,7 @@
       <div>
         <h2>Android beta: download now</h2>
         <p>Android 7 and newer. Tap the button on your phone, then open the downloaded file.</p>
-        <p class="beta-note" style="max-width:none">About a minute to install.<span class="dlver" data-k="android-beta" hidden></span></p>
+        <p class="beta-note" style="max-width:none">About 66 MB, and about a minute to install.<span class="dlver" data-k="android-beta" hidden></span></p>
         <div class="install-steps">
           <h3>You&#8217;ll see 1 to 3 warning screens first</h3>
           <p>Android warns you because Bell&#8217;s OBD is new and not in Google Play yet, not because of anything in the file. <a href="#build-checks">How each build is checked</a>.</p>
@@ -148,7 +148,7 @@
     <div class="beta-dl" id="iphone">
       <div>
         <h2>On an iPhone?</h2>
-        <p id="macNote"><strong>On a Mac?</strong> There&#8217;s no Mac app. You can use a Mac to put the iPhone beta on your iPhone, but Bell&#8217;s OBD doesn&#8217;t run on the Mac itself. For now, try it in your browser, or send yourself the link for a Windows PC or Android phone.</p>
+        <p id="macNote" hidden><strong>On a Mac?</strong> There&#8217;s no Mac app. You can use a Mac to put the iPhone beta on your iPhone, but Bell&#8217;s OBD doesn&#8217;t run on the Mac itself. For now, try it in your browser, or send yourself the link for a Windows PC or Android phone.</p>
         <ol class="opts">
           <li><strong>Try it now in your browser.</strong> The <a href="demo.html">free demo</a> runs a made-up used-car check, and the <a href="sample-report.html">sample report</a> shows a full report. Nothing to install.</li>
           <li><strong>Have a Windows PC or Android phone too?</strong> <a href="mailto:?subject=Bell%27s%20OBD%20download%20link&amp;body=https%3A%2F%2Fbellsobd.com%2Fdownload.html">Email myself the link</a>. It opens your own email app with the link filled in, so I don&#8217;t see or keep your address.</li>
@@ -303,7 +303,7 @@
     if (h && h.querySelector('h1')) {
       h.querySelector('.eyebrow').textContent = 'Early access';
       h.querySelector('h1').textContent = 'The beta is full. Thank you!';
-      h.querySelector('p').replaceChildren('I’ve reached the testers I was looking for. You can still ', link('download.html', 'download the app'), '. Everything stays free until the final release, when the paid version, Pro, goes on sale. After that, scanning and the Pre-Purchase Report stay free, and new users get 6 free uses of the Pro features.');
+      h.querySelector('p').replaceChildren('I’ve reached the testers I was looking for. You can still ', link('download.html', 'download the app'), '. Scanning, the code meanings and the Pre-Purchase Report stay free, and new users get 6 free uses of the Pro features. Pro goes on sale with the final release.');
     }
     if (l) l.replaceChildren('The beta is full, and the downloads are still here. ', link('pricing.html', 'What’s free and what’s Pro →'));
   }
