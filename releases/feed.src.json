@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "3.2.65+65",
+      "latest": "3.2.66+66",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-65/BellsOBD-Beta-Update.apk",
-      "sha256": "2e566c8523b67dcb6b9ec7d978a4a7c0b5b7d7463684b8ff6d5557bbb3918f05",
-      "notes": "please update. 3.2.65 corrects more than 100 code answers, including brake, steering and airbag codes, and says what it couldn't read instead of all clear. The Pre-Purchase Report is clearer, one page finds your adapter by itself, and there's a tire check, a speed alert and a shift light. You'll be asked once to accept the terms again. If you checked a car with an older version, check it again before you buy."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-66/BellsOBD-Beta-Update.apk",
+      "sha256": "9f15498aaab38e12382d13ee214429d9c6c1dc673e321faa6c2fa830e50c901a",
+      "notes": "please update. 3.2.66 asks once more when the car has a brief hiccup during the engine code check, and says so if the codes still can't be read. The two extra rear tires some Fords showed are gone, older codes that aren't active now are listed with explanations, and battery voltage is more accurate. If your version is older than 3.2.65, you'll be asked once to accept the terms again, and please check again any car you checked with it before you buy."
     },
     "windows": {
       "latest": "1.0.0",
