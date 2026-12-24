@@ -1,7 +1,8 @@
 name: Close the beta when it's full (after the owner confirms)
 
-# Once 75 real testers have used the beta (installs that finished a scan of a real
-# car through a real adapter: the beta apps count that anonymously, once per install,
+# Once 75 real testers have used the beta (installs used on a real car through a real
+# adapter: the first live reading, single read, scan or report counts it; builds up to
+# 3.2.66 count it when a scan finishes. The beta apps count that anonymously, once per install,
 # as a download of tester-<platform>.gif from this repo's "usage" release),
 # Windows Store installs included (tester-msstore.gif): the owner counts them as beta testers too,
 #  * index.html, beta.html and download.html are marked closed (data-beta="closed"), so the pages say the beta is full instead of inviting testers;

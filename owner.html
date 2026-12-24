@@ -189,6 +189,7 @@
     </div>
   </div>
 </main>
+<script src="releases/usage-model-names.js"></script>
 <script>
 (function(){
   'use strict';
@@ -251,7 +252,7 @@
     ['scan-start', 'Scans started'], ['scan-done', 'Scans finished'], ['vehicle-id', 'Scans that identified the vehicle'],
     ['scan-cancel', 'Scans cancelled'], ['sfail-nocar', 'Scan failed: the car didn’t answer'],
     ['sfail-dropped', 'Scan failed: link dropped'], ['sfail-adapter', 'Scan failed: adapter problem'], ['sfail-other', 'Scan failed: other'],
-    ['tester', 'Real testers (installs that finished a scan of a real car)']];
+    ['tester', 'Real testers (installs used on a real car)']];
   // The same events in plain words, for "Since you last looked" (one, more than one).
   var SAY = {'install': ['install', 'installs'], 'day': ['day used', 'days used'], 'week': ['week used', 'weeks used'], 'month': ['month used', 'months used'],
     'demo-start': ['Demo Mode start', 'Demo Mode starts'], 'demo-done': ['Demo Mode scan finished', 'Demo Mode scans finished'],
@@ -266,7 +267,7 @@
     'sfail-nocar': ['failed scan: the car didn’t answer', 'failed scans: the car didn’t answer'],
     'sfail-dropped': ['failed scan: link dropped', 'failed scans: link dropped'],
     'sfail-adapter': ['failed scan: adapter problem', 'failed scans: adapter problem'], 'sfail-other': ['failed scan: other', 'failed scans: other'],
-    'tester': ['install that finished a scan of a real car', 'installs that finished a scan of a real car']};
+    'tester': ['install used on a real car', 'installs used on a real car']};
   var FEATURES = [['inspect', 'Pre-purchase inspection finished'], ['seller', 'Inspection made in seller mode'], ['walk', 'Walk-through started'],
     ['history', 'History report details added'], ['model', 'Inspection fitted to the exact model'], ['carfax', 'Carfax link opened'],
     ['pdf', 'Report saved as a PDF'], ['share', 'Report shared as text'], ['clear', 'Trouble codes cleared'], ['live', 'Live data started'],
@@ -414,6 +415,15 @@
   // GitHub lists 100 at a time, so pages are read until a short one. The caps only stop a runaway;
   // reaching one is said on the page. missingOk: a missing repo (404) counts as an empty list.
   var RELEASE_PAGES = 10, ASSET_PAGES = 50;
+  // The brand and model counters are in a release of their own, "usage-models" (one release holds at most 1000 files).
+  var MODEL_PAGES = 10;
+  // The names for those counters, from releases/usage-model-names.js. Without that file the counter's own name is shown.
+  var CAR_NAMES = (typeof window.CAR_NAMES === 'object' && window.CAR_NAMES) || {};
+  function carName(k){
+    if (k === 'brand-other') return 'Other brand';
+    if (k === 'model-other') return 'Other model';
+    return has(CAR_NAMES, k) && typeof CAR_NAMES[k] === 'string' ? CAR_NAMES[k] : k.replace(/^(brand|model)-/, '');
+  }
   function pages(url, cap, missingOk, key, signal, page, got){
     page = page || 1; got = got || [];
     return ask(page > 1 ? url + '&page=' + page : url, key, signal).then(function(r){
@@ -431,10 +441,18 @@
     return Promise.all(APIS.map(function(u){ return pages(u, RELEASE_PAGES, true, key, signal); })).then(function(lists){
       var d = tally(lists.map(function(x){ return x.list; }));
       d.moreReleases = lists.some(function(x){ return x.capped; });
-      if (d.usageId == null) return d;
+      // The brand and model counters, when that release exists (it is made after the first build that counts them is ready).
+      function models(){
+        if (d.modelsId == null) return d;
+        return pages(SITE_RELEASES + d.modelsId + '/assets?per_page=100', MODEL_PAGES, false, key, signal).then(function(a){
+          d.m = counters(a.list); d.moreModels = a.capped;
+          return d;
+        });
+      }
+      if (d.usageId == null) return models();
       return pages(SITE_RELEASES + d.usageId + '/assets?per_page=100', ASSET_PAGES, false, key, signal).then(function(a){
         d.c = counters(a.list); d.moreCounters = a.capped;
-        return d;
+        return models();
       });
     });
   }
@@ -446,7 +464,7 @@
     // Newest first, in the same order as the job's sort_by(.published_at) | reverse: oldest first
     // (the sort is stable, so releases published at the same moment keep GitHub's order), then reversed.
     releases.sort(function(x, y){ var a = String(x.rel.published_at || ''), b = String(y.rel.published_at || ''); return a < b ? -1 : a > b ? 1 : 0; }).reverse();
-    var d = {rows: [], totals: {w: 0, a: 0, i: 0, uw: 0, ua: 0}, fresh: 0, visits: 0, up: 0, down: 0, rated: map(), usageId: null, c: null};
+    var d = {rows: [], totals: {w: 0, a: 0, i: 0, uw: 0, ua: 0}, fresh: 0, visits: 0, up: 0, down: 0, rated: map(), usageId: null, c: null, modelsId: null, m: null};
     releases.forEach(function(x){
       var rel = x.rel, tag = String(rel.tag_name || '');
       // The website's visit counter: the home page loads v.gif from this release.
@@ -456,6 +474,8 @@
       }
       // The apps' anonymous usage counts (read from the website repo, as the job reads them).
       if (tag === 'usage') { if (x.site && /^\d+$/.test(String(rel.id))) d.usageId = String(rel.id); return; }
+      // The brand and model counters, in their own release (never a download row).
+      if (tag === 'usage-models') { if (x.site && /^\d+$/.test(String(rel.id))) d.modelsId = String(rel.id); return; }
       // The apps' one-tap rating: up-<platform>.gif / down-<platform>.gif download counts.
       if (tag === 'ratings') {
         rel.assets.forEach(function(as){
@@ -522,6 +542,7 @@
     Object.keys(d.rated).forEach(function(p){ put('rate:up:' + p, d.rated[p].up); put('rate:down:' + p, d.rated[p].down); });
     d.rows.forEach(function(r){ DL.forEach(function(x){ put('dl:' + r.tag + ':' + x[0], r[x[0]]); }); });
     if (d.c) Object.keys(d.c).forEach(function(k){ put('use:' + k, d.c[k]); });
+    if (d.m) Object.keys(d.m).forEach(function(k){ if (/^(brand|model)-/.test(k)) put('use:' + k, d.m[k]); });
     return f;
   }
   // The numbers are saved on this device only while the key is remembered here (keepHere). With
@@ -588,6 +609,8 @@
       if (c === 'scans-' + keys[i]) return {r: [9, i, 1], w: [MAKES[keys[i]] + ' scan', MAKES[keys[i]] + ' scans']};
     }
     if ((m = /^year-(\d{4})$/.exec(c)) && +m[1] >= YEAR_FROM && +m[1] <= YEAR_TO) return {r: [10, -m[1]], w: ['model year ' + m[1] + ' · install that scanned one', 'model year ' + m[1] + ' · installs that scanned one']};
+    if (/^brand-/.test(c)) return {r: [10.5, carName(c)], w: [carName(c) + ' · install that scanned one (brand)', carName(c) + ' · installs that scanned one (brand)']};
+    if (/^model-/.test(c)) return {r: [10.6, carName(c)], w: [carName(c) + ' · install that scanned one (model)', carName(c) + ' · installs that scanned one (model)']};
     return {r: [11, c], w: ['counted as “' + c + '”', 'counted as “' + c + '”']};
   }
   function before(a, b){
@@ -660,6 +683,7 @@
 
     // A page cap was reached (see pages()): say so rather than leave numbers out quietly.
     if (d.moreReleases) frag.appendChild(el('p', 'banner warn', 'A repository has more than ' + fmt(RELEASE_PAGES * 100) + ' releases, and this page reads only that many, so the oldest may be missing from the download numbers.'));
+    if (d.moreModels) frag.appendChild(el('p', 'banner warn', 'There are more than ' + fmt(MODEL_PAGES * 100) + ' brand and model counters, and this page reads only that many, so some may be missing below.'));
     if (d.moreCounters) frag.appendChild(el('p', 'banner warn', 'There are more than ' + fmt(ASSET_PAGES * 100) + ' usage counters, and this page reads only that many, so some may be missing below.'));
 
     // Beta progress
@@ -681,7 +705,7 @@
       var own = Math.min(OWN_TESTERS, tt.total);
       if (own) chip('Your own devices', '−' + fmt(own));
       beta.appendChild(chips);
-      beta.appendChild(el('p', 'note', 'Your own iPhone and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that finished a scan of a real car through a real adapter. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
+      beta.appendChild(el('p', 'note', 'Your own iPhone and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that was used on a real car through a real adapter: the first live reading, single read, scan or report counts it, once. Builds up to 3.2.66 count it only when a scan finishes. Connecting alone and Demo Mode never count. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
     }
     frag.appendChild(beta);
 
@@ -711,7 +735,7 @@
     // Jump links to the detailed sections
     var jump = el('nav', 'jump'); jump.setAttribute('aria-label', 'Sections');
     [['sec-platform', 'By platform'], ['sec-features', 'What testers did'], ['sec-report', 'Pre-Purchase Report'], ['sec-adapters', 'Adapters'],
-     ['sec-chips', 'Adapter chip version'], ['sec-links', 'How adapters connect'], ['sec-makes', 'Makes'], ['sec-years', 'Model years'],
+     ['sec-chips', 'Adapter chip version'], ['sec-links', 'How adapters connect'], ['sec-makes', 'Makes'], ['sec-brands', 'Brands'], ['sec-models', 'Models'], ['sec-years', 'Model years'],
      ['sec-modules', 'Computers that answered'], ['sec-website', 'Website'], ['sec-thumbs', 'Thumbs'], ['sec-downloads', 'Downloads'],
      ['sec-other', 'Everything else'], ['sec-notes', 'Notes']].forEach(function(j){ var a = el('a', null, j[1]); a.href = '#' + j[0]; jump.appendChild(a); });
     frag.appendChild(jump);
@@ -761,6 +785,23 @@
       s5.appendChild(table(['Make', 'Installs that scanned one', 'Scans'], by(MAKES, 'make-', 'scans-')));
       frag.appendChild(s5);
 
+      // Brands and models: named by NHTSA's decoder and counted only from the apps' fixed list, once per install.
+      // Most first; rows with no count are left out. The model year is its own table and is never joined to these.
+      function named(prefix){
+        var rows = [];
+        if (d.m) Object.keys(d.m).forEach(function(k){ if (k.indexOf(prefix) === 0 && d.m[k]) rows.push([carName(k), d.m[k]]); });
+        return rows.sort(function(a, b){ return b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0); });
+      }
+      var notYet = 'The brand and model counters haven’t been set up yet (the “Set up usage counters” action creates them in the “usage-models” release).';
+      var s5b = section('sec-brands', 'Vehicle brands', 'What NHTSA’s VIN decoder called the cars it could name, from a fixed list of brands; any other name is Other brand. This is separate from the makes table above, which comes from the VIN alone: a car in Other there can have its brand here (Rivian, Lucid, Polestar), and the groups are split (Chevrolet apart from GMC). A car the decoder never named has no brand here. Counted only by builds where brand and model counting is switched on.');
+      if (!d.m) s5b.appendChild(el('p', 'note', notYet));
+      else s5b.appendChild(table(['Brand', 'Installs that scanned one'], named('brand-'), 'No brand counted yet'));
+      frag.appendChild(s5b);
+      var s5c = section('sec-models', 'Vehicle models', 'Installs that scanned each model, from the apps’ fixed list of about 540 models; a named model that isn’t on the list is Other model, and a car the decoder never named has no model here. Trucks sold in several weights are one row (Silverado, Sierra, Ram, Super Duty) and BMWs are by series. The model is never joined to the model year or the make: each is its own count. With few testers, a row showing 1 is one tester’s car.');
+      if (!d.m) s5c.appendChild(el('p', 'note', notYet));
+      else s5c.appendChild(table(['Model', 'Installs that scanned one'], named('model-'), 'No model counted yet'));
+      frag.appendChild(s5c);
+
       var years = [];
       for (var y = YEAR_TO; y >= YEAR_FROM; y--) if (u.n('year-' + y)) years.push([String(y), u.n('year-' + y)]);
       var s6 = section('sec-years', 'Model years');
@@ -805,7 +846,7 @@
      'The iPhone file is replaced at the same link by each new build (from December 12, 2026, Eastern time), so its count covers every iPhone build together, new installs and updates alike.',
      'Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice). Your own visits count too, unless you turn them off for this device below.',
      'Thumbs up and down count the apps’ one-tap “How’s Bell’s OBD working for you?” (asked once per install). The setup check and your own iPhone thumbs up are left out.',
-     'App counts: each number is how many times a tiny image was downloaded, so the counts can’t be tied to a person or to each other. Only the outside-tester number leaves out your own devices. The apps know a car’s make group and model year, not its model, so models aren’t counted.',
+     'App counts: each number is how many times a tiny image was downloaded, so the counts can’t be tied to a person or to each other. Only the outside-tester number leaves out your own devices. A car’s make group and model year come from its VIN. Its brand and model are counted only by builds where that is switched on (after the notice in the app and the privacy page say so), only when NHTSA’s decoder named the car, only as a name from the apps’ fixed list, and once per install. Brand, model and model year are separate counts and are never joined.',
      'Totals only: GitHub keeps no history, so these are since the counts began. “Since you last looked” compares them with the numbers you last marked as seen on this device.'].forEach(function(t){ notes.appendChild(el('p', null, t)); });
     frag.appendChild(notes);
 

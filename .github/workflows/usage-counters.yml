@@ -1,17 +1,23 @@
 name: Set up usage counters
 
 # The beta apps' anonymous usage counts. Each event the apps count is one download
-# of a fixed-name 1x1 image from the "usage" release, so GitHub's download count of
-# that image is the tally. Nothing else is sent: no VIN, no codes, no identifier.
-# The names are the lines of releases/usage-counters.txt (the same list the apps are
-# built with). This creates the release and adds any image that is missing; it runs
-# when that list changes, or from the Actions tab. Running it again changes nothing.
+# of a fixed-name 1x1 image from a release of this repository, so GitHub's download
+# count of that image is the tally. Nothing else is sent: no VIN, no codes, no identifier.
+#
+# There are two releases, because one release holds at most 1000 files:
+#   "usage"         the names in releases/usage-counters.txt
+#   "usage-models"  the car brand and model names in releases/usage-model-counters.txt
+# Both lists are the same ones the apps are built with. This creates each release and
+# adds any image that is missing; it runs when a list changes, or from the Actions tab.
+# Running it again changes nothing, so a run that stops part-way can simply be run again.
+# A build that asks for a new counter must not ship before its image exists here.
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - releases/usage-counters.txt
+      - releases/usage-model-counters.txt
       - .github/workflows/usage-counters.yml
 
 permissions:
@@ -22,33 +28,74 @@ concurrency: usage-counters
 jobs:
   setup:
     runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Create the usage release and its images
+      - name: Create the usage releases and their images
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          list=releases/usage-counters.txt
-          # Names are lower-case letters, digits and dashes only; anything else stops the run.
-          if grep -q -v -E '^[a-z0-9-]{1,40}$' "$list"; then
-            echo "A counter name in $list isn't allowed." >&2; exit 1
-          fi
           mkdir -p out
           printf 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' | base64 -d > out/blank.gif
-          if ! gh release view usage --repo "$REPO" >/dev/null 2>&1; then
-            gh release create usage --repo "$REPO" --target "$GITHUB_SHA" --latest=false \
-              --title "App usage counters" \
-              --notes "1x1 transparent images the beta apps download to count how the app is used (installs, scans, which adapters and makes). The download count of each image is the tally. No VIN, code or identifier is sent. Not an app release."
-            echo "Usage release created." | tee -a "$GITHUB_STEP_SUMMARY"
+
+          # Every name is checked before anything is created or uploaded.
+          for list in releases/usage-counters.txt releases/usage-model-counters.txt; do
+            # Names are lower-case letters, digits and dashes only; anything else stops the run.
+            if grep -q -v -E '^[a-z0-9-]{1,40}$' "$list"; then
+              echo "A counter name in $list isn't allowed." >&2; exit 1
+            fi
+            # GitHub allows 1000 files in one release.
+            if [ "$(sort -u "$list" | wc -l)" -gt 900 ]; then
+              echo "$list has more than 900 names: one release holds at most 1000 files." >&2; exit 1
+            fi
+          done
+          # The second list holds only brand and model names, and the first holds none of them,
+          # so no name can be in both releases.
+          if grep -q -v -E '^(brand|model)-' releases/usage-model-counters.txt; then
+            echo "releases/usage-model-counters.txt may only hold brand- and model- names." >&2; exit 1
           fi
-          gh release view usage --repo "$REPO" --json assets --jq '.assets[].name' | sort > have.txt
-          sed 's/$/.gif/' "$list" | sort -u > want.txt
-          comm -13 have.txt want.txt > missing.txt
-          n=$(wc -l < missing.txt)
-          if [ "$n" = "0" ]; then echo "All $(wc -l < want.txt) counters exist." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          while read -r name; do cp out/blank.gif "out/$name"; done < missing.txt
-          # Upload in small batches so one slow request doesn't lose the lot.
-          sed 's|^|out/|' missing.txt | xargs -n 20 gh release upload usage --repo "$REPO"
-          echo "Added $n counters." | tee -a "$GITHUB_STEP_SUMMARY"
+          if grep -q -E '^(brand|model)-' releases/usage-counters.txt; then
+            echo "releases/usage-counters.txt may not hold brand- or model- names." >&2; exit 1
+          fi
+
+          # setup <release tag> <list> <title> <notes>
+          setup() {
+            local tag="$1" list="$2" title="$3" notes="$4"
+            if ! gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+              gh release create "$tag" --repo "$REPO" --target "$GITHUB_SHA" --latest=false \
+                --title "$title" --notes "$notes"
+              echo "Release $tag created." | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            gh api --paginate "repos/$REPO/releases/tags/$tag" --jq .id > id.txt
+            gh api --paginate "repos/$REPO/releases/$(cat id.txt)/assets?per_page=100" --jq '.[].name' | sort > have.txt
+            sed 's/$/.gif/' "$list" | sort -u > want.txt
+            comm -13 have.txt want.txt > missing.txt
+            local n; n=$(wc -l < missing.txt)
+            if [ "$n" = "0" ]; then echo "$tag: all $(wc -l < want.txt) counters exist." | tee -a "$GITHUB_STEP_SUMMARY"; return 0; fi
+            while read -r name; do cp out/blank.gif "out/$name"; done < missing.txt
+            # GitHub allows about 80 new files a minute and 500 an hour. Upload 20 at a time and
+            # rest between batches: briefly for a few names, longer when there are hundreds (the
+            # first run for the brand and model list takes over an hour).
+            local rest=20; if [ "$n" -gt 300 ]; then rest=150; fi
+            sed 's|^|out/|' missing.txt > upload.txt
+            local done_n=0
+            while [ "$done_n" -lt "$n" ]; do
+              tail -n +"$((done_n + 1))" upload.txt | head -n 20 > batch.txt
+              local try=1
+              # --clobber: a file left half-uploaded by a failed try is replaced, not a reason to fail.
+              until xargs gh release upload "$tag" --repo "$REPO" --clobber < batch.txt; do
+                if [ "$try" -ge 3 ]; then echo "$tag: uploading stopped after $done_n of $n. Run this again to add the rest." | tee -a "$GITHUB_STEP_SUMMARY" >&2; exit 1; fi
+                try=$((try + 1)); sleep 300
+              done
+              done_n=$((done_n + $(wc -l < batch.txt)))
+              if [ "$done_n" -lt "$n" ]; then sleep "$rest"; fi
+            done
+            echo "$tag: added $n counters." | tee -a "$GITHUB_STEP_SUMMARY"
+          }
+
+          setup usage releases/usage-counters.txt "App usage counters" \
+            "1x1 transparent images the beta apps download to count how the app is used (installs, scans, which adapters and makes). The download count of each image is the tally. No VIN, code or identifier is sent. Not an app release."
+          setup usage-models releases/usage-model-counters.txt "App usage counters: car brands and models" \
+            "1x1 transparent images the apps download to count which car brands and models they are used on, each from a fixed list built into the app. The download count of each image is the tally. No VIN, code or identifier is sent, and the model year is counted apart. Not an app release."
