@@ -3,6 +3,7 @@ name: Close the beta when it's full (after the owner confirms)
 # Once 75 real testers have used the beta (installs that finished a scan of a real
 # car through a real adapter: the beta apps count that anonymously, once per install,
 # as a download of tester-<platform>.gif from this repo's "usage" release),
+# Windows Store installs included (tester-msstore.gif): the owner counts them as beta testers too,
 #  * index.html, beta.html and download.html are marked closed (data-beta="closed"), so the pages say the beta is full instead of inviting testers;
 #  * the update feed records when the beta closed (beta.closedAt). Devices that
 #    joined before then keep free unlimited use; new installs get the free trial
@@ -51,7 +52,7 @@ jobs:
           count() {
             id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/usage" --jq .id 2>/dev/null) || { echo 0; return; }
             gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" \
-              --jq '.[] | select(.name|test("^tester-(android|windows|iphone)\\.gif$")) | .download_count' 2>/dev/null \
+              --jq '.[] | select(.name|test("^tester-(android|windows|iphone|msstore)\\.gif$")) | .download_count' 2>/dev/null \
               | awk -v own="$OWN_TESTERS" '{s+=$1} END {s-=own; print (s>0 ? s : 0)}'
           }
           close_beta() {

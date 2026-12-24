@@ -234,11 +234,11 @@
   // site's .github/workflows/beta-status.yml.
   var OWN_TESTERS = 1;
   // The platforms whose tester-<platform>.gif counts toward closing the beta (as beta-status.yml counts them).
-  var BETA_PLATS = ['android', 'windows', 'iphone'];
+  var BETA_PLATS = ['android', 'windows', 'iphone', 'msstore'];
   function less(n, m){ return Math.max(0, n - (m || 0)); }
 
   // ---- How the beta is used: the "usage" release. Each image's download count is one tally. ----
-  // msstore is the Windows app from the Microsoft Store, counted apart from the Windows beta.
+  // msstore is the Windows app from the Microsoft Store. Its testers count toward closing the beta too (owner, Dec 24).
   var PLATS = [['android', 'Android'], ['windows', 'Windows beta'], ['iphone', 'iPhone'], ['msstore', 'Windows Store']];
   var EVENTS = [
     ['install', 'Installs'], ['day', 'Days used (one per install per day)'], ['week', 'Weeks used'], ['month', 'Months used'],
@@ -679,7 +679,6 @@
       BETA_PLATS.forEach(function(p){ chip(platName(p), fmt(u.n('tester-' + p))); });
       var own = Math.min(OWN_TESTERS, tt.total);
       if (own) chip('Your own iPhone', '−' + fmt(own));
-      if (u.n('tester-msstore')) chip('Windows Store', fmt(u.n('tester-msstore')), ' (not part of the beta count)');
       beta.appendChild(chips);
       beta.appendChild(el('p', 'note', 'Your own iPhone is left out of this number but still appears in the iPhone column of the tables. An outside tester is an install that finished a scan of a real car through a real adapter. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
     }
