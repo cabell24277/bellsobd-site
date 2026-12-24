@@ -308,7 +308,6 @@
     [0x04,0x05,0x06,0x07,0x0B,0x0C,0x0D,0x0E,0x0F,0x10,0x11,0x15].forEach(function(x){pid[x]=1;});
     if(y2>=2001)pid[0x1F]=1;
     if(y2>=2005||car.can)[0x2F,0x30,0x31,0x33,0x3C,0x42,0x46].forEach(function(x){pid[x]=1;});
-    if(car.can)pid[0x4E]=1;
     if(y2>=2015)pid[0x5C]=1;
     if(car.can&&y2>=2015)pid[0x7F]=1;
     // Diesels don't report fuel trims, timing advance or downstream oxygen sensors; they add
@@ -460,7 +459,7 @@
     });
     MONS.length=0;(car.diesel?DMONS:GMONS).forEach(function(m){MONS.push(m.slice());});
     if(ENG.deleted)MONS.forEach(function(m){if(m[0]==='PM filter')m[1]='na';});
-    MONS.forEach(function(m){if(m[1]!=='na')m[1]=ENG.notReady.indexOf(m[0])>=0?'no':'ok';});
+    MONS.forEach(function(m){if(m[1]!=='na')m[1]='ok';});
     CLEARED=false;HIST={};BASE={};
   }
   function applyCar(car){
@@ -750,12 +749,12 @@
   var FF_LEAN={code:'P0171',rows:[['Vehicle speed','0 mph'],['Engine RPM','742'],['Engine load','21%'],['Manifold pressure','4.6 psi'],['Throttle','12%'],['Coolant temp','195°F'],['Intake air temp','84°F'],['Short-term fuel trim','+9%'],['Long-term fuel trim','+17%'],['Fuel system','Closed loop']],
     text:'It happened at idle, fully warmed up, with both fuel trims high. Extra air that shows up most at idle points to a vacuum leak rather than a weak fuel pump.'};
   function story(id,car){
-    var noun=car.noun,e={id:id,codes:[],items:[],notReady:[],rough:false,lean:false,ff:null,tip:null,fix:'',diesel:!!car.diesel,def:pick([58,64,71])};
+    var noun=car.noun,e={id:id,codes:[],items:[],rough:false,lean:false,ff:null,tip:null,fix:'',diesel:!!car.diesel,def:pick([58,64,71])};
     // Now and then a diesel demo truck has had its particulate filter removed (a "delete").
     if(id==='clean'&&car.diesel&&car.year>=2013&&chance(.35))e.deleted=true;
     if(id==='classic'){
       var turbo=car.turbo;
-      e.codes=['P0420',turbo?'P0299':'P0171','P0300'];e.rough=true;e.lean=true;e.notReady=['Catalyst','EVAP system'];
+      e.codes=['P0420',turbo?'P0299':'P0171','P0300'];e.rough=true;e.lean=true;
       e.items=[
         {icon:'engine',st:'bad',t:'Misfire',d:'Cylinders are misfiring (P0300), so the engine shakes and wastes fuel. Get it checked right away.',v:'Misfiring',code:'P0300',
           m:'The engine computer is counting misfires: one or more cylinders aren’t firing every time. That’s the shake at idle, and it burns extra fuel.',
@@ -772,7 +771,7 @@
       e.fix='Fix the misfire, '+e.leak+' leak and catalytic converter codes first.';
     }else if(id==='cyl'){
       var n=pick([1,2,3,4]),code='P030'+n;
-      e.codes=[code];e.rough=true;e.notReady=['Catalyst'];
+      e.codes=[code];e.rough=true;
       e.items=[{icon:'engine',st:'bad',t:'Misfire',d:'Cylinder '+n+' is misfiring ('+code+'), so the engine shakes and wastes fuel.',v:'Cylinder '+n,code:code,
         m:'The engine computer is counting misfires in cylinder '+n+'. That’s the shake you feel at idle, and it sends unburned fuel into the catalytic converter.',
         s:['Swap the cylinder '+n+' ignition coil with a neighboring one, clear the code and drive. If the misfire moves with the coil, replace the coil.','If it stays on cylinder '+n+', replace the spark plug next.','If the check engine light starts FLASHING, stop driving. The catalytic converter can overheat.'],
@@ -789,7 +788,7 @@
       e.fix='Fix the vacuum leak, then clear the code.';
     }else if(id==='evap'){
       var ev=pick(['P0455','P0456','P0442']);
-      e.codes=[ev];e.notReady=['EVAP system'];
+      e.codes=[ev];
       e.items=[{icon:'fuel',st:'warn',t:'Fuel vapor (EVAP) leak',d:'The system that traps gas fumes has a leak ('+ev+'). Check the gas cap first.',v:{P0455:'Large leak',P0456:'Tiny leak',P0442:'Small leak'}[ev],code:ev,
         m:'The engine computer seals the fuel tank and checks that it holds pressure. It didn’t, so fumes may be escaping. A loose gas cap is the most common cause.',
         s:['Tighten the gas cap until it clicks, or replace it if the seal is cracked.','Clear the code and drive for a few days. The computer retests the system on its own.','If it comes back, a shop can smoke-test the EVAP system to find the leak.'],
@@ -810,7 +809,7 @@
       e.fix='Replace the thermostat, then clear the code.';
     }else if(id==='dpf'){
       var also=chance(.5);
-      e.codes=also?['P2463','P2459']:['P2463'];e.notReady=['PM filter'];
+      e.codes=also?['P2463','P2459']:['P2463'];
       e.items=[{icon:'shield',st:'bad',t:'Particulate filter',d:'Clogged with soot (P2463'+(also?', and cleaning itself too often, P2459':'')+'). A long highway drive often lets it clean itself.',v:'Clogged',code:'P2463',
         m:'The particulate filter traps soot from the exhaust and burns it off now and then (a cleaning, or “regeneration”). The pressure across it is higher than it should be, so it’s full of soot.',
         s:['Take a long drive at steady highway speed so the filter can clean itself.','If the light stays on, a shop can run a forced cleaning with a scan tool.','Lots of short trips are the usual cause. A leaking injector, an EGR fault or a boost leak can also make extra soot.'],
@@ -821,7 +820,7 @@
       e.fix='Let the particulate filter clean itself (a long highway drive), then clear the codes.';
     }else if(id==='scr'){
       var low=chance(.5);
-      e.codes=low?['P20EE','P203F']:['P20EE'];e.notReady=['NOx/SCR'];e.def=low?6:62;
+      e.codes=low?['P20EE','P203F']:['P20EE'];e.def=low?6:62;
       e.items=[{icon:'shield',st:'bad',t:'DEF (SCR) system',d:'Not cleaning enough pollution out of the exhaust (P20EE)'+(low?', and the DEF tank is nearly empty (P203F).':'.'),v:'Low efficiency',code:'P20EE',
         m:'Diesel exhaust fluid (DEF) is sprayed into the exhaust so the SCR catalyst can turn NOx pollution into nitrogen and water. The NOx sensors show it isn’t cleaning enough out.',
         s:[low?'Fill the DEF tank (the blue cap) with fresh DEF first.':'Check the DEF is fresh: old, diluted or wrong fluid is a common cause.','Have the NOx sensors and the DEF injector checked (crystals can clog it).','Watch the dashboard countdown: the truck limits its speed when it runs out.'],
@@ -831,7 +830,7 @@
       e.tip={i:'fuel',t:'Keep the DEF topped up',d:'Use fresh DEF from a sealed container. Never add water or anything else to the DEF tank.'};
       e.fix='Fix the DEF system codes, then clear them.';
     }else if(id==='o2'){
-      e.codes=['P0135'];e.notReady=['O2 sensor heater'];
+      e.codes=['P0135'];
       e.items=[{icon:'gauge',st:'warn',t:'Oxygen sensor heater',d:'The front oxygen sensor’s heater has failed (P0135), so it’s slow after a cold start.',v:'Not heating',code:'P0135',
         m:'The oxygen sensor only works when it’s hot, so it has a built-in heater. That heater has stopped working, so after a cold start the engine runs on a rough fuel estimate until the exhaust warms the sensor.',
         s:['Check the sensor heater fuse first.','Replace the front oxygen sensor (bank 1, sensor 1).','The '+noun+' won’t pass an emissions test until this is fixed.'],
@@ -980,39 +979,40 @@
       after:function(){on('dFull',function(){FUEL.gal=FUEL.tank;fuel();});}
     });
   }
+  // What the car's counters say about its last code clear, in the apps' words (ResetAnalyzer). None of
+  // the demo cars report engine running time since the clear, as many real cars don't.
+  var MILES=1284,WARMUPS=87;
+  function plural(n,w){return n+' '+w+(n===1?'':'s');}
+  function resetVerdict(){
+    var p=CAR.pid[0x31],perms=allPerm(),n=perms.length,many=n>1;
+    // Only Clear Codes leaves a permanent code without its stored code here, so the counters are at 0.
+    if(n&&!milOn())return {lv:'serious',t:'Codes were cleared '+(p?'recently, ':'')+'before the car confirmed a fault was fixed',
+      d:'The car still holds '+(many?n+' permanent codes':'a permanent code')+' with the check engine light off and no stored code, so the codes were cleared before the car confirmed the fault'+(many?'s were':' was')+' fixed. '+
+        (p?'The car reports 0 miles driven and 0 engine warm-ups since the codes were last cleared.':'The car didn’t report how long ago that was.')+
+        ' A repair shop, a scan tool or disconnecting the battery can clear codes. The fault'+(many?'s':'')+' may be fixed and not yet re-tested, so ask what '+(many?'they were':'it was')+' and have the car checked.',
+      ask:'Was the check engine light on before? What was the problem, and was it repaired?',lines:['Permanent code'+(many?'s':'')+': '+perms.join(', ')]};
+    if(CLEARED&&p)return {lv:'info',t:'Codes were last cleared with this app',d:'The last reset matches one you did with this app.'};
+    if(CLEARED)return {lv:'concern',t:'Codes were cleared recently',d:'Until the car has been driven more, a problem can stay hidden.',ask:'Why were the codes cleared recently? Was the battery disconnected or the car repaired?'};
+    if(p)return {lv:'good',t:'No sign of cleared codes',d:'The car has been driven normally since its codes were last cleared.'};
+    return {lv:'info',t:'Can’t tell if codes were cleared on this car',d:'This car doesn’t report when its codes were last cleared. The emissions self-checks are shown below.',unknown:true};
+  }
   function erased(){
-    if(!CAR.pid[0x31]){
-      render({title:'Code Reset Check',back:'My Car',onBack:home,body:
-        '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">No sign of a recent reset</div><div class="dssub">Based on the readiness monitors, the car’s emissions self-checks.</div></div></div></div>'+
-        '<div class="dcard"><div class="dslbl">The evidence</div>'+
-          kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+kv('Distance since codes cleared','Not reported by a '+CAR.year)+'</div>'+
-        '<div class="dcard"><div class="dtxt">Cars this old don’t report the distance since codes were cleared, so the monitors are the best clue. Clearing codes resets them to “not ready”, and getting them ready again takes days of driving.</div></div>'+
-        '<button class="dbtn" id="dToScan">Scan My Car</button>',
-        after:function(){on('dToScan',function(){rollFaults(CAR);scanning(results);});}
-      });
-      return;
+    var v=resetVerdict(),m=monsReady(),open=MONS.filter(function(x){return x[1]==='no';}).map(function(x){return x[0];}),f=[];
+    if(CAR.pid[0x31]){
+      f.push([CLEARED?'watch':'info','Driven '+(CLEARED?0:MILES)+' miles since codes were last cleared.']);
+      f.push([CLEARED?'watch':'info',plural(CLEARED?0:WARMUPS,'engine warm-up')+' since codes were last cleared.']);
     }
-    if(CLEARED){
-      render({title:'Code Reset Check',back:'My Car',onBack:home,body:
-        '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 15%,transparent);color:var(--ia)">'+ic('info',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">Reset recently with this app</div><div class="dssub">The last reset matches one you did with this app.</div></div></div></div>'+
-        '<div class="dcard"><div class="dslbl">The evidence</div>'+
-          kv('Distance since codes cleared','0 mi')+kv('Warm-ups since cleared','0')+kv('Engine run time since cleared','0 h')+kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+'</div>'+
-        (allPerm().length?'<div class="dcard"><div class="dtxt">'+esc(permNote(allPerm()))+'</div></div>':'')+
-        '<button class="dbtn" id="dToScan">Scan My Car</button>',
-        after:function(){on('dToScan',function(){CLEARMSG='';scanning(results);});}
-      });
-      return;
-    }
+    if(CLEARED&&CAR.pid[0x31]&&RLOG[0])f.push(['info','You cleared codes with this app on '+RLOG[0].t.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+'.']);
+    f.push(open.length?[open.length>=2?'watch':'info',open.length+' of '+m.n+' emissions self-checks haven’t finished: '+open.join(', ')+'. They start over whenever codes are cleared or the battery is disconnected.']
+      :['info','All '+m.n+' emissions self-checks have finished.']);
     render({title:'Code Reset Check',back:'My Car',onBack:home,body:
-      '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-        '<div><div style="font-weight:700;font-size:1.05rem">No sign of a recent reset</div><div class="dssub">The car has been driven a long way since codes were last cleared.</div></div></div></div>'+
-      '<div class="dcard"><div class="dslbl">The evidence</div>'+
-        kv('Distance since codes cleared','1,284 mi')+kv('Warm-ups since cleared','87')+kv('Engine run time since cleared','41 h')+kv('Readiness monitors',monsReady().r+' of '+monsReady().n+' ready')+'</div>'+
-      '<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), these counters reset to zero and the monitors go back to “not ready”. Here they haven’t.</div></div>'+
+      '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,'+LV[v.lv].col+' 15%,transparent);color:'+LV[v.lv].col+'">'+ic(LV[v.lv].icon,24)+'</div>'+
+        '<div><div style="font-weight:700;font-size:1.05rem">'+esc(v.t)+'</div><div class="dssub">'+esc(v.d)+'</div></div></div></div>'+
+      '<div class="dcard"><div class="dslbl">What the car remembers</div>'+f.map(function(x){return inspRow(x[0],x[1]);}).join('')+'</div>'+
+      (allPerm().length?'<div class="dcard"><div class="dtxt">'+esc(permNote(allPerm()))+'</div></div>':'')+
+      (CLEARED?'':'<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), '+(CAR.pid[0x31]?'these counters go back to zero and the self-checks start over. Here they haven’t.':'the self-checks start over, and finishing them again takes days of driving.')+'</div></div>')+
       '<button class="dbtn" id="dToScan">Scan My Car</button>',
-      after:function(){on('dToScan',function(){rollFaults(CAR);scanning(results);});}
+      after:function(){on('dToScan',function(){if(CLEARED)CLEARMSG='';else rollFaults(CAR);scanning(results);});}
     });
   }
   // ---- Pre-Purchase Report (the same checks, wording and scoring as the apps) ----
@@ -1079,12 +1079,11 @@
     var out=[],notChecked=[];
     function add(sec,lv,t,detail,ask,lines){out.push({sec:sec,lv:lv,t:t,d:detail||'',ask:ask||'',lines:lines||[]});}
     // Hidden or cleared problems
-    if(CAR.pid[0x31]){
-      if(CLEARED)add('hidden','info','Reset recently with this app','The last reset matches one you did with this app.');
-      else add('hidden','good','No sign of a recent reset','The car has been driven normally since its codes were last cleared.');
-    }
-    var perms=allPerm();
-    if(perms.length&&!milOn())add('hidden','serious','Permanent code'+(perms.length===1?'':'s')+' '+perms.join(', ')+' still stored with the light off. The car keeps these until it confirms a repair, so a fault was cleared before it was fixed.');
+    var rv=resetVerdict();
+    // On a seller's report the clear is the seller's own, said with its date.
+    if(IST.sell&&CLEARED&&CAR.pid[0x31]&&rv.lv==='info'&&RLOG[0])add('hidden','concern','The seller cleared codes with Bell’s OBD on '+RLOG[0].t.getDate()+' '+RLOG[0].t.toLocaleString('en-US',{month:'short'})+' '+RLOG[0].t.getFullYear()+', 0 miles ago.',
+      'Until the car has been driven more, a problem can stay hidden.','Why were the codes cleared recently? Was the battery disconnected or the car repaired?');
+    else if(!rv.unknown)add('hidden',rv.lv,rv.t,rv.d,rv.ask,rv.lines);
     var mons=MONS.filter(function(m){return m[1]!=='na';}),n=mons.filter(function(m){return m[1]==='no';}).length;
     add('hidden',n>=3?'concern':n===2?'watch':n===1?'info':'good',
       n===0?'All '+mons.length+' emissions self-checks are complete':n+' of '+mons.length+' emissions self-checks not complete',
@@ -1328,10 +1327,10 @@
   var IRESET='Since the codes were last cleared',INOTREP='not reported by this car';
   function resetLines(){
     var p=CAR.pid,open=MONS.filter(function(m){return m[1]==='no';}).map(function(m){return m[0];});
-    return ['Distance: '+(p[0x31]?(CLEARED?'0 miles':'1,284 miles'):INOTREP),
-      'Engine running time: '+(p[0x4E]?(CLEARED?'0 min':'41 h 0 min'):INOTREP),
-      'Warm-ups: '+(p[0x30]?(CLEARED?'0':'87'):INOTREP),
-      open.length?'Monitors not finished: '+open.join(', '):'All supported self-tests have finished.'];
+    return ['Distance: '+(p[0x31]?(CLEARED?0:MILES).toLocaleString('en-US')+' miles':INOTREP),
+      'Engine running time: '+INOTREP,
+      'Warm-ups: '+(p[0x30]?(CLEARED?0:WARMUPS):INOTREP),
+      open.length?'Monitors not finished: '+open.join(', '):'All supported self-checks have finished.'];
   }
   function inspText(){
     var r=INSP,L=[iname()+': '+CAR.name+' (demo)','VIN (from the car): '+V.vin].concat(IST.sell?['Made by: The seller']:[]).concat(['Result: '+r.v[0]+' (score '+r.score+' of 100'+(r.full?'':' so far')+')','What the score covers: '+icover(r),'Trouble codes: '+r.codes,'',r.v[0]+'. '+vsum(r.v)]);
@@ -2004,7 +2003,7 @@
   }
   var GMONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','ok'],['EVAP system','ok'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
   var DMONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['NMHC catalyst','ok'],['NOx/SCR','ok'],['Boost pressure','ok'],['Exhaust gas sensor','ok'],['PM filter','ok'],['EGR / VVT','ok']];
-  var MONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','no'],['EVAP system','no'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
+  var MONS=[['Misfire','ok'],['Fuel system','ok'],['Components','ok'],['Catalyst','ok'],['EVAP system','ok'],['O2 sensor','ok'],['O2 sensor heater','ok'],['EGR / VVT','ok'],['Heated catalyst','na'],['Secondary air','na']];
   function readiness(){
     var lbl={ok:['Ready','var(--igrn)','ok'],no:['Not ready','var(--ired)','tri'],na:['Not on this '+CAR.noun,'var(--imut)','info']};
     var rows=MONS.map(function(m){var l=lbl[m[1]];return '<div class="dmon"><span style="color:'+l[1]+'">'+ic(l[2],19)+'</span>'+esc(m[0])+'<span class="ms" style="color:'+l[1]+'">'+l[0]+'</span></div>';}).join('');

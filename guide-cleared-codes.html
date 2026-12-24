@@ -86,6 +86,7 @@
     <h3>1. Emissions self-checks that aren't finished</h3>
     <p>The car runs a set of self-checks (often called readiness monitors) on things like the catalytic converter, oxygen sensors and fuel vapor system. Clearing the codes resets them to "not ready". They finish again on their own, usually after a few days of mixed city and highway driving, though it varies by car.</p>
     <p>A car that has been driven normally for a while should have them finished. Several "not ready" checks on a car that is supposedly driven every day are a reason to ask questions.</p>
+    <p>One unfinished check on its own proves little. The fuel vapor (EVAP) and catalytic converter checks only run under certain conditions, such as the right fuel level, a cold start or a steady highway drive, so they can take many trips to finish on a healthy car. It matters more when several are unfinished and the counters below are low too.</p>
 
     <h3>2. Low "since codes cleared" counters</h3>
     <p>Most newer cars also count what has happened since the codes were last cleared:</p>
@@ -95,6 +96,7 @@
       <li><strong>Engine running time</strong> since codes were cleared (fewer cars report this)</li>
     </ul>
     <p>If the car has hundreds of thousands of miles but only a few miles or warm-ups since the last clear, the codes were cleared recently.</p>
+    <p>Engine running time counts only while the engine is on, so it can't tell you the date. Ten hours of running could be one long day or two weeks of short trips. Miles and warm-ups are easier to judge.</p>
 
     <h3>3. Pending codes</h3>
     <p>A pending code means the car has seen a fault once and is waiting to confirm it before turning on the light. A pending code right after a clear often means the old problem is already coming back.</p>
@@ -116,7 +118,13 @@
     </ol>
 
     <h2>How Bell's OBD checks this</h2>
-    <p>The app's <a href="inspection.html">Pre-Purchase Report</a> reads all four signs and gives one plain verdict: <strong>No sign of cleared codes</strong> (older versions say <strong>No sign of a recent reset</strong>), <strong>Codes were cleared recently</strong> or, when a problem is already coming back, <strong>Codes were cleared recently, and a problem is coming back</strong>. It counts a clear as recent if it was within about the last 100 miles, 10 warm-ups or 3 days of engine running time. It also suggests what to ask the seller. You can <a href="demo.html">try the demo</a> without an adapter.</p>
+    <p>The app's <a href="inspection.html">Pre-Purchase Report</a> reads all four signs and gives one plain verdict: <strong>No sign of cleared codes</strong> (older versions say <strong>No sign of a recent reset</strong>), <strong>Codes were cleared recently</strong> or, when a problem is already coming back, <strong>Codes were cleared recently, and a problem is coming back</strong>. When a permanent code is left behind with the light off, it says <strong>Codes were cleared before the car confirmed a fault was fixed</strong>. On a car that reports no counters, it may say it can't tell. It counts a clear as recent if any one of the car's counters is low: under about 100 miles, under 10 warm-ups, or under 72 hours of engine running time. It also suggests what to ask the seller. You can <a href="demo.html">try the demo</a> without an adapter.</p>
+    <p>Two things to know when you read the result:</p>
+    <ul>
+      <li><strong>72 hours of engine running is a lot of driving</strong>, often well over 1,000 miles. On a car that reports it, "Codes were cleared recently" can show up long after the clear, so look at the miles and warm-ups listed with it.</li>
+      <li><strong>The "Estimated date" is the latest possible date.</strong> On those cars the app also counts the engine hours back from the time of the scan, as if the engine had never been switched off. The real clear was at that time or earlier, often days or weeks earlier.</li>
+    </ul>
+    <p>Unfinished self-checks get their own line. One is only a note, two is something to watch, and three or more is a concern.</p>
     <figure style="margin:16px 0 20px;max-width:560px">
       <a href="img/pc-not-cleared.webp"><img src="img/pc-not-cleared.webp" loading="lazy" decoding="async" width="900" height="282" alt="Photo of the Windows app: No sign of cleared codes. The car has been driven normally since its codes were last cleared: 491 miles, 21 engine warm-ups, and all 8 emissions self-checks finished." style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"></a>
       <figcaption style="font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.45">An ordinary scan shows it too. This is a real 2010 Honda Civic in the Windows app: 491 miles and 21 warm-ups since its codes were last cleared, with every self-check finished. A photo of my laptop&#8217;s screen, December 21, 2026.</figcaption>
