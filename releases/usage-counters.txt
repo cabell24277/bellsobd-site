@@ -109,6 +109,8 @@ make-volvo
 make-tesla
 make-jaguarlandrover
 make-suzuki
+make-saab
+make-isuzu
 make-other
 scans-ford
 scans-gm
@@ -127,6 +129,8 @@ scans-volvo
 scans-tesla
 scans-jaguarlandrover
 scans-suzuki
+scans-saab
+scans-isuzu
 scans-other
 year-1996
 year-1997

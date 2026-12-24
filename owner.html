@@ -279,7 +279,7 @@
   var LINKS = {ble: 'Bluetooth LE', classic: 'Classic Bluetooth', wifi: 'Wi-Fi', usb: 'USB', passthru: 'Pass-through'};
   var MAKES = {ford: 'Ford', gm: 'GM', chrysler: 'Chrysler/Dodge/Jeep/Ram', toyota: 'Toyota/Lexus', honda: 'Honda/Acura', nissan: 'Nissan/Infiniti',
                hyundaikia: 'Hyundai/Kia', subaru: 'Subaru', mazda: 'Mazda', vw: 'VW/Audi', bmw: 'BMW/MINI', mercedes: 'Mercedes-Benz', mitsubishi: 'Mitsubishi',
-               volvo: 'Volvo', tesla: 'Tesla', jaguarlandrover: 'Jaguar/Land Rover', suzuki: 'Suzuki', other: 'Other'};
+               volvo: 'Volvo', tesla: 'Tesla', jaguarlandrover: 'Jaguar/Land Rover', suzuki: 'Suzuki', saab: 'Saab', isuzu: 'Isuzu', other: 'Other'};
   var YEAR_FROM = 1996, YEAR_TO = 2030;
   // Problems and slow steps, counted per platform from the 3.2 apps (the problems list in the
   // apps' usage_stats.dart / UsageStats.swift): [name, row label, [one, more than one]].
@@ -757,7 +757,7 @@
       s4.appendChild(table(['Connection', 'Connections'], Object.keys(LINKS).map(function(k){ return [LINKS[k], u.n('link-' + k)]; }).filter(function(r){ return r[1]; })));
       frag.appendChild(s4);
 
-      var s5 = section('sec-makes', 'Vehicle makes');
+      var s5 = section('sec-makes', 'Vehicle makes', 'Other is every car whose maker the app can’t name from its VIN. Builds up to 3.2.66 also count Saab and Isuzu in Other; later builds give them their own rows. The Isuzu row includes cars Isuzu built for another brand. Porsche counts with VW/Audi, and Fiat and Alfa Romeo with Chrysler/Dodge/Jeep/Ram.');
       s5.appendChild(table(['Make', 'Installs that scanned one', 'Scans'], by(MAKES, 'make-', 'scans-')));
       frag.appendChild(s5);
 
