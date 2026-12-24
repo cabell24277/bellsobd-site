@@ -48,14 +48,20 @@ jobs:
           # The owner's own installs scanned a real car, so they aren't testers:
           # his iPhone, and the Windows beta and Windows Store installs on his PC.
           OWN_TESTERS: '3'
+          # Counts our own automated tests sent by mistake on December 24, 2026 (counter name to
+          # how many), taken off each counter. owner.html reads the same file.
+          TEST_COUNTS: releases/usage-corrections.js
         run: |
           closed() { grep -q '<html lang="en" data-beta="closed">' index.html; }
+          # The list of our own tests' counts, as JSON.
+          ours() { sed -n '/^{$/,/^}$/p' "$TEST_COUNTS"; }
           # Assets are listed a page at a time, so a release with many counters is read in full.
           count() {
             id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/usage" --jq .id 2>/dev/null) || { echo 0; return; }
             gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" \
-              --jq '.[] | select(.name|test("^tester-(android|windows|iphone|msstore)\\.gif$")) | .download_count' 2>/dev/null \
-              | awk -v own="$OWN_TESTERS" '{s+=$1} END {s-=own; print (s>0 ? s : 0)}'
+              --jq '.[] | select(.name|test("^tester-(android|windows|iphone|msstore)\\.gif$")) | "\(.name|rtrimstr(".gif")) \(.download_count)"' 2>/dev/null \
+              | awk -v own="$OWN_TESTERS" 'NR==FNR {less[$1]=$2; next} {n=$2-less[$1]; if (n>0) s+=n} END {s-=own; print (s>0 ? s : 0)}' \
+                  <(ours | jq -r 'to_entries[] | "\(.key) \(.value)"') -
           }
           close_beta() {
             # Start from the latest site, so edits made while this run watched don't block the push.
@@ -87,11 +93,16 @@ jobs:
             close_beta
             exit 0
           fi
+          # Without the list the count would read too high, so stop (the schedule tries again).
+          if ! ours | jq -es 'length == 1 and (.[0] | type == "object" and length > 0 and all(.[]; type == "number" and . >= 0))' >/dev/null; then
+            echo "::error title=Real beta testers::$TEST_COUNTS is missing or damaged, so the testers can't be counted."
+            exit 1
+          fi
           ask() {
             title="Beta tester count reached 75: check before closing"
             open=$(gh issue list --state all --search "in:title \"$title\"" --json number --jq length 2>/dev/null || echo 0)
             [ "$open" != "0" ] && return 0
-            gh issue create --title "$title" --body "The public tester count reads $1 (tester-*.gif downloads in the usage release). Anyone can raise that count, so check that the testers are real (installs, feedback, ratings) before closing. To close the beta, run this workflow by hand (Actions, Close the beta when it's full, Run workflow) with close = yes." \
+            gh issue create --title "$title" --body "The tester count reads $1 (tester-*.gif downloads in the usage release, less your own installs and our own tests' counts in releases/usage-corrections.js). Anyone can raise that count, so check that the testers are real (installs, feedback, ratings) before closing. To close the beta, run this workflow by hand (Actions, Close the beta when it's full, Run workflow) with close = yes." \
               || echo "::warning title=Real beta testers::$1 counted. Couldn't open an issue; check, then run this workflow with close = yes."
           }
           for i in $(seq 1 10); do

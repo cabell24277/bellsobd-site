@@ -190,6 +190,7 @@
   </div>
 </main>
 <script src="releases/usage-model-names.js"></script>
+<script src="releases/usage-corrections.js"></script>
 <script>
 (function(){
   'use strict';
@@ -238,6 +239,10 @@
   // The platforms whose tester-<platform>.gif counts toward closing the beta (as beta-status.yml counts them).
   var BETA_PLATS = ['android', 'windows', 'iphone', 'msstore'];
   function less(n, m){ return Math.max(0, n - (m || 0)); }
+  // Counts our own automated tests sent by mistake on December 24, 2026 (releases/usage-corrections.js,
+  // which .github/workflows/beta-status.yml reads too). They are taken off as the counters are read,
+  // so every number on the page is without them. null when that file didn't load: the page says so.
+  var OURS = (typeof window.TEST_COUNTS === 'object' && window.TEST_COUNTS) || null, OURS_SENT = Date.UTC(2026, 11, 24, 19, 8);
 
   // ---- How the beta is used: the "usage" release. Each image's download count is one tally. ----
   // msstore is the Windows app from the Microsoft Store. Its testers count toward closing the beta too (owner, Dec 24).
@@ -502,10 +507,15 @@
     });
     return d;
   }
-  // Every image in the usage release, by name without ".gif" (as the job names them).
+  // Every image in the usage release, by name without ".gif" (as the job names them), less the
+  // counts our own tests sent (never below zero).
   function counters(assets){
     var c = map();
-    assets.forEach(function(as){ if (as && typeof as.name === 'string') c[as.name.replace(/\.gif$/, '')] = +as.download_count || 0; });
+    assets.forEach(function(as){
+      if (!as || typeof as.name !== 'string') return;
+      var name = as.name.replace(/\.gif$/, '');
+      c[name] = less(+as.download_count || 0, has(OURS, name) ? OURS[name] : 0);
+    });
     return c;
   }
   function use(c){
@@ -549,6 +559,8 @@
   // "Remember on this device" unticked, or when the browser can't save, they are kept for this
   // visit only (memSeen), and Lock forgets them.
   var keepHere = false, memSeen = null;
+  // Numbers marked as seen after our tests' counts were sent, and before the page left them out,
+  // still hold them. They are taken off here too, so they don't show as a drop.
   function readSeen(){
     if (memSeen) return memSeen;
     var s = null;
@@ -556,13 +568,14 @@
     if (!s || typeof s !== 'object' || typeof s.t !== 'number' || !s.n || typeof s.n !== 'object') return null;
     var n = map();
     Object.keys(s.n).forEach(function(k){ var v = s.n[k]; if (typeof v === 'number' && isFinite(v)) n[k] = v; });
+    if (OURS && !s.less && s.t > OURS_SENT) Object.keys(OURS).forEach(function(k){ if (has(n, 'use:' + k)) n['use:' + k] = less(n['use:' + k], OURS[k]); });
     return {t: s.t, n: n};
   }
   // at: when the numbers on the screen were loaded, not when the button was tapped.
   function markSeen(f, at){
     var n = map();
     Object.keys(f).forEach(function(k){ if (f[k]) n[k] = f[k]; });
-    if (keepHere && save(SEEN_NAME, JSON.stringify({t: at, n: n}))) { memSeen = null; return; }
+    if (keepHere && save(SEEN_NAME, JSON.stringify({t: at, n: n, less: !!OURS}))) { memSeen = null; return; }
     memSeen = {t: at, n: n, visit: true};
   }
   // Plain words for one number, and where it sorts in the list.
@@ -686,6 +699,8 @@
     if (d.moreModels) frag.appendChild(el('p', 'banner warn', 'There are more than ' + fmt(MODEL_PAGES * 100) + ' brand and model counters, and this page reads only that many, so some may be missing below.'));
     if (d.moreCounters) frag.appendChild(el('p', 'banner warn', 'There are more than ' + fmt(ASSET_PAGES * 100) + ' usage counters, and this page reads only that many, so some may be missing below.'));
 
+    if (d.c && !OURS) frag.appendChild(el('p', 'banner warn', 'The list of counts our own automated tests sent on December 24 couldn’t be loaded, so the app numbers below include them and read too high. Reload the page to try again.'));
+
     // Beta progress
     var beta = el('section', 'card'); beta.id = 'beta'; beta.setAttribute('aria-labelledby', 'beta-h');
     var bh = el('h2', null, 'Beta progress'); bh.id = 'beta-h'; bh.tabIndex = -1; beta.appendChild(bh);
@@ -697,8 +712,8 @@
       meter.setAttribute('role', 'progressbar'); meter.setAttribute('aria-label', 'Outside testers');
       meter.setAttribute('aria-valuemin', '0'); meter.setAttribute('aria-valuemax', String(LIMIT)); meter.setAttribute('aria-valuenow', String(Math.min(tt.outside, LIMIT)));
       meter.appendChild(fill); beta.appendChild(meter);
-      // Each platform's count as GitHub has it, then your own devices taken off, so the chips
-      // always add up to the number above (beta-status.yml takes it off the total the same way).
+      // Each platform's count as GitHub has it (less our own tests' counts), then your own devices
+      // taken off, so the chips always add up to the number above (beta-status.yml takes it off the total the same way).
       var chips = el('div', 'chips');
       function chip(label, value, after){ var c = el('span', 'chip', label + ' '); c.appendChild(el('b', null, value)); if (after) c.appendChild(document.createTextNode(after)); chips.appendChild(c); }
       BETA_PLATS.forEach(function(p){ chip(platName(p), fmt(u.n('tester-' + p))); });
@@ -706,6 +721,7 @@
       if (own) chip('Your own devices', '−' + fmt(own));
       beta.appendChild(chips);
       beta.appendChild(el('p', 'note', 'Your own iPhone and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that was used on a real car through a real adapter: the first live reading, single read, scan or report counts it, once. Builds up to 3.2.66 count it only when a scan finishes. Connecting alone and Demo Mode never count. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
+      if (OURS) beta.appendChild(el('p', 'note', 'Counts sent by our own automated tests on December 24 are left out of every number on this page.'));
     }
     frag.appendChild(beta);
 
