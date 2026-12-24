@@ -81,9 +81,25 @@
     </div>
     <div class="rels">
     <details class="rel" id="whats-new" open>
+      <summary>New features in 3.2.66 beta (Android build 66)</summary>
+      <p>Fixes and clearer answers for the Android app. The iPhone and Windows apps are not affected.</p>
+      <ul>
+          <li><strong>A second try for engine codes:</strong> if the car has a brief hiccup when the app asks for engine codes, the app asks once more. If they still can&#8217;t be read, it says so and never calls the car clean.</li>
+          <li><strong>Extra Ford tires are gone:</strong> the tire pressure page no longer shows two &#8220;inner&#8221; rear tires on Fords that can&#8217;t have dual rear wheels.</li>
+          <li><strong>Clearer tire pressure message:</strong> when the pressures seem to be on a second network your adapter can&#8217;t reach, the app says so in plain words instead of offering to read them again.</li>
+          <li><strong>Older codes, not active now:</strong> My Car lists these apart, each with its title and explanation. They happened at some point since the codes were last cleared, and they aren&#8217;t counted as problems.</li>
+          <li><strong>Better battery voltage:</strong> when the adapter&#8217;s reading and the car&#8217;s own are half a volt or more apart, the app uses the car&#8217;s. Before, it took a full volt.</li>
+          <li><strong>Clearer Ford answers:</strong> B1D06 names the left turn signal, B109B names the license plate light, and C1001 is explained as the backup camera.</li>
+          <li><strong>P0420 and P0430 (catalytic converter):</strong> a clearer tip about the federal emissions warranty, which may still cover the converter on a U.S. car (8 years or 80,000 miles, whichever comes first).</li>
+          <li><strong>Failure type 09</strong> on a code now reads &#8220;Component failure&#8221;.</li>
+          <li><strong>A more private diagnostic log:</strong> when the app checks which computers are there, the log hides what the car sends on its own, because on some cars that includes pieces of the VIN.</li>
+      </ul>
+      <p><strong>Updating from a version older than 3.2.65?</strong> Read the 3.2.65 notes below too. You&#8217;ll be asked once to accept the terms again.</p>
+    </details>
+    <details class="rel">
       <summary>New features in 3.2.65 beta (Android build 65, released Wednesday, December 23)</summary>
       <p>The first Android update since 3.1.2, so it brings what the Windows app got in 3.2 and 3.2.63, and more. The iPhone app is not affected.</p>
-      <p><strong>Known problem:</strong> on some Fords, the tire pressure page can show two extra &#8220;inner&#8221; rear tires at a low pressure, on a car that has only four tires. Ignore those two.</p>
+      <p><strong>Known problem, fixed in 3.2.66:</strong> on some Fords, the tire pressure page in 3.2.65 can show two extra &#8220;inner&#8221; rear tires at a low pressure, on a car that has only four tires. Update to 3.2.66 and they&#8217;re gone.</p>
       <ul>
           <li><strong>A clearer Pre-Purchase Report:</strong> what&#8217;s wrong in plain words, what to do next, and past problems that can be expensive. If the app couldn&#8217;t read the engine&#8217;s codes, the report says so and gives no score.</li>
           <li><strong>Clearer about what wasn&#8217;t read:</strong> if the engine, airbag or ABS computer didn&#8217;t give its codes, or the app knows it couldn&#8217;t read a car&#8217;s second network, it says so instead of &#8220;all clear&#8221;.</li>
