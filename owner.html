@@ -229,10 +229,11 @@
   // One check that the rating counter answered, made when it was set up (before any
   // iPhone build could rate).
   var OWN_RATED = {'up-iphone': 2}; // setup check + the developer's own iPhone thumbs up (2026-12-17)
-  // The owner's own iPhone install scanned a real car, so it isn't a tester (confirmed Dec 18).
+  // The owner's own installs scanned a real car, so they aren't testers: his iPhone (confirmed Dec 18)
+  // and the Windows beta and Windows Store installs on his PC (confirmed Dec 24).
   // Left out of the outside-tester number only. Keep in step with OWN_TESTERS in this
   // site's .github/workflows/beta-status.yml.
-  var OWN_TESTERS = 1;
+  var OWN_TESTERS = 3;
   // The platforms whose tester-<platform>.gif counts toward closing the beta (as beta-status.yml counts them).
   var BETA_PLATS = ['android', 'windows', 'iphone', 'msstore'];
   function less(n, m){ return Math.max(0, n - (m || 0)); }
@@ -672,15 +673,15 @@
       meter.setAttribute('role', 'progressbar'); meter.setAttribute('aria-label', 'Outside testers');
       meter.setAttribute('aria-valuemin', '0'); meter.setAttribute('aria-valuemax', String(LIMIT)); meter.setAttribute('aria-valuenow', String(Math.min(tt.outside, LIMIT)));
       meter.appendChild(fill); beta.appendChild(meter);
-      // Each platform's count as GitHub has it, then your own iPhone taken off, so the chips
+      // Each platform's count as GitHub has it, then your own devices taken off, so the chips
       // always add up to the number above (beta-status.yml takes it off the total the same way).
       var chips = el('div', 'chips');
       function chip(label, value, after){ var c = el('span', 'chip', label + ' '); c.appendChild(el('b', null, value)); if (after) c.appendChild(document.createTextNode(after)); chips.appendChild(c); }
       BETA_PLATS.forEach(function(p){ chip(platName(p), fmt(u.n('tester-' + p))); });
       var own = Math.min(OWN_TESTERS, tt.total);
-      if (own) chip('Your own iPhone', '−' + fmt(own));
+      if (own) chip('Your own devices', '−' + fmt(own));
       beta.appendChild(chips);
-      beta.appendChild(el('p', 'note', 'Your own iPhone is left out of this number but still appears in the iPhone column of the tables. An outside tester is an install that finished a scan of a real car through a real adapter. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
+      beta.appendChild(el('p', 'note', 'Your own iPhone and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that finished a scan of a real car through a real adapter. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
     }
     frag.appendChild(beta);
 
@@ -804,7 +805,7 @@
      'The iPhone file is replaced at the same link by each new build (from December 12, 2026, Eastern time), so its count covers every iPhone build together, new installs and updates alike.',
      'Home page visits counts how many times bellsobd.com was opened, not people (opening it twice counts twice). Your own visits count too, unless you turn them off for this device below.',
      'Thumbs up and down count the apps’ one-tap “How’s Bell’s OBD working for you?” (asked once per install). The setup check and your own iPhone thumbs up are left out.',
-     'App counts: each number is how many times a tiny image was downloaded, so the counts can’t be tied to a person or to each other. Only the outside-tester number leaves out your own iPhone. The apps know a car’s make group and model year, not its model, so models aren’t counted.',
+     'App counts: each number is how many times a tiny image was downloaded, so the counts can’t be tied to a person or to each other. Only the outside-tester number leaves out your own devices. The apps know a car’s make group and model year, not its model, so models aren’t counted.',
      'Totals only: GitHub keeps no history, so these are since the counts began. “Since you last looked” compares them with the numbers you last marked as seen on this device.'].forEach(function(t){ notes.appendChild(el('p', null, t)); });
     frag.appendChild(notes);
 

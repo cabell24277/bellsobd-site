@@ -44,8 +44,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CLOSE_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.close == 'yes' }}
-          # The owner's own iPhone install scanned a real car, so it isn't a tester.
-          OWN_TESTERS: '1'
+          # The owner's own installs scanned a real car, so they aren't testers:
+          # his iPhone, and the Windows beta and Windows Store installs on his PC.
+          OWN_TESTERS: '3'
         run: |
           closed() { grep -q '<html lang="en" data-beta="closed">' index.html; }
           # Assets are listed a page at a time, so a release with many counters is read in full.
