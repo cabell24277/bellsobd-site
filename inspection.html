@@ -7,7 +7,7 @@
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Used car check app: a report before you buy — Bell's OBD</title>
-<meta name="description" content="A used car check app: one tap checks for cleared codes, mileage that doesn't match, swapped computers and past faults, and lists what it couldn't check.">
+<meta name="description" content="A used car check app: it checks for cleared codes, mileage that doesn't match, swapped computers and past faults, and lists what it couldn't check.">
 <meta name="theme-color" content="#cf7718">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://bellsobd.com/inspection.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Used car check app: a report before you buy — Bell's OBD">
-<meta property="og:description" content="A used car check app: one tap checks for cleared codes, mileage that doesn't match, swapped computers and past faults, and lists what it couldn't check.">
+<meta property="og:description" content="A used car check app: it checks for cleared codes, mileage that doesn't match, swapped computers and past faults, and lists what it couldn't check.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/inspection.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-used-car.png">
@@ -25,6 +25,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<style>
+.ins-note{color:var(--muted);font-size:.92rem;max-width:62ch}
+.fold{max-width:68ch;margin-top:16px}
+.fold ul{margin:0 0 16px;padding-left:1.2em;display:grid;gap:7px;font-size:.95rem;color:var(--muted)}
+.fold li strong{color:var(--fg)}
+.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.checks-two{align-items:start}
+.checks-two .col p{margin-top:12px;font-size:.96rem}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,14 +81,13 @@
   <div class="wrap">
     <div class="sec-head" style="max-width:56ch">
       <span class="eyebrow">Pre-Purchase Report · used car check app</span>
-      <h1>One tap at the lot. A report you can negotiate with.</h1>
-      <p>Tap <strong>Check this car</strong>. The app scans the car's computers for what a walk-around can't show: cleared codes, mileage that doesn't match, swapped computers and past faults. Then it tells you plainly what it found, and what it couldn't check.</p>
+      <h1>Check a used car before you buy it.</h1>
+      <p>Plug in and tap <strong>&#8220;Check this car&#8221;</strong>. The app reads the car&#8217;s computers for what a walk-around can&#8217;t show: cleared codes, mileage that doesn&#8217;t match, swapped computers and past faults. Then it tells you what it found, and what it couldn&#8217;t check.</p>
       <div class="cta-row" style="margin:18px 0 6px">
         <a class="btn-primary" href="download.html">Get the free app</a>
         <a class="btn-second" href="demo.html">Try the demo first</a>
       </div>
-      <p style="font-size:.92rem;color:var(--muted)"><strong>No adapter yet?</strong> Order one now (<a href="adapter.html">which one to get</a>) and try the <a href="demo.html">demo</a> while you wait. When it arrives, practice on your own car first, so you know how it works before you look at a car you might buy. <a href="download.html#no-adapter">The full plan</a>.</p>
-      <p style="font-size:.92rem;color:var(--muted)">Going somewhere with no signal? On Android, open the app once on Wi-Fi or mobile data before you go: the beta from this site must check for updates at least once every 20 uses. The Windows app from the Microsoft Store doesn&#8217;t need this. <a href="faq.html#internet">Does it need the internet?</a></p>
+      <p class="ins-note">Free during the beta, with no card. Install now and you keep every feature free forever. The adapter is sold separately.</p>
     </div>
     <div class="rep-grid">
       <figure class="rep" aria-label="Sample Pre-Purchase Report">
@@ -97,54 +105,86 @@
       <div class="col">
         <h2 class="h3-size">What you walk away with</h2>
         <ul class="ticks">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A verdict and a score</strong>, with what matters most at the top and each finding in plain English.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>What it couldn't check, on its own list.</strong> A computer that didn't answer is never counted as healthy.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Questions to ask the seller</strong> about what it found.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A PDF to negotiate with</strong>, showing the dash mileage, the VIN on the title and the asking price.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A Carfax link with the VIN filled in</strong>, for the accident and ownership history a scan can't see. Carfax charges for its reports; I'm not affiliated.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A verdict and a score.</strong> What matters most is at the top, and each finding is in plain English.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Questions to ask the seller</strong> about what it found.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A PDF to negotiate with.</strong> It shows the dash mileage, the VIN (vehicle ID number) on the title and the asking price.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A Carfax link with the VIN filled in</strong>, for the accident and ownership history a scan can't see. Carfax charges for its reports; I'm not affiliated.</span></li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="score">
+<section id="steps" class="alt" aria-labelledby="steps-h">
   <div class="wrap">
-    <div class="sec-head" style="max-width:62ch">
-      <span class="eyebrow">What the score means</span>
-      <h2>The score counts the problems found. It isn't a grade for the car.</h2>
-    </div>
-    <div class="col" style="margin-top:20px;max-width:68ch">
-      <ul class="ticks">
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>It only counts what was found.</strong> Every car starts at 100; a serious finding takes off 30, a concern 12, an item to watch 4. The report prints the math.</span></li>
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Missing is not the same as good.</strong> Anything the app couldn't read goes under "Not checked: missing information" and doesn't change the score either way. The report says how many checks the score rests on.</span></li>
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>No codes, no score.</strong> If the app couldn't read trouble codes from any of the car's computers, there's no score at all. A computer that couldn't be read is listed under "Not checked".</span></li>
-        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>The worst finding sets the verdict.</strong> One serious finding means "Serious concerns", whatever the number.</span></li>
-      </ul>
-      <p style="margin-top:14px">The score is not a guarantee that the car is mechanically sound. <a href="sample-report.html">See a full sample report</a>, explained line by line.</p>
-    </div>
+    <span class="eyebrow">Before you go, and at the car</span>
+    <h2 id="steps-h">Here&#8217;s how to run it.</h2>
+    <ol class="hsteps">
+      <li><strong>Get set at home.</strong> Get the app and <a href="adapter.html">an adapter</a>. How far it reaches into ABS and airbags depends on the car and the adapter. Practice on your own car first. <a href="download.html#no-adapter">The full plan</a></li>
+      <li><strong>No signal at the lot?</strong> On Android, open the app once with a signal before you go. The beta from this site checks for updates at least once every 20 uses. The Windows app from the Microsoft Store doesn&#8217;t need this. <a href="faq.html#internet">Why</a></li>
+      <li><strong>Test drive, then check.</strong> Leave the engine warm and running. Tap &#8220;Buying this car? Check it&#8221; and &#8220;Check this car&#8221;. It takes a minute or two.</li>
+      <li><strong>Read it, ask, then see a mechanic.</strong> The report gives you the questions. Have a mechanic you choose inspect the car before you buy.</li>
+    </ol>
   </div>
 </section>
 
-<section id="checks" class="alt">
+<section id="checks" aria-labelledby="checks-h">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">In detail</span>
-      <h2>What it checks.</h2>
-    </div>
-    <div class="col" style="margin-top:24px">
+    <span class="eyebrow">What it checks</span>
+    <h2 id="checks-h">It reads the car&#8217;s computers. You and a mechanic check the rest.</h2>
+    <div class="split checks-two">
+      <div class="col">
+        <h3>The scan reads</h3>
         <ul class="ticks">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Codes wiped before the sale.</strong> Miles driven since the codes were cleared, and unfinished emissions self-checks.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Test drive it first.</strong> Many self-checks only finish after the car has been driven. If they haven&#8217;t finished, the report says so. They usually finish after a few days of normal city and highway driving.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Mileage the computers remember</strong>, on cars that store it, to compare with the dash and title.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>The VIN in each computer.</strong> A swapped engine or transmission computer can carry a different VIN than the car.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Past faults.</strong> Old trouble codes the airbag, ABS, transmission and body computers still remember, including codes for a recorded crash.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>How the engine is running.</strong> Fuel mixture (fuel trims), coolant temperature, the engine computer&#8217;s own test results, misfires by cylinder and charging voltage.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Engine hours against the miles.</strong> On cars that report them, spots a fleet or police vehicle that idled for thousands of hours.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Diesels.</strong> Exhaust filter codes, exhaust fluid (DEF) and exhaust sensor (NOx) codes, the DEF level, and a flag when a newer diesel may have had its filter removed.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Your own walk-through.</strong> What a scan can&#8217;t see, in the order you walk around the car: paperwork, body, tires and brakes, frame and leaks underneath, under the hood, inside, start-up and the test drive. One tap fits it to the exact model, so electric cars, hybrids, diesels, pickups, four-wheel drive and convertibles get the checks that apply. The parts owners of that model complain about most to NHTSA, the U.S. safety agency, are marked. If the check engine light went out on the dash but the engine computer says it&#8217;s on, the report flags it as a hidden light.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Signs the codes were cleared recently.</strong> Miles driven since the clear, and unfinished emissions self-checks. If they haven&#8217;t finished, the report says so. They usually finish after a few days of normal city and highway driving, and one unfinished check proves little.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Mileage the computers remember</strong>, on cars that store it, to compare with the dash and title.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>The VIN in each computer.</strong> A swapped engine or transmission computer can carry a different VIN than the car.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Past faults.</strong> Old trouble codes the airbag, ABS, transmission and body computers still remember, including codes for a recorded crash.</span></li>
         </ul>
-        <p style="font-size:.82rem;color:var(--muted);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">A scan can't see brakes, tires, rust, frame or flood damage. The walk-through shows you what to look for, the report lists anything it couldn't check, and a mechanic should still look at the car. Everything is free during the beta. A paid version, Pro, comes with the final release, and if you install during the beta, you keep every feature free forever. After the final release, running and reading the Pre-Purchase Report stays free. Saving the PDF, clearing codes, live data and repair guides are Pro features: 6 free uses in total, then Pro Yearly ($14.99 a year, renews until you cancel), Lifetime Pro ($29.99 once) or the 30-day Car Shopper Pass ($6.99, never renews). <a href="pricing.html">Pricing</a></p>
+      </div>
+      <div class="col">
+        <h3>You and a mechanic look at</h3>
+        <p>A scan can&#8217;t see brakes, tires, rust, frame damage or flood damage. The app shows you what to look for, in the order you walk around the car: paperwork, body, tires and brakes, frame and leaks underneath, under the hood, inside, start-up and the test drive.</p>
+        <p>It can fit the list to the exact model, so electric cars, hybrids, diesels, pickups, four-wheel drive and convertibles get the checks that apply. It marks the parts owners of that model complain about most to NHTSA, the U.S. safety agency.</p>
+      </div>
+    </div>
+    <details class="fold">
+      <summary>What else it looks at</summary>
+      <ul>
+        <li><strong>How the engine is running.</strong> Fuel mixture (fuel trims), coolant temperature, the engine computer&#8217;s own test results, misfires by cylinder and charging voltage.</li>
+        <li><strong>Engine hours against the miles.</strong> On cars that report them, it spots a fleet or police vehicle that idled for thousands of hours.</li>
+        <li><strong>Diesels.</strong> Exhaust filter codes, exhaust fluid (DEF) and exhaust sensor (NOx) codes, and the DEF level. It also flags a newer diesel that may have had its filter removed.</li>
+        <li><strong>A hidden light.</strong> If the check engine light went out on the dash but the engine computer says it&#8217;s on, the report flags it.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="score" class="alt" aria-labelledby="score-h">
+  <div class="wrap">
+    <span class="eyebrow">What the score means</span>
+    <h2 id="score-h">The score counts the problems found. It isn&#8217;t a grade for the car.</h2>
+    <p class="hp-wide">It isn&#8217;t a guarantee that the car is mechanically sound, and it never tells you to buy. That&#8217;s your call.</p>
+    <div class="col" style="margin-top:20px;max-width:68ch">
+      <ul class="ticks" style="margin-top:0">
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Every car starts at 100.</strong> A serious finding takes off 30, a concern 12, an item to watch 4. The report prints the math.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Missing is never counted as good.</strong> Anything the app couldn&#8217;t read goes under &#8220;Not checked: missing information&#8221; and doesn&#8217;t change the score. The report says how many checks the score rests on.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>No codes read, no score.</strong> If the app couldn&#8217;t read trouble codes from any of the car&#8217;s computers, there&#8217;s no score at all.</span></li>
+        <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>The worst finding sets the verdict.</strong> One serious finding means &#8220;Serious concerns&#8221;, whatever the number.</span></li>
+      </ul>
+    </div>
+    <p class="hp-wide"><a href="sample-report.html">See a full sample report, explained line by line →</a></p>
+  </div>
+</section>
+
+<section id="ready" aria-labelledby="ready-h">
+  <div class="wrap">
+    <h2 id="ready-h">Ready when you are.</h2>
+    <p class="hp-wide">It runs on Android 7 or newer, or Windows 10 or 11. The iPhone app is a private beta: <a href="iphone.html">email me to join</a>.</p>
+    <p class="hp-wide">A paid version, Pro, comes with the final release. After the final release, running and reading the Pre-Purchase Report stays free. Saving the PDF, clearing codes, live data and repair guides are Pro features: 6 free uses in total, then Pro Yearly ($14.99 a year, renews until you cancel), Lifetime Pro ($29.99 once) or the 30-day Car Shopper Pass ($6.99, never renews). <a href="pricing.html">Pricing</a></p>
+    <div class="cta-row">
+      <a class="btn-primary" href="download.html">Get the free app</a>
+      <a class="btn-second" href="demo.html">Try the demo first</a>
     </div>
   </div>
 </section>
@@ -152,12 +192,8 @@
 <section class="next" aria-label="Where to go next">
   <div class="wrap">
     <div class="more-grid">
-      <a class="more" href="demo.html"><strong>Try it in the demo</strong><span>Run a made-up check in your browser.</span></a>
-      <a class="more" href="download.html"><strong>Get the free app</strong><span>Free during the beta. Windows from the Microsoft Store, Android beta, iPhone by email.</span></a>
-      <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>Reaching ABS and airbags depends on it.</span></a>
-      <a class="more" href="sample-report.html"><strong>A full sample report</strong><span>Every line the app writes, explained.</span></a>
       <a class="more" href="guide-check-used-car.html"><strong>Checking a used car</strong><span>A step-by-step list before you buy.</span></a>
-      <a class="more" href="guide-cleared-codes.html"><strong>Was the light cleared?</strong><span>How to tell if a seller cleared the check engine light.</span></a>
+      <a class="more" href="guide-cleared-codes.html"><strong>Was the light cleared?</strong><span>The signs a scan can read.</span></a>
       <a class="more" href="guide-mileage.html"><strong>Check the mileage</strong><span>What the car's computers remember vs. the odometer.</span></a>
     </div>
   </div>
