@@ -72,18 +72,18 @@
   <div class="wrap guide">
     <div class="sec-head">
       <span class="eyebrow">Data sources</span>
-      <h1>Manufacturer readings and where they come from</h1>
+      <h1>The extra readings, and where they come from.</h1>
     </div>
     <div class="answer">
       <p><strong>In short:</strong> besides the standard OBD-II sensors, the app asks some makes&#8217; computers for a few extra readings, such as transmission fluid temperature or each tire&#8217;s pressure. Car makers don&#8217;t publish these requests, so each one comes from public sources. This page lists every one the app uses.</p>
-      <p>Checking a used car? You can skip this page. It&#8217;s for anyone who wants to see where each extra reading comes from. <a href="inspection.html">What the used-car check looks at</a>.</p>
+      <p>Checking a used car? You can skip this page. <a href="inspection.html">See what the used-car check looks at</a>.</p>
     </div>
 
-    <h2>How to read the tables</h2>
+    <h2>How to read the tables.</h2>
     <ul>
-      <li><strong>Read-only.</strong> Every reading only reads a value. None changes anything in the car.</li>
+      <li><strong>Read-only.</strong> None of these requests changes anything in the car.</li>
       <li><strong>Confirmed</strong> means at least two independent public sources agree on it. Entries marked <em>not yet confirmed</em> are shown in the app with &#8220;(unconfirmed)&#8221; after the name.</li>
-      <li>The app shows a value only when the car answers and the result is believable, and converts it to the units you chose. The raw reply goes to the diagnostic log, so it can be checked against the dashboard.</li>
+      <li>The app shows a value only when the car answers and the result is believable. It uses the units you chose. The raw reply goes to the diagnostic log, so it can be checked against the dashboard.</li>
       <li>The Ford values and the tire pressures are in every current version. The values for other makes are new in 3.2, in the Android beta (from 3.2.63) and the Windows app from the Microsoft Store.</li>
     </ul>
 
@@ -120,7 +120,7 @@
     <p>Sources: <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a> (several models per make), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi</a> and <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_</a> (Ford), <a href="https://github.com/meatpiHQ/wican-fw/tree/main/vehicle_profiles" target="_blank" rel="noopener">WiCAN vehicle profiles</a> (Ford, GM, Hyundai and Kia, Subaru), <a href="https://github.com/jtn0123/VoltTracker/blob/main/mobile/android/app/src/main/kotlin/com/volttracker/obdpoc/BcmTirePressure.kt" target="_blank" rel="noopener">VoltTracker</a> (GM), <a href="https://github.com/huhwhatbruh/HondaDiagnosticSuite" target="_blank" rel="noopener">HondaDiagnosticSuite</a> (Honda), <a href="https://github.com/nickn17/evDash/blob/master/src/CarKiaEniro.cpp" target="_blank" rel="noopener">evDash</a> (Kia) and <a href="https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3" target="_blank" rel="noopener">OVMS</a> (Hyundai and Kia, Jaguar and Land Rover). Where the sources disagree which rear tire is which, the app doesn&#8217;t name the side.</p>
 
     <h2 id="other-makes">Other makes: extra values (new in 3.2)</h2>
-    <p>All confirmed by two independent sources, named under each table.</p>
+    <p>Two independent sources confirm each one, named under its table.</p>
     <h3>GM (Chevrolet, GMC, Buick, Cadillac)</h3>
     <div class="tbl"><table>
       <tr><th>Reading</th><th>Unit</th></tr>
@@ -163,7 +163,7 @@
     <h2 id="license">License and credit</h2>
     <p>Some manufacturer readings use data from <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a>, the open community database of vehicle signals, licensed CC BY-SA 4.0. Thank you to OBDb and to everyone who shared the other sources named above.</p>
     <p>This list, and the readings in the app that come from OBDb, are shared under the same license, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0): you may copy and adapt it if you credit Bell&#8217;s OBD and OBDb and share your version under the same terms. The rest of this website and the apps are not covered by this license.</p>
-    <p>Spotted a reading that&#8217;s wrong for your car? Turn on the diagnostic log, read the values, and send the log to <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</p>
+    <p>Spotted a reading that&#8217;s wrong for your car? Turn on the diagnostic log and read the values. Then send the log to <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</p>
   </div>
 </section>
 

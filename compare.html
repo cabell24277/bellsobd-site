@@ -39,6 +39,11 @@
   .limits{margin-top:30px;max-width:72ch}
   .limits h2{font-size:1.2rem}
   .limits ul{margin:12px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:7px}
+  .cmpjump{margin-top:16px;max-width:70ch;font-size:.95rem}
+  .cmpfold{margin-top:18px}
+  .cmpfold summary{padding:10px 0;cursor:pointer;font-weight:600}
+  .cmpfold summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .cmpfold .cmpwrap{margin-top:12px}
   section.cmpnotes{padding-block:clamp(24px,4vw,36px)}
   section.cmpnotes .cmpnote:first-child{margin-top:0}
   @media (max-width:640px){table.cmp.cmp6,table.cmp.tested{min-width:0}.cmp.cmp6 tbody th,.cmp.tested tbody th{width:auto}}
@@ -90,13 +95,14 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">How it compares</span>
-      <h1>Checking a used car? How the scanner apps compare.</h1>
-      <p>Bell's OBD next to five well-known scanner apps, starting with what matters most when you&#8217;re buying a used car. Carly and FIXD are subscription apps, OBD Fusion is a paid app with paid add-ons, BlueDriver&#8217;s app is free and works with its own sensor, sold separately, and Car Scanner is free, with a Pro upgrade.</p>
+      <h1>Checking a used car? Here&#8217;s how the scanner apps compare.</h1>
+      <p>Bell's OBD next to five well-known scanner apps, starting with what matters most when you&#8217;re buying a used car.</p>
     </div>
     <p class="cmpdisc"><strong>I make Bell&#8217;s OBD,</strong> so I&#8217;m a competitor of every app on this page. What I say about the others is what their listings and websites said on the date below; check each one yourself.</p>
+    <p class="cmpjump">Go to: <a href="#used-car">the used-car check</a>, <a href="#scanning">adapters and cost</a>, <a href="#ahead">where others are ahead</a>, <a href="#limits">what Bell&#8217;s OBD doesn&#8217;t do</a> or <a href="#tested">cars it&#8217;s been tested on</a>.</p>
 
-    <h2 class="cmph2" id="used-car">Used-car check, side by side</h2>
-    <p class="cmplead">Each part of a used-car check on its own line. &#8220;Not listed&#8221; means I didn&#8217;t find it in that app&#8217;s store listing or on its maker&#8217;s website; the app may still do it.</p>
+    <h2 class="cmph2" id="used-car">The used-car check, side by side.</h2>
+    <p class="cmplead">Each row is one part of a used-car check. &#8220;Not listed&#8221; means I didn&#8217;t find it in that app&#8217;s store listing or on its maker&#8217;s website. The app may still do it.</p>
     <div class="cmpwrap" role="region" aria-label="Used-car check features, side by side" tabindex="0">
       <table class="cmp cmp6">
         <thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col" class="us">Bell's OBD</th><th scope="col">Carly<br><small>Subscription</small></th><th scope="col">FIXD<br><small>Subscription</small></th><th scope="col">OBD Fusion<br><small>Paid app with paid add-ons</small></th><th scope="col">BlueDriver<br><small>Free app; needs its own sensor</small></th><th scope="col">Car Scanner<br><small>Free, with a Pro upgrade</small></th></tr></thead>
@@ -104,7 +110,7 @@
         <tr><th scope="row">Recently cleared codes and unfinished emissions self-checks (readiness)</th><td class="us" data-l="Bell's OBD"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Yes"><path d="M4 10.5l4 4 8-9"/></svg><span>Miles and warm-ups since the codes were cleared, and which self-checks haven&#8217;t finished, flagged in the report</span></td><td data-l="Carly"><span>Lists a used-car check in its paid yearly license; doesn&#8217;t say whether it flags recently cleared codes. Lists an emission check in its free plan</span></td><td data-l="FIXD"><span>Its App Store release notes list a Buyer&#8217;s Guide that includes &#8220;recently cleared codes&#8221;; its listings don&#8217;t say which plan includes it. Emissions Pre-Check is in Premium</span></td><td data-l="OBD Fusion"><span>None listed. It shows emissions readiness, which you can read yourself</span></td><td data-l="BlueDriver"><span>None listed in its app listing. It shows smog readiness, which you can read yourself. BlueDriver MAX, a separate device and subscription for dealers and other businesses, is marketed for used-vehicle inspection</span></td><td data-l="Car Scanner"><span>None listed. It has an emissions-readiness check, which you can read yourself</span></td></tr>
         <tr><th scope="row">Mileage that doesn&#8217;t add up (odometer check)</th><td class="us" data-l="Bell's OBD"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Yes"><path d="M4 10.5l4 4 8-9"/></svg><span>Compares the mileage the car&#8217;s computers store (on cars that store it) with the dash odometer you type in. Also checks it against the last reading on a history report, if you enter one</span></td><td data-l="Carly"><span>Lists &#8220;detect mileage manipulation&#8221; in its paid yearly license</span></td><td data-l="FIXD"><span>Its release notes list &#8220;enhanced mileage verification and guidance&#8221;; plan not stated</span></td><td data-l="OBD Fusion"><span>None listed. Its website lists the odometer reading among the data it can show, on cars that report it</span></td><td data-l="BlueDriver"><span>Not listed</span></td><td data-l="Car Scanner"><span>Not listed</span></td></tr>
         <tr><th scope="row">A hidden check engine light (on in the engine computer, out on the dash)</th><td class="us" data-l="Bell's OBD"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Yes"><path d="M4 10.5l4 4 8-9"/></svg><span>Reads whether the engine computer has the check engine light on. If you mark the dash lights OK in the walk-through while the computer has it on, the report flags it. Other lights: checked by eye in the walk-through</span></td><td data-l="Carly"><span>Not listed</span></td><td data-l="FIXD"><span>Lists explaining and clearing the check engine light; a check for a hidden light isn&#8217;t listed</span></td><td data-l="OBD Fusion"><span>Lists reading and clearing the check engine light (MIL); a check for a hidden light isn&#8217;t listed</span></td><td data-l="BlueDriver"><span>Lists reading and clearing check engine codes; a check for a hidden light isn&#8217;t listed</span></td><td data-l="Car Scanner"><span>Lists reading codes when the check engine light is on; a check for a hidden light isn&#8217;t listed</span></td></tr>
-        <tr><th scope="row">A walk-around checklist for what a scan can&#8217;t see</th><td class="us" data-l="Bell's OBD"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Yes"><path d="M4 10.5l4 4 8-9"/></svg><span>In the order you walk around the car: paperwork, body, tires and brakes, underneath, under the hood, inside, start-up and the test drive. With the VIN (read from the car or typed in from the title) and an internet connection, one tap asks NHTSA for the exact model and fits the checks to it</span></td><td data-l="Carly"><span>Not listed</span></td><td data-l="FIXD"><span>Its release notes list a pre-purchase checklist in the Buyer&#8217;s Guide; plan not stated</span></td><td data-l="OBD Fusion"><span>Not listed</span></td><td data-l="BlueDriver"><span>Not listed</span></td><td data-l="Car Scanner"><span>Not listed</span></td></tr>
+        <tr><th scope="row">A walk-around checklist for what a scan can&#8217;t see</th><td class="us" data-l="Bell's OBD"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Yes"><path d="M4 10.5l4 4 8-9"/></svg><span>In the order you walk around the car: paperwork, body, tires and brakes, underneath, under the hood, inside, start-up and the test drive. With the VIN (read from the car or typed in from the title) and an internet connection, the app can ask NHTSA for the exact model and fit the checks to it</span></td><td data-l="Carly"><span>Not listed</span></td><td data-l="FIXD"><span>Its release notes list a pre-purchase checklist in the Buyer&#8217;s Guide; plan not stated</span></td><td data-l="OBD Fusion"><span>Not listed</span></td><td data-l="BlueDriver"><span>Not listed</span></td><td data-l="Car Scanner"><span>Not listed</span></td></tr>
         <tr><th scope="row">A report to show the seller or a mechanic (PDF)</th><td class="us" data-l="Bell's OBD"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Yes"><path d="M4 10.5l4 4 8-9"/></svg><span>A PDF with what it found, what it couldn&#8217;t check and questions for the seller. Saving the PDF is part of Pro; everything is free during the beta</span></td><td data-l="Carly"><span>Not listed</span></td><td data-l="FIXD"><span>Lists scan reports in the app; its listings don&#8217;t say whether you can save or share one as a PDF. No used-car report listed</span></td><td data-l="OBD Fusion"><span>Lists a full diagnostic report you can save and send to a mechanic; no used-car report listed</span></td><td data-l="BlueDriver"><span>Lists Repair Reports for trouble codes; no used-car report listed</span></td><td data-l="Car Scanner"><span>Not listed</span></td></tr>
         <tr><th scope="row">Vehicle history (accidents, owners) from the VIN</th><td class="us" data-l="Bell's OBD"><span>No history report of its own. Opens Carfax&#8217;s order page with the VIN filled in (Carfax charges), and checks what you mark from a history report against the scan</span></td><td data-l="Carly"><span>Not listed</span></td><td data-l="FIXD"><span>Lists a Vehicle History Report in Premium</span></td><td data-l="OBD Fusion"><span>Not listed</span></td><td data-l="BlueDriver"><span>Not listed</span></td><td data-l="Car Scanner"><span>Not listed</span></td></tr>
         <tr><th scope="row">What the car is worth (value estimate)</th><td class="us" data-l="Bell's OBD"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" aria-label="No"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><span>No. The app doesn&#8217;t estimate what a car is worth</span></td><td data-l="Carly"><span>Not listed</span></td><td data-l="FIXD"><span>Its FAQ lists &#8220;See what your car is worth&#8221; as free, and its release notes put vehicle value in the Buyer&#8217;s Guide</span></td><td data-l="OBD Fusion"><span>Not listed</span></td><td data-l="BlueDriver"><span>Not listed</span></td><td data-l="Car Scanner"><span>Not listed</span></td></tr>
@@ -112,7 +118,7 @@
       </table>
     </div>
 
-    <h2 class="cmph2" id="scanning">Scanning, adapters and cost</h2>
+    <h2 class="cmph2" id="scanning">Scanning, adapters and cost.</h2>
     <div class="cmpwrap" role="region" aria-label="Comparison with other scanner apps" tabindex="0">
       <table class="cmp cmp6">
         <thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col" class="us">Bell's OBD</th><th scope="col">Carly<br><small>Subscription</small></th><th scope="col">FIXD<br><small>Subscription</small></th><th scope="col">OBD Fusion<br><small>Paid app with paid add-ons</small></th><th scope="col">BlueDriver<br><small>Free app; needs its own sensor</small></th><th scope="col">Car Scanner<br><small>Free, with a Pro upgrade</small></th></tr></thead>
@@ -128,20 +134,25 @@
       </table>
     </div>
 
-    <p class="cmpnote"><strong>Where others are still ahead:</strong> some read more of each brand's own data, run more of the car's built-in tests or can change car settings (coding). Carly lists coding in its paid license, and Car Scanner lists coding for some Volkswagen group, Toyota and Lexus models. Bell's OBD doesn't do those yet, and I'd rather tell you now than after you've paid. For coding, the app points you to a tool that does it: FORScan for Ford, Lincoln, Mercury and Mazda, VCDS for Volkswagen and Audi, and BimmerCode for BMW and MINI. Car Scanner also works with a standard adapter, and it&#8217;s free to start. FIXD lists an estimate of what a car is worth; Bell&#8217;s OBD doesn&#8217;t estimate a car&#8217;s value.</p>
+    <h2 class="cmph2" id="ahead">Where others are still ahead.</h2>
+    <p class="cmplead">Some read more of each brand&#8217;s own data, run more of the car&#8217;s built-in tests or can change car settings (coding). Bell&#8217;s OBD doesn&#8217;t do those yet, and I&#8217;d rather tell you now than after you&#8217;ve paid.</p>
+    <p class="cmplead">Carly lists coding in its paid license. Car Scanner lists coding for some Volkswagen group, Toyota and Lexus models. It also works with a standard adapter, and it&#8217;s free to start. FIXD lists an estimate of what a car is worth. Bell&#8217;s OBD doesn&#8217;t estimate a car&#8217;s value.</p>
+    <p class="cmplead">Need coding? The app points you to a tool that does it: FORScan for Ford, Lincoln, Mercury and Mazda, VCDS for Volkswagen and Audi, and BimmerCode for BMW and MINI.</p>
 
     <div class="callout limits" id="limits">
-      <h2>What Bell&#8217;s OBD doesn&#8217;t do</h2>
+      <h2>What Bell&#8217;s OBD doesn&#8217;t do.</h2>
       <ul>
+        <li>A scan can&#8217;t see brakes, tires, rust, frame damage or flood damage. The walk-through shows you what to look for.</li>
         <li>It doesn&#8217;t replace a mechanic&#8217;s inspection. Scan the cars you&#8217;re serious about. Pay a mechanic for the one you&#8217;re about to buy.</li>
-        <li>A scan can&#8217;t see brakes, tires, rust, frame or flood damage. The walk-through shows you what to look for, and a mechanic should still look at the car.</li>
-        <li>It doesn&#8217;t do coding or most of the tests only the maker&#8217;s own tools run. For coding, it points you to FORScan, VCDS or BimmerCode.</li>
-        <li>It can&#8217;t guarantee that a car is mechanically sound.</li>
-        <li>The score counts the problems found. It isn&#8217;t a grade, and it never tells you to buy.</li>
-        <li>Not every computer on every car answers. A computer that didn&#8217;t answer is listed as not checked, never counted as healthy.</li>
-        <li>It doesn&#8217;t estimate what a car is worth.</li>
+        <li>The score counts the problems found. It isn&#8217;t a guarantee that a car is mechanically sound, and it never tells you to buy. That&#8217;s your call.</li>
+        <li>Not every computer on every car answers. One that didn&#8217;t answer is listed as not checked, never counted as good.</li>
+        <li>It doesn&#8217;t do coding, or most of the tests only the maker&#8217;s own tools run.</li>
         <li>An OBD-II adapter is required and sold separately.</li>
       </ul>
+    </div>
+    <div class="cta-row">
+      <a class="btn-primary" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
+      <a class="btn-second" href="demo.html">Try the demo first <span class="cta-sub">no car needed</span></a>
     </div>
 
   </div>
@@ -149,8 +160,10 @@
 
 <section id="tested" class="alt">
   <div class="wrap">
-    <h2 class="cmph2 first">Tested on real cars</h2>
-    <p class="cmplead">These are results from real cars that I or my testers scanned with Bell&#8217;s OBD: that car, that adapter, that build. They aren&#8217;t a promise for every car, and yours may answer differently. A car that isn&#8217;t here or in the list on the adapter page hasn&#8217;t been tested yet: how it works on that car is unknown until someone scans it. Vgate gave me some of the adapters used here.</p>
+    <h2 class="cmph2 first">Tested on real cars.</h2>
+    <p class="cmplead">These are results from real cars that I or my testers scanned with Bell&#8217;s OBD: that car, that adapter, that build. They aren&#8217;t a promise for every car, and yours may answer differently. If a car isn&#8217;t here or on the <a href="adapter.html#tested">adapter page</a>, it hasn&#8217;t been tested yet. How the app works on it is unknown until someone scans it. Vgate gave me some of the adapters used here.</p>
+    <details class="cmpfold">
+    <summary>See all five cars: what worked and what didn&#8217;t</summary>
     <div class="cmpwrap" role="region" aria-label="Cars Bell's OBD was tested on" tabindex="0">
       <table class="cmp tested">
         <thead><tr><th scope="col">Vehicle</th><th scope="col">Adapter and connection</th><th scope="col">App and platform, test date</th><th scope="col">Modules that answered</th><th scope="col">Checked and working</th><th scope="col">Known limits</th></tr></thead>
@@ -163,8 +176,9 @@
         </tbody>
       </table>
     </div>
+    </details>
 
-    <p class="cmpnote">Other cars it&#8217;s been run on, with the adapter used, are on the <a href="adapter.html#tested">adapter page</a>. Scanned a car? Please send me what happened: tap Send feedback in the app, or email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>. On this page I leave out VINs, mileage, names and where a car was scanned.</p>
+    <p class="cmpnote">Scanned a car? Tell me how it went. Tap &#8220;Send feedback&#8221; in the app, or email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>. On this page I leave out VINs, mileage, names and where a car was scanned.</p>
   </div>
 </section>
 
