@@ -60,6 +60,24 @@ jobs:
             echo "releases/usage-counters.txt may not hold brand- or model- names." >&2; exit 1
           fi
 
+          # listing <release id>: have.txt gets the names of the release's files. A file on the wanted
+          # list (want.txt) that never finished uploading and has no downloads is removed first, so it
+          # is uploaded afresh: no count is lost. No other file is ever removed.
+          listing() {
+            gh api --paginate "repos/$REPO/releases/$1/assets?per_page=100" --jq '.[] | [.id, .state, .download_count, .name] | @tsv' > assets.tsv
+            awk -F '\t' '$2 == "uploaded" || $3 != 0 { print $4 }' assets.tsv | sort > have.txt
+            awk -F '\t' '$2 != "uploaded" && $3 == 0 { print $1 "\t" $4 }' assets.tsv > broken.txt
+            local aid name
+            while IFS="$(printf '\t')" read -r aid name; do
+              if grep -q -x -F "$name" want.txt; then
+                gh api -X DELETE "repos/$REPO/releases/assets/$aid"
+              else
+                echo "$name" >> have.txt
+              fi
+            done < broken.txt
+            sort -o have.txt have.txt
+          }
+
           # setup <release tag> <list> <title> <notes>
           setup() {
             local tag="$1" list="$2" title="$3" notes="$4"
@@ -68,9 +86,9 @@ jobs:
                 --title "$title" --notes "$notes"
               echo "Release $tag created." | tee -a "$GITHUB_STEP_SUMMARY"
             fi
-            gh api --paginate "repos/$REPO/releases/tags/$tag" --jq .id > id.txt
-            gh api --paginate "repos/$REPO/releases/$(cat id.txt)/assets?per_page=100" --jq '.[].name' | sort > have.txt
+            gh api "repos/$REPO/releases/tags/$tag" --jq .id > id.txt
             sed 's/$/.gif/' "$list" | sort -u > want.txt
+            listing "$(cat id.txt)"
             comm -13 have.txt want.txt > missing.txt
             local n; n=$(wc -l < missing.txt)
             if [ "$n" = "0" ]; then echo "$tag: all $(wc -l < want.txt) counters exist." | tee -a "$GITHUB_STEP_SUMMARY"; return 0; fi
@@ -82,14 +100,21 @@ jobs:
             sed 's|^|out/|' missing.txt > upload.txt
             local done_n=0
             while [ "$done_n" -lt "$n" ]; do
-              tail -n +"$((done_n + 1))" upload.txt | head -n 20 > batch.txt
+              sed -n "$((done_n + 1)),$((done_n + 20))p" upload.txt > batch.txt
+              local size; size=$(wc -l < batch.txt)
               local try=1
-              # --clobber: a file left half-uploaded by a failed try is replaced, not a reason to fail.
-              until xargs gh release upload "$tag" --repo "$REPO" --clobber < batch.txt; do
+              # A file that is already there is never replaced: replacing it would throw its count away.
+              until xargs gh release upload "$tag" --repo "$REPO" < batch.txt; do
                 if [ "$try" -ge 3 ]; then echo "$tag: uploading stopped after $done_n of $n. Run this again to add the rest." | tee -a "$GITHUB_STEP_SUMMARY" >&2; exit 1; fi
                 try=$((try + 1)); sleep 300
+                # Look again: the files of this batch that did arrive are left alone, and only the rest is tried again.
+                listing "$(cat id.txt)"
+                sed 's|^|out/|' have.txt > there.txt
+                grep -v -x -F -f there.txt batch.txt > rest.txt || true
+                mv rest.txt batch.txt
+                if [ ! -s batch.txt ]; then break; fi
               done
-              done_n=$((done_n + $(wc -l < batch.txt)))
+              done_n=$((done_n + size))
               if [ "$done_n" -lt "$n" ]; then sleep "$rest"; fi
             done
             echo "$tag: added $n counters." | tee -a "$GITHUB_STEP_SUMMARY"
