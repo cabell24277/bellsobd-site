@@ -1002,7 +1002,7 @@
       f.push([CLEARED?'watch':'info','Driven '+(CLEARED?0:MILES)+' miles since codes were last cleared.']);
       f.push([CLEARED?'watch':'info',plural(CLEARED?0:WARMUPS,'engine warm-up')+' since codes were last cleared.']);
     }
-    if(CLEARED&&CAR.pid[0x31]&&RLOG[0])f.push(['info','You cleared codes with this app on '+RLOG[0].t.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+'.']);
+    if(CLEARED&&CAR.pid[0x31]&&RLOG[0])f.push(['info','You cleared codes with this app on '+RLOG[0].t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' at '+RLOG[0].t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'.']);
     f.push(open.length?[open.length>=2?'watch':'info',open.length+' of '+m.n+' emissions self-checks haven’t finished: '+open.join(', ')+'. They start over whenever codes are cleared or the battery is disconnected.']
       :['info','All '+m.n+' emissions self-checks have finished.']);
     render({title:'Code Reset Check',back:'My Car',onBack:home,body:
@@ -1377,8 +1377,8 @@
           CLEARED=true;
           RLOG.unshift({t:new Date(),codes:[].concat.apply([],SYS.map(function(s){return s.codes;}))});
           SYS.forEach(function(s){
-            if(s.name==='Engine'){
-              // Codes that turned the check engine light on leave a permanent copy behind.
+            if(s.name==='Engine'&&CAR.year>=2010){
+              // Codes that turned the check engine light on leave a permanent copy behind (2010 and newer cars).
               s.codes.forEach(function(c){if(C[c].kind!=='Pending'&&s.perm.indexOf(c)<0)s.perm.push(c);});
             }
             s.back.forEach(function(c){if(s.codes.indexOf(c)>=0)back.push(c+' ('+s.name+')');});
