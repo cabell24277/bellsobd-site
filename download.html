@@ -37,11 +37,13 @@
   .opts{margin:8px 0 0;padding-left:1.3em;display:grid;gap:8px}
   .pc-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   @media (max-width:560px){.pc-row{grid-template-columns:1fr}}
+  #which-way .prereq-body{flex:1}
+  #no-adapter,#first-scan{padding-block:0}
   .label-shot{margin:4px 0 12px;max-width:260px}
   .label-shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
   .label-shot figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bell's OBD","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 7 or newer, Windows 10 and 11","description":"A plain-English OBD-II scanner app: what the check engine light means, and a one-tap check of a used car before you buy. Free beta; needs an OBD-II adapter.","url":"https://bellsobd.com/","downloadUrl":"https://bellsobd.com/download.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bell's OBD","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 7 or newer, Windows 10 and 11","description":"A plain-English OBD-II scanner app: what the check engine light means, and a check of a used car before you buy. Free beta; needs an OBD-II adapter.","url":"https://bellsobd.com/","downloadUrl":"https://bellsobd.com/download.html"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -90,31 +92,29 @@
     <div class="sec-head" style="max-width:54ch">
       <span class="eyebrow">Free beta</span>
       <h1>Get Bell's OBD.</h1>
-      <p>Check a used car before you pay for it, or find out why your own check engine light is on. You need two things: this free app and a low-cost OBD-II adapter that plugs in under the dashboard.</p>
+      <p>Check a used car before you pay for it, or find out why your own check engine light is on. The Android and Windows apps install in about a minute. <a href="#no-adapter">The adapter</a> is sold separately.</p>
       <p id="dlJumpRow" hidden><a class="btn-primary" id="dlJump" href="#dlcards">Go to the download ↓</a></p>
     </div>
     <div class="prereq prereq-wide" id="which-way">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
       <div class="prereq-body">
-        <h2 id="which-way-h" style="font-size:1.1rem">Pick your platform</h2>
+        <h2 id="which-way-h" style="font-size:1.1rem">What do you have?</h2>
         <ul class="tiers">
-          <li><span class="tier">Windows</span><a href="#dl-windows">Microsoft Store</a><span class="tdesc">The Windows app comes from the Microsoft Store now, not from this site. Microsoft checks and signs every version, so there are no warning screens, and the Store keeps it up to date.</span><span class="badges">Windows 10 and 11 (64-bit) · United States only · Free</span></li>
-          <li><span class="tier">Android</span><a href="#dl-android">Beta from this site</a><span class="tdesc">It isn&#8217;t in Google Play yet, so you download it here. Android shows 1 to 3 warning screens the first time.</span><span class="badges">Android 7 and newer · Free</span></li>
-          <li><span class="tier">iPhone</span><a href="#iphone">Private beta, by email</a><span class="tdesc">It isn&#8217;t on the App Store yet. Email me to ask for it, or try the free demo now.</span><span class="badges">iOS 16 or newer</span></li>
+          <li><span class="tier">Windows</span><a href="#dl-windows">Microsoft Store</a><span class="badges">Windows 10 and 11 (64-bit) · United States only</span></li>
+          <li><span class="tier">Android</span><a href="#dl-android">Beta from this site</a><span class="badges">Android 7 and newer</span></li>
+          <li><span class="tier">iPhone</span><a href="#iphone">Private beta, by email</a><span class="badges">iOS 16 or newer</span></li>
         </ul>
-        <p style="margin-top:10px">Have the older Windows beta from this site? Switch to the Microsoft Store version; <a href="#dl-windows">the Windows card</a> says how. For power users: <a href="#build-checks">verification &amp; security</a>.</p>
       </div>
     </div>
     <div class="sec-head" style="max-width:54ch">
-      <p><span id="betaLine">Everything is free during the beta, with no payment and no card, and if you install it during the beta, you keep every feature free forever. A paid version, Pro, comes with the final release. Then Pro Yearly is $14.99 a year (it renews until you cancel), Lifetime Pro is $29.99 once, and the Car Shopper Pass is $6.99 for 30 days and never renews (<a href="pricing.html">what&#8217;s free and what&#8217;s Pro</a>). I&#8217;m looking for vehicle owners with different makes, models and years: <a href="beta.html">how to help test →</a></span></p>
-      <p><strong>Already have an OBD2 adapter?</strong> No need to buy another one first: adapters built on the common ELM327 command set usually work. On iPhone, the adapter must be Bluetooth LE or Wi-Fi. Install, plug it in, turn the key to On and tap <strong>Connect &amp; scan</strong>. The app tests your adapter and tells you what it can reach. No adapter yet? <a href="#no-adapter">Here&#8217;s the plan →</a></p>
+      <p><span id="betaLine">Free during the beta, with no card. Install now and you keep every feature free forever. A paid version, Pro, comes with the final release: Pro Yearly at $14.99 a year (it renews until you cancel), Lifetime Pro at $29.99 once, or the Car Shopper Pass at $6.99 for 30 days, which never renews. <a href="pricing.html">What&#8217;s free and what&#8217;s Pro →</a></span></p>
       <p class="beta-note">Beta software, provided as is. By installing, you agree to the <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
     <div id="dlcards">
     <div class="beta-dl" id="dl-windows">
       <div>
-        <h2>Windows: get it from the Microsoft Store</h2>
-        <p>Windows 10 and 11 (64-bit). United States only. Free. The Microsoft Store installs it and keeps it up to date.</p>
+        <h2>Windows, from the Microsoft Store.</h2>
+        <p>Windows 10 and 11 (64-bit), in the United States only. The Store installs the app and keeps it up to date.</p>
         <p class="beta-note" style="max-width:none">No warning screens: Microsoft checks every version before it reaches the Store and signs it.</p>
         <details class="why-warn">
           <summary>Have the older Windows beta from this site?</summary>
@@ -125,12 +125,12 @@
     </div>
     <div class="beta-dl" id="dl-android">
       <div>
-        <h2>Android beta: download now</h2>
+        <h2>Android beta, from this site.</h2>
         <p>Android 7 and newer. Tap the button on your phone, then open the downloaded file.</p>
         <p class="beta-note" style="max-width:none">About 73 MB, and about a minute to install.<span class="dlver" data-k="android-beta" hidden></span></p>
         <div class="install-steps">
-          <h3>You&#8217;ll see 1 to 3 warning screens first</h3>
-          <p>Android warns you because Bell&#8217;s OBD is new and not in Google Play yet, not because of anything in the file. <a href="#build-checks">How each build is checked</a>.</p>
+          <h3>Android shows 1 to 3 warning screens the first time. Here&#8217;s what to tap.</h3>
+          <p>They show because Bell&#8217;s OBD is new and not in Google Play yet, not because of anything in the file. <a href="#build-checks">How each build is checked</a>.</p>
           <!-- Screenshot goes here: the owner's own cropped "Allow from this source" screen, WebP under 60 KB, captioned with the phone model. -->
           <ol>
             <li>If your browser says this type of file can harm your device, choose to download it anyway.</li>
@@ -148,13 +148,13 @@
     <div class="beta-dl" id="iphone">
       <div>
         <h2>On an iPhone?</h2>
-        <p id="macNote" hidden><strong>On a Mac?</strong> There&#8217;s no Mac app. You can use a Mac to put the iPhone beta on your iPhone, but Bell&#8217;s OBD doesn&#8217;t run on the Mac itself. For now, try it in your browser, or send yourself the link for a Windows PC or Android phone.</p>
+        <p id="macNote" hidden><strong>On a Mac?</strong> There&#8217;s no Mac app. Try it in your browser, or send yourself the link for a Windows PC or Android phone. You can also use the Mac to put the iPhone beta on your iPhone.</p>
         <ol class="opts">
           <li><strong>Try it now in your browser.</strong> The <a href="demo.html">free demo</a> runs a made-up used-car check, and the <a href="sample-report.html">sample report</a> shows a full report. Nothing to install.</li>
-          <li><strong>Have a Windows PC or Android phone too?</strong> <a href="mailto:?subject=Bell%27s%20OBD%20download%20link&amp;body=https%3A%2F%2Fbellsobd.com%2Fdownload.html">Email myself the link</a>. It opens your own email app with the link filled in, so I don&#8217;t see or keep your address.</li>
-          <li><strong>Want it on your iPhone?</strong> The iPhone app is in private beta. <a href="mailto:support@bellsobd.com?subject=iPhone%20beta&amp;body=iPhone%20model%3A%20%0AiOS%20version%3A%20%0AComputer%20(Windows%20PC%20or%20Mac)%3A%20%0A">Email me for the iPhone beta</a>, and fill in your iPhone model, iOS version and computer. It isn&#8217;t on the App Store yet, so you install it from a Windows PC or Mac with a cable and a free Apple ID. The first install takes about 15 minutes, and with a free Apple ID you reinstall it every 7 days. On iPhone, the adapter must be Bluetooth LE or Wi-Fi.</li>
+          <li><strong>Have a Windows PC or Android phone too?</strong> <a href="mailto:?subject=Bell%27s%20OBD%20download%20link&amp;body=https%3A%2F%2Fbellsobd.com%2Fdownload.html">Email myself the link</a>. It opens your own email app with the link filled in. I don&#8217;t see or keep your address.</li>
+          <li><strong>Want it on your iPhone?</strong> It&#8217;s a private beta, not on the App Store yet. <a href="mailto:support@bellsobd.com?subject=iPhone%20beta&amp;body=iPhone%20model%3A%20%0AiOS%20version%3A%20%0AComputer%20(Windows%20PC%20or%20Mac)%3A%20%0A">Email me for the iPhone beta</a>, and fill in your iPhone model, iOS version and computer. You install it from a Windows PC or Mac, with a cable and a free Apple ID. The first install takes about 15 minutes. With a free Apple ID, you reinstall it every 7 days.</li>
         </ol>
-        <p class="beta-note" style="max-width:none">iPhone app: iOS 16 or newer. <a href="iphone.html">More about the iPhone beta</a>.</p>
+        <p class="beta-note" style="max-width:none">For iOS 16 or newer. <a href="iphone.html">More about the iPhone beta →</a></p>
       </div>
       <a class="btn-primary" href="demo.html">Try it in your browser</a>
     </div>
@@ -162,7 +162,7 @@
     <details id="build-checks" style="margin-top:22px">
       <summary>Verification &amp; security</summary>
       <p><strong>Windows, from the Microsoft Store.</strong> The Windows app runs the same automated tests as the Android app before I send it to the Microsoft Store, and Microsoft checks it again before it reaches the Store. Microsoft signs every version, so Windows doesn&#8217;t warn when you install it, and the Microsoft Store installs Windows updates.</p>
-      <p><strong>Android, the beta from this site.</strong> The current Android download is version 3.2.66 (build 66), posted December 24, 2026. Before it went up, it passed all of the app&#8217;s automated tests (more than 2,500) and a check of every outside package against a public list of known security flaws, and a virus scan of the finished file (ClamAV, with that day&#8217;s virus definitions) found nothing. Every Android build goes through the same checks, and one that fails a test or the package check, or that the virus scan flags, isn&#8217;t posted. If the virus scan can&#8217;t run, the build isn&#8217;t posted either. The Android app installs an update only if it exactly matches the list of releases I&#8217;ve digitally signed.</p>
+      <p><strong>Android, the beta from this site.</strong> The current Android download is version 3.2.66 (build 66), posted December 24, 2026. Before it went up, it passed all of the app&#8217;s automated tests (more than 2,500) and a check of every outside package against a public list of known security flaws. A virus scan of the finished file (ClamAV, with that day&#8217;s virus definitions) found nothing. Every Android build goes through the same checks, and one that fails a test or the package check, or that the virus scan flags, isn&#8217;t posted. If the virus scan can&#8217;t run, the build isn&#8217;t posted either. The Android app installs an update only if it exactly matches the list of releases I&#8217;ve digitally signed.</p>
       <div id="checksums" hidden>
       <p><strong>Check your Android download (optional).</strong> The Android file&#8217;s SHA-256 fingerprint, from the same digitally signed list the apps use to check their updates. If the fingerprint of the file you downloaded matches, it&#8217;s exactly the file I posted.</p>
       <p class="sum"><span id="sumAndLbl">Android</span>: <code id="sumAnd"></code></p>
@@ -182,7 +182,56 @@
       document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#build-checks"]');if(a)d.open=true;});
     })();
     </script>
-    <figure class="shots" style="margin-top:28px" aria-labelledby="pc-shots-cap">
+    <section id="no-adapter" aria-labelledby="no-adapter-h" style="margin-top:36px">
+      <h2 id="no-adapter-h">Now the adapter.</h2>
+      <p style="margin-top:8px;max-width:62ch">It&#8217;s a small plug for the port under the dashboard, and the only thing you buy.</p>
+      <p style="margin-top:8px;max-width:62ch"><strong>Have one already? Try it first.</strong> Adapters built on the common ELM327 command set usually work. On iPhone, it must be Bluetooth LE or Wi-Fi. The app tests it and tells you what it can reach.</p>
+    <div class="buybox" id="buy-adapter">
+      <h3>My budget pick: the Vgate iCar Pro Bluetooth 4.0 (BLE)</h3>
+      <p>It&#8217;s the low-cost adapter I&#8217;ve tested myself, with the iPhone app and the Windows app. I haven&#8217;t checked it on Android yet. On one car it dropped some readings at highway speed, and the app got them back: <a href="adapter.html#tested">see the test</a>.</p>
+      <p>On its listing, choose the Bluetooth 4.0 (BLE) version.</p>
+      <figure class="label-shot">
+        <img src="img/vgate-icar-pro-ble-label.webp" width="720" height="540" loading="lazy" decoding="async" alt="Label on the box: iCar Pro BLE, Designed and Assembled by Vgate">
+        <figcaption>My photo of the box label: look for &#8220;iCar Pro BLE&#8221;. The Bluetooth 3.0 version won&#8217;t work with iPhone.</figcaption>
+      </figure>
+      <p class="buyrow"><a class="amz" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a> <a href="adapter.html">Compare all adapters</a></p>
+      <p class="disc">As an Amazon Associate I earn from qualifying purchases. Vgate sent me two free iCar Pro adapters; that doesn&#8217;t change what I recommend. Check the listing for the current price.</p>
+    </div>
+      <h3>While you wait for it</h3>
+      <ol style="margin-top:8px;padding-left:1.3em;display:flex;flex-direction:column;gap:8px">
+        <li><strong>Try the demo.</strong> The <a href="demo.html">free demo</a> runs a made-up used-car check in your browser. The <a href="sample-report.html">sample report</a> shows every line the app writes.</li>
+        <li><strong>Then practice on your own car.</strong> Once the adapter arrives, run a scan at home. You&#8217;ll know how it works before you&#8217;re standing next to a car you might buy.</li>
+        <li><strong>On Android, open the app once with a signal before you go look at a car.</strong> The beta must check for updates at least once every 20 uses, and some car lots have no signal. The Windows app from the Microsoft Store doesn&#8217;t need this. <a href="faq.html#internet">Why</a></li>
+      </ol>
+    </section>
+    <section id="first-scan" aria-labelledby="first-scan-h" style="margin-top:36px">
+      <h2 id="first-scan-h">Your first scan.</h2>
+      <ol style="padding-left:1.3em;display:flex;flex-direction:column;gap:8px">
+        <li><strong>Find the port.</strong> It has 16 pins and sits under the dashboard on the driver&#8217;s side, usually near the steering column. On some cars it&#8217;s behind a small cover.</li>
+        <li><strong>Plug the adapter in.</strong> Push it all the way in. Most adapters light up when they have power.</li>
+        <li><strong>Turn the key to ON,</strong> or start the engine. With the key off, most cars don&#8217;t answer.</li>
+        <li><strong>Connect the adapter.</strong> It depends on the kind you have.
+          <ul style="margin-top:6px;display:flex;flex-direction:column;gap:4px">
+            <li><strong>Bluetooth LE</strong> (such as the Vgate iCar Pro Bluetooth 4.0): no pairing needed. The app looks for it nearby.</li>
+            <li><strong>Classic Bluetooth</strong> (Android and Windows only): pair it in your phone&#8217;s or PC&#8217;s Bluetooth settings first, then open the app.</li>
+            <li><strong>Wi-Fi</strong>: join the adapter&#8217;s Wi-Fi network in your phone&#8217;s or PC&#8217;s Wi-Fi settings, then open the app.</li>
+            <li><strong>USB cable</strong> (Android and Windows): plug it into the car and your device.</li>
+          </ul></li>
+        <li><strong>Tap &#8220;Connect &amp; scan&#8221;</strong> and wait for the result. Leave the adapter type on Automatic. The app finds the kind of adapter by itself and remembers it.</li>
+      </ol>
+      <details style="margin-top:16px">
+        <summary>If it doesn&#8217;t connect</summary>
+      <ul style="margin:0;padding:0 0 16px 1.3em;display:flex;flex-direction:column;gap:6px">
+        <li>If the app says the car didn&#8217;t answer, check that the key is at ON and the adapter is pushed all the way in.</li>
+        <li>Close any other OBD app. An adapter talks to one app at a time.</li>
+        <li>With a Wi-Fi adapter, check that your device is still on the adapter&#8217;s network. Some phones switch back to a network with internet.</li>
+        <li>Unplug the adapter for 10 seconds, plug it back in and try again.</li>
+        <li>Still stuck? Tap &#8220;Send feedback&#8221; in the app to send me its diagnostic log, or email <a href="mailto:support@bellsobd.com?subject=Won%27t%20connect">support@bellsobd.com</a>.</li>
+      </ul>
+      </details>
+    </section>
+    <h2 style="margin-top:32px">What it looks like.</h2>
+    <figure class="shots" style="margin-top:14px" aria-labelledby="pc-shots-cap">
       <div class="shots-row pc-row">
         <figure><a href="img/pc-report.webp"><img src="img/pc-report.webp" loading="lazy" decoding="async" width="1200" height="955" alt="Photo of the Windows app on a laptop: the last used-car report on a 2010 Honda found no red flags, 92 of 100. Below it, the adapter is connected with 33 sensors supported, and the scan buttons."></a><figcaption>Connected to the car, with its last used-car report</figcaption></figure>
         <figure><a href="img/pc-can-do.webp"><img src="img/pc-can-do.webp" loading="lazy" decoding="async" width="1200" height="664" alt="Photo of the Windows app listing what the adapter can do, each with a green check: standard OBD-II, all-module scan, reliable enough to change things on the car, and bidirectional tests. Below it, the buttons Scan again, Deep scan, Check for cleared codes and Clear all codes."></a><figcaption>What the app says this adapter can do</figcaption></figure>
@@ -197,59 +246,15 @@
       </div>
       <figcaption id="shots-cap">Screens from the Android app, version 3.1.2, in Demo mode. The 2025 Ford F-150 and its codes are simulated, not a real car.</figcaption>
     </figure>
-    <section id="no-adapter" aria-labelledby="no-adapter-h" style="margin-top:28px">
-      <h2 id="no-adapter-h">No adapter yet? Here&#8217;s the plan.</h2>
-      <ol style="padding-left:1.3em;display:flex;flex-direction:column;gap:8px">
-        <li><strong>Order an adapter now.</strong> It&#8217;s the only thing you buy. See <a href="#buy-adapter">my budget pick</a> below, or <a href="adapter.html">pick one for your car</a>.</li>
-        <li><strong>Try the demo while you wait.</strong> The <a href="demo.html">free demo</a> runs a made-up used-car check in your browser, and the <a href="sample-report.html">sample report</a> shows every line the app writes.</li>
-        <li><strong>Practice on your own car when it arrives.</strong> Install the app, plug in the adapter and run a scan at home. Then you&#8217;ll know how it works before you&#8217;re standing next to a car you might buy.</li>
-        <li><strong>Before you go look at a car, open the app once with a signal</strong> (Wi-Fi or mobile data). The Android beta must check for updates at least once every 20 uses (the Windows app from the Microsoft Store doesn&#8217;t), and some car lots have no signal. <a href="faq.html#internet">Why it needs this</a>.</li>
-      </ol>
-    </section>
-    <section id="first-scan" aria-labelledby="first-scan-h" style="margin-top:28px">
-      <h2 id="first-scan-h">Your first scan</h2>
-      <ol style="padding-left:1.3em;display:flex;flex-direction:column;gap:8px">
-        <li><strong>Find the port.</strong> The 16-pin OBD-II port is under the dashboard on the driver&#8217;s side, usually near the steering column. On some cars it&#8217;s behind a small cover.</li>
-        <li><strong>Plug the adapter in.</strong> Push it all the way in. Most adapters light up when they have power.</li>
-        <li><strong>Turn the key to ON</strong>, or start the engine. With the key off, most cars don&#8217;t answer.</li>
-        <li><strong>Connect, by adapter type.</strong>
-          <ul style="margin-top:6px;display:flex;flex-direction:column;gap:4px">
-            <li><strong>Bluetooth LE</strong> (such as the Vgate iCar Pro Bluetooth 4.0): no pairing needed. The app looks for it nearby.</li>
-            <li><strong>Classic Bluetooth</strong> (Android and Windows only): pair it in your phone&#8217;s or PC&#8217;s Bluetooth settings first, then open the app.</li>
-            <li><strong>Wi-Fi</strong>: join the adapter&#8217;s Wi-Fi network in your phone&#8217;s or PC&#8217;s Wi-Fi settings, then open the app.</li>
-            <li><strong>USB cable</strong> (Android and Windows): plug it into the car and your device.</li>
-          </ul></li>
-        <li><strong>Tap Connect &amp; scan</strong> and wait for the result. Leave the adapter type on Automatic: the app finds the kind of adapter by itself and remembers it.</li>
-      </ol>
-      <h3 style="margin-top:18px">If it doesn&#8217;t connect</h3>
-      <ul style="padding-left:1.3em;display:flex;flex-direction:column;gap:6px">
-        <li>If the app says the car didn&#8217;t answer, check that the key is at ON and the adapter is pushed all the way in.</li>
-        <li>Close any other OBD app. An adapter talks to one app at a time.</li>
-        <li>With a Wi-Fi adapter, check that your device is still on the adapter&#8217;s network. Some phones switch back to a network with internet.</li>
-        <li>Unplug the adapter for 10 seconds, plug it back in and try again.</li>
-        <li>Still stuck? Tap <strong>Send feedback</strong> in the app to send me its diagnostic log, or email <a href="mailto:support@bellsobd.com?subject=Won%27t%20connect">support@bellsobd.com</a>.</li>
-      </ul>
-    </section>
-    <div class="buybox" id="buy-adapter">
-      <h3>You&#8217;ll also need an adapter</h3>
-      <p>The app talks to the car through a small OBD-II adapter that plugs in under the dashboard. My budget pick is the <strong>Vgate iCar Pro Bluetooth 4.0 (BLE)</strong>: it&#8217;s the low-cost adapter I&#8217;ve tested myself, with the iPhone app and the Windows app. I haven&#8217;t checked it on Android yet. On one car it dropped some readings at highway speed, and the app got them back; <a href="adapter.html#tested">details on the adapter page</a>. On its listing, choose the Bluetooth 4.0 (BLE) version.</p>
-      <figure class="label-shot">
-        <img src="img/vgate-icar-pro-ble-label.webp" width="720" height="540" loading="lazy" decoding="async" alt="Label on the box: iCar Pro BLE, Designed and Assembled by Vgate">
-        <figcaption>My photo of the box label: look for &#8220;iCar Pro BLE&#8221;. The Bluetooth 3.0 version won&#8217;t work with iPhone.</figcaption>
-      </figure>
-      <p class="buyrow"><a class="amz" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a> <a href="adapter.html">Compare all adapters</a></p>
-      <p class="disc">As an Amazon Associate I earn from qualifying purchases. Vgate sent me two free iCar Pro adapters; that doesn&#8217;t change what I recommend. Check the listing for the current price.</p>
-    </div>
-    <p style="margin-top:18px;font-weight:600"><a href="updates.html">What's new in the latest build →</a></p>
   </div>
 </section>
 
 <section class="next" aria-label="Where to go next">
   <div class="wrap">
     <div class="more-grid">
-      <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>You'll need one to connect to the car.</span></a>
-      <a class="more" href="iphone.html"><strong>iPhone: private beta</strong><span>What it takes, and how to ask for it.</span></a>
-      <a class="more beta-recruit" href="beta.html"><strong>Help test the beta</strong><span>What testers get, and what I ask.</span></a>
+      <a class="more" href="adapter.html"><strong>Which adapter to get</strong><span>Find one that suits your car.</span></a>
+      <a class="more beta-recruit" href="beta.html"><strong>Help test the beta</strong><span>I&#8217;m looking for owners of all makes, models and years.</span></a>
+      <a class="more" href="updates.html"><strong>What&#8217;s new</strong><span>What changed in the latest build.</span></a>
     </div>
   </div>
 </section>
