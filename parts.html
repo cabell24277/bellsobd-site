@@ -79,8 +79,8 @@
     <div class="buybox" id="partBox">
       <h3 id="partName">Parts for your car</h3>
       <p>Find out the cause before you buy, and check that the part fits your exact car.</p>
-      <p class="buyrow"><a class="amz" id="partLink" href="https://www.amazon.com/s?k=car+parts&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">Search Amazon →</a></p>
-      <p class="disc">This opens an Amazon search. As an Amazon Associate I earn from qualifying purchases.</p>
+      <p class="buyrow"><a class="amz" id="partLink" href="https://www.amazon.com/s?k=car+parts" target="_blank" rel="noopener">Search Amazon →</a></p>
+      <p class="disc">This opens an Amazon search. Bell&#8217;s OBD earns nothing from this link.</p>
     </div>
     <p>A trouble code names a system, not always the failed part. The app lists the usual fixes in order; start with the cheapest check.</p>
     <p class="fine">The words in this page&#8217;s address (such as the car&#8217;s year, make, model and the part name) come from the app. The VIN is never included.</p>
@@ -94,7 +94,7 @@
   if(!q)return;
   document.getElementById('partName').textContent=q;
   var a=document.getElementById('partLink');
-  a.href='https://www.amazon.com/s?k='+encodeURIComponent(q).replace(/%20/g,'+')+'&tag=bellsobd-20';
+  a.href='https://www.amazon.com/s?k='+encodeURIComponent(q).replace(/%20/g,'+');
   a.textContent='Search Amazon for this part →';
 })();
 </script>
