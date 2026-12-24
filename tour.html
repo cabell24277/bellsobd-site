@@ -187,7 +187,7 @@
   <button class="btn primary" id="play" aria-label="Play or pause"></button>
   <button class="btn" id="replay" aria-label="Replay from the start">Replay</button>
 </div>
-<p class="tiny">A visual walkthrough of the app, shown as on iPhone; Android and Windows look slightly different. Try the live, tappable demo at <a href="https://bellsobd.com/demo.html" target="_blank" rel="noopener">bellsobd.com/demo.html</a>.</p>
+<p class="tiny">This tour shows the iPhone app. Android and Windows look slightly different. Try the demo at <a href="https://bellsobd.com/demo.html" target="_blank" rel="noopener">bellsobd.com/demo.html</a>.</p>
 <p class="tiny">© 2026 Christopher A Bell · <a href="https://bellsobd.com/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://bellsobd.com/terms.html" target="_blank" rel="noopener">Terms</a></p>
 
 <script>
@@ -346,16 +346,16 @@
 
   // ---------- scene list ----------
   var SC=[
-    {chapter:"Bell's OBD",dur:3.2,caption:"Meet Bell's OBD — a pocket mechanic that turns your car's warning lights into plain English. Here's how it works.",
+    {chapter:"Bell's OBD",dur:3.2,caption:"This is Bell's OBD. It explains your car's warning lights in plain English. Here's how it goes.",
      html:'<div class="splash"><div class="logo">'+SVG.logo+'</div><div class="btitle">Bell’s OBD</div><div class="btag">Know what your car is really telling you.</div></div>'},
 
-    {chapter:"Plug it in",dur:6.4,kind:'illus',caption:"First, plug an inexpensive OBD-II adapter into the port under your dash — driver's side, no tools needed. The light turns on when it has power.",
+    {chapter:"Plug it in",dur:6.4,kind:'illus',caption:"Plug an inexpensive OBD-II adapter into the port under your dash. It's on the driver's side, and you don't need tools. The light turns on when it has power.",
      html:plugScene(),update:plugUpdate},
 
-    {chapter:"Connect your phone",dur:6,kind:'illus',caption:"Turn the key, open the app, and it connects to the adapter over Bluetooth or Wi-Fi, with no account needed.",
+    {chapter:"Connect your phone",dur:6,kind:'illus',caption:"Turn the key and open the app. It connects to the adapter over Bluetooth or Wi-Fi. You don't need an account.",
      html:connectScene(),update:connectUpdate},
 
-    {chapter:"Your exact car",dur:5.2,caption:"The app reads your car's VIN (its unique ID number) and make, so everything it shows is for your car. Then pick what you need: scan everything, check for cleared codes, or inspect a car you're thinking of buying.",
+    {chapter:"Your exact car",dur:5.2,caption:"The app reads your car's VIN (its unique ID number) and make, so what it shows fits your car. Then pick what you need: scan it, check for cleared codes, or check a car you're thinking of buying.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap">'+
         '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
           '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">Ford / Lincoln / Mercury</div>'+
@@ -367,7 +367,7 @@
         '<div class="dobtn" style="color:var(--igrn)">'+ic('shield',18)+'Buying this car? Check it</div>'+
       '</div>'},
 
-    {chapter:"One-tap scan",dur:4.4,caption:"Tap Scan My Car. In about 30 seconds it checks the engine, transmission, ABS, airbags and more.",
+    {chapter:"Run the scan",dur:4.4,caption:"Tap “Scan My Car”. In about 30 seconds it checks the engine, transmission, ABS, airbags and more.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap"><div class="dctr">'+
         '<div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="pc">0%</div></div>'+
         '<div class="dscan" id="sc">Starting scan…</div>'+
@@ -380,7 +380,7 @@
         if(sc)sc.textContent=steps[Math.min(steps.length-1,Math.floor(p*steps.length))];
      }},
 
-    {chapter:"Clear results",dur:4.4,caption:"You get a simple summary grouped by system — a red flag where there's a problem, a green check where everything's fine.",
+    {chapter:"Clear results",dur:4.4,caption:"You get a simple summary by system: a red flag where it found a problem, a green check where it didn't.",
      html:'<div class="dnav"><div class="dttl lg">My Car</div></div><div class="dwrap">'+
         '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',40)+'</div>'+
           '<div><div class="dstitle">6 problems found</div><div class="dssub">Scanned 10:42 AM • 11 modules checked</div></div></div></div>'+
@@ -398,7 +398,7 @@
         '<div class="dcard"><div class="dln" style="margin:0;color:var(--ia);font-weight:600">'+ic('wrench',17)+'<div>How to fix it</div><span style="margin-left:auto;color:var(--imut)">›</span></div></div>'+
       '</div>'},
 
-    {chapter:"Buying used?",dur:7.4,caption:"Test drive it until the engine is warm, then tap “Buying this car? Check it.” In a minute or two you get a score, a verdict and questions for the seller. It compares engine hours with the miles and runs diesel checks on a diesel. Save or send the PDF right at the lot.",
+    {chapter:"Buying used?",dur:7.4,caption:"Test drive it until the engine is warm, then tap “Buying this car? Check it”. In a minute or two you get a score, a verdict and questions for the seller. A scan can't see everything, so have a mechanic you choose inspect it before you buy.",
      html:'<div class="dnav"><div class="dttl">Pre-Purchase Report</div></div><div class="dwrap">'+
         '<div class="dcard dverd"><div class="sc"><b>72</b><span>of 100</span></div>'+
           '<div><div class="car">2025 Ford F-150</div><div class="vt">Some things to ask about</div>'+
@@ -412,7 +412,7 @@
           '<div class="dq"><span style="color:var(--ia)">'+ic('info',17)+'</span><div>Have all safety recalls been done? (Check the VIN at nhtsa.gov/recalls.)</div></div></div>'+
       '</div>'},
 
-    {chapter:"Fuel & Health",dur:5.2,caption:"The Fuel & Health tab tracks real gas mileage and Miles to Empty — tuned to match your dashboard — plus how well the engine's running.",
+    {chapter:"Fuel & Health",dur:5.2,caption:"The Fuel & Health tab tracks your gas mileage, Miles to Empty and how well the engine's running.",
      html:'<div class="dnav"><div class="dttl lg">Fuel & Health</div></div><div class="dwrap">'+
         '<div class="dcard"><div class="dflbl">'+ic('fuel',19)+'Gas Mileage</div>'+
           '<div style="display:flex;align-items:baseline;gap:7px;margin-top:10px"><span class="dfnum">21.4</span><span class="dfu">mpg</span></div>'+
@@ -424,7 +424,7 @@
           '<div class="dnote">Counts down to a low-fuel reserve, so it reads like your car’s own warning.</div></div>'+
       '</div>'},
 
-    {chapter:"A full toolbox",dur:4.8,caption:"There's more in Tools: the Pre-Purchase Report, a full health report, oil-light resets, relearns (steps to run after a repair or battery change), a check of whether it's ready for a smog test, and a report for your mechanic.",
+    {chapter:"A full toolbox",dur:4.8,caption:"There's more in Tools when you want it: a full health report, oil-light resets, relearns (steps to run after a repair or battery change), a smog-readiness check and a report for your mechanic.",
      html:'<div class="dnav"><div class="dttl lg">Tools</div></div><div class="dwrap">'+
         toolRow('shield','var(--igrn)','Pre-Purchase Report','Buying used? One tap checks for hidden problems, then save a PDF')+
         toolRow('steth','var(--ired)','Full Health Report','One tap: every system, codes, parts, readiness')+
@@ -434,7 +434,7 @@
         toolRow('share','#1aa7a0','Share or Print Report','PDF, text or print for your mechanic')+
       '</div>'},
 
-    {chapter:"Try it free",dur:4.6,caption:"Scanning your car is free. Try the live demo and join the beta at bellsobd.com.",
+    {chapter:"Try it free",dur:4.6,caption:"Scanning your car is free. Try the demo first at bellsobd.com, no car needed. Then get the free beta.",
      html:'<div class="splash"><div class="logo">'+SVG.logo+'</div><div class="btitle">Bell’s OBD</div>'+
         '<div class="burl">bellsobd.com</div><div class="bfoot">Scanning your car is free</div></div>'}
   ];
