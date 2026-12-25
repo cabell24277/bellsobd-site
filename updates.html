@@ -25,6 +25,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<style>
+  .vers{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;max-width:72ch}
+  .vers li{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:11px 16px}
+  .know{margin-top:18px;max-width:72ch}
+  .know h2{font-size:1.15rem}
+  .know ul{margin:10px 0 0;padding-left:1.2em;display:grid;gap:8px}
+  .relh{font-size:clamp(1.2rem,3vw,1.5rem);margin-top:32px}
+  .relh + .rels{margin-top:12px}
+  .rel .rels{margin:4px 0 14px}
+  .rel[open] .rel:not([open])>summary::after{content:"+"}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,6 +69,7 @@
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
       <a href="download.html">Download</a>
+      <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="features.html">Features</a>
       <a href="faq.html">Questions</a>
@@ -73,14 +85,28 @@
     <div class="sec-head" style="max-width:54ch">
       <span class="eyebrow">Updates</span>
       <h1>What's new in each build.</h1>
-      <p>What changed in each build, newest first, in plain words. Going to look at a car you might buy? Update to the newest build before you go.</p>
+      <p>Going to look at a car you might buy? Update to the newest version before you go.</p>
+    </div>
+    <ul class="vers">
+      <li><strong>Android:</strong> <span id="latestBeta">3.2.67 beta (build 67)</span><span id="latestDate">, December 25</span>. <a href="#whats-new">What changed</a></li>
+      <li><strong>Windows:</strong> 3.2.63, December 22. From the Microsoft Store, United States only.</li>
+      <li><strong>iPhone:</strong> a private test build with the same changes as Android 3.2.67. I send it by email.</li>
+    </ul>
+    <div class="callout know">
+      <h2>If you&#8217;re buying a car, know this.</h2>
+      <ul>
+        <li><strong>Used an older version?</strong> If you checked a car with the Windows app before 3.2.63, or the Android app before 3.2.65, check it again before you buy.</li>
+        <li><strong>Corrected code answers.</strong> 3.2.65 for Android corrected more than 100 plain-English answers, including brake, steering and airbag codes. The Windows app doesn&#8217;t have those corrections yet.</li>
+        <li><strong>&#8220;No red flags found&#8221;.</strong> The Windows app can still say this when the airbag or ABS computer was never read. <a href="download.html#win-headline">What to look for in the report</a>. On Android, since 3.2.67, the headline itself says so when neither one was read.</li>
+      </ul>
     </div>
     <div class="prereq prereq-sm beta-fresh" id="update" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
-      <p><strong>Beta testers: please update to the newest build.</strong> Builds older than 2.8 don&#8217;t have the protection against a look-alike adapter that 2.8 added. Open the app and tap <strong>Update now</strong> at the bottom (on Android, then <strong>Install update</strong> once it has downloaded), or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. <strong>Windows beta:</strong> the Windows app now comes from the Microsoft Store, so <strong>Update now</strong> opens Bell&#8217;s OBD there. Install it from the Store, then remove the beta in Control Panel &#8250; Programs and Features (<a href="download.html#dl-windows">more on the download page</a>). From December 22, planned releases come out on Tuesdays (Eastern time); fixes are posted as soon as they&#8217;re ready. The iPhone app is in private beta; I email iPhone testers when there&#8217;s a new build.<span id="latestBeta" hidden></span></p>
+      <p><strong>Beta testers: please update to the newest build.</strong> Builds older than 2.8 don&#8217;t have the protection against a look-alike adapter that 2.8 added. Open the app and tap <strong>Update now</strong> at the bottom (on Android, then <strong>Install update</strong> once it has downloaded), or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. <strong>Windows beta:</strong> the Windows app now comes from the Microsoft Store, so <strong>Update now</strong> opens Bell&#8217;s OBD there. Install it from the Store, then remove the beta in Control Panel &#8250; Programs and Features (<a href="download.html#dl-windows">more on the download page</a>). I post a new build when it&#8217;s ready. The iPhone app is in private beta; I email iPhone testers when there&#8217;s a new build.</p>
     </div>
+    <h2 class="relh">What changed, newest first.</h2>
     <div class="rels">
-    <details class="rel" id="whats-new" open>
+    <details class="rel" id="whats-new">
       <summary>New features in 3.2.67 beta (Android build 67, released Friday, December 25)</summary>
       <p>A fix for older cars, more computers read on some models, and clearer answers. The iPhone test build has the same changes and is sent by email, not posted here.</p>
       <ul>
@@ -155,6 +181,9 @@
       <p><strong>If you checked a car with an older version, check it again before you buy.</strong></p>
       <p><strong>Terms and privacy:</strong> you&#8217;ll be asked once to accept the terms again. The anonymous usage counts now also count a Pre-Purchase Report being started, which kinds of computer answer a scan, and the version number the adapter&#8217;s chip reports. Never your VIN, your codes or anything that identifies you or your car. They&#8217;re on unless you turn them off, there or any time in Settings (<a href="privacy.html#usage">what is counted</a>). The privacy statement also says that a report includes the car&#8217;s VIN.</p>
     </details>
+    <details class="rel" id="older">
+      <summary>Older versions: 2.8 to 3.2 (December 12 to 19)</summary>
+    <div class="rels">
     <details class="rel">
       <summary>New features in 3.2 (Windows from the Microsoft Store, version 3.2.56.0, released Saturday, December 19)</summary>
       <p>For the Windows app from the Microsoft Store.</p>
@@ -281,6 +310,8 @@
         </ul>
     </details>
     </div>
+    </details>
+    </div>
     <div class="rel-note"><p><strong>Built from published specifications, and still being confirmed on real cars.</strong> Reading the newest cars, the published tests and the two battery resets were built from the published standard or from commands others have published, and checked on a simulated car. Testers are confirming them on real cars. Have one? <a href="mailto:support@bellsobd.com?subject=Real-car%20result">Tell me how it goes</a>.</p></div>
   </div>
 </section>
@@ -310,6 +341,7 @@
       <a href="guides.html">Guides</a>
       <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
       <a href="download.html">Download</a>
+      <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
       <a href="how-it-works.html">How it works</a>
@@ -328,17 +360,25 @@
   </div>
 </footer>
 <script>
-// Show the newest Android beta build next to the "check for updates" notice,
-// read from the same update feed the apps use. Stays hidden if anything goes wrong.
+// A link to an entry opens it.
 (function(){
-  var el=document.getElementById('latestBeta');
+  function show(){var e=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView();}}
+  show();window.addEventListener('hashchange',show);
+  // Tapping "What changed" again, with the address already on the entry, opens it too.
+  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)show();});
+})();
+// Keep the Android line at the top right: if the update feed the apps use has a newer
+// build than the one written here, show that number. Changes nothing if anything goes wrong.
+(function(){
+  var el=document.getElementById('latestBeta'),d=document.getElementById('latestDate');
   if(!el||!window.fetch||!window.atob)return;
   fetch('releases/feed.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(f){
     if(!f||typeof f.payload!=='string')return;
-    var p=JSON.parse(atob(f.payload)),a=p.platforms&&p.platforms['android-beta'];
-    function n(x){var m=x&&typeof x.latest==='string'&&/^([0-9.]+)\+([0-9]+)$/.exec(x.latest);return m?{v:m[1],b:+m[2]}:null;}
-    var x=n(a);if(!x)return;
-    el.textContent='Latest Android beta: '+x.v+' (build '+x.b+')';el.hidden=false;
+    var p=JSON.parse(atob(f.payload)),a=p.platforms&&p.platforms['android-beta'],
+        m=a&&typeof a.latest==='string'&&/^([0-9.]+)\+([0-9]+)$/.exec(a.latest),
+        now=/build ([0-9]+)/.exec(el.textContent);
+    if(!m||!now||+m[2]<=+now[1])return;
+    el.textContent=m[1]+' beta (build '+m[2]+')';if(d)d.hidden=true;
   }).catch(function(){});
 })();
 </script>

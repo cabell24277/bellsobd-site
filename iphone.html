@@ -45,7 +45,7 @@
   body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
   .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
   header{border-bottom:1px solid var(--line);background:var(--surface)}
-  header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
+  header .wrap{max-width:1040px;display:flex;align-items:center;gap:14px;padding-block:14px}
   .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none;color:inherit}
   .mark{width:26px;height:26px}
   .back{margin-left:auto;font-size:.9rem;color:var(--accent-ink);text-decoration:none}
@@ -79,8 +79,11 @@
   .cta:hover{filter:brightness(1.05)}
   code{font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
   header.site{position:relative}
-  header.site nav.top{display:none}
-  .menu{margin-left:auto}
+  header.site nav.top{margin-left:auto;display:flex;gap:20px;font-size:.95rem;font-weight:500}
+  header.site nav.top a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  header.site nav.top a:hover{color:var(--fg)}
+  .menu{margin-left:14px}
+  @media (max-width:980px){header.site nav.top{display:none}.menu{margin-left:auto}}
   .menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--fg)}
   .menu summary::-webkit-details-marker{display:none}
   .menu summary::after{content:none}
@@ -127,6 +130,7 @@
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
       <a href="download.html">Download</a>
+      <a href="iphone.html" aria-current="page">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="features.html">Features</a>
       <a href="faq.html">Questions</a>
@@ -139,11 +143,11 @@
 <main id="main">
   <div class="wrap">
     <h1>Bell's OBD on your iPhone.</h1>
-    <p class="updated">Updated December 23, 2026</p>
+    <p class="updated">Updated December 25, 2026</p>
 
     <p class="lead">The iPhone app is a private beta. It isn&#8217;t on the App Store yet, and the app file isn&#8217;t posted anywhere to download. Email <a href="mailto:support@bellsobd.com?subject=iPhone">support@bellsobd.com</a> and I&#8217;ll send the newest build and the install steps myself.</p>
     <p><a class="cta" href="mailto:support@bellsobd.com?subject=iPhone%20beta&amp;body=iPhone%20model%3A%20%0AiOS%20version%3A%20%0AComputer%20(Windows%20PC%20or%20Mac)%3A%20%0A">Email me for the beta</a><br>Tell me your iPhone model, iOS version and computer.</p>
-    <p><strong>Want to see it now?</strong> The <a href="demo.html">demo</a> runs in any browser, iPhone included. Have an Android phone or a Windows PC too? Those apps are on the <a href="download.html">download page</a> and install in about a minute.</p>
+    <p><strong>Want to see it now?</strong> The <a href="demo.html">demo</a> runs in any browser, iPhone included. Have an Android phone or a Windows PC too? Those apps are on the <a href="download.html">download page</a> and install in about a minute. (The Windows app is in the United States only.)</p>
 
     <h2 id="before-you-ask">What it takes.</h2>
     <ul>
@@ -166,6 +170,7 @@
     <span>© 2026 Christopher A Bell</span>
     <nav>
       <a href="guides.html">Guides</a>
+      <a href="iphone.html" aria-current="page">iPhone beta</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>

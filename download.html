@@ -34,6 +34,7 @@
   .qr-box svg{flex:none;border-radius:6px}
   .qr-box p{margin:0;font-size:.9rem}
   @media (hover:hover) and (pointer:fine){.qr-box{display:flex}}
+  .beta-dl details.why-warn ul{margin:0 0 10px;padding-left:20px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
   .opts{margin:8px 0 0;padding-left:1.3em;display:grid;gap:8px}
   .pc-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   @media (max-width:560px){.pc-row{grid-template-columns:1fr}}
@@ -77,6 +78,7 @@
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
       <a href="download.html" aria-current="page">Download</a>
+      <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="features.html">Features</a>
       <a href="faq.html">Questions</a>
@@ -114,8 +116,15 @@
     <div class="beta-dl" id="dl-windows">
       <div>
         <h2>Windows, from the Microsoft Store.</h2>
-        <p>Windows 10 and 11 (64-bit), in the United States only. The Store installs the app and keeps it up to date.</p>
+        <p>Windows 10 and 11 (64-bit), in the United States only. The Store installs the app and keeps it up to date. The version there now is 3.2.63 (December 22, 2026).</p>
+        <!-- When the Store version changes: update the version above, and recheck the note below. -->
+        <div class="install-steps" id="win-headline">
+          <h3>On Windows, don&#8217;t go by the headline alone.</h3>
+          <p>In this version, a used-car report can say &#8220;No red flags found&#8221; in green even when the airbag or ABS (anti-lock brake) computer was never read. Before you trust it, find &#8220;Read from this car&#8221; near the end of the report. It names each computer whose trouble codes were read. If the airbag or ABS computer isn&#8217;t there, that system was not checked: have a mechanic scan it. (A passenger seat sensor isn&#8217;t the airbag computer.)</p>
+          <p>The Android beta, from 3.2.67, says so in the headline when neither of the two was read. If only one was missed, its headline can still say &#8220;No red flags found&#8221;, so make the same check there.</p>
+        </div>
         <p class="beta-note" style="max-width:none">No warning screens: Microsoft checks every version before it reaches the Store and signs it.</p>
+        <p class="beta-note" style="max-width:none"><strong>Outside the United States?</strong> The Store doesn&#8217;t offer it there. Use the <a href="#dl-android">Android beta</a> on an Android phone, or try the <a href="demo.html">demo</a> in your browser.</p>
         <details class="why-warn">
           <summary>Have the older Windows beta from this site?</summary>
           <p>The Store version installs as a separate app. Install it from the Store, then remove the beta in <strong>Control Panel › Programs and Features</strong>. Only the beta is listed there, so you can&#8217;t remove the wrong one.</p>
@@ -136,8 +145,20 @@
             <li>If your browser says this type of file can harm your device, choose to download it anyway.</li>
             <li>When Android asks, tap <strong>Settings</strong> and turn on <strong>Allow from this source</strong>. (On Android 7, turn on <strong>Settings › Security › Unknown sources</strong> instead.) Go back and tap <strong>Install</strong>.</li>
             <li>If Google Play Protect (Android&#8217;s app checker) asks, tap <strong>Install anyway</strong>.</li>
+            <li><strong>Once it&#8217;s installed, turn that switch back off.</strong> On most phones it&#8217;s in <strong>Settings › Apps › Special app access › Install unknown apps</strong>, under your browser&#8217;s name. (On Android 7, turn <strong>Unknown sources</strong> back off.) Bell&#8217;s OBD keeps working.</li>
           </ol>
+          <p><strong>Rather not?</strong> The <a href="demo.html">demo</a> runs in your browser with nothing to install. In the United States, the <a href="#dl-windows">Windows app</a> comes from the Microsoft Store with no warning screens.</p>
         </div>
+        <details class="why-warn" id="android-asks">
+          <summary>What the app asks for on your phone</summary>
+          <ul>
+            <li><strong>Nearby devices</strong> (Android 12 and newer): to find your Bluetooth adapter and connect to it.</li>
+            <li><strong>Location</strong> (Android 11 and older only): Android requires it before an app can look for Bluetooth adapters. With it allowed, the app can also read the name of the Wi-Fi network you&#8217;re on, to recognize a Wi-Fi adapter. <a href="privacy.html">Privacy Policy</a></li>
+            <li><strong>USB:</strong> only when you plug in a USB adapter cable.</li>
+            <li><strong>Installing its own updates:</strong> only the first time you tap Install update. That&#8217;s a separate switch from your browser&#8217;s, and Android asks you to confirm each update.</li>
+          </ul>
+          <p>It also uses your phone&#8217;s internet and network connection, which Android doesn&#8217;t ask you about. It doesn&#8217;t ask for your contacts, messages, calls, microphone, camera, files or notifications.</p>
+        </details>
         <div class="qr-box">
           <svg class="qr-code" viewBox="0 0 41 41" width="132" height="132" role="img" aria-label="QR code that opens this page&#8217;s Android download on your phone" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h3v1h-3zM22 4h4v1h-4zM27 4h1v1h-1zM30 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h3v1h-3zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h3v1h-3zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM18 6h3v1h-3zM23 6h3v1h-3zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h3v1h-3zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM22 7h2v1h-2zM25 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM32 7h3v1h-3zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h7v1h-7zM24 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM32 8h3v1h-3zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h4v1h-4zM23 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h7v1h-7zM12 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM22 11h5v1h-5zM28 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h4v1h-4zM21 12h1v1h-1zM23 12h1v1h-1zM26 12h2v1h-2zM30 12h5v1h-5zM7 13h1v1h-1zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h4v1h-4zM27 13h1v1h-1zM30 13h2v1h-2zM33 13h2v1h-2zM36 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h3v1h-3zM17 14h5v1h-5zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM32 14h1v1h-1zM34 14h2v1h-2zM5 15h1v1h-1zM8 15h1v1h-1zM13 15h5v1h-5zM19 15h1v1h-1zM21 15h2v1h-2zM24 15h1v1h-1zM29 15h1v1h-1zM32 15h4v1h-4zM5 16h2v1h-2zM8 16h3v1h-3zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h3v1h-3zM23 16h7v1h-7zM31 16h3v1h-3zM35 16h2v1h-2zM5 17h5v1h-5zM12 17h1v1h-1zM16 17h2v1h-2zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h1v1h-1zM27 17h1v1h-1zM30 17h1v1h-1zM33 17h1v1h-1zM35 17h2v1h-2zM4 18h2v1h-2zM7 18h5v1h-5zM13 18h3v1h-3zM18 18h4v1h-4zM24 18h1v1h-1zM29 18h2v1h-2zM34 18h2v1h-2zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h1v1h-1zM15 19h2v1h-2zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM29 19h2v1h-2zM32 19h1v1h-1zM34 19h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM26 20h4v1h-4zM31 20h2v1h-2zM36 20h1v1h-1zM4 21h3v1h-3zM8 21h1v1h-1zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h3v1h-3zM27 21h1v1h-1zM30 21h2v1h-2zM33 21h2v1h-2zM36 21h1v1h-1zM4 22h4v1h-4zM9 22h5v1h-5zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM28 22h5v1h-5zM34 22h2v1h-2zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM23 23h4v1h-4zM30 23h5v1h-5zM5 24h2v1h-2zM10 24h2v1h-2zM15 24h4v1h-4zM22 24h2v1h-2zM25 24h1v1h-1zM27 24h3v1h-3zM31 24h3v1h-3zM35 24h1v1h-1zM4 25h1v1h-1zM6 25h4v1h-4zM14 25h1v1h-1zM18 25h3v1h-3zM24 25h4v1h-4zM30 25h2v1h-2zM34 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM7 26h1v1h-1zM9 26h3v1h-3zM16 26h2v1h-2zM21 26h1v1h-1zM23 26h1v1h-1zM25 26h2v1h-2zM28 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM9 27h1v1h-1zM11 27h2v1h-2zM14 27h3v1h-3zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h3v1h-3zM27 27h2v1h-2zM30 27h1v1h-1zM32 27h4v1h-4zM4 28h1v1h-1zM9 28h5v1h-5zM15 28h4v1h-4zM21 28h1v1h-1zM23 28h1v1h-1zM28 28h5v1h-5zM35 28h2v1h-2zM12 29h2v1h-2zM18 29h1v1h-1zM20 29h5v1h-5zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h3v1h-3zM4 30h7v1h-7zM13 30h1v1h-1zM17 30h3v1h-3zM21 30h1v1h-1zM24 30h1v1h-1zM26 30h3v1h-3zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h2v1h-2zM18 31h6v1h-6zM27 31h2v1h-2zM32 31h3v1h-3zM4 32h1v1h-1zM6 32h3v1h-3zM10 32h1v1h-1zM12 32h4v1h-4zM17 32h1v1h-1zM20 32h1v1h-1zM24 32h3v1h-3zM28 32h6v1h-6zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM10 33h1v1h-1zM12 33h3v1h-3zM18 33h2v1h-2zM21 33h2v1h-2zM27 33h3v1h-3zM32 33h3v1h-3zM36 33h1v1h-1zM4 34h1v1h-1zM6 34h3v1h-3zM10 34h1v1h-1zM12 34h2v1h-2zM15 34h3v1h-3zM19 34h3v1h-3zM24 34h1v1h-1zM26 34h3v1h-3zM30 34h2v1h-2zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h4v1h-4zM19 35h1v1h-1zM22 35h1v1h-1zM25 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM32 35h3v1h-3zM4 36h7v1h-7zM12 36h4v1h-4zM19 36h1v1h-1zM21 36h1v1h-1zM26 36h3v1h-3zM31 36h1v1h-1zM35 36h1v1h-1z"/></svg>
           <p><strong>On a computer?</strong> Point your Android phone&#8217;s camera at this code to open this download on the phone.</p>
@@ -162,7 +183,7 @@
     <details id="build-checks" style="margin-top:22px">
       <summary>Verification &amp; security</summary>
       <p><strong>Windows, from the Microsoft Store.</strong> The Windows app runs the same automated tests as the Android app before I send it to the Microsoft Store, and Microsoft checks it again before it reaches the Store. Microsoft signs every version, so Windows doesn&#8217;t warn when you install it, and the Microsoft Store installs Windows updates.</p>
-      <p><strong>Android, the beta from this site.</strong> The current Android download is version 3.2.67 (build 67), posted December 25, 2026. Before it went up, it passed all of the app&#8217;s automated tests (more than 2,500) and a check of every outside package against a public list of known security flaws. A virus scan of the finished file (ClamAV, with that day&#8217;s virus definitions) found nothing. Every Android build goes through the same checks, and one that fails a test or the package check, or that the virus scan flags, isn&#8217;t posted. If the virus scan can&#8217;t run, the build isn&#8217;t posted either. The Android app installs an update only if it exactly matches the list of releases I&#8217;ve digitally signed.</p>
+      <p><strong>Android, the beta from this site.</strong> The current Android download is version 3.2.67 (build 67), posted December 25, 2026. Before it went up, it passed all of the app&#8217;s automated tests (more than 2,500) and a check of every outside package against a public list of known security flaws. A virus scan of the finished file (ClamAV, with that day&#8217;s virus definitions) found nothing. Every Android build goes through the same checks, and one that fails a test or the package check, or that the virus scan flags, isn&#8217;t posted. If the virus scan can&#8217;t run, the build isn&#8217;t posted either. These are my own checks, not an outside company&#8217;s. The Android app installs an update only if it exactly matches the list of releases I&#8217;ve digitally signed.</p>
       <div id="checksums" hidden>
       <p><strong>Check your Android download (optional).</strong> The Android file&#8217;s SHA-256 fingerprint, from the same digitally signed list the apps use to check their updates. If the fingerprint of the file you downloaded matches, it&#8217;s exactly the file I posted.</p>
       <p class="sum"><span id="sumAndLbl">Android</span>: <code id="sumAnd"></code></p>
@@ -184,8 +205,9 @@
     </script>
     <section id="no-adapter" aria-labelledby="no-adapter-h" style="margin-top:36px">
       <h2 id="no-adapter-h">Now the adapter.</h2>
-      <p style="margin-top:8px;max-width:62ch">It&#8217;s a small plug for the port under the dashboard, and the only thing you buy.</p>
+      <p style="margin-top:8px;max-width:62ch">It&#8217;s a small plug for the port under the dashboard, and the only thing you buy. In the makers&#8217; own shops, the ones I list ran from about $34 to $140 on December 25, 2026. The iCar Pro Bluetooth 4.0 was $34.99 in <a href="https://www.vgatemall.com/products-detail/i-9/" target="_blank" rel="noopener">Vgate&#8217;s own shop</a>. Other stores set their own prices.</p>
       <p style="margin-top:8px;max-width:62ch"><strong>Have one already? Try it first.</strong> Adapters built on the common ELM327 command set usually work. On iPhone, it must be Bluetooth LE or Wi-Fi. The app tests it and tells you what it can reach.</p>
+      <p class="callout" id="weekend" style="margin-top:14px;max-width:62ch"><strong>Looking at a car this weekend?</strong> Check the delivery date before you order. If the adapter won&#8217;t arrive in time, take my <a href="guide-check-used-car.html#checklist">free checklist</a> instead, and have a mechanic you choose scan and inspect the car before you pay.</p>
     <div class="buybox" id="buy-adapter">
       <h3>My budget pick: the Vgate iCar Pro Bluetooth 4.0 (BLE)</h3>
       <p>It&#8217;s the low-cost adapter I&#8217;ve tested myself, with the iPhone app and the Windows app. I haven&#8217;t checked it on Android yet. On one car it dropped some readings at highway speed, and the app got them back: <a href="adapter.html#tested">see the test</a>.</p>
@@ -236,7 +258,7 @@
         <figure><a href="img/pc-report.webp"><img src="img/pc-report.webp" loading="lazy" decoding="async" width="1200" height="955" alt="Photo of an older version of the Windows app on a laptop: the last used-car report on a 2010 Honda found no red flags, 92 of 100. Below it, the adapter is connected with 33 sensors supported, and the scan buttons."></a><figcaption>Connected to the car, with its last used-car report</figcaption></figure>
         <figure><a href="img/pc-can-do.webp"><img src="img/pc-can-do.webp" loading="lazy" decoding="async" width="1200" height="664" alt="Photo of the Windows app listing what the adapter can do, each with a green check: standard OBD-II, all-module scan, reliable enough to change things on the car, and bidirectional tests. Below it, the buttons Scan again, Deep scan, Check for cleared codes and Clear all codes."></a><figcaption>What the app says this adapter can do</figcaption></figure>
       </div>
-      <figcaption id="pc-shots-cap">The Windows app on my own laptop, connected to a real 2010 Honda Civic with a Vgate iCar Pro Bluetooth adapter, December 21, 2026. These are photos of the screen, straightened and cropped. The report shown was made by an older version. From 3.2.67, a report where neither the airbag nor the ABS computer was read no longer says &#8220;No red flags found&#8221;: its headline says they were not checked.</figcaption>
+      <figcaption id="pc-shots-cap">The Windows app on my own laptop, connected to a real 2010 Honda Civic with a Vgate iCar Pro Bluetooth adapter, December 21, 2026. These are photos of the screen, straightened and cropped. The report shown was made by an older version. From 3.2.67, a report where neither the airbag nor the ABS computer was read no longer says &#8220;No red flags found&#8221;: its headline says they were not checked. The Windows version in the Store is 3.2.63, so <a href="#win-headline">it can still say it</a>.</figcaption>
     </figure>
     <figure class="shots" style="margin-top:28px" aria-labelledby="shots-cap">
       <div class="shots-row">
@@ -275,6 +297,7 @@
       <a href="guides.html">Guides</a>
       <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
       <a href="download.html" aria-current="page">Download</a>
+      <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
       <a href="how-it-works.html">How it works</a>

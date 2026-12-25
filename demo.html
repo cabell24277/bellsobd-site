@@ -58,6 +58,7 @@
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
       <a href="download.html">Download</a>
+      <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="features.html">Features</a>
       <a href="faq.html">Questions</a>
@@ -90,7 +91,7 @@
         <div class="demo-screen" id="demoScreen"></div>
       </div>
     </div>
-    <p class="cp-note" style="max-width:56ch;margin:16px auto 0;text-align:center">Each scan makes up different problems. Fully electric cars aren't in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app's own Demo Mode is a gas engine; on a real diesel the app runs them for real).</p>
+    <p class="cp-note" style="max-width:56ch;margin:16px auto 0;text-align:center">The problems are made up, and the same car always shows the same ones. Pick another car to see others, or <button type="button" class="cp-reset" id="dcClean" style="padding:0;text-align:inherit">see this car with nothing wrong</button>. Fully electric cars aren't in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app's own Demo Mode is a gas engine; on a real diesel the app runs them for real).</p>
     <div id="dcNext" hidden style="max-width:56ch;margin:18px auto 0;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:center">
       <p style="margin:0 0 6px;font-weight:600">Try it on your own car</p>
       <p class="cp-note" id="dcNextFit" style="margin:0 0 12px"></p>
@@ -105,7 +106,7 @@
     <div class="sec-head" style="max-width:56ch">
       <span class="eyebrow">Before you buy an adapter</span>
       <h2>See which adapter to buy, in the app.</h2>
-      <p>The app's Demo Mode also names the adapter to buy for the car you pick.</p>
+      <p>The app's Demo Mode also names an adapter for the car you pick: the one that should reach the most, not the low-cost one to start with.</p>
     </div>
     <div class="howto-grid">
       <div class="howto-card">
@@ -157,6 +158,7 @@
       <a href="guides.html">Guides</a>
       <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
       <a href="download.html">Download</a>
+      <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
       <a href="how-it-works.html">How it works</a>
@@ -215,8 +217,8 @@
   var DRIVE_NOTE='General guidance from the code alone, not a safety inspection: it can’t see the car’s condition, and you decide whether it’s safe to drive. If the car drives, sounds or smells wrong, or a red warning light comes on, stop where it’s safe and have it checked.';
   // The app's built-in Demo Mode, with a simulated, fully featured adapter plugged in. Pick a year, make and
   // model like in the apps: the catalog, the network each car uses, the modules that answer,
-  // and the VIN follow the same rules as the apps' demo (demo_vehicle.dart). Like the apps, each scan
-  // picks a fresh, made-up set of fault codes.
+  // and the VIN follow the same rules as the apps' demo (demo_vehicle.dart). The fault codes are made up;
+  // each car keeps the same ones, however often it is scanned.
   // Model names are the makers' trademarks, used only to identify cars.
   var CAT=[["Acura","honda",["19U","5J8","5J8","5J8"],[["Integra",1996,2001,"c"],["Integra",2023,0,"c"],["TL",1996,2014,"c"],["TLX",2015,0,"c"],["RSX",2002,2006,"c"],["TSX",2004,2014,"c"],["RL",1996,2012,"c"],["RLX",2014,2020,"c"],["ILX",2013,2022,"c"],["NSX",2017,2022,"c"],["MDX",2001,0,"s"],["RDX",2007,0,"s"],["ZDX",2010,2013,"s"]]],["Alfa Romeo","chrysler",["ZAR","ZAS"],[["Giulia",2017,0,"c"],["Stelvio",2018,0,"s"],["Tonale",2024,0,"s"]]],["Audi","vw",["WAU","WA1"],[["A3",2006,0,"c"],["A4",1996,0,"c"],["A5",2008,0,"c"],["A6",1996,0,"c"],["A8",1997,0,"c"],["TT",2000,2023,"c"],["Q3",2015,0,"s"],["Q5",2009,0,"s"],["Q7",2007,0,"s"],["Q8",2019,0,"s"]]],["BMW","bmw",["WBA","5UX"],[["2 Series",2014,0,"c"],["3 Series",1996,0,"c"],["4 Series",2014,0,"c"],["5 Series",1996,0,"c"],["7 Series",1996,0,"c"],["Z4",2003,2026,"c"],["X1",2012,0,"s"],["X3",2004,0,"s"],["X5",2000,0,"s"],["X7",2019,0,"s"]]],["Buick","gm",["1G4","5GA","5GA","5GA"],[["Century",1997,2005,"c"],["LeSabre",1996,2005,"c"],["Park Avenue",1997,2005,"c"],["Regal",1997,2004,"c"],["Regal",2011,2020,"c"],["LaCrosse",2005,2019,"c"],["Lucerne",2006,2011,"c"],["Verano",2012,2017,"c"],["Rendezvous",2002,2007,"s"],["Rainier",2004,2007,"s"],["Enclave",2008,0,"s"],["Encore",2013,2022,"s"],["Encore GX",2020,0,"s"],["Envision",2016,0,"s"],["Envista",2024,0,"s"]]],["Cadillac","gm",["1G6","1GY","1GY","1GY"],[["DeVille",1996,2005,"c"],["DTS",2006,2011,"c"],["CTS",2003,2019,"c"],["ATS",2013,2019,"c"],["CT4",2020,0,"c"],["CT5",2020,0,"c"],["Escalade",1999,0,"s"],["SRX",2004,2016,"s"],["XT4",2019,0,"s"],["XT5",2017,0,"s"],["XT6",2020,2025,"s"]]],["Chevrolet","gm",["1G1","1GN","1GC","1GC"],[["Avalanche",2002,2013,"t"],["Blazer",1996,2005,"s"],["Blazer",2019,0,"s"],["Camaro",1996,2002,"c"],["Camaro",2010,2024,"c"],["Cavalier",1996,2005,"c"],["Cobalt",2005,2010,"c"],["Colorado",2004,2012,"t"],["Colorado",2015,0,"t"],["Corvette",1997,0,"c"],["Cruze",2011,2019,"c"],["Equinox",2005,0,"s"],["Express",1996,0,"v"],["HHR",2006,2011,"s"],["Impala",2000,2020,"c"],["Malibu",1997,2025,"c"],["Monte Carlo",1996,2007,"c"],["S-10",1996,2004,"t"],["Silverado 1500",1999,0,"t"],["Silverado 2500HD",2001,0,"t"],["Silverado 3500",2001,2006,"t"],["Silverado 3500HD",2007,0,"t"],["Sonic",2012,2020,"c"],["Spark",2013,2022,"c"],["Suburban",1996,0,"s"],["Tahoe",1996,0,"s"],["Trailblazer",2002,2009,"s"],["Trailblazer",2021,0,"s"],["Traverse",2009,0,"s"],["Trax",2015,0,"s"],["Volt",2011,2019,"c"]]],["Chrysler","chrysler",["2C3","1C4","1C4","2C4"],[["200",2011,2017,"c"],["300",2005,2023,"c"],["300M",1999,2004,"c"],["Concorde",1996,2004,"c"],["PT Cruiser",2001,2010,"c"],["Sebring",1996,2010,"c"],["Pacifica",2004,2008,"s"],["Pacifica",2017,0,"v"],["Town & Country",1996,2016,"v"]]],["Dodge","chrysler",["2C3","1C4","1D7","2C4"],[["Avenger",2008,2014,"c"],["Caliber",2007,2012,"c"],["Challenger",2008,2023,"c"],["Charger",2006,2023,"c"],["Charger",2025,0,"c"],["Dakota",1996,2011,"t"],["Dart",2013,2016,"c"],["Durango",1998,2009,"s"],["Durango",2011,0,"s"],["Grand Caravan",1996,2020,"v"],["Intrepid",1996,2004,"c"],["Journey",2009,2020,"s"],["Neon",1996,2005,"c"],["Ram 1500",1996,2010,"t"],["Ram 2500",1996,2010,"t"],["Ram 3500",1996,2010,"t"],["Stratus",1996,2006,"c"],["Viper",1996,2017,"c"]]],["Fiat","chrysler",["3C3","ZFB"],[["500",2012,2019,"c"],["500X",2016,2023,"s"]]],["Ford","ford",["1FA","1FM","1FT","1FT"],[["Bronco",2021,0,"s"],["Bronco Sport",2021,0,"s"],["Crown Victoria",1996,2011,"c"],["E-Series",1996,2014,"v"],["EcoSport",2018,2022,"s"],["Edge",2007,2024,"s"],["Escape",2001,0,"s"],["Escort",1996,2003,"c"],["Excursion",2000,2005,"s"],["Expedition",1997,0,"s"],["Explorer",1996,0,"s"],["F-150",1996,0,"t"],["F-250 Super Duty",1999,0,"t"],["F-350 Super Duty",1999,0,"t"],["Fiesta",2011,2019,"c"],["Five Hundred",2005,2007,"c"],["Flex",2009,2019,"s"],["Focus",2000,2018,"c"],["Freestar",2004,2007,"v"],["Freestyle",2005,2007,"s"],["Fusion",2006,2020,"c"],["Maverick",2022,0,"t"],["Mustang",1996,0,"c"],["Ranger",1996,2011,"t"],["Ranger",2019,0,"t"],["Taurus",1996,2019,"c"],["Transit",2015,0,"v"],["Windstar",1996,2003,"v"]]],["Genesis","hyundaiKia",["KMT","KMU"],[["G70",2019,0,"c"],["G80",2017,0,"c"],["G90",2017,0,"c"],["GV70",2022,0,"s"],["GV80",2021,0,"s"]]],["GMC","gm",["1GT","1GK","1GT","1GT"],[["Acadia",2007,0,"s"],["Canyon",2004,2012,"t"],["Canyon",2015,0,"t"],["Envoy",2002,2009,"s"],["Jimmy",1996,2005,"s"],["Savana",1996,0,"v"],["Sierra 1500",1999,0,"t"],["Sierra 2500HD",2001,0,"t"],["Sierra 3500",2001,2006,"t"],["Sierra 3500HD",2007,0,"t"],["Sonoma",1996,2004,"t"],["Terrain",2010,0,"s"],["Yukon",1996,0,"s"],["Yukon XL",2000,0,"s"]]],["Honda","honda",["1HG","5J6","5FP","5FN"],[["Accord",1996,0,"c"],["Civic",1996,0,"c"],["CR-V",1997,0,"s"],["Crosstour",2010,2015,"s"],["Element",2003,2011,"s"],["Fit",2007,2020,"c"],["HR-V",2016,0,"s"],["Insight",2000,2006,"c"],["Insight",2010,2014,"c"],["Insight",2019,2022,"c"],["Odyssey",1996,0,"v"],["Passport",1996,2002,"s"],["Passport",2019,0,"s"],["Pilot",2003,0,"s"],["Prelude",1997,2001,"c"],["Prelude",2026,0,"c"],["Ridgeline",2006,2014,"t"],["Ridgeline",2017,0,"t"],["S2000",2000,2009,"c"]]],["Hummer","gm",["5GR","5GR","5GT"],[["H2",2003,2009,"s"],["H3",2006,2010,"s"]]],["Hyundai","hyundaiKia",["KMH","KM8","5NT","KMH"],[["Accent",1996,2022,"c"],["Azera",2006,2017,"c"],["Elantra",1996,0,"c"],["Genesis Coupe",2010,2016,"c"],["Kona",2018,0,"s"],["Palisade",2020,0,"s"],["Santa Cruz",2022,0,"t"],["Santa Fe",2001,0,"s"],["Sonata",1996,0,"c"],["Tiburon",1997,2008,"c"],["Tucson",2005,0,"s"],["Veloster",2012,2022,"c"],["Venue",2020,0,"s"]]],["Infiniti","nissan",["JN1","JN8"],[["FX35",2003,2012,"s"],["G35",2003,2008,"c"],["G37",2008,2013,"c"],["I30",1996,2001,"c"],["M35",2006,2010,"c"],["Q50",2014,0,"c"],["Q60",2014,2022,"c"],["QX50",2014,0,"s"],["QX56",2004,2013,"s"],["QX60",2013,0,"s"],["QX80",2014,0,"s"]]],["Isuzu","isuzu",["4S2","4S2","4S1","4S2"],[["Rodeo",1996,2004,"s"],["Trooper",1996,2002,"s"],["Axiom",2002,2004,"s"],["Ascender",2003,2008,"s"],["Hombre",1996,2000,"t"],["VehiCROSS",1999,2001,"s"],["Oasis",1996,1999,"v"],["Amigo",1998,1999,"s"],["i-280",2006,2006,"t"],["i-350",2006,2006,"t"],["i-290",2007,2008,"t"],["i-370",2007,2008,"t"]]],["Jaguar","jaguarLandRover",["SAJ","SAD"],[["F-Pace",2017,0,"s"],["S-Type",2000,2008,"c"],["X-Type",2002,2008,"c"],["XF",2009,2024,"c"],["XJ",1996,2019,"c"]]],["Jeep","chrysler",["1C4","1C4","1C6"],[["Cherokee",1996,2001,"s"],["Cherokee",2014,2023,"s"],["Commander",2006,2010,"s"],["Compass",2007,0,"s"],["Gladiator",2020,0,"t"],["Grand Cherokee",1996,0,"s"],["Grand Wagoneer",2022,0,"s"],["Liberty",2002,2012,"s"],["Patriot",2007,2017,"s"],["Renegade",2015,2023,"s"],["Wagoneer",2022,0,"s"],["Wrangler",1997,0,"s"]]],["Kia","hyundaiKia",["KNA","5XY","KNA","KNM"],[["Carnival",2022,0,"v"],["Forte",2010,2024,"c"],["K4",2025,0,"c"],["K5",2021,0,"c"],["Optima",2001,2020,"c"],["Rio",2001,2023,"c"],["Sedona",2002,2021,"v"],["Seltos",2021,0,"s"],["Sorento",2003,0,"s"],["Soul",2010,0,"s"],["Spectra",2000,2009,"c"],["Sportage",1996,2002,"s"],["Sportage",2005,0,"s"],["Stinger",2018,2023,"c"],["Telluride",2020,0,"s"]]],["Land Rover","jaguarLandRover",["SAL","SAL"],[["Defender",2020,0,"s"],["Discovery",1996,2004,"s"],["Discovery",2017,0,"s"],["LR4",2010,2016,"s"],["Range Rover",1996,0,"s"],["Range Rover Evoque",2012,0,"s"],["Range Rover Sport",2006,0,"s"]]],["Lexus","toyota",["JTH","JTJ"],[["ES",1996,0,"c"],["GS",1996,2020,"c"],["IS",2001,0,"c"],["LS",1996,0,"c"],["RC",2015,0,"c"],["SC",1996,2010,"c"],["GX",2003,0,"s"],["LX",1996,0,"s"],["NX",2015,0,"s"],["RX",1999,0,"s"],["UX",2019,0,"s"]]],["Lincoln","ford",["1LN","5LM","5LT"],[["Aviator",2003,2005,"s"],["Aviator",2020,0,"s"],["Continental",1996,2002,"c"],["Continental",2017,2020,"c"],["Corsair",2020,0,"s"],["LS",2000,2006,"c"],["Mark LT",2006,2008,"t"],["MKC",2015,2019,"s"],["MKS",2009,2016,"c"],["MKT",2010,2019,"s"],["MKX",2007,2018,"s"],["MKZ",2007,2020,"c"],["Nautilus",2019,0,"s"],["Navigator",1998,0,"s"],["Town Car",1996,2011,"c"]]],["Mazda","mazda",["JM1","JM3","4F4","JM1"],[["626",1996,2002,"c"],["B-Series",1996,2009,"t"],["CX-3",2016,2021,"s"],["CX-30",2020,0,"s"],["CX-5",2013,0,"s"],["CX-50",2023,0,"s"],["CX-9",2007,2023,"s"],["CX-90",2024,0,"s"],["Mazda3",2004,0,"c"],["Mazda5",2006,2015,"v"],["Mazda6",2003,2021,"c"],["Millenia",1996,2002,"c"],["MPV",1996,2006,"v"],["MX-5 Miata",1996,0,"c"],["Protege",1996,2003,"c"],["RX-8",2004,2011,"c"],["Tribute",2001,2011,"s"]]],["Mercedes-Benz","mercedes",["WDD","4JG","WDD","W1Y"],[["C-Class",1996,0,"c"],["CLA",2014,0,"c"],["E-Class",1996,0,"c"],["S-Class",1996,0,"c"],["GL-Class",2007,2016,"s"],["GLA",2015,0,"s"],["GLC",2016,0,"s"],["GLE",2016,0,"s"],["GLS",2017,0,"s"],["M-Class",1998,2015,"s"],["Sprinter",2010,0,"v"]]],["Mercury","ford",["1ME","4M2","1ME","2MR"],[["Cougar",1999,2002,"c"],["Grand Marquis",1996,2011,"c"],["Mariner",2005,2011,"s"],["Milan",2006,2011,"c"],["Monterey",2004,2007,"v"],["Mountaineer",1997,2010,"s"],["Sable",1996,2005,"c"],["Sable",2008,2009,"c"],["Villager",1996,2002,"v"]]],["MINI","bmw",["WMW","WMZ"],[["Cooper",2002,0,"c"],["Countryman",2011,0,"s"]]],["Mitsubishi","mitsubishi",["JA3","JA4"],[["Eclipse",1996,2012,"c"],["Eclipse Cross",2018,0,"s"],["Endeavor",2004,2011,"s"],["Galant",1996,2012,"c"],["Lancer",2002,2017,"c"],["Mirage",1997,2002,"c"],["Mirage",2014,2024,"c"],["Montero",1996,2006,"s"],["Outlander",2003,0,"s"],["Outlander Sport",2011,0,"s"]]],["Nissan","nissan",["1N4","5N1","1N6","5N1"],[["350Z",2003,2009,"c"],["370Z",2009,2020,"c"],["Altima",1996,0,"c"],["Armada",2004,0,"s"],["Frontier",1998,0,"t"],["Juke",2011,2017,"s"],["Kicks",2018,0,"s"],["Maxima",1996,2023,"c"],["Murano",2003,0,"s"],["Pathfinder",1996,0,"s"],["Quest",1996,2017,"v"],["Rogue",2008,0,"s"],["Sentra",1996,0,"c"],["Titan",2004,2024,"t"],["Versa",2007,0,"c"],["Xterra",2000,2015,"s"],["Z",2023,0,"c"]]],["Pontiac","gm",["1G2","5GM","1G2","1GM"],[["Aztek",2001,2005,"s"],["Bonneville",1996,2005,"c"],["Firebird",1996,2002,"c"],["G6",2005,2010,"c"],["G8",2008,2009,"c"],["Grand Am",1996,2005,"c"],["Grand Prix",1996,2008,"c"],["Montana",1999,2006,"v"],["Solstice",2006,2009,"c"],["Sunfire",1996,2005,"c"],["Torrent",2006,2009,"s"]]],["Porsche","vw",["WP0","WP1"],[["911",1996,0,"c"],["Boxster",1997,0,"c"],["Cayenne",2003,0,"s"],["Macan",2015,2025,"s"],["Panamera",2010,0,"c"]]],["Ram","chrysler",["1C6","1C6","1C6","3C6"],[["1500",2011,0,"t"],["2500",2011,0,"t"],["3500",2011,0,"t"],["ProMaster",2014,0,"v"]]],["Saab","saab",["YS3"],[["9-3",1999,2011,"c"],["9-5",1999,2011,"c"],["9-7X",2005,2009,"s"],["9-2X",2005,2006,"c"],["900",1996,1998,"c"],["9000",1996,1998,"c"],["9-4X",2011,2011,"s"]]],["Saturn","gm",["1G8","5GZ"],[["Aura",2007,2009,"c"],["Ion",2003,2007,"c"],["L-Series",2000,2005,"c"],["Outlook",2007,2010,"s"],["S-Series",1996,2002,"c"],["Sky",2007,2009,"c"],["Vue",2002,2010,"s"]]],["Scion","toyota",["JTK","JTL"],[["FR-S",2013,2016,"c"],["tC",2005,2016,"c"],["xA",2004,2006,"c"],["xB",2004,2015,"c"],["xD",2008,2014,"c"]]],["Subaru","subaru",["JF1","JF2","JF1"],[["Ascent",2019,0,"s"],["Baja",2003,2006,"t"],["BRZ",2013,0,"c"],["Crosstrek",2013,0,"s"],["Forester",1998,0,"s"],["Impreza",1996,0,"c"],["Legacy",1996,2025,"c"],["Outback",1996,0,"s"],["Tribeca",2006,2014,"s"],["WRX",2002,0,"c"]]],["Suzuki","suzuki",["JS2","JS3"],[["Forenza",2004,2008,"c"],["Grand Vitara",1999,2013,"s"],["SX4",2007,2013,"c"]]],["Toyota","toyota",["4T1","2T3","5TF","5TD"],[["4Runner",1996,0,"s"],["86",2017,0,"c"],["Avalon",1996,2022,"c"],["C-HR",2018,2022,"s"],["Camry",1996,0,"c"],["Celica",1996,2005,"c"],["Corolla",1996,0,"c"],["Corolla Cross",2022,0,"s"],["Echo",2000,2005,"c"],["FJ Cruiser",2007,2014,"s"],["Grand Highlander",2024,0,"s"],["Highlander",2001,0,"s"],["Land Cruiser",1996,2021,"s"],["Land Cruiser",2024,0,"s"],["Matrix",2003,2013,"c"],["Prius",2001,0,"c"],["RAV4",1996,0,"s"],["Sequoia",2001,0,"s"],["Sienna",1998,0,"v"],["Solara",1999,2008,"c"],["Supra",2020,0,"c"],["Tacoma",1996,0,"t"],["Tundra",2000,0,"t"],["Venza",2009,2015,"s"],["Venza",2021,2024,"s"],["Yaris",2007,2020,"c"]]],["Volkswagen","vw",["3VW","1V2","3VW","WV2"],[["Atlas",2018,0,"s"],["Atlas Cross Sport",2020,0,"s"],["Beetle",1998,2019,"c"],["CC",2009,2017,"c"],["Eos",2007,2016,"c"],["Golf",1996,2021,"c"],["GTI",1996,0,"c"],["Jetta",1996,0,"c"],["Passat",1996,2022,"c"],["Routan",2009,2014,"v"],["Taos",2022,0,"s"],["Tiguan",2009,0,"s"],["Touareg",2004,2017,"s"]]],["Volvo","volvo",["YV1","YV4"],[["850",1996,1997,"c"],["S60",2001,0,"c"],["S70",1998,2000,"c"],["S80",1999,2016,"c"],["S90",2017,0,"c"],["V60",2015,0,"c"],["V70",1998,2010,"c"],["XC40",2019,0,"s"],["XC60",2010,0,"s"],["XC70",2003,2016,"s"],["XC90",2003,0,"s"]]]];
   var FIRST=1996,LATEST=2027;
@@ -383,16 +385,20 @@
   Object.keys(PLAIN).forEach(function(k){var p=PLAIN[k],c=C[k];if(!c)return;c.u=p[0];c.h=p[1];c.a=p[2];c.d=p[3];c.f=p[4];LIKELY[k]=p[5];c.t=p[6];c.oem=p[7];
     if(c.note&&/^Factory code/.test(c.note))delete c.note;});
 
-  function pick(a){return a[Math.floor(Math.random()*a.length)];}
-  function chance(p){return Math.random()<p;}
+  // The made-up problems come from the car's own name, so the same car always shows the same ones.
+  var RND=0;
+  function rnd(){RND=(RND+0x6D2B79F5)|0;var t=Math.imul(RND^RND>>>15,1|RND);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/0x100000000;}
+  function seedFrom(name){var h=0x811C9DC5,k='bell-51-'+name;for(var i=0;i<k.length;i++)h=Math.imul(h^k.charCodeAt(i),0x01000193);RND=h|0;}
+  function pick(a){return a[Math.floor(rnd()*a.length)];}
+  function chance(p){return rnd()<p;}
   // The engine "story" behind a simulated scan. Each one keeps the codes, the Fuel & Health checks,
-  // the freeze frame and the smog monitors in agreement, and a new one is picked for every scan.
+  // the freeze frame and the smog monitors in agreement.
   var STORIES=[
-    {id:'classic',w:2,gas:1},{id:'cyl',w:2,gas:1},{id:'lean',w:1.5,gas:1},{id:'evap',w:2,gas:1},{id:'thermo',w:1,gas:1},{id:'o2',w:1,gas:1},{id:'clean',w:1.5},
+    {id:'classic',w:2,gas:1},{id:'cyl',w:2,gas:1},{id:'lean',w:1.5,gas:1},{id:'evap',w:2,gas:1},{id:'thermo',w:1,gas:1},{id:'o2',w:1,gas:1},
     {id:'dpf',w:2,diesel:1},{id:'scr',w:2,diesel:1}
   ];
   var ENG;  // the current engine story
-  var SCANNED=false;  // true once a scan has been started on this visit
+  var CLEAN=false;  // true while the car is shown with nothing wrong (the button under the phone)
   // The all-clear bell: the same four tones the iPhone app plays, made in the browser (no sound
   // file). A browser only allows sound after a tap, so it is switched on when a scan is started.
   var BELL=null,RING=false;
@@ -412,21 +418,23 @@
     }catch(e){}
   }
   function rollFaults(car){
-    // The first scan of a visit always finds something, so there is a code to open. After that, about
-    // one scan in four finds nothing wrong anywhere, so the all-clear screen (and its bell) turns up.
-    var allClear=SCANNED&&chance(.25);
-    var list=STORIES.filter(function(x){return (car.diesel?!x.gas:!x.diesel)&&(SCANNED||x.id!=='clean');});
+    // A car always has something wrong, so there is a code to open, unless the visitor asked to see it
+    // with nothing wrong (the all-clear screen and its bell).
+    seedFrom(car.name);
+    // Now and then a diesel demo truck has had its particulate filter removed (a "delete").
+    var gone=!CLEAN&&car.diesel&&car.year>=2013&&chance(.15);
+    var list=STORIES.filter(function(x){return car.diesel?!x.gas:!x.diesel;});
     var tot=0,r,i;list.forEach(function(x){tot+=x.w;});
-    r=Math.random()*tot;for(i=0;i<list.length;i++){r-=list[i].w;if(r<0)break;}
-    if(allClear){do{ENG=story('clean',car);}while(ENG.deleted);}
-    else ENG=story(list[Math.min(i,list.length-1)].id,car);
+    r=rnd()*tot;for(i=0;i<list.length;i++){r-=list[i].w;if(r<0)break;}
+    ENG=story(CLEAN||gone?'clean':list[Math.min(i,list.length-1)].id,car);
+    if(gone)ENG.deleted=true;
     var kwp=car.proto==='kwp',oem=OEM_TRANS[car.group],trans=[],abs=[],body=[];
     if(car.can&&chance(.35))trans=oem&&chance(.3)?['P0700',oem[0]]:[pick(['P0715','P0700','P0741','P0730'].concat(oem?[oem[0]]:[]))];
-    if((car.can||kwp)&&chance(.35)){abs=[pick(['C0035','C0040','C0045','C0050'])];if(car.can&&chance(.5))abs.push('U0121');}
+    if((car.can||kwp)&&(gone||chance(.35))){abs=[pick(['C0035','C0040','C0045','C0050'])];if(car.can&&chance(.5))abs.push('U0121');}
     if(car.ms){if(chance(.4))body=['B1249'];}
     else if(car.can&&car.group==='ford'){if(chance(.35))body=['B1318'];}
     else if(car.can&&chance(.2))body=[pick(['U0100','U0140'])];
-    if(allClear){trans=[];abs=[];body=[];}
+    if(CLEAN){trans=[];abs=[];body=[];}
     SYS=[
       {name:'Engine',icon:'engine',codes:ENG.codes},
       {name:'Transmission',icon:'gears',codes:trans,na:!car.can},
@@ -502,18 +510,27 @@
   // A new screen starts at its top, as in the app: if the page is scrolled past the top of
   // the phone (say, to reach the tab bar at the bottom of a long screen), bring it back up.
   // Redrawing the same screen (answering an inspection question) keeps the place.
-  var LAST_TITLE=null;
-  function toPhoneTop(title){
-    var fresh=LAST_TITLE!==null&&title!==LAST_TITLE;
-    LAST_TITLE=title;
-    if(!fresh)return;
+  var LAST_VIEW=null,SHOWN=0;
+  function toPhoneTop(always,smooth){
     try{
       var ph=screen.closest('.demo-phone')||screen,t=ph.getBoundingClientRect().top;
-      if(t<0)window.scrollTo(0,Math.max(0,(window.pageYOffset||document.documentElement.scrollTop)+t-12));
+      if(!(t<0||always&&Math.abs(t-12)>2))return;
+      var y=Math.max(0,(window.pageYOffset||document.documentElement.scrollTop)+t-12);
+      if(smooth&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))window.scrollTo({top:y,behavior:'smooth'});
+      else window.scrollTo(0,y);
     }catch(e){}
   }
+  // Every scan and test runs through these two. While one runs, the phone keeps its height (up to one
+  // screenful), so the page below doesn't jump up; its top is brought into view when the scan starts
+  // and again when the result appears.
+  function scanScreen(o){
+    var h=Math.min(screen.offsetHeight,Math.max(560,window.innerHeight));
+    render(o);screen.style.minHeight=h+'px';toPhoneTop(true,true);
+    return SHOWN;
+  }
+  function scanDone(id,show){if(id!==SHOWN)return;show();toPhoneTop(true,true);}
   function render(o){
-    stopTick();
+    stopTick();SHOWN++;screen.style.minHeight='';
     var h='<div class="dnav">'+
       (o.back?'<button class="dback" id="dBack">‹ '+esc(o.back)+'</button>':'')+
       '<div class="dttl'+(o.lg?' lg':'')+'">'+esc(o.title)+'</div>'+
@@ -524,20 +541,21 @@
     if(o.back){var b=document.getElementById('dBack');if(b)b.onclick=o.onBack;}
     var tb=screen.querySelectorAll('.dtabb'),k;
     for(k=0;k<tb.length;k++){tb[k].onclick=function(){var id=this.getAttribute('data-tab');tab=id;for(var j=0;j<TABS.length;j++){if(TABS[j].id===id){TABS[j].go();break;}}};}
-    toPhoneTop(o.title);
+    var view=o.view||o.title,fresh=LAST_VIEW!==null&&view!==LAST_VIEW;LAST_VIEW=view;
+    if(fresh)toPhoneTop();
     if(o.after)o.after();
   }
   // The first screen, as in the apps: the 1996 link comes before any adapter steps.
   function start(){
     LINKED=false;
-    render({title:'My Car',lg:true,body:
+    render({title:'My Car',view:'start',lg:true,body:
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
       '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'+
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
       '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996 with no 16-pin plug under the dash? Read its check engine light instead</span></button>'
     });
     on('dBlinkStart',function(){blink('My Car',start);});
-    on('dSim',function(){count('web-demo-start');home();});
+    on('dSim',function(){count('web-demo-start');setClean(false);rollFaults(CAR);home();});
   }
   var DEEP=false;
   var PROTO_NAME={can:'ISO 15765 CAN 11-bit 500k',kwp:'ISO 14230 KWP2000 (fast init)',pwm:'SAE J1850 PWM (Ford, pre-2008)',vpw:'SAE J1850 VPW (GM, pre-2008)',iso:'ISO 9141-2 (K-line)'};
@@ -565,7 +583,7 @@
   }
   function home(){
     LINKED=true;
-    render({title:'My Car',lg:true,body:
+    render({title:'My Car',view:'home',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
         '<div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
         '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">'+esc(V.make)+'</div>'+
@@ -585,15 +603,16 @@
       '<button class="dinsp" id="dInspect">'+ic('shield',21)+'Buying this car? Check it</button>'+
       '<div class="dacthint">Check for Cleared Codes shows if someone cleared the check engine light with another tool, for example before selling the car. Scan My Car checks this too.</div>'
     });
-    document.getElementById('dScan').onclick=function(){rollFaults(CAR);scanning(results);};
-    on('dDeep',function(){rollFaults(CAR);DEEP=true;scanning(results);});
+    document.getElementById('dScan').onclick=function(){rescan();};
+    on('dDeep',function(){DEEP=true;rescan();});
     document.getElementById('dErase').onclick=function(){scanning(erased,true);};
     on('dInspect',function(){inspectStart('My Car',home);});
   }
+  // Cleared codes stay cleared on the next scan; starting the simulation again puts them back.
+  function rescan(){if(CLEARED)CLEARMSG='';else rollFaults(CAR);scanning(results);}
   function scanning(next,erase){
-    if(!erase)SCANNED=true;
     armBell();RING=!erase&&(!next||next===results);
-    render({title:'My Car',lg:true,body:
+    var id=scanScreen({title:'My Car',view:'scan',lg:true,body:
       '<div class="dctr">'+
         '<div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="dArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="dPc">0%</div></div>'+
         '<div class="dscan" id="dSc">Starting scan…</div>'+
@@ -604,12 +623,13 @@
     if(deep)steps.splice(1,0,'Deep Scan: asking every address on the car’s network…','Deep Scan: looking for computers the usual list misses…');
     var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc'),i=0,n=steps.length;
     (function go(){
+      if(id!==SHOWN)return;
       i++;
       var p=i/n;
       if(arc)arc.style.strokeDashoffset=(326.7*(1-p)).toFixed(1);
       if(pc)pc.textContent=Math.round(p*100)+'%';
       if(sc&&steps[i-1])sc.textContent=steps[i-1];
-      if(i>=n){setTimeout(function(){if(document.getElementById('dArc'))(next||results)();},520);}else{setTimeout(go,520);}
+      if(i>=n){setTimeout(function(){scanDone(id,next||results);},520);}else{setTimeout(go,520);}
     })();
   }
   // Permanent engine codes with no stored code left: the car keeps them until it confirms the repair.
@@ -624,10 +644,10 @@
   function showNext(){
     var box=document.getElementById('dcNext'),t=document.getElementById('dcNextFit');
     if(!box||!t)return;
-    var f=adapterFor(CAR);
-    t.innerHTML='Already have an OBD2 adapter? Most work: install the free Android beta or the Windows app from the Microsoft Store, plug in and tap Connect &amp; scan. '+
-      'No adapter yet? For a '+esc(CAR.year+' '+CAR.make)+', get the <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">'+esc(f.n)+'</a>. '+
-      'iPhone is in private beta: <a href="download.html#iphone">email me</a>.';
+    var get='No adapter yet? For a '+esc(CAR.year+' '+CAR.make)+', start with the low-cost <a href="'+adapterUrl()+'">Vgate iCar Pro BLE</a>. ';
+    t.innerHTML=PHONE==='iphone'?'The iPhone app is in private beta: <a href="download.html#iphone">email me</a> for it before you buy an adapter. Already have an OBD2 adapter? On iPhone, it must be Bluetooth LE or Wi-Fi. '+get:
+      'Already have an OBD2 adapter? Most work: install the free Android beta'+(PHONE?'':' or the Windows app from the Microsoft Store')+', plug in and tap Connect &amp; scan. '+get+
+      (PHONE?'':'iPhone is in private beta, and needs a Bluetooth LE or Wi-Fi adapter: <a href="download.html#iphone">email me</a>.');
     box.hidden=false;
   }
   function results(){
@@ -642,7 +662,7 @@
         '<div class="snm">'+esc(s.name)+'</div><div class="sst'+(faults?' bad':'')+'"'+(perm?' style="color:var(--iorg)"':'')+'>'+st+'</div></button>';
     }).join('');
     var perms=allPerm();
-    render({title:'My Car',lg:true,body:
+    render({title:'My Car',view:'results',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
         (totalFaults?'<div style="color:var(--ired)">'+ic('tri',40)+'</div>':perms.length?'<div style="color:var(--iorg)">'+ic('info',40)+'</div>':'<div style="color:var(--igrn)">'+ic('ok',40)+'</div>')+
         '<div><div class="dstitle">'+(totalFaults?(totalFaults+perms.length)+' problem'+(totalFaults+perms.length===1?'':'s')+' found':perms.length?perms.length+' permanent code'+(perms.length===1?'':'s'):'No problems found')+'</div><div class="dssub">Scanned just now · '+CAR.modules+' module'+(CAR.modules===1?'':'s')+' checked</div></div>'+
@@ -653,7 +673,7 @@
         '<span style="color:'+(/came straight back/.test(CLEARMSG)?'var(--iorg)':/permanent code/.test(CLEARMSG)?'var(--imut)':'var(--igrn)')+'">'+ic(/came straight back/.test(CLEARMSG)?'tri':/permanent code/.test(CLEARMSG)?'info':'ok',18)+'</span><div>'+esc(CLEARMSG)+'</div></div></div>':'')+
       (!CLEARMSG&&perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--imut)">'+ic('info',18)+'</span><div class="dssub" style="margin:0">'+esc(permNote(perms))+'</div></div></div>':'')+
       (!totalFaults&&!perms.length?'<div class="dcard"><div class="dln" style="margin:0"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div class="dssub" style="margin:0"><strong style="color:var(--igrn)">If you hear the ding, it&#8217;s in the green.</strong></div></div></div>':'')+
-      '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car. Each scan picks a different set of problems.</div>'+
+      '<div class="dacthint" style="margin-top:2px">Simulated results for a '+esc(CAR.name)+', not your car.'+(CLEAN?'':' The same car always shows the same made-up problems.')+'</div>'+
       '<button class="dbtn soft" id="dAgain">Scan Again</button>'+
       (totalFaults?'<button class="dbtn softred" id="dClear">Clear All Codes</button>':'')+
       '<button class="dbtn soft" id="dNotes">'+ic('chat',20)+' Send Feedback to Developer</button>',
@@ -663,7 +683,7 @@
         on('dNotes',function(){notes('My Car',results);});
         var q=screen.querySelectorAll('.dsq'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){openSystem(+this.getAttribute('data-i'));};}
-        on('dAgain',function(){CLEARMSG='';if(!CLEARED)rollFaults(CAR);scanning(results);});
+        on('dAgain',rescan);
       }
     });
   }
@@ -750,8 +770,6 @@
     text:'It happened at idle, fully warmed up, with both fuel trims high. Extra air that shows up most at idle points to a vacuum leak rather than a weak fuel pump.'};
   function story(id,car){
     var noun=car.noun,e={id:id,codes:[],items:[],rough:false,lean:false,ff:null,tip:null,fix:'',diesel:!!car.diesel,def:pick([58,64,71])};
-    // Now and then a diesel demo truck has had its particulate filter removed (a "delete").
-    if(id==='clean'&&car.diesel&&car.year>=2013&&chance(.35))e.deleted=true;
     if(id==='classic'){
       var turbo=car.turbo;
       e.codes=['P0420',turbo?'P0299':'P0171','P0300'];e.rough=true;e.lean=true;
@@ -1012,7 +1030,7 @@
       (allPerm().length?'<div class="dcard"><div class="dtxt">'+esc(permNote(allPerm()))+'</div></div>':'')+
       (CLEARED?'':'<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), '+(CAR.pid[0x31]?'these counters go back to zero and the self-checks start over. Here they haven’t.':'the self-checks start over, and finishing them again takes days of driving.')+'</div></div>')+
       '<button class="dbtn" id="dToScan">Scan My Car</button>',
-      after:function(){on('dToScan',function(){if(CLEARED)CLEARMSG='';else rollFaults(CAR);scanning(results);});}
+      after:function(){on('dToScan',rescan);}
     });
   }
   // ---- Pre-Purchase Report (the same checks, wording and scoring as the apps) ----
@@ -1233,7 +1251,6 @@
   }
   function runInspection(){
     if(!CLEARED)rollFaults(CAR);
-    SCANNED=true;
     var steps=['Checking when codes were last cleared…','Reading the odometer and engine readings…','Reading the engine’s self-test results…'];
     SYS.forEach(function(s){if(!s.na)steps.push('Checking '+(s.name==='Body & Electrical'?'body modules':lowerSys(s.name))+'…');});
     busy(iname(),INSP_BACK.label,INSP_BACK.fn,steps,function(){INSP=inspect();inspectView();});
@@ -1264,6 +1281,8 @@
       '<div class="dssub" style="margin:8px 0 0">Every car starts at 100. Each serious finding takes off 30 points, each concern 12 and each item to watch 4. Good results and notes take nothing off. Checks that couldn’t run don’t change the score either way: they are listed under “'+IMISS+'”, not counted as good.</div>'+
       '<div class="dssub" style="margin:8px 0 0">'+esc(IMEAN)+'</div></details>';
   }
+  // The website can't seal a report the way the apps do, so it says so instead of showing a code.
+  var NOCODE='This is a website demo, so its PDF has no “Check this report” code. PDF reports made by the Android and Windows apps have one.';
   var IMISS='Not checked: missing information',
     IMEAN='The score counts only the problems found in what the app could read and what you entered. It is not a guarantee that the car is mechanically sound.',
     IMISSNOTE='These couldn’t be read on this car or haven’t been entered yet. Missing information is neither good nor bad, and it doesn’t change the score. A computer that didn’t answer may still have faults: it just couldn’t be read.';
@@ -1289,6 +1308,7 @@
       scoreMath(r)+
       '<button class="dbtn" id="dInspPdf">'+(IST.sell?'Save PDF for Buyers':'Save PDF for the Seller')+'</button>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Check Again</button></div>'+
+      '<div class="dacthint">'+esc(NOCODE)+' <a href="faq.html#check-report">How the code works</a></div>'+
       '<div class="dtoast" id="dInspMsg"></div>'+
       (top.length?'<div class="dcard"><div style="font-weight:700;margin-bottom:4px">What matters most</div>'+top.map(function(f){return inspRow(f.lv,f.t);}).join('')+'</div>':'')+
       (r.notChecked.length?'<div class="dcard"><div style="font-weight:700;margin-bottom:4px">'+esc(IMISS)+'</div><div class="dssub" style="margin:0 0 6px">'+esc(IMISSNOTE)+'</div>'+r.notChecked.map(function(x){return '<div class="dtxt" style="margin-top:4px">– '+esc(icap(x))+'</div>';}).join('')+'</div>':'')+
@@ -1302,7 +1322,7 @@
         '<a class="dbtn soft sm" href="https://secure.carfax.com/creditCard.cfx?vin='+encodeURIComponent(V.vin)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:8px">Get a Carfax report for this VIN</a>'+
         '<div class="dacthint" style="margin-top:6px">Opens Carfax’s order page with this VIN filled in, so the VIN goes to Carfax. Carfax charges for its reports. Bell’s OBD isn’t affiliated with Carfax and earns nothing from this. This is a made-up VIN for the demo, so Carfax may not find it, or may find a different car.</div>'+
         '</div>'+
-      '<div class="dacthint">Simulated results for a '+esc(CAR.name)+', not your car. Each check picks a different set of problems.</div>',
+      '<div class="dacthint">Simulated results for a '+esc(CAR.name)+', not your car.'+(CLEAN?'':' The same car always shows the same made-up problems.')+'</div>',
       after:function(){
         try{screen.scrollTop=y0;}catch(e){}
         var q=screen.querySelectorAll('[data-walk]'),k;
@@ -1314,7 +1334,7 @@
         on('dInspAgain',runInspection);
         on('dInspTxt',function(){if(saveFile(iname()+' (demo).txt',inspText(),'text/plain'))document.getElementById('dInspMsg').textContent='Saved “'+iname()+' (demo).txt”.';});
         on('dInspPdf',function(){
-          var html='<!doctype html><meta charset="utf-8"><title>'+esc(iname())+' (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(inspText())+'<script>print()<\/script>';
+          var html='<!doctype html><meta charset="utf-8"><title>'+esc(iname())+' (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(inspText()+'\n'+NOCODE)+'<script>print()<\/script>';
           var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
           var w=window.open(u,'_blank');if(!w)location.href=u;
           document.getElementById('dInspMsg').textContent='Choose “Save as PDF” in the print window. In the app, the PDF is made for you.';
@@ -1912,7 +1932,7 @@
   }
   function kv(k,v,col){return '<div class="dkv"><span>'+esc(k)+'</span><b'+(col?' style="color:'+col+'"':'')+'>'+esc(v)+'</b></div>';}
   function busy(title,back,onBack,steps,done){
-    render({title:title,back:back,onBack:onBack,body:
+    var id=scanScreen({view:'busy',title:title,back:back,onBack:onBack,body:
       '<div class="dctr"><div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="dArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="dPc">0%</div></div>'+
       '<div class="dscan" id="dSc">'+esc(steps[0])+'</div></div>',
       after:function(){
@@ -1921,7 +1941,7 @@
           i++;var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc');
           if(arc)arc.style.strokeDashoffset=(326.7*(1-i/n)).toFixed(1);
           if(pc)pc.textContent=Math.round(i/n*100)+'%';
-          if(i>=n){stopTick();setTimeout(function(){if(document.getElementById('dArc'))done();},350);}
+          if(i>=n){stopTick();setTimeout(function(){scanDone(id,done);},350);}
           else if(sc)sc.textContent=steps[i];
         },650);
       }
@@ -1975,13 +1995,14 @@
       '<div class="dcard"><div class="dtxt">Send the full report to your mechanic, or keep it with your records. In the app it goes straight to Messages, Mail, Files or a printer.</div></div>'+
       '<button class="dbtn" id="dTxt">Save as Text File</button>'+
       '<button class="dbtn soft" id="dPrint">Open Printable Report</button>'+
+      '<div class="dacthint">'+esc(NOCODE)+' <a href="faq.html#check-report">How the code works</a></div>'+
       '<div class="dtoast" id="dShareMsg"></div>'+
       '<div class="dseclbl">Preview</div>'+reportBody(),
       after:function(){
         wireReportCodes({label:'Share',fn:shareReport});
         on('dTxt',function(){if(saveFile('Bells OBD Report (demo).txt',reportText(),'text/plain'))document.getElementById('dShareMsg').textContent='Saved “Bells OBD Report (demo).txt”.';});
         on('dPrint',function(){
-          var html='<!doctype html><meta charset="utf-8"><title>Bell’s OBD Report (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(reportText())+'<script>print()<\/script>';
+          var html='<!doctype html><meta charset="utf-8"><title>Bell’s OBD Report (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(reportText()+'\n'+NOCODE)+'<script>print()<\/script>';
           var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
           var w=window.open(u,'_blank');if(!w)location.href=u;
         });
@@ -2176,19 +2197,26 @@
   }
   function gaugeVal(i){var p=parseV(SENSORS[i].v),n=num(i);return p?Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:p.d,maximumFractionDigits:p.d}):SENSORS[i].v;}
 
-  // The adapter to get for the demo car (the same advice as the apps and adapter.html): the one
-  // that unlocks the most on it. Older J1850 cars get an MX+, which reads that network fully.
-  // Volvos get an ordinary one: every adapter reaches the same computers on them in the app today.
-  function adapterFor(car){
-    var g=car.group;
-    if(car.proto==='pwm'||car.proto==='vpw')return {id:'mx-plus',n:'OBDLink MX+',why:'A '+car.year+' uses the older J1850 network, which OBDLink says the MX+ reads, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; I haven’t tested one with Bell’s OBD yet.'};
-    if(g==='ford'||g==='mazda'||car.ms)return {id:'mx-plus',n:'OBDLink MX+',why:'OBDLink says it also reaches the climate, door and radio modules on '+GROUPNAME[g]+'’s second network (MS-CAN), on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; I haven’t tested one with Bell’s OBD yet.'};
-    if(car.sw)return {id:'mx-plus',n:'OBDLink MX+',why:'OBDLink says it also reaches the radio, climate and keyless-entry modules on GM’s single-wire network, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; I haven’t tested one with Bell’s OBD yet.'};
-    if(g==='volvo')return {id:'veepeak',n:'Veepeak OBDCheck BLE+',why:'On a Volvo, Bell’s OBD reads the standard engine codes, plus any other computer that answers in the standard way. A good ordinary adapter does that, so there’s no need to pay for more. On many older Volvos the transmission and other computers only answer in Volvo’s own way. From 3.2.67, the Android beta asks that way on the 850 (1996 and 1997) and the 1998 S70, V70 and C70, and counts their codes without naming them. On other Volvos, Bell’s OBD doesn’t speak it. Most Volvos from about 1999 to 2018 also have a second network (climate, dash, doors and, on some, airbags) that the app can’t read yet, with any adapter.'};
-    if(g==='bmw'||g==='toyota'||g==='subaru'||g==='vw'||g==='mercedes'||g==='jaguarLandRover')return {id:'obdlink-cx',n:'OBDLink CX',why:'OBDLink says it reaches the manufacturer modules that cheap adapters often miss on '+GROUPNAME[g]+' cars.'};
-    if(g==='saab'||g==='isuzu')return {id:'mx-plus',n:'OBDLink MX+',why:'By OBDLink’s specifications, it works with every car this app supports, on Android and PC. On iPhone, Vgate says the vLinker MC+ does the same; I haven’t tested one with Bell’s OBD yet.'};
-    return {id:'obdlink-cx',n:'OBDLink CX',why:'By OBDLink’s specifications, it reads every system the app reaches on '+GROUPNAME[g]+' cars. A budget Veepeak should read the same systems, more slowly.'};
+  // The adapter for the demo car, the same advice as adapter.html: start with the low-cost Vgate iCar Pro, which
+  // works with iPhone, Android and PC, so the one Amazon link here suits every visitor. Then what a pricier one
+  // adds. The MX+ doesn't work with Bell's OBD on iPhone: there the vLinker MC+ takes its place, as in the iPhone app.
+  var UA=navigator.userAgent||'',PHONE=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'iphone':/Android/i.test(UA)?'android':'';
+  function adapterMore(car){
+    var g=car.group,G=GROUPNAME[g],want='';
+    if(g==='volvo')return 'On a Volvo, Bell’s OBD reads the standard engine codes, plus any other computer that answers in the standard way. A good ordinary adapter does that, so there’s no need to pay for more. On many older Volvos the transmission and other computers only answer in Volvo’s own way. From 3.2.67, the Android beta asks that way on the 850 (1996 and 1997) and the 1998 S70, V70 and C70, and counts their codes without naming them. On other Volvos, Bell’s OBD doesn’t speak it. Most Volvos from about 1999 to 2018 also have a second network (climate, dash, doors and, on some, airbags) that the app can’t read yet, with any adapter.';
+    if(car.proto==='pwm'||car.proto==='vpw')return 'Vgate says it supports all the standard OBD-II networks, so it should read a '+car.year+' '+car.make+'’s engine codes.';
+    if(g==='ford'||g==='mazda'||car.ms)want='also want the climate, door and radio modules on '+G+'’s second network (MS-CAN)';
+    else if(car.sw)want='also want the radio, climate and keyless-entry modules on GM’s single-wire network';
+    else if(g==='saab'||g==='isuzu')want='want the widest coverage';
+    if(want)return 'Pay more only if you '+want+'. '+
+      (PHONE==='iphone'?'For that, Vgate lists its vLinker MC+. I haven’t tested it yet.':
+       PHONE==='android'?'For that, OBDLink lists its MX+ (Android or PC, not iPhone). I haven’t tested it yet.':
+       'For that, OBDLink lists its MX+ on Android or a PC. The MX+ doesn’t work with Bell’s OBD on iPhone; there, Vgate lists its vLinker MC+. I haven’t tested either one yet.');
+    if(g==='bmw'||g==='toyota')return 'Pay more only if you also want more of the body computers. OBDLink says its adapters reach them; I haven’t tested one yet.';
+    if(g==='vw'||g==='mercedes')return 'Pay more only for speed.';
+    return 'By the makers’ specifications, a pricier one reads the same systems on a '+car.year+' '+car.make+'.';
   }
+  function adapterUrl(){return 'adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;from=site';}
 
   // ---- Year / make / model picker (lists only cars sold that year, like the apps) ----
   var selY=document.getElementById('dcYear'),selMk=document.getElementById('dcMake'),selMd=document.getElementById('dcModel');
@@ -2203,10 +2231,19 @@
     var n=protoNote(CAR);noteEl.textContent=n;noteEl.hidden=!n;
     if(nameEl)nameEl.textContent=CAR.name;
     var fit=document.getElementById('dcFit');
-    if(fit){var f=adapterFor(CAR);fit.innerHTML='Adapter to get for a '+esc(CAR.year+' '+CAR.make)+': <b>'+esc(f.n)+'</b>. '+esc(f.why)+(CAR.group==='volvo'?' I haven’t tested this adapter yet.':' Not yet tested by me: from the maker’s specifications.')+' <a href="adapter.html?car='+encodeURIComponent(CAR.group)+'&amp;pick='+f.id+'&amp;from=site">Why, and other choices →</a> <a class="dc-amz" href="'+(f.id==='mx-plus'?'https://www.amazon.com/stores/page/61193995-044A-4256-8487-EC1E879C80F1?tag=bellsobd-20':f.id==='veepeak'?'https://www.amazon.com/dp/B076XVQMVS?tag=bellsobd-20':'https://www.amazon.com/stores/page/B5182D07-F30E-4D51-9308-D45E8FC30D76?tag=bellsobd-20')+'" target="_blank" rel="sponsored noopener">View on Amazon →</a> <span class="dc-disc">As an Amazon Associate I earn from qualifying purchases.</span>';}
+    if(fit)fit.innerHTML='Adapter for a '+esc(CAR.year+' '+CAR.make)+': start with the low-cost <b>Vgate iCar Pro Bluetooth 4.0 (BLE)</b>. '+
+      (PHONE==='iphone'?'I’ve tested it on iPhone.':PHONE==='android'?'I’ve tested it on iPhone and a Windows PC. Vgate lists it for Android, but I haven’t checked it there yet.':'It’s for iPhone, Android and PC. I’ve tested it on iPhone and a Windows PC, not on Android yet.')+
+      ' How far it reaches beyond the engine depends on the car. '+esc(adapterMore(CAR))+' <a href="'+adapterUrl()+'">Why, and other choices →</a> '+
+      '<a class="dc-amz" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View the iCar Pro on Amazon →</a>'+
+      ' <span class="dc-disc">On that page, pick the BLE 4.0 version. The Bluetooth 3.0 one doesn’t work with iPhone.</span>'+
+      '<span class="dc-disc">Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks. As an Amazon Associate I earn from qualifying purchases.</span>';
+  }
+  function setClean(v){
+    CLEAN=v;var b=document.getElementById('dcClean');
+    if(b)b.textContent=v?'see it with its problems again':'see this car with nothing wrong';
   }
   function pickCar(y,make,model){
-    var car=buildCar(y,make,model);
+    var car=buildCar(y,make,model);setClean(false);
     applyCar(car);fillPicker();tab='car';LINKED?home():start();
     try{localStorage.setItem('bellsobd.demoCar',JSON.stringify({y:car.year,mk:car.make,md:car.model}));}catch(e){}
   }
@@ -2220,6 +2257,7 @@
     selMd.onchange=function(){pickCar(CAR.year,CAR.make,selMd.value);};
     var rs=document.getElementById('dcReset');
     if(rs)rs.onclick=function(){pickCar(2025,'Ford','F-150');};
+    on('dcClean',function(){count('web-demo-start');setClean(!CLEAN);LINKED=true;tab='car';CLEARED=false;rescan();});
   }
   start();
   // demo.html#blink (the link on the older-cars page) opens the blink-code screen.

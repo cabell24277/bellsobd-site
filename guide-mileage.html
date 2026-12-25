@@ -7,7 +7,7 @@
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Was the odometer rolled back? How to check — Bell's OBD</title>
-<meta name="description" content="Was the odometer rolled back? Many newer cars store their mileage in more than one computer. How to compare it with the dashboard, and what a mismatch means.">
+<meta name="description" content="Was the odometer rolled back? How to compare the dashboard with the mileage the car's computers report, mostly on 2019 and newer cars and some Fords, and what to check on older cars.">
 <meta name="theme-color" content="#cf7718">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://bellsobd.com/guide-mileage.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Was the odometer rolled back? How to check — Bell's OBD">
-<meta property="og:description" content="Was the odometer rolled back? Many newer cars store their mileage in more than one computer. How to compare it with the dashboard, and what a mismatch means.">
+<meta property="og:description" content="Was the odometer rolled back? How to compare the dashboard with the mileage the car's computers report, mostly on 2019 and newer cars and some Fords, and what to check on older cars.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/guide-mileage.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-used-car.png">
@@ -58,6 +58,7 @@
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
       <a href="download.html">Download</a>
+      <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="features.html">Features</a>
       <a href="faq.html">Questions</a>
@@ -75,7 +76,7 @@
       <h1>How to tell if a used car&#8217;s odometer was rolled back</h1>
     </div>
     <div class="answer">
-      <p><strong>Short answer:</strong> on many newer cars, the engine computer keeps its own mileage count, and sometimes other computers do too. If one reads more miles than the dashboard, find out why before you buy.</p>
+      <p><strong>Short answer:</strong> mostly on 2019 and newer cars, and on some Fords, a scan can read the mileage a computer has stored. If it reads more miles than the dashboard, find out why before you buy. On older cars there are weaker signs to check, listed below.</p>
     </div>
 
     <h2>Why it matters.</h2>
@@ -84,7 +85,7 @@
     <h2>Where the mileage is stored.</h2>
     <ul>
       <li><strong>The engine computer.</strong> Cars began reporting the odometer through the standard diagnostic port from the 2019 model year. California's rules phased it in. It's required on all California-certified cars from the 2021 model year. Older cars generally don't report it.</li>
-      <li><strong>Other computers.</strong> On some makes, the instrument cluster (the dashboard gauges) and the body computer also store the mileage. On Fords, Bell's OBD reads the body computer's.</li>
+      <li><strong>Other computers.</strong> On some makes, the instrument cluster (the dashboard gauges) and the body computer also store the mileage. On some Fords, Bell's OBD can read the body computer's.</li>
       <li><strong>Distance since codes were cleared.</strong> Most newer cars count how far they've gone since the trouble codes were last cleared. That number can never be more than the car's total mileage.</li>
       <li><strong>Engine hours.</strong> Some cars count how long the engine has run. That should roughly fit the miles.</li>
     </ul>
@@ -92,7 +93,7 @@
     <h2>How to compare.</h2>
     <ol>
       <li><strong>Read the dashboard.</strong> Write down the mileage.</li>
-      <li><strong>Scan the car.</strong> Read the mileage each computer reports.</li>
+      <li><strong>Scan the car.</strong> Read the mileage each computer reports, if any does.</li>
       <li><strong>Check one more number.</strong> The "distance since codes cleared" shouldn't be more than the dashboard mileage.</li>
     </ol>
 
@@ -110,7 +111,8 @@
     <p>The mileage can be changed in more than one computer, and older cars may not report it at all. Look at a vehicle history report, the service records, the title, and wear on the pedals, seat and steering wheel too. Have a mechanic you choose inspect the car before you buy.</p>
 
     <h2>How Bell's OBD checks this.</h2>
-    <p>The app's <a href="inspection.html">Pre-Purchase Report</a> does the comparing for you. Type in the dashboard reading, and the app checks it against every computer that reports mileage. It flags any mismatch, with a question to ask the seller. It also checks the engine hours against the miles when the car reports them.</p>
+    <p>The app's <a href="inspection.html">Pre-Purchase Report</a> does the comparing for you. Type in the dashboard reading, and the app checks it against any mileage it could read from the car's computers. It flags any mismatch, with a question to ask the seller.</p>
+    <p>On older cars there is often no stored mileage to compare. The app still checks what you typed against the distance since the codes were cleared and the engine hours, when the car reports them. It also checks it against the last mileage on a history report, if you type that in. These catch less, so the paperwork matters more.</p>
 
     <div class="cta-row">
       <a class="btn-primary" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
@@ -157,6 +159,7 @@
       <a href="guides.html">Guides</a>
       <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
       <a href="download.html">Download</a>
+      <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
       <a href="how-it-works.html">How it works</a>
