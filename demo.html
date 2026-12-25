@@ -598,7 +598,7 @@
     on('dInspect',function(){inspectStart('My Car',home);});
   }
   // Cleared codes stay cleared on the next scan; starting the simulation again puts them back.
-  function rescan(){if(CLEARED)CLEARMSG='';else rollFaults(CAR);scanning(results);}
+  function rescan(){count('web-demo-start');if(CLEARED)CLEARMSG='';else rollFaults(CAR);scanning(results);}
   function scanning(next,erase){
     armBell();RING=!erase&&(!next||next===results);
     var id=scanScreen({title:'My Car',view:'scan',lg:true,body:
