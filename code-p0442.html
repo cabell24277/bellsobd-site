@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>P0442, P0455, P0456: EVAP leak codes explained — Bell's OBD</title>
 <meta name="description" content="P0442, P0455 and P0456 mean a fuel vapor leak. Check the gas cap first. Other causes, if it's safe to drive, and what it means for an emissions test.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,170 +24,157 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section id="code">
-  <div class="wrap guide">
-    <div class="sec-head">
-      <span class="eyebrow">Trouble codes P0442, P0455, P0456</span>
-      <h1>P0442: EVAP system leak detected (small leak)</h1>
-    </div>
-    <div class="answer">
-      <p><strong>In plain English:</strong> the system that traps gasoline vapor from the fuel tank (the EVAP system) has a leak.</p>
-      <p><strong>Most likely cause:</strong> a loose or worn gas cap. Start there.</p>
-      <p><strong>Can I drive it?</strong> Yes, but the car will likely fail an emissions test until it's fixed.</p>
-    </div>
+<h1>P0442: EVAP system leak detected (small leak)</h1>
 
-    <h2>Which code means what.</h2>
-    <div class="tbl"><table>
-      <tr><th>Code</th><th>Meaning</th></tr>
-      <tr><td>P0455</td><td>Large leak, such as a missing or loose gas cap or a disconnected hose</td></tr>
-      <tr><td>P0442</td><td>Small leak, often about the size of a 1 mm (0.040 inch) hole</td></tr>
-      <tr><td>P0456</td><td>Very small leak, often about 0.5 mm (0.020 inch)</td></tr>
-    </table></div>
-    <p>Each carmaker sets its own exact leak sizes, so treat these as a guide.</p>
+<table class="answers">
+  <tbody>
+    <tr><th scope="row">In plain English</th><td>The system that traps gasoline vapor from the fuel tank (the EVAP system) has a leak.</td></tr>
+    <tr><th scope="row">Most likely cause</th><td>A loose or worn gas cap. Start there.</td></tr>
+    <tr><th scope="row">Can I drive it?</th><td>Yes, but the car will likely fail an emissions test until it&#8217;s fixed.</td></tr>
+    <tr><th scope="row">What might it cost?</th><td>Usually it&#8217;s a cheap fix. A new gas cap is the cheapest.</td></tr>
+  </tbody>
+</table>
 
-    <h2>What causes it.</h2>
-    <ul>
-      <li><strong>The gas cap:</strong> loose, cracked, or with a worn rubber seal.</li>
-      <li><strong>A cracked vapor hose</strong> between the tank and the engine.</li>
-      <li><strong>A purge or vent valve</strong> that sticks open or doesn't seal.</li>
-      <li><strong>A leaking charcoal canister</strong> (it holds the trapped vapor) or leak-check pump.</li>
-    </ul>
+<div class="caution" role="note">
+  <p><strong>You may smell fuel with a larger leak.</strong> If the car drives, sounds or smells wrong, or a red warning light comes on, stop where it&#8217;s safe and have it checked.</p>
+</div>
 
-    <h2>Check these first.</h2>
-    <ol>
-      <li><strong>Check the gas cap.</strong> Take it off, look for cracks in the seal, and put it back on until it clicks. A new cap is the cheapest fix.</li>
-      <li><strong>Drive normally for a few days.</strong> The car reruns its leak test on its own, and the light goes off if the test passes.</li>
-      <li><strong>Light came back?</strong> A shop can find the leak with a smoke test.</li>
-    </ol>
-    <p>General information, not a diagnosis. Have a mechanic you choose confirm the cause before you buy parts.</p>
+<div class="by">
+  <img src="img/chris.jpg" width="640" height="860" alt="Chris Bell">
+  <p>I&#8217;m Chris Bell. I make Bell&#8217;s OBD, a car scanner app, in Jonesville, Virginia. <a href="about.html">About me</a></p>
+</div>
 
-    <div class="buybox">
-      <h3>Parts for this code</h3>
-      <p>Check that the part fits your exact car before you buy.</p>
-      <p class="buyrow"><a class="amz soft" href="https://www.amazon.com/s?k=gas+cap&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">Gas cap on Amazon →</a></p>
-      <p class="disc">These open an Amazon search. As an Amazon Associate I earn from qualifying purchases.</p>
-    </div>
+<h2>P0455, P0442, P0456: which is which</h2>
+<table>
+  <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>P0455</td><td>Large leak, such as a missing or loose gas cap or a disconnected hose</td></tr>
+    <tr><td>P0442</td><td>Small leak, often about the size of a 1 mm (0.040 inch) hole</td></tr>
+    <tr><td>P0456</td><td>Very small leak, often about 0.5 mm (0.020 inch)</td></tr>
+  </tbody>
+</table>
+<p>Each carmaker sets its own exact leak sizes, so treat these as a guide.</p>
 
-    <h2>Is it safe to drive?</h2>
-    <p>Yes. It doesn't affect how the car runs, though you may smell fuel with a larger leak. Fix it before your emissions test: the check engine light alone usually means a fail.</p>
-    <p class="fine">This is general guidance from the code alone, not a safety inspection, and you decide whether the car is safe to drive. If it drives, sounds or smells wrong, or a red warning light comes on, stop where it&#8217;s safe and have it checked.</p>
+<h2 id="causes">What causes it</h2>
+<table>
+  <thead><tr><th scope="col">Cause</th><th scope="col">What goes wrong</th></tr></thead>
+  <tbody>
+    <tr><td><strong>The gas cap</strong></td><td>It&#8217;s loose, cracked, or has a worn rubber seal.</td></tr>
+    <tr><td><strong>A vapor hose</strong></td><td>Cracked, between the tank and the engine.</td></tr>
+    <tr><td><strong>A purge or vent valve</strong></td><td>It sticks open or doesn&#8217;t seal.</td></tr>
+    <tr><td><strong>The charcoal canister</strong> (it holds the trapped vapor) or the leak-check pump</td><td>It leaks.</td></tr>
+  </tbody>
+</table>
+<p>My sources for this page are Identifix and RepairPal. <a href="#sources">Both are linked at the end</a>.</p>
 
-    <h2>Buying a used car with an EVAP code?</h2>
-    <p>Usually a cheap fix. The EVAP self-check only runs under certain conditions, such as a cold start with the right fuel level. So it can take a while to finish. A "not ready" EVAP check can also mean the codes were cleared recently. <a href="guide-cleared-codes.html">How to tell if the light was cleared</a></p>
+<h2>Check these first</h2>
+<ol>
+  <li>Check the gas cap. Take it off, look for cracks in the seal, and put it back on until it clicks. A new cap is the cheapest fix.</li>
+  <li>Drive normally for a few days. The car reruns its leak test on its own, and the light goes off if the test passes.</li>
+  <li>If the light comes back, a shop can find the leak with a smoke test.</li>
+</ol>
+<p>This is general information, not a diagnosis. Have a mechanic you choose confirm the cause before you buy parts.</p>
+<p>If it&#8217;s the cap, check that the part fits your exact car before you buy. Here&#8217;s an Amazon search for <a href="https://www.amazon.com/s?k=gas+cap&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">a gas cap</a>. As an Amazon Associate I earn from qualifying purchases.</p>
 
-    <h2>What the app shows you.</h2>
-    <p>It tells you to check the gas cap first, explains the other causes, and shows whether the EVAP self-check has finished.</p>
+<h2>Is it safe to drive?</h2>
+<p>Yes. It doesn&#8217;t affect how the car runs, though you may smell fuel with a larger leak. Fix it before your emissions test: the check engine light alone usually means a fail.</p>
+<p>This is general guidance from the code alone, not a safety inspection, and you decide whether the car is safe to drive.</p>
 
-    <div class="cta-row">
-      <a class="btn-primary" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
-      <a class="btn-second" href="demo.html">Try the demo first <span class="cta-sub">no car needed</span></a>
-    </div>
+<h2>If you&#8217;re buying a used car with an EVAP code</h2>
+<p>Usually a cheap fix. The EVAP self-check only runs under certain conditions, such as a cold start with the right fuel level. So it can take a while to finish. A &#8220;not ready&#8221; EVAP check can also mean the codes were cleared recently. <a href="guide-cleared-codes.html">How to tell if the light was cleared</a></p>
+<p><a href="inspection.html">What the app checks before you buy</a></p>
 
-    <div class="buybox">
-      <h3>Read this code yourself.</h3>
-      <p>You need the free app and a small OBD-II adapter that plugs in under the dashboard. Have one already? Try it first. My budget pick is the <strong>Vgate iCar Pro Bluetooth 4.0 (BLE)</strong>. It&#8217;s the low-cost adapter I&#8217;ve tested myself, with the iPhone app and the Windows app. I haven&#8217;t checked it on Android yet. On one car it dropped some readings at highway speed, and the app got them back (<a href="adapter.html#tested">details on the adapter page</a>). On its listing, choose the Bluetooth 4.0 (BLE) version.</p>
-      <p class="buyrow"><a class="amz" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a> <a href="adapter.html">Compare all adapters</a></p>
-      <p class="disc">As an Amazon Associate I earn from qualifying purchases. Vgate sent me two free iCar Pro adapters; that doesn&#8217;t change what I recommend. Check the listing for the current price.</p>
-    </div>
+<h2>What my app can do here</h2>
+<p>It tells you to check the gas cap first, explains the other causes, and shows whether the EVAP self-check has finished.</p>
+<p class="get"><a class="button" href="download.html">Get the free app</a> <a href="demo.html">Try the demo first</a></p>
+<p>The app is free during the beta. On Windows it&#8217;s in the Microsoft Store (U.S. only), and Android is a beta. The iPhone app is <a href="iphone.html">coming to TestFlight</a>. The demo needs no car.</p>
 
-    <div class="sources">
-      <p><strong>Sources</strong></p>
-      <ul>
-        <li><a href="https://www.identifix.com/blogs/code-p0442-diagnostic-and-repair-tips/" rel="noopener">Identifix: P0442 diagnostic and repair tips</a></li>
-        <li><a href="https://repairpal.com/obd-ii-code-p0442" rel="noopener">RepairPal: P0442</a> and <a href="https://repairpal.com/obd-ii-code-p0456" rel="noopener">P0456</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
+<h2>The adapter you need to read this code</h2>
+<figure class="side">
+  <img src="img/vgate-icar-pro-ble-face.webp" loading="lazy" decoding="async" width="720" height="540" alt="Face of the black Vgate adapter, with iCar Pro and OBDII Diagnostic Interface in gold letters.">
+  <figcaption>My iCar Pro BLE, one of the two Vgate sent me. I cleaned up the photo and put it on a plain background.</figcaption>
+</figure>
+<p>To read this code yourself you need the free app and a small OBD-II adapter that plugs in under the dashboard. Have one already? Try it first. My budget pick is the <strong>Vgate iCar Pro Bluetooth 4.0 (BLE)</strong> (<a href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">see it on Amazon</a>). On its listing, choose the Bluetooth 4.0 (BLE) version, and check there for the current price.</p>
+<p>It&#8217;s the low-cost adapter I&#8217;ve tested myself, with the iPhone app and the Windows app. I haven&#8217;t checked it on Android yet. On one car it dropped some readings at highway speed, and the app got them back (<a href="adapter.html#tested">details on the adapter page</a>). You can also <a href="adapter.html">compare all the adapters</a>.</p>
+<p>Vgate sent me two free iCar Pro adapters; that doesn&#8217;t change what I recommend. As an Amazon Associate I earn from qualifying purchases.</p>
 
-<section class="next" aria-label="Where to go next">
-  <div class="wrap">
-    <div class="more-grid">
-      <a class="more" href="download.html"><strong>Get the free app</strong><span>Free during the beta. Windows from the Microsoft Store (U.S. only), Android beta, iPhone by email.</span></a>
-      <a class="more" href="inspection.html"><strong>Used-car check</strong><span>What the app checks before you buy.</span></a>
-    </div>
-  </div>
+<h2 id="sources">Sources</h2>
+<ul>
+  <li><a href="https://www.identifix.com/blogs/code-p0442-diagnostic-and-repair-tips/" rel="noopener">Identifix: P0442 diagnostic and repair tips</a></li>
+  <li><a href="https://repairpal.com/obd-ii-code-p0442" rel="noopener">RepairPal: P0442</a> and <a href="https://repairpal.com/obd-ii-code-p0456" rel="noopener">P0456</a></li>
+</ul>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

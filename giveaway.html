@@ -6,6 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,179 +24,131 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
 <style>
-  :root{
-    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
-    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
-    --accent:#cf7718; --accent-ink:#8a4b08;
-    --display:"Space Grotesk",system-ui,sans-serif;
-    --body:"Inter",system-ui,-apple-system,sans-serif;
-  }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
-  }}
-  :root[data-theme="dark"]{
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-  header{border-bottom:1px solid var(--line);background:var(--surface)}
-  header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
-  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none;color:inherit}
-  .mark{width:26px;height:26px}
-  .back{margin-left:auto;font-size:.9rem;color:var(--accent-ink);text-decoration:none}
-  .back:hover{text-decoration:underline}
-  main .wrap{padding-block:clamp(32px,6vw,56px)}
-  h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
-  .updated{color:var(--muted);font-size:.9rem;margin:0 0 28px}
-  h2{font-family:var(--display);font-size:1.2rem;margin:34px 0 10px;letter-spacing:-.01em}
-  p{margin:0 0 14px}
-  ul{margin:0 0 14px;padding-left:1.2em}
-  li{margin-bottom:9px}
-  a{color:var(--accent-ink)}
-  .lead{font-size:1.08rem}
-  .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 18px;margin:24px 0;font-size:.95rem}
-  strong.caps{text-transform:uppercase;letter-spacing:.02em;font-size:.95em}
-  footer{border-top:1px solid var(--line);background:var(--surface-2);margin-top:40px}
-  footer .wrap{padding-block:26px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-  footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
-  footer a{color:var(--muted)}
-  header.site{position:relative}
-  header.site nav.top{display:none}
-  .menu{margin-left:auto}
-  .menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--fg)}
-  .menu summary::-webkit-details-marker{display:none}
-  .menu summary::after{content:none}
-  .menu[open] summary{border-color:var(--accent)}
-  .menu nav{position:absolute;left:0;right:0;top:100%;z-index:30;margin:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;padding:6px 20px 14px}
-  .menu nav a{padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;font-size:.95rem}
-  /* Skip link, filled-button color with readable contrast, footer link touch size. */
-  :root{--accent-fill:#a85c0c}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-fill:var(--accent)}}
-  :root[data-theme="dark"]{--accent-fill:var(--accent)}
-  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--surface,#fff);color:var(--fg,#191b1e);padding:10px 16px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
-  .skip:focus{left:0}
-  footer nav a{display:inline-block;padding-block:2px}
+main video{width:100%;max-width:290px;background:#000;margin:0 0 1.05em}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
-  <div class="wrap">
-    <h1>iCar Pro giveaway: official rules</h1>
-    <p class="updated">Last updated: December 23, 2026</p>
+<h1>iCar Pro giveaway: official rules</h1>
+<p class="small">Last updated: December 23, 2026</p>
 
-    <p class="lead">I&#8217;m giving one person a new Vgate iCar Pro BLE adapter, still sealed in its box. <strong>To enter, email me what you think of Bell&#8217;s OBD.</strong> It&#8217;s free, and there&#8217;s nothing to buy. You don&#8217;t need to install the app: your thoughts after trying the free <a href="demo.html">web demo</a> count too. Prize provided by Vgate.</p>
+<p>I&#8217;m giving one person a new Vgate iCar Pro BLE adapter, still sealed in its box. <strong>To enter, email me what you think of Bell&#8217;s OBD.</strong> It&#8217;s free, and there&#8217;s nothing to buy. You don&#8217;t need to install the app: your thoughts after trying the free <a href="demo.html">web demo</a> count too. Prize provided by Vgate.</p>
 
-    <h2>1. Free to enter</h2>
-    <p>No purchase or payment is necessary, and buying something won&#8217;t improve your chances. The app is free.</p>
+<h2>1. Free to enter</h2>
+<p>No purchase or payment is necessary, and buying something won&#8217;t improve your chances. The app is free.</p>
 
-    <h2>2. Who can enter</h2>
-    <p>Legal residents of the 50 United States and the District of Columbia who are 18 or older (19 or older in Alabama and Nebraska, 21 or older in Mississippi). Residents of U.S. territories and of every other country can&#8217;t enter, and the giveaway is void outside the 50 states and D.C. Christopher A Bell, his immediate family and household, and employees of Vgate can&#8217;t enter. Void where prohibited.</p>
+<h2>2. Who can enter</h2>
+<p>Legal residents of the 50 United States and the District of Columbia who are 18 or older (19 or older in Alabama and Nebraska, 21 or older in Mississippi). Residents of U.S. territories and of every other country can&#8217;t enter, and the giveaway is void outside the 50 states and D.C. Christopher A Bell, his immediate family and household, and employees of Vgate can&#8217;t enter. Void where prohibited.</p>
 
-    <h2>3. How to enter</h2>
-    <p>In the beta apps (2.7 or newer), tap <strong>Enter</strong> on the giveaway card, which writes the email for you. The Windows app from the Microsoft Store has no giveaway card. Or email <a href="mailto:support@bellsobd.com?subject=Giveaway">support@bellsobd.com</a> yourself with:</p>
-    <ul>
-      <li>Your <strong>first name and last initial</strong></li>
-      <li>The <strong>make and model of the car</strong> you&#8217;re using the app on, or plan to</li>
-      <li>The <strong>adapter</strong> you&#8217;re using now, if you have one (brand and model)</li>
-      <li><strong>What you think of Bell&#8217;s OBD:</strong> what you like, what you&#8217;d change, and anything that didn&#8217;t work</li>
-    </ul>
-    <p>If the app doesn&#8217;t open your email app, or you aren&#8217;t sure your entry went, just email <a href="mailto:support@bellsobd.com?subject=Giveaway">support@bellsobd.com</a> yourself with the details above.</p>
-    <p>Feedback emails I&#8217;ve received since the beta began on December 7, 2026 also count. If one is missing any of the above, reply with what&#8217;s missing before the deadline.</p>
-    <ul>
-      <li><strong>Honest is all I ask.</strong> Good or bad, every email counts the same. What you say has no effect on your chances.</li>
-      <li><strong>One entry per person and one per email address,</strong> no matter how many emails you send. If more than one entry comes from the same email address, only the first complete one counts, even if they name different people. The address that counts is the one the email was sent from. Anyone else in your home who wants to enter needs to send their own entry from their own email address.</li>
-      <li><strong>Entry period:</strong> December 7, 2026, through January 31, 2027, at 11:59 p.m. Eastern. I must receive your email by then.</li>
-    </ul>
+<h2>3. How to enter</h2>
+<p>In the beta apps (2.7 or newer), tap <strong>Enter</strong> on the giveaway card, which writes the email for you. The Windows app from the Microsoft Store has no giveaway card. Or email <a href="mailto:support@bellsobd.com?subject=Giveaway">support@bellsobd.com</a> yourself with:</p>
+<ul>
+  <li>Your <strong>first name and last initial</strong></li>
+  <li>The <strong>make and model of the car</strong> you&#8217;re using the app on, or plan to</li>
+  <li>The <strong>adapter</strong> you&#8217;re using now, if you have one (brand and model)</li>
+  <li><strong>What you think of Bell&#8217;s OBD:</strong> what you like, what you&#8217;d change, and anything that didn&#8217;t work</li>
+</ul>
+<p>If the app doesn&#8217;t open your email app, or you aren&#8217;t sure your entry went, just email <a href="mailto:support@bellsobd.com?subject=Giveaway">support@bellsobd.com</a> yourself with the details above.</p>
+<p>Feedback emails I&#8217;ve received since the beta began on December 7, 2026 also count. If one is missing any of the above, reply with what&#8217;s missing before the deadline.</p>
+<ul>
+  <li><strong>Honest is all I ask.</strong> Good or bad, every email counts the same. What you say has no effect on your chances.</li>
+  <li><strong>One entry per person and one per email address,</strong> no matter how many emails you send. If more than one entry comes from the same email address, only the first complete one counts, even if they name different people. The address that counts is the one the email was sent from. Anyone else in your home who wants to enter needs to send their own entry from their own email address.</li>
+  <li><strong>Entry period:</strong> December 7, 2026, through January 31, 2027, at 11:59 p.m. Eastern. I must receive your email by then.</li>
+</ul>
 
-    <h2>4. The prize</h2>
-    <p>One new Vgate iCar Pro BLE (Bluetooth 4.0) OBD-II adapter in its sealed box, shipped free to a U.S. address. Approximate retail value: $26. Vgate sent me two of these adapters free of charge; I test with one, and this is the other. The prize can&#8217;t be exchanged for cash.</p>
-    <p>Both adapters arrived on December 16, 2026. This is my own photo of them, still sealed, cleaned up and placed on a plain background; one of these two is the prize.</p>
-    <img src="img/vgate-icar-pro-sealed.webp" width="720" height="540" loading="lazy" alt="Two sealed white Vgate iCar Pro boxes side by side" style="width:100%;max-width:360px;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:0 0 14px">
-    <p><strong>A word from me.</strong> I&#8217;m Chris Bell, and I make Bell&#8217;s OBD. I thank Vgate and hold up the two adapters. 40 seconds, with captions. I say &#8220;raffled&#8221;: it&#8217;s a free drawing, nothing to buy, and the rules on this page are what count. The sticker carrying one box&#8217;s own codes is blurred.</p>
-    <video controls playsinline preload="none" poster="img/vgate-thanks-poster.webp" width="540" height="960" style="display:block;width:100%;max-width:300px;height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#000;margin:.6rem 0 1rem">
-      <source src="video/vgate-thanks.mp4" type="video/mp4">
-      <track kind="captions" src="video/vgate-thanks.vtt" srclang="en" label="English" default>
-      Your browser can&#8217;t play this video.
-    </video>
+<h2>4. The prize</h2>
+<p>One new Vgate iCar Pro BLE (Bluetooth 4.0) OBD-II adapter in its sealed box, shipped free to a U.S. address. Approximate retail value: $26. Vgate sent me two of these adapters free of charge; I test with one, and this is the other. The prize can&#8217;t be exchanged for cash.</p>
+<p>Both adapters arrived on December 16, 2026. This is my own photo of them, still sealed, cleaned up and placed on a plain background; one of these two is the prize.</p>
+<figure class="side"><img src="img/vgate-icar-pro-sealed.webp" width="720" height="540" loading="lazy" alt="Two sealed white Vgate iCar Pro boxes side by side"></figure>
+<p><strong>A word from me.</strong> I&#8217;m Chris Bell, and I make Bell&#8217;s OBD. I thank Vgate and hold up the two adapters. 40 seconds, with captions. I say &#8220;raffled&#8221;: it&#8217;s a free drawing, nothing to buy, and the rules on this page are what count. The sticker carrying one box&#8217;s own codes is blurred.</p>
+<video controls playsinline preload="none" poster="img/vgate-thanks-poster.webp" width="540" height="960">
+  <source src="video/vgate-thanks.mp4" type="video/mp4">
+  <track kind="captions" src="video/vgate-thanks.vtt" srclang="en" label="English" default>
+  Your browser can&#8217;t play this video.
+</video>
 
+<h2>5. The drawing</h2>
+<p>I log each entry as it arrives. On or about February 7, 2027, I&#8217;ll pick one winner from all eligible entries using a computer random number generator. Your odds depend on how many eligible entries I receive.</p>
 
-    <h2>5. The drawing</h2>
-    <p>I log each entry as it arrives. On or about February 7, 2027, I&#8217;ll pick one winner from all eligible entries using a computer random number generator. Your odds depend on how many eligible entries I receive.</p>
+<h2>6. If you win</h2>
+<p>Within 3 days of the drawing, I&#8217;ll email the winner at the address they entered from. The winner must reply within 14 days with a U.S. mailing address, and confirm that they&#8217;re old enough to enter and live in the U.S. If they don&#8217;t, I&#8217;ll draw another winner. I&#8217;ll name the winner only by first name and last initial, and only with their permission. To ask who won, email support@bellsobd.com after February 28, 2027. Any taxes are the winner&#8217;s responsibility.</p>
 
-    <h2>6. If you win</h2>
-    <p>Within 3 days of the drawing, I&#8217;ll email the winner at the address they entered from. The winner must reply within 14 days with a U.S. mailing address, and confirm that they&#8217;re old enough to enter and live in the U.S. If they don&#8217;t, I&#8217;ll draw another winner. I&#8217;ll name the winner only by first name and last initial, and only with their permission. To ask who won, email support@bellsobd.com after February 28, 2027. Any taxes are the winner&#8217;s responsibility.</p>
+<h2>7. Your information</h2>
+<p>I use your entry only to run the giveaway and improve the app, and the winner&#8217;s address only to ship the prize. I delete the entry list and the address once the prize is delivered. I won&#8217;t share your information with Vgate or anyone else, other than giving the carrier the shipping address. I won&#8217;t publish your name or words without your permission. Entries sent from the app include its diagnostic log, which you can remove before sending; from version 3.2.63, the Android app leaves the log off. See my <a href="privacy.html">Privacy Policy</a>.</p>
 
-    <h2>7. Your information</h2>
-    <p>I use your entry only to run the giveaway and improve the app, and the winner&#8217;s address only to ship the prize. I delete the entry list and the address once the prize is delivered. I won&#8217;t share your information with Vgate or anyone else, other than giving the carrier the shipping address. I won&#8217;t publish your name or words without your permission. Entries sent from the app include its diagnostic log, which you can remove before sending; from version 3.2.63, the Android app leaves the log off. See my <a href="privacy.html">Privacy Policy</a>.</p>
+<h2>8. Sponsor and prize provider</h2>
+<p><strong>Sponsor:</strong> Bell&#8217;s OBD (Christopher A Bell), Jonesville, Virginia, <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>. I run the giveaway and am responsible for it. Apple, Google, Microsoft and Amazon aren&#8217;t sponsors of this giveaway and aren&#8217;t involved in it in any way.</p>
+<p><strong>Prize provider:</strong> Vgate, maker of the iCar Pro and vLinker adapters, is giving me the adapters free of charge. Vgate doesn&#8217;t run the giveaway, doesn&#8217;t pick the winner, doesn&#8217;t pay me and doesn&#8217;t decide what I recommend. I list Vgate adapters among my picks, and I earn a commission if you buy one through my Amazon links.</p>
 
-    <h2>8. Sponsor and prize provider</h2>
-    <p><strong>Sponsor:</strong> Bell&#8217;s OBD (Christopher A Bell), Jonesville, Virginia, <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>. I run the giveaway and am responsible for it. Apple, Google, Microsoft and Amazon aren&#8217;t sponsors of this giveaway and aren&#8217;t involved in it in any way.</p>
-    <p><strong>Prize provider:</strong> Vgate, maker of the iCar Pro and vLinker adapters, is giving me the adapters free of charge. Vgate doesn&#8217;t run the giveaway, doesn&#8217;t pick the winner, doesn&#8217;t pay me and doesn&#8217;t decide what I recommend. I list Vgate adapters among my picks, and I earn a commission if you buy one through my Amazon links.</p>
-
-    <h2>9. Fine print</h2>
-    <p>By entering, you agree to these rules. I may disqualify entries that break them, such as using several email addresses to enter more than once, or entering for someone else. If something beyond my control keeps the giveaway from running fairly, I may change or cancel it and will say so on this page. Virginia law applies. I&#8217;m not responsible for emails that are lost, late or misdirected. The prize comes with only its maker&#8217;s warranty. The rules are also shown in the beta apps; if the two ever differ, the rules on this page apply.</p>
-  </div>
+<h2>9. Fine print</h2>
+<p>By entering, you agree to these rules. I may disqualify entries that break them, such as using several email addresses to enter more than once, or entering for someone else. If something beyond my control keeps the giveaway from running fairly, I may change or cancel it and will say so on this page. Virginia law applies. I&#8217;m not responsible for emails that are lost, late or misdirected. The prize comes with only its maker&#8217;s warranty. The rules are also shown in the beta apps; if the two ever differ, the rules on this page apply.</p>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Christopher A Bell</span>
-    <nav>
-      <a href="guides.html">Guides</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

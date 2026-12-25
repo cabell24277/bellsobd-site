@@ -9,7 +9,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Find a part on Amazon — Bell's OBD</title>
 <meta name="description" content="The Bell's OBD apps open this page for a part. One button searches Amazon for it.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,68 +25,42 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
+<style>
+#partName{margin-top:1em}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section id="parts">
-  <div class="wrap guide">
-    <div class="sec-head">
-      <span class="eyebrow">Shop for parts</span>
-      <h1>Find this part on Amazon.</h1>
-    </div>
-    <h2 class="vh">The part</h2>
-    <div class="buybox" id="partBox">
-      <h3 id="partName">Parts for your car</h3>
-      <p>Find out the cause before you buy, and check that the part fits your exact car.</p>
-      <p class="buyrow"><a class="amz" id="partLink" href="https://www.amazon.com/s?k=car+parts" target="_blank" rel="noopener">Search Amazon →</a></p>
-      <p class="disc">This opens an Amazon search. Bell&#8217;s OBD earns nothing from this link.</p>
-    </div>
-    <p>A trouble code names a system, not always the failed part. The app lists the usual fixes in order. Start with the cheapest check.</p>
-    <p class="fine">The words in this page&#8217;s address (such as the car&#8217;s year, make, model and the part name) come from the app. The VIN is never included.</p>
-  </div>
+<h1>Find this part on Amazon</h1>
+<div id="partBox">
+  <h2 id="partName">Parts for your car</h2>
+  <p>Find out the cause before you buy, and check that the part fits your exact car.</p>
+  <p class="get"><a class="button" id="partLink" href="https://www.amazon.com/s?k=car+parts" target="_blank" rel="noopener">Search Amazon</a></p>
+  <p>This opens an Amazon search. Bell&#8217;s OBD earns nothing from this link.</p>
+</div>
+<p>A trouble code names a system, not always the failed part. The app lists the usual fixes in order. Start with the cheapest check.</p>
+<p>The words in this page&#8217;s address (such as the car&#8217;s year, make, model and the part name) come from the app. The VIN is never included.</p>
+<p>If you still need an adapter, see <a href="adapter.html">which one to buy</a> for your car. The <a href="demo.html">demo</a> needs no adapter and no install.</p>
 </section>
 <script>
 (function(){
@@ -99,49 +74,54 @@
   a.textContent='Search Amazon for this part →';
 })();
 </script>
-
-<section class="next" aria-label="Where to go next">
-  <div class="wrap">
-    <div class="more-grid">
-      <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>Picked for your car.</span></a>
-      <a class="more" href="demo.html"><strong>Try the demo</strong><span>No adapter, no install.</span></a>
-    </div>
-  </div>
-</section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

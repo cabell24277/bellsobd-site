@@ -42,7 +42,7 @@
     --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
   .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
   header{border-bottom:1px solid var(--line);background:var(--surface)}
   header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
@@ -82,6 +82,7 @@
   .skip:focus{left:0}
   footer nav a{display:inline-block;padding-block:2px}
 </style>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -109,12 +110,13 @@
       <nav aria-label="All pages">
       <a href="/">Home</a>
       <a href="inspection.html">Used-car check</a>
+      <a href="sellers.html">Selling a car?</a>
       <a href="sample-report.html">Sample report</a>
       <a href="demo.html">Demo</a>
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
       <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
+      <a href="iphone.html">iPhone app</a>
       <a href="pricing.html">Pricing</a>
       <a href="features.html">Features</a>
       <a href="faq.html">Questions</a>
@@ -208,7 +210,7 @@
     <span>© 2026 Christopher A Bell</span>
     <nav>
       <a href="guides.html">Guides</a>
-      <a href="iphone.html">iPhone beta</a>
+      <a href="iphone.html">iPhone app</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>

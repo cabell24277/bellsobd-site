@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Used car diagnostic report: a full sample — Bell's OBD</title>
 <meta name="description" content="A full Pre-Purchase Report from Bell's OBD, made by the app's own code on its demo truck. How to read the score, the verdict and what couldn't be checked.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,150 +24,176 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Check a used car before you buy. Sample Bell's OBD Pre-Purchase Report for a 2025 Ford F-150: 34 of 100, serious concerns.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
+<style>
+/* The typeface squeezes a space between two digits ("21 18:57" looks like "2118:57"). This turns that off. */
+body{font-variant-ligatures:no-contextual}
+.sum{white-space:nowrap}
+@media (max-width:400px){.sum{white-space:normal}}
+/* The app's own report, set like the printed page */
+.paper{border:1px solid var(--rule);padding:1.1em 1.2em;font-size:1.0625rem;line-height:1.45;overflow-wrap:anywhere}
+.paper p{margin-bottom:.6em}
+.paper .p-title{font-size:1.35rem;font-weight:700;line-height:1.2;margin-bottom:.1em}
+.paper .date,.paper .k,.paper .ln,.paper .footer,.paper .lv-info{color:var(--soft)}
+.paper .date{margin-bottom:.8em}
+.paper .facts{border-bottom:0}
+.paper .facts td{padding:.25em 1em .25em 0;border:0}
+.paper .facts .k{width:9.5em}
+.paper .headline{border:2px solid var(--warn);padding:.6em .8em;margin:0 0 .8em;font-weight:700}
+.paper .lv-bad{color:var(--warn)}
+.paper h3{margin:1.5em 0 .5em;padding-bottom:.15em;border-bottom:1px solid var(--rule)}
+.paper .item{margin-bottom:.5em}
+.paper .it{display:grid;grid-template-columns:6.1rem minmax(0,1fr)}
+.paper .lvw{font-size:1rem;font-weight:700}
+.paper .ln{font-size:1rem;white-space:pre-wrap;margin-left:6.1rem}
+.paper details .ln{margin:0 0 .4em 1.2em}
+.paper summary{font-weight:400;padding:0}
+.paper summary .lvw{margin-right:.7em}
+.paper .footer{font-size:1rem;margin-top:1.4em;padding-top:.7em;border-top:1px solid var(--rule)}
+@media (max-width:480px){
+  .paper{padding:.9em .9em}
+  .paper .facts td{display:block;padding:0}
+  .paper .facts .k{width:auto;padding-top:.5em}
+  .paper .it{display:block}
+  .paper .it .lvw{margin-right:.3em}
+  .paper .ln{margin-left:1.2em}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html" aria-current="page">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html" aria-current="page">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section id="guide">
-  <div class="wrap guide">
-    <div class="sec-head">
-      <span class="eyebrow">Pre-Purchase Report</span>
-      <h1>Used car diagnostic report: a full sample, explained</h1>
-    </div>
-    <p>This is the whole report the app makes, word for word, with the VIN hidden. The app&#8217;s own code made it on its demo truck, a 2025 Ford F-150 with made-up faults.</p>
-    <p>It comes from an earlier version of the app. Notes after the report: <a href="#past-codes">what the five past codes mean</a>, <a href="#read-it">how to read it</a> and <a href="#how-made">how it was made</a>.</p>
-    <figure class="paper" aria-label="Sample Pre-Purchase Report">
+<h1>Used car diagnostic report: a full sample, explained</h1>
+<p>This is the whole report the app makes, word for word, with the VIN hidden. The app&#8217;s own code made it on its demo truck, a 2025 Ford <span class="nb">F-150</span> with made-up faults.</p>
+<p>It comes from an earlier version of the app. Notes after the report: <a href="#past-codes">what the five past codes mean</a>, <a href="#read-it">how to read it</a> and <a href="#how-made">how it was made</a>.</p>
+
+<table id="summary">
+  <caption>My summary of the report. The result was &#8220;Serious concerns&#8221;, 34 of 100, for a made-up truck.</caption>
+  <thead><tr><th scope="col">What it found</th><th scope="col">Rated</th><th scope="col">Points off</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Catalytic converter.</strong> It failed the engine&#8217;s own test.</td><td>Serious</td><td>30</td></tr>
+    <tr><td><strong>Brakes: 1 code.</strong> A wheel speed sensor isn&#8217;t reading right.</td><td>Concern</td><td>12</td></tr>
+    <tr><td><strong>Engine: 2 codes.</strong> One for the catalytic converter and one for a misfire.</td><td>Concern</td><td>12 for the two together</td></tr>
+    <tr><td><strong>Three smaller items.</strong> How long the check engine light has been on, five past codes, and fuel vapor tests that passed but are near the limit.</td><td>Watch</td><td>4 each</td></tr>
+    <tr><td><strong>3 items not checked.</strong> Fuel trims, your own walk-through and a history report. Missing information, not a pass: it doesn&#8217;t change the score.</td><td>Not checked</td><td>None</td></tr>
+  </tbody>
+</table>
+<p>Every car starts at 100: <span class="sum">100 &#8722; 30 &#8722; 12 &#8722; 12 &#8722; 4 &#8722; 4 &#8722; 4 = 34</span>. This score isn&#8217;t a guarantee. Have a mechanic look the car over before you buy.</p>
+<p>I wrote this summary for the website. It isn&#8217;t part of the report. <a href="#ask-seller">See the questions the report gives you for the seller</a></p>
+
+<h2 id="full-report">The full report</h2>
+<p>Each line starts with a label. <strong>PROBLEM</strong> is a serious finding. <strong>CHECK</strong> is a concern or something to watch. <strong>OK</strong> is a good result. <strong>NOTE</strong> is information. One long list of part numbers is folded up to save space; tap it to open it.</p>
+<figure class="side screen" id="pdf-page-1">
+  <a href="img/report-demo-p1.webp"><img src="img/report-demo-p1.webp" width="1080" height="956" loading="lazy" decoding="async" alt="Page 1 of the Pre-Purchase Report PDF for a simulated 2025 Ford F-150: Serious concerns, score 34 of 100 so far. What matters most: a failed catalytic converter self-test, an ABS code (C0035-13) and two engine codes (P0420, P0300). Not checked: fuel trims, your own walk-through and a vehicle history report. The VIN is covered."></a>
+  <figcaption>Page 1 of the same report as a PDF, the way the app saves it to show the seller. I covered the VIN. Tap to open it full size.</figcaption>
+</figure>
+<figure class="paper" aria-label="Sample Pre-Purchase Report">
 <p class="p-title">Pre-Purchase Report: 2025 Ford F-150</p>
 <div class="date">December 21, 2026 at 6:57 PM</div>
-<table class="facts"><tr><td class="k">VIN (from the car)</td><td>hidden on this website</td></tr><tr><td class="k">Result</td><td>Serious concerns (score 34 of 100 so far)</td></tr><tr><td class="k">What the score covers</td><td>Based on 11 kinds of information read from the car (listed under &quot;Read from this car&quot;). 3 items couldn&#39;t be checked (see &quot;Not checked: missing information&quot;).</td></tr><tr><td class="k">Trouble codes</td><td>3 found (3 concerns), plus 5 past codes</td></tr><tr><td class="k">Your own walk-through</td><td>Not done</td></tr><tr><td class="k">History report</td><td>Not added</td></tr></table><div class="headline lv-bad">Serious concerns. Something here could be expensive or hidden. Get answers in writing and a mechanic&#39;s inspection before you agree to buy.</div><p class="hl-note">This result comes only from what the car&#39;s computers reported and what you entered. It isn&#39;t a guarantee or a safety inspection, so have a mechanic look the car over before you buy.</p><p class="p-h">What matters most</p><div class="item"><div class="it lv-bad"><span class="lvw">PROBLEM</span> 1 of the engine&#39;s own self-tests failed: catalytic converter</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Brakes / ABS: 1 code (C0035-13)</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Engine: 2 codes (P0420, P0300)</div></div><p class="p-h">Not checked: missing information</p><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> These couldn&#39;t be read on this car or haven&#39;t been entered yet. Missing information is neither good nor bad, and it doesn&#39;t change the score. A computer that didn&#39;t answer may still have faults: it just couldn&#39;t be read.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Fuel trims, how much the engine computer is adjusting the fuel (start the engine and let it warm up)</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Your own walk-through (title, body, tires, brakes, frame, test drive and more)</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> A vehicle history report (add what a Carfax or other report says)</div></div><p class="p-h">Test drive the car before you trust this report</p><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Drive it with some city and some highway driving until the temperature gauge reads normal, then run the check with the engine still running. Many sensors and self-checks only report once the engine is warm and the car has been driven. If any emissions self-checks are not complete, the car needs more driving.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> They usually finish after a few days of normal city and highway driving, with the car turned off and started cold between trips: within 20 to 40 miles (30 to 65 km) on a car that is working. If they still aren&#39;t done after about 100 miles (160 km), something is likely wrong.</div></div><p class="p-h">How the score of 34 was worked out</p><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Every car starts at 100. Each serious finding takes off 30 points, each concern 12 and each item to watch 4. Good results and notes take nothing off. Checks that couldn&#39;t run don&#39;t change the score either way: they are listed under &quot;Not checked: missing information&quot;, not counted as good.</div><div class="ln">Start: 100</div><div class="ln">− 30  Serious: 1 of the engine&#39;s own self-tests failed: catalytic converter</div><div class="ln">− 12  Concern: Brakes / ABS: 1 code (C0035-13)</div><div class="ln">− 12  Concern: Engine: 2 codes (P0420, P0300)</div><div class="ln">− 4  Watch: The check engine light has been on for 73 miles</div><div class="ln">− 4  Watch: 5 past codes a computer still remembers (U0121, B1318, P0299, P0715, P1741)</div><div class="ln">− 4  Watch: 1 self-test is close to failing: fuel vapor (EVAP) leak tests</div><div class="ln">− 0  5 good results</div><div class="ln">Score: 100 − 66 = 34 of 100</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The score counts only the problems found in what the app could read and what you entered. It is not a guarantee that the car is mechanically sound.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Score so far: it counts the scan. Finish the walk-through and add the vehicle history report for the full score.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The result is &quot;Serious concerns&quot; because of 1 serious finding. One is enough, whatever the score.</div></div><p class="p-h">Questions to ask the seller</p><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> How long has the check engine light been on, and has anyone looked at it?</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> What is being done about the brakes / ABS code (C0035-13)? Can the price reflect the repair?</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> What is being done about the engine codes (P0420, P0300)? Can the price reflect the repair?</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Were there problems with these systems before?</div></div><div class="item"><div class="it lv-bad"><span class="lvw">PROBLEM</span> Has the car passed its last emissions test? Any work on the catalytic converter?</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Have all safety recalls been done? (Check the VIN at nhtsa.gov/recalls.)</div></div><p class="p-h">Since the codes were last cleared</p><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Distance: 1,499 miles</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Engine running time: not reported by this car</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Warm-ups: 41</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> All supported self-checks have finished.</div></div><p class="p-h">Signs of hidden or recently cleared problems</p><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> The check engine light has been on for 73 miles</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Permanent code: P0420</div><div class="ln">A permanent code can&#39;t be cleared with a scan tool. It clears only after the car re-tests the problem and it passes.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The engine wasn&#39;t warm yet</div><div class="ln">Test drive the car until the temperature gauge reads normal, then check it again with the engine running. Some sensors only report once the engine is warm.</div></div><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> No sign of cleared codes</div><div class="ln">The car has been driven normally since its codes were last cleared.</div></div><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> All 7 emissions self-checks are complete</div><div class="ln">The car has finished checking itself since the codes were last cleared.</div></div><p class="p-h">Mileage</p><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> The odometers in 2 computers agree</div></div><p class="p-h">Identity (VIN and software)</p><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> The 10 computers that store a VIN all match</div></div><p class="p-h">Software check</p><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Software IDs from 1 computer</div><div class="ln">Engine computer: calibration ID RL3A-14C204-DM, verification number (CVN) 1A2B3C4D</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Part, software and serial numbers from 10 modules</div><div class="ln">AWD – All-wheel drive module (if equipped): part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00703</div><div class="ln">GWM – Gateway: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00716</div><div class="ln">IPC – Instrument cluster: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00720</div><div class="ln">BCM – Body control: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00726</div><div class="ln">PSCM – Power steering: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00730</div><div class="ln">RCM – Airbag / restraints: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00737</div><div class="ln">ABS – Anti-lock brakes / stability: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00760</div><div class="ln">OCSM – Passenger occupant sensor (airbag): part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00765</div><div class="ln">PCM – Powertrain (engine): part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO007E0</div><div class="ln">TCM – Transmission: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO007E1</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> These numbers identify the software in the car&#39;s computers. The app can only compare them with this car&#39;s earlier scans. A dealer can check them against the maker&#39;s records, and California smog checks fail cars with modified software.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> A change can&#39;t always be detected, for example if the software was put back to factory before the sale.</div></div><p class="p-h">Trouble codes</p><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Brakes / ABS: 1 code (C0035-13)</div><div class="ln">Anti-lock brakes and stability control may be off.</div><div class="ln">C0035-13 · Concern: A wheel speed sensor (used by the anti-lock brakes) isn&#39;t reading right. Get it checked soon.</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Engine: 2 codes (P0420, P0300)</div><div class="ln">P0420 · Concern: The catalytic converter isn&#39;t cleaning the exhaust as well as it should. Fix when convenient. Don&#39;t put it off for long, though: a new catalytic converter is one of the most expensive emissions repairs.</div><div class="ln">P0300 · Concern (pending): The engine is misfiring: fuel isn&#39;t burning properly, so it shakes or loses power. Get it checked right away. Pending means the car saw this once and hasn&#39;t confirmed it yet, so it&#39;s rated one level lower for now.</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> 5 past codes a computer still remembers (U0121, B1318, P0299, P0715, P1741)</div><div class="ln">These aren&#39;t failing right now, but they happened. Faults that come and go often come back.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The check engine light is on</div><div class="ln">It&#39;s on because of the engine codes listed here.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The car saved a snapshot of the moment P0420 was recorded</div><div class="ln">Show this to your mechanic: what the engine was doing when the fault happened helps find the cause.</div><div class="ln">Engine RPM: 2750 rpm</div><div class="ln">Vehicle speed: 68 mph</div><div class="ln">Coolant temp: 194 °F</div><div class="ln">Engine load: 36%</div><div class="ln">Throttle position: 20%</div></div><p class="p-h">Engine and emissions health</p><div class="item"><div class="it lv-bad"><span class="lvw">PROBLEM</span> 1 of the engine&#39;s own self-tests failed: catalytic converter</div><div class="ln">The catalytic converter test failed. A new converter is one of the most expensive emissions repairs.</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> 1 self-test is close to failing: fuel vapor (EVAP) leak tests</div><div class="ln">They pass for now, but are near the limit.</div></div><p class="p-h">Battery and charging</p><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> Charging looks normal (14.1 V with the engine running)</div></div><p class="p-h">Safety recalls</p><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Check for open safety recalls</div><div class="ln">Enter VIN (hidden on this website) at nhtsa.gov/recalls. NHTSA shows only the recalls still open on this car; ones already repaired are not listed. Recall repairs are free at a dealer for the brand.</div></div><p class="p-h">What this check can&#39;t see</p><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> A scan only sees what the car&#39;s computers report. It can&#39;t see worn brakes, tires, suspension, rust, leaks, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> This report is an electronic scan of what the car&#39;s computers reported on the date shown, plus the checks the person using the app marked. It is not a state safety inspection, a mechanic&#39;s inspection, a certification, a warranty or a vehicle history report.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Accident and ownership history</div><div class="ln">A scan can&#39;t see reported accidents, earlier owners or service records. A vehicle history report covers those.</div><div class="ln">Carfax sells one. This link opens its order page with this VIN filled in:</div><div class="ln"><span class="p-link">https://secure.carfax.com/creditCard.cfx?vin=(hidden on this website)</span></div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Read from this car</div><div class="ln">trouble codes in 10 computers (AWD – All-wheel drive module (if equipped), GWM – Gateway, IPC – Instrument cluster, BCM – Body control, PSCM – Power steering, RCM – Airbag / restraints, ABS – Anti-lock brakes / stability, OCSM – Passenger occupant sensor (airbag), PCM – Powertrain (engine), TCM – Transmission); whether codes were cleared recently; the car&#39;s emissions self-checks; 15 results from the engine&#39;s own self-tests; the mileage stored in the engine computer and body module; the VIN stored in 10 computers; the software version of 1 computer; the part, software and serial numbers of 10 modules; the snapshot saved with a fault; engine temperature; charging voltage</div></div><div class="footer">Made with Bell&#39;s OBD (bellsobd.com). For information only: have a qualified technician confirm any diagnosis before repairs. Created on the device that ran the scan; nothing was sent to the app&#39;s developer. App version 3.2 (build 56). © 2026 Bell&#39;s OBD. All rights reserved. Share this report freely; its format, wording, checklist and scoring may not be copied into another product.</div>
-      <figcaption>Made by the code of Bell&#39;s OBD (version 3.2.56.0 of the Windows app) on its demo truck, with the two readings described below changed and nothing typed in. The faults are made up, and the VIN is hidden on this website; a real car shows what that car reports.</figcaption>
-    </figure>
+<table class="facts"><tr><td class="k">VIN (from the car)</td><td>hidden on this website</td></tr><tr><td class="k">Result</td><td>Serious concerns (score 34 of 100 so far)</td></tr><tr><td class="k">What the score covers</td><td>Based on 11 kinds of information read from the car (listed under &quot;Read from this car&quot;). 3 items couldn&#39;t be checked (see &quot;Not checked: missing information&quot;).</td></tr><tr><td class="k">Trouble codes</td><td>3 found (3 concerns), plus 5 past codes</td></tr><tr><td class="k">Your own walk-through</td><td>Not done</td></tr><tr><td class="k">History report</td><td>Not added</td></tr></table><div class="headline lv-bad">Serious concerns. Something here could be expensive or hidden. Get answers in writing and a mechanic&#39;s inspection before you agree to buy.</div><p class="hl-note">This result comes only from what the car&#39;s computers reported and what you entered. It isn&#39;t a guarantee or a safety inspection, so have a mechanic look the car over before you buy.</p><h3>What matters most</h3><div class="item"><div class="it lv-bad"><span class="lvw">PROBLEM</span> 1 of the engine&#39;s own self-tests failed: catalytic converter</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Brakes / ABS: 1 code (C0035-13)</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Engine: 2 codes (P0420, P0300)</div></div><h3>Not checked: missing information</h3><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> These couldn&#39;t be read on this car or haven&#39;t been entered yet. Missing information is neither good nor bad, and it doesn&#39;t change the score. A computer that didn&#39;t answer may still have faults: it just couldn&#39;t be read.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Fuel trims, how much the engine computer is adjusting the fuel (start the engine and let it warm up)</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Your own walk-through (title, body, tires, brakes, frame, test drive and more)</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> A vehicle history report (add what a Carfax or other report says)</div></div><h3>Test drive the car before you trust this report</h3><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Drive it with some city and some highway driving until the temperature gauge reads normal, then run the check with the engine still running. Many sensors and self-checks only report once the engine is warm and the car has been driven. If any emissions self-checks are not complete, the car needs more driving.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> They usually finish after a few days of normal city and highway driving, with the car turned off and started cold between trips: within 20 to 40 miles (30 to 65 km) on a car that is working. If they still aren&#39;t done after about 100 miles (160 km), something is likely wrong.</div></div><h3>How the score of 34 was worked out</h3><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Every car starts at 100. Each serious finding takes off 30 points, each concern 12 and each item to watch 4. Good results and notes take nothing off. Checks that couldn&#39;t run don&#39;t change the score either way: they are listed under &quot;Not checked: missing information&quot;, not counted as good.</div><div class="ln">Start: 100</div><div class="ln">− 30  Serious: 1 of the engine&#39;s own self-tests failed: catalytic converter</div><div class="ln">− 12  Concern: Brakes / ABS: 1 code (C0035-13)</div><div class="ln">− 12  Concern: Engine: 2 codes (P0420, P0300)</div><div class="ln">− 4  Watch: The check engine light has been on for 73 miles</div><div class="ln">− 4  Watch: 5 past codes a computer still remembers (U0121, B1318, P0299, P0715, P1741)</div><div class="ln">− 4  Watch: 1 self-test is close to failing: fuel vapor (EVAP) leak tests</div><div class="ln">− 0  5 good results</div><div class="ln">Score: 100 − 66 = 34 of 100</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The score counts only the problems found in what the app could read and what you entered. It is not a guarantee that the car is mechanically sound.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Score so far: it counts the scan. Finish the walk-through and add the vehicle history report for the full score.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The result is &quot;Serious concerns&quot; because of 1 serious finding. One is enough, whatever the score.</div></div><h3 id="ask-seller">Questions to ask the seller</h3><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> How long has the check engine light been on, and has anyone looked at it?</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> What is being done about the brakes / ABS code (C0035-13)? Can the price reflect the repair?</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> What is being done about the engine codes (P0420, P0300)? Can the price reflect the repair?</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Were there problems with these systems before?</div></div><div class="item"><div class="it lv-bad"><span class="lvw">PROBLEM</span> Has the car passed its last emissions test? Any work on the catalytic converter?</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Have all safety recalls been done? (Check the VIN at nhtsa.gov/recalls.)</div></div><h3>Since the codes were last cleared</h3><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Distance: 1,499 miles</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Engine running time: not reported by this car</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Warm-ups: 41</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> All supported self-checks have finished.</div></div><h3>Signs of hidden or recently cleared problems</h3><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> The check engine light has been on for 73 miles</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Permanent code: P0420</div><div class="ln">A permanent code can&#39;t be cleared with a scan tool. It clears only after the car re-tests the problem and it passes.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The engine wasn&#39;t warm yet</div><div class="ln">Test drive the car until the temperature gauge reads normal, then check it again with the engine running. Some sensors only report once the engine is warm.</div></div><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> No sign of cleared codes</div><div class="ln">The car has been driven normally since its codes were last cleared.</div></div><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> All 7 emissions self-checks are complete</div><div class="ln">The car has finished checking itself since the codes were last cleared.</div></div><h3>Mileage</h3><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> The odometers in 2 computers agree</div></div><h3>Identity (VIN and software)</h3><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> The 10 computers that store a VIN all match</div></div><h3>Software check</h3><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Software IDs from 1 computer</div><div class="ln">Engine computer: calibration ID RL3A-14C204-DM, verification number (CVN) 1A2B3C4D</div></div><div class="item"><details class="parts"><summary class="lv-info"><span><span class="lvw">NOTE</span> Part, software and serial numbers from 10 modules</span></summary><div class="ln">AWD – All-wheel drive module (if equipped): part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00703</div><div class="ln">GWM – Gateway: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00716</div><div class="ln">IPC – Instrument cluster: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00720</div><div class="ln">BCM – Body control: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00726</div><div class="ln">PSCM – Power steering: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00730</div><div class="ln">RCM – Airbag / restraints: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00737</div><div class="ln">ABS – Anti-lock brakes / stability: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00760</div><div class="ln">OCSM – Passenger occupant sensor (airbag): part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO00765</div><div class="ln">PCM – Powertrain (engine): part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO007E0</div><div class="ln">TCM – Transmission: part number RL3A-14C204-DM, software number RL3A-12A650-DM, serial number DEMO007E1</div></details></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> These numbers identify the software in the car&#39;s computers. The app can only compare them with this car&#39;s earlier scans. A dealer can check them against the maker&#39;s records, and California smog checks fail cars with modified software.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> A change can&#39;t always be detected, for example if the software was put back to factory before the sale.</div></div><h3>Trouble codes</h3><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Brakes / ABS: 1 code (C0035-13)</div><div class="ln">Anti-lock brakes and stability control may be off.</div><div class="ln">C0035-13 · Concern: A wheel speed sensor (used by the anti-lock brakes) isn&#39;t reading right. Get it checked soon.</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> Engine: 2 codes (P0420, P0300)</div><div class="ln">P0420 · Concern: The catalytic converter isn&#39;t cleaning the exhaust as well as it should. Fix when convenient. Don&#39;t put it off for long, though: a new catalytic converter is one of the most expensive emissions repairs.</div><div class="ln">P0300 · Concern (pending): The engine is misfiring: fuel isn&#39;t burning properly, so it shakes or loses power. Get it checked right away. Pending means the car saw this once and hasn&#39;t confirmed it yet, so it&#39;s rated one level lower for now.</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> 5 past codes a computer still remembers (U0121, B1318, P0299, P0715, P1741)</div><div class="ln">These aren&#39;t failing right now, but they happened. Faults that come and go often come back.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The check engine light is on</div><div class="ln">It&#39;s on because of the engine codes listed here.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> The car saved a snapshot of the moment P0420 was recorded</div><div class="ln">Show this to your mechanic: what the engine was doing when the fault happened helps find the cause.</div><div class="ln">Engine RPM: 2750 rpm</div><div class="ln">Vehicle speed: 68 mph</div><div class="ln">Coolant temp: 194 °F</div><div class="ln">Engine load: 36%</div><div class="ln">Throttle position: 20%</div></div><h3>Engine and emissions health</h3><div class="item"><div class="it lv-bad"><span class="lvw">PROBLEM</span> 1 of the engine&#39;s own self-tests failed: catalytic converter</div><div class="ln">The catalytic converter test failed. A new converter is one of the most expensive emissions repairs.</div></div><div class="item"><div class="it lv-warn"><span class="lvw">CHECK</span> 1 self-test is close to failing: fuel vapor (EVAP) leak tests</div><div class="ln">They pass for now, but are near the limit.</div></div><h3>Battery and charging</h3><div class="item"><div class="it lv-ok"><span class="lvw">OK</span> Charging looks normal (14.1 V with the engine running)</div></div><h3>Safety recalls</h3><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Check for open safety recalls</div><div class="ln">Enter VIN (hidden on this website) at nhtsa.gov/recalls. NHTSA shows only the recalls still open on this car; ones already repaired are not listed. Recall repairs are free at a dealer for the brand.</div></div><h3>What this check can&#39;t see</h3><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> A scan only sees what the car&#39;s computers report. It can&#39;t see worn brakes, tires, suspension, rust, leaks, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> This report is an electronic scan of what the car&#39;s computers reported on the date shown, plus the checks the person using the app marked. It is not a state safety inspection, a mechanic&#39;s inspection, a certification, a warranty or a vehicle history report.</div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Accident and ownership history</div><div class="ln">A scan can&#39;t see reported accidents, earlier owners or service records. A vehicle history report covers those.</div><div class="ln">Carfax sells one. This link opens its order page with this VIN filled in:</div><div class="ln"><span class="p-link">https://secure.carfax.com/creditCard.cfx?vin=(hidden on this website)</span></div></div><div class="item"><div class="it lv-info"><span class="lvw">NOTE</span> Read from this car</div><div class="ln">trouble codes in 10 computers (AWD – All-wheel drive module (if equipped), GWM – Gateway, IPC – Instrument cluster, BCM – Body control, PSCM – Power steering, RCM – Airbag / restraints, ABS – Anti-lock brakes / stability, OCSM – Passenger occupant sensor (airbag), PCM – Powertrain (engine), TCM – Transmission); whether codes were cleared recently; the car&#39;s emissions self-checks; 15 results from the engine&#39;s own self-tests; the mileage stored in the engine computer and body module; the VIN stored in 10 computers; the software version of 1 computer; the part, software and serial numbers of 10 modules; the snapshot saved with a fault; engine temperature; charging voltage</div></div><div class="footer">Made with Bell&#39;s OBD (bellsobd.com). For information only: have a qualified technician confirm any diagnosis before repairs. Created on the device that ran the scan; nothing was sent to the app&#39;s developer. App version 3.2 (build 56). © 2026 Bell&#39;s OBD. All rights reserved. Share this report freely; its format, wording, checklist and scoring may not be copied into another product.</div>
+  <figcaption>Made by the code of Bell&#39;s OBD (version 3.2.56.0 of the Windows app) on its demo truck, with the two readings described below changed and nothing typed in. The faults are made up, and the VIN is hidden on this website; a real car shows what that car reports.</figcaption>
+</figure>
 
-    <h2 id="past-codes">The five past codes, in plain words</h2>
-    <p>The report lists these by number only. Past means the fault wasn&#8217;t happening during the scan, but a computer still remembers it. This is what the app says about each one, in short:</p>
-    <ul>
-      <li><strong>P0715:</strong> a speed sensor inside the transmission wasn&#8217;t reading right. The transmission may shift harshly or stay in one gear.</li>
-      <li><strong>P1741:</strong> the torque converter lockup wasn&#8217;t working right. It locks the engine to the transmission at cruising speed to save fuel. Often it&#8217;s low or worn fluid, or a faulty lockup solenoid.</li>
-      <li><strong>P0299:</strong> the turbo made less boost than it should, so the truck may feel slow. Often it&#8217;s a leaking boost hose or clamp, or a faulty boost control solenoid.</li>
-      <li><strong>U0121:</strong> the other computers lost contact with the anti-lock brake (ABS) computer. Often it&#8217;s a blown fuse, a loose connector or damaged wiring.</li>
-      <li><strong>B1318:</strong> the battery voltage was low. Often it&#8217;s a weak battery, or a loose or corroded battery cable.</li>
-    </ul>
-    <p>On a real truck, ask about the two transmission codes first. Transmission repairs are among the most expensive.</p>
+<h2 id="past-codes">The five past codes, in plain words</h2>
+<p>The report lists these by number only. Past means the fault wasn&#8217;t happening during the scan, but a computer still remembers it. This is what the app says about each one, in short:</p>
+<ul>
+  <li><strong>P0715:</strong> a speed sensor inside the transmission wasn&#8217;t reading right. The transmission may shift harshly or stay in one gear.</li>
+  <li><strong>P1741:</strong> the torque converter lockup wasn&#8217;t working right. It locks the engine to the transmission at cruising speed to save fuel. Often it&#8217;s low or worn fluid, or a faulty lockup solenoid.</li>
+  <li><strong>P0299:</strong> the turbo made less boost than it should, so the truck may feel slow. Often it&#8217;s a leaking boost hose or clamp, or a faulty boost control solenoid.</li>
+  <li><strong>U0121:</strong> the other computers lost contact with the anti-lock brake (ABS) computer. Often it&#8217;s a blown fuse, a loose connector or damaged wiring.</li>
+  <li><strong>B1318:</strong> the battery voltage was low. Often it&#8217;s a weak battery, or a loose or corroded battery cable.</li>
+</ul>
+<p>On a real truck, ask about the two transmission codes first. Transmission repairs are among the most expensive.</p>
 
-    <figure class="pdf-page" id="pdf-page-1">
-      <a href="img/report-demo-p1.webp"><img src="img/report-demo-p1.webp" width="1080" height="956" loading="lazy" decoding="async" alt="Page 1 of the Pre-Purchase Report PDF for a simulated 2025 Ford F-150: Serious concerns, score 34 of 100 so far. What matters most: a failed catalytic converter self-test, an ABS code (C0035-13) and two engine codes (P0420, P0300). Not checked: fuel trims, your own walk-through and a vehicle history report. The VIN is covered."></a>
-      <figcaption>Page 1 of the same report as a PDF, the way the app saves it to show the seller. I covered the VIN. Tap to open it full size.</figcaption>
-    </figure>
+<h2 id="read-it">How to read it</h2>
+<ul>
+  <li><strong>The score counts only problems found.</strong> Every car starts at 100. A serious finding takes off 30 points, a concern 12 and an item to watch 4. The report prints the math.</li>
+  <li><strong>The result follows the worst finding, not the score.</strong> One serious finding makes it &#8220;Serious concerns&#8221;, whatever the number.</li>
+  <li><strong>Missing information is listed apart.</strong> It&#8217;s under &#8220;Not checked: missing information&#8221;. It never counts as a pass and never changes the score. A computer that didn&#8217;t answer may still have faults.</li>
+  <li><strong>See what was read.</strong> A 90 from 12 checks and a 90 from 4 checks are not the same thing. &#8220;Read from this car&#8221;, near the end, names the computers. If airbags or ABS aren&#8217;t named there, treat them as unchecked, even if nothing else in the report says so.</li>
+  <li><strong>Codes not read, no score.</strong> If the app couldn&#8217;t read trouble codes from any of the car&#8217;s computers, the report gives no score at all.</li>
+  <li><strong>&#8220;No sign of cleared codes&#8221;</strong> means no sign of a recent clear. This truck has gone 1,499 miles and 41 warm-ups since its last one, and every self-check has finished. It doesn&#8217;t mean the codes were never cleared.</li>
+  <li><strong>One unfinished self-check isn&#8217;t proof of anything.</strong> The report says something is likely wrong if they aren&#8217;t done after about 100 miles. Treat that as a rule of thumb. The fuel vapor (EVAP) check needs the right fuel level, outside temperature and a cold start, so it can take much longer on a healthy car. Several unfinished checks together with low miles since the clear matter much more. <a href="guide-cleared-codes.html">How to read the signs</a>.</li>
+</ul>
+<p>A score is not a guarantee that a car is mechanically sound. It only sums up the problems found in what the app could read and what you entered. A scan can&#8217;t see brakes, tires, rust, leaks or frame and flood damage, so have a mechanic you choose look at the car too.</p>
 
-    <h2 id="read-it">How to read it</h2>
-    <ul>
-      <li><strong>The score counts only problems found.</strong> Every car starts at 100. A serious finding takes off 30 points, a concern 12 and an item to watch 4. The report prints the math.</li>
-      <li><strong>The result follows the worst finding, not the score.</strong> One serious finding makes it &#8220;Serious concerns&#8221;, whatever the number.</li>
-      <li><strong>Missing information is listed apart.</strong> It&#8217;s under &#8220;Not checked: missing information&#8221;. It never counts as a pass and never changes the score. A computer that didn&#8217;t answer may still have faults.</li>
-      <li><strong>See what was read.</strong> A 90 from 12 checks and a 90 from 4 checks are not the same thing. &#8220;Read from this car&#8221;, near the end, names the computers. If airbags or ABS aren&#8217;t named there, treat them as unchecked, even if nothing else in the report says so.</li>
-      <li><strong>Codes not read, no score.</strong> If the app couldn&#8217;t read trouble codes from any of the car&#8217;s computers, the report gives no score at all.</li>
-      <li><strong>&#8220;No sign of cleared codes&#8221;</strong> means no sign of a recent clear. This truck has gone 1,499 miles and 41 warm-ups since its last one, and every self-check has finished. It doesn&#8217;t mean the codes were never cleared.</li>
-      <li><strong>One unfinished self-check isn&#8217;t proof of anything.</strong> The report says something is likely wrong if they aren&#8217;t done after about 100 miles. Treat that as a rule of thumb. The fuel vapor (EVAP) check needs the right fuel level, outside temperature and a cold start, so it can take much longer on a healthy car. Several unfinished checks together with low miles since the clear matter much more. <a href="guide-cleared-codes.html">How to read the signs</a>.</li>
-    </ul>
-    <p>A score is not a guarantee that a car is mechanically sound. It only sums up the problems found in what the app could read and what you entered. A scan can&#8217;t see brakes, tires, rust, leaks or frame and flood damage, so have a mechanic you choose look at the car too.</p>
+<h2 id="how-made">How this sample was made</h2>
+<p>The demo truck has a failed catalytic converter self-test, an ABS sensor code and a misfire that hasn&#8217;t been confirmed yet. Its walk-through and history report weren&#8217;t done, and its fuel trims (how much the engine computer is adjusting the fuel) couldn&#8217;t be read, so all three are listed as missing.</p>
+<p>It was made by the code of version 3.2.56.0 of the Windows app, the version in the Microsoft Store on December 21, 2026, with nothing typed in. For this page, two of the demo truck&#8217;s made-up readings were set differently from the app&#8217;s own Demo mode and the same code was run again: every emissions self-check has finished, and the truck doesn&#8217;t report engine running time since the clear (many cars don&#8217;t). The report keeps the date of the first run.</p>
+<p>Newer versions word and arrange some parts differently. They also rate past codes that can be expensive to fix, such as the two transmission ones here, as a concern instead of an item to watch. The Android beta, from 3.2.67, no longer uses the 100-mile rule for self-checks. It says some can take weeks, and to have a mechanic find out why if several aren&#8217;t finished after a few hundred miles.</p>
 
-    <h2 id="how-made">How this sample was made</h2>
-    <p>The demo truck has a failed catalytic converter self-test, an ABS sensor code and a misfire that hasn&#8217;t been confirmed yet. Its walk-through and history report weren&#8217;t done, and its fuel trims (how much the engine computer is adjusting the fuel) couldn&#8217;t be read, so all three are listed as missing.</p>
-    <p>It was made by the code of version 3.2.56.0 of the Windows app, the version in the Microsoft Store on December 21, 2026, with nothing typed in. For this page, two of the demo truck&#8217;s made-up readings were set differently from the app&#8217;s own Demo mode and the same code was run again: every emissions self-check has finished, and the truck doesn&#8217;t report engine running time since the clear (many cars don&#8217;t). The report keeps the date of the first run.</p>
-    <p>Newer versions word and arrange some parts differently. They also rate past codes that can be expensive to fix, such as the two transmission ones here, as a concern instead of an item to watch.</p>
-
-    <h2>Try it yourself</h2>
-    <p>Run the same check on the demo truck in your browser, or download the free beta and check a real car with an OBD-II adapter.</p>
-    <p class="cta-row"><a class="btn-primary" href="demo.html">Open the demo</a> <a class="btn-second" href="download.html">Get the free beta</a></p>
-  </div>
-</section>
-
-<section class="next" aria-label="Where to go next">
-  <div class="wrap">
-    <div class="more-grid">
-      <a class="more" href="inspection.html"><strong>The Pre-Purchase Report</strong><span>What it checks and how it works.</span></a>
-      <a class="more" href="guide-check-used-car.html"><strong>Checking a used car</strong><span>A step-by-step list before you buy.</span></a>
-      <a class="more" href="guide-cleared-codes.html"><strong>Was the light cleared?</strong><span>How to tell if a seller cleared the check engine light.</span></a>
-      <a class="more" href="guide-mileage.html"><strong>Check the mileage</strong><span>What the car's computers remember vs. the odometer.</span></a>
-    </div>
-  </div>
+<h2>Try it yourself</h2>
+<p>Run the same kind of check in your browser. The demo&#8217;s F-150 has different made-up faults, so its score is different. Or download the free beta and check a real car with an OBD-II adapter.</p>
+<p class="get"><a class="button" href="demo.html#check">Open the demo</a> <a href="download.html" data-iph="beta">Get the free beta</a></p>
+<p id="iphLine" hidden>If you&#8217;re on an iPhone, the app is <a href="iphone.html">coming to TestFlight</a>, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. The demo and the <a href="guide-check-used-car.html#checklist">free checklist</a> work in your browser now.</p>
+<p>For what the report checks and how it works, see <a href="inspection.html">the used-car check</a>. I also wrote <a href="guide-check-used-car.html">a step-by-step list for checking a used car</a>, <a href="guide-cleared-codes.html">how to tell if a seller cleared the check engine light</a>, and <a href="guide-mileage.html">what the car&#8217;s computers remember vs. the odometer</a>.</p>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html" aria-current="page">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html" aria-current="page">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

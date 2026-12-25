@@ -12,6 +12,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 "Andada Pro",Georgia,serif;font-variant-numeric:lining-nums;overflow-wrap:break-word}
 .page{max-width:1040px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
 [hidden]{display:none!important}
+/* The close-the-beta job marks the page, and the invitation to test goes away. */
+html[data-beta="closed"] .beta-recruit{display:none}
 
 /* Words */
 p,ul,ol,table,blockquote,figure{margin:0 0 1.05em}
@@ -30,7 +32,9 @@ section,[id]{scroll-margin-top:16px}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.17em}
 a:visited{color:var(--seen)}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible,video:focus,summary:focus-visible{outline:3px solid var(--logo);outline-offset:3px}
+a:focus-visible,video:focus,summary:focus-visible,.scroll:focus-visible{outline:3px solid var(--logo);outline-offset:3px}
+/* Words for screen readers only */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:8px;top:8px;background:var(--paper);padding:8px;z-index:2}
 .get{display:flex;flex-wrap:wrap;align-items:center;gap:.5em 1.3em}
@@ -108,8 +112,8 @@ footer .small{max-width:46em}
 /* Wide screens: the text keeps its width and the pictures go beside it. */
 @media (min-width:1040px){
   body{font-size:1.1875rem}
-  .top{display:flex;align-items:center;gap:2.2em;padding-top:26px;margin-bottom:50px}
-  .top nav{margin:0}
+  .top{display:flex;align-items:center;gap:1.8em;padding-top:26px;margin-bottom:50px}
+  .top nav{margin:0;column-gap:.85em}
   h1{font-size:2.9rem}
   main{width:620px;position:relative}
   figure.side{float:right;clear:right;width:320px;margin:.35em -376px 1.8em 0}

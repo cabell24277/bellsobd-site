@@ -11,12 +11,16 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>How Bell's OBD works</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="new-look.css">
 <style>
-  /* Embedded player — standalone page shown in an <iframe> on the site. */
+/* On Android and Windows the phone's words are in Inter (iPhone and Mac use their own). */
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;
+  unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  /* The tour, shown in a frame on how-it-works.html. The words around the phone use the site's look; the phone keeps the app's own. */
   :root{
-    --bg:#e9ebf0; --panel:#f7f8fb; --fg:#12131a; --mut:#6b6c76; --line:#dcdee6;
-    --accent:#cf7718; --track:#cfd2dc; --bezel:#0b0c0f;
+    --panel:#f7f8fb; --line:#dcdee6; --bezel:#0b0c0f;
     /* app screen tokens (match the real iOS app) */
     --ia:#165cbe; --ibg:#f1f1f6; --icard:#fff; --ifg:#11131a; --imut:#70707a; --iln:#e3e3ea;
     --ired:#e5402f; --igrn:#28a745; --iorg:#f08a16;
@@ -26,30 +30,18 @@
     --adpt:#2b2e36; --adpt2:#3c404a; --adptnose:#575b66; --port:#30333b; --portlip:#4a4e58;
     --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#0a0b0d; --panel:#16171b; --fg:#f2f2f6; --mut:#9a9aa2; --line:#282a30;
-    --accent:#eea648; --track:#2c2e36; --bezel:#000;
+  @media (prefers-color-scheme:dark){:root{
+    --panel:#16171b; --line:#282a30; --bezel:#000;
     --ia:#5a97ff; --ibg:#000; --icard:#1c1c1e; --ifg:#f2f2f6; --imut:#9999a1; --iln:#2c2c2e;
-    --ired:#ff6a5a; --igrn:#43cf82; --iorg:#ffb340; color-scheme:dark;
+    --ired:#ff6a5a; --igrn:#43cf82; --iorg:#ffb340; 
     --sky:#212430; --floor:#181a22; --dash:#343a46; --dash2:#282d38; --trim:#4a4f5e;
     --skin:#d99f74; --skin2:#c88c62; --shirt:#4f8bf0; --shirt2:#3f74d6; --hair:#120f0c;
     --adpt:#171a20; --adpt2:#2b2f38; --adptnose:#434854; --port:#0c0e12; --portlip:#343a46;
   }}
-  :root[data-theme="dark"]{
-    --bg:#0a0b0d; --panel:#16171b; --fg:#f2f2f6; --mut:#9a9aa2; --line:#282a30;
-    --accent:#eea648; --track:#2c2e36; --bezel:#000;
-    --ia:#5a97ff; --ibg:#000; --icard:#1c1c1e; --ifg:#f2f2f6; --imut:#9999a1; --iln:#2c2c2e;
-    --ired:#ff6a5a; --igrn:#43cf82; --iorg:#ffb340; color-scheme:dark;
-    --sky:#212430; --floor:#181a22; --dash:#343a46; --dash2:#282d38; --trim:#4a4f5e;
-    --skin:#d99f74; --skin2:#c88c62; --shirt:#4f8bf0; --shirt2:#3f74d6; --hair:#120f0c;
-    --adpt:#171a20; --adpt2:#2b2f38; --adptnose:#434854; --port:#0c0e12; --portlip:#343a46;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:transparent;color:var(--fg);
-    font-family:"Inter",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
     padding-block:26px 34px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100%}
 
+  .phone{font-size:1rem;line-height:normal;font-variant-numeric:normal;overflow-wrap:normal}
   .player{width:min(336px,94vw);display:flex;flex-direction:column;gap:0}
   .phone{background:var(--bezel);border:10px solid var(--bezel);border-radius:46px;overflow:hidden;box-shadow:0 30px 70px -32px rgba(0,0,0,.6);transition:border-color .35s ease,border-radius .35s ease,background .35s ease}
   /* "bare" = an illustration scene (the real world), not an app screen: drop the phone bezel */
@@ -61,23 +53,21 @@
   .appscreen.anim{animation:sIn .42s ease}
 
   /* chapter + caption */
-  .chap{width:min(336px,94vw);display:flex;align-items:center;gap:9px;margin-top:16px}
-  .chap .n{font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:7px;padding:3px 7px}
-  .chap .t{font-weight:700;font-size:1.02rem}
-  .cap{width:min(336px,94vw);min-height:4.4em;margin-top:8px;color:var(--fg);font-size:.98rem;line-height:1.45}
+  .chap,.cap,.bar,.ctrls,.tiny{width:min(336px,94vw)}
+  .chap{font-weight:700;margin-top:16px}
+  .chap .n::after{content:". "}
+  .cap{min-height:6.2em;margin-top:-10px}
+  .cap,.tiny{line-height:1.45}
 
   /* scrubber + controls */
-  .bar{width:min(336px,94vw);display:flex;gap:4px;margin-top:14px}
-  .seg{flex:1;height:5px;border-radius:3px;background:var(--track);overflow:hidden;cursor:pointer;border:none;padding:0}
-  .seg > i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
-  .ctrls{width:min(336px,94vw);display:flex;align-items:center;gap:10px;margin-top:14px}
-  .btn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:12px;cursor:pointer;
-    font-family:inherit;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;padding:10px 15px}
-  .btn.primary{background:var(--accent-fill,#a85c0c);border-color:var(--accent-fill,#a85c0c);color:#fff;flex:1;justify-content:center}
-  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .bar{display:flex;gap:4px;margin-top:10px}
+  .seg{flex:1;height:22px;padding:0;border:solid transparent;border-width:8px 0;background:var(--rule) padding-box;cursor:pointer}
+  .seg > i{display:block;height:6px;width:0;background:var(--link)}
+  .ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+  .btn{color:var(--link);border:1px solid var(--link);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:.6em 1.05em}
+  .btn.primary{background:var(--link);color:var(--paper);flex:1;justify-content:center}
   .btn svg{width:17px;height:17px}
-  .tiny{color:var(--mut);font-size:.78rem;text-align:center;max-width:40ch;margin-top:2px}
-  .tiny a{color:var(--accent)}
+  .tiny{color:var(--soft);font-size:1rem;margin:2px 0 0}
 
   /* ---- illustration scenes ---- */
   .illus{flex:1;position:relative}
@@ -169,8 +159,6 @@
   .splash .btag{color:var(--imut);font-size:1rem;max-width:22ch;line-height:1.4}
   .splash .burl{font-family:var(--mono);font-size:1.15rem;font-weight:700;color:var(--ia);margin-top:2px}
   .splash .bfoot{color:var(--imut);font-size:.82rem;margin-top:8px}
-  :root{--accent-fill:#a85c0c}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-fill:#a85c0c}}
 </style>
 </head>
 <body>
@@ -187,7 +175,7 @@
   <button class="btn primary" id="play" aria-label="Play or pause"></button>
   <button class="btn" id="replay" aria-label="Replay from the start">Replay</button>
 </div>
-<p class="tiny">This tour shows the iPhone app, a private beta you join by email. Android and Windows look slightly different. Try the demo at <a href="https://bellsobd.com/demo.html" target="_blank" rel="noopener">bellsobd.com/demo.html</a>.</p>
+<p class="tiny">This tour shows the iPhone app, which is coming to TestFlight, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. Android and Windows look slightly different. Try the demo at <a href="https://bellsobd.com/demo.html" target="_blank" rel="noopener">bellsobd.com/demo.html</a>.</p>
 <p class="tiny">© 2026 Christopher A Bell · <a href="https://bellsobd.com/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://bellsobd.com/terms.html" target="_blank" rel="noopener">Terms</a></p>
 
 <script>

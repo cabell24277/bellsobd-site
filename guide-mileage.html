@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Was the odometer rolled back? How to check — Bell's OBD</title>
 <meta name="description" content="Was the odometer rolled back? How to compare the dashboard with the mileage the car's computers report, mostly on 2019 and newer cars and some Fords, and what to check on older cars.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,159 +24,142 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Check a used car before you buy. Sample Bell's OBD Pre-Purchase Report for a 2025 Ford F-150: 34 of 100, serious concerns.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section id="guide">
-  <div class="wrap guide">
-    <div class="sec-head">
-      <span class="eyebrow">Used-car guide</span>
-      <h1>How to tell if a used car&#8217;s odometer was rolled back</h1>
-    </div>
-    <div class="answer">
-      <p><strong>Short answer:</strong> mostly on 2019 and newer cars, and on some Fords, a scan can read the mileage a computer has stored. If it reads more miles than the dashboard, find out why before you buy. On older cars there are weaker signs to check, listed below.</p>
-    </div>
+<h1>How to tell if a used car&#8217;s odometer was rolled back</h1>
 
-    <h2>Why it matters.</h2>
-    <p>NHTSA estimates that more than 450,000 vehicles are sold each year with false odometer readings. Digital odometers can be changed too. Wisconsin's DMV says fraudsters "essentially hack the vehicle's computer to change the mileage".</p>
+<table class="answers">
+  <tbody>
+    <tr><th scope="row">2019 and newer, and some Fords</th><td>Mostly on these cars, a scan can read the mileage a computer has stored. If it reads more miles than the dashboard, find out why before you buy.</td></tr>
+    <tr><th scope="row">Older cars</th><td>There are weaker signs to check, listed below.</td></tr>
+  </tbody>
+</table>
 
-    <h2>Where the mileage is stored.</h2>
-    <ul>
-      <li><strong>The engine computer.</strong> Cars began reporting the odometer through the standard diagnostic port from the 2019 model year. California's rules phased it in. It's required on all California-certified cars from the 2021 model year. Older cars generally don't report it.</li>
-      <li><strong>Other computers.</strong> On some makes, the instrument cluster (the dashboard gauges) and the body computer also store the mileage. On some Fords, Bell's OBD can read the body computer's.</li>
-      <li><strong>Distance since codes were cleared.</strong> Most newer cars count how far they've gone since the trouble codes were last cleared. That number can never be more than the car's total mileage.</li>
-      <li><strong>Engine hours.</strong> Some cars count how long the engine has run. That should roughly fit the miles.</li>
-    </ul>
+<div class="by">
+  <img src="img/chris.jpg" width="640" height="860" alt="Chris Bell">
+  <p>I&#8217;m Chris Bell. I make Bell&#8217;s OBD, a car scanner app, in Jonesville, Virginia. <a href="about.html">About me</a></p>
+</div>
 
-    <h2>How to compare.</h2>
-    <ol>
-      <li><strong>Read the dashboard.</strong> Write down the mileage.</li>
-      <li><strong>Scan the car.</strong> Read the mileage each computer reports, if any does.</li>
-      <li><strong>Check one more number.</strong> The "distance since codes cleared" shouldn't be more than the dashboard mileage.</li>
-    </ol>
+<h2>Why it matters</h2>
+<p>NHTSA estimates that more than 450,000 vehicles are sold each year with false odometer readings. Digital odometers can be changed too. Wisconsin&#8217;s DMV says fraudsters &#8220;essentially hack the vehicle&#8217;s computer to change the mileage&#8221;.</p>
 
-    <h2>What a mismatch means.</h2>
-    <div class="tbl"><table>
-      <tr><th>What you see</th><th>What it can mean</th></tr>
-      <tr><td>A computer reads <strong>more</strong> miles than the dashboard</td><td>The odometer may have been rolled back, or the instrument cluster was replaced. Ask for paperwork.</td></tr>
-      <tr><td>A computer reads <strong>fewer</strong> miles</td><td>Usually that computer was replaced at some point and started counting from a lower number.</td></tr>
-      <tr><td>Distance since codes cleared is more than the odometer</td><td>That can't happen unless the odometer was rolled back or the engine computer came from another car.</td></tr>
-      <tr><td>Everything agrees</td><td>A good sign. It doesn't rule out every kind of tampering.</td></tr>
-    </table></div>
-    <p>There can be an honest reason: odometers do get replaced. Under federal law, if a replacement can't be set to the same mileage, it must be set to zero. A written notice with the old mileage and date must be attached to the left door frame. Look for that notice.</p>
+<h2>Where the mileage is stored</h2>
+<ul>
+  <li><strong>The engine computer.</strong> Cars began reporting the odometer through the standard diagnostic port from the 2019 model year. California&#8217;s rules phased it in. It&#8217;s required on all California-certified cars from the 2021 model year. Older cars generally don&#8217;t report it.</li>
+  <li><strong>Other computers.</strong> On some makes, the instrument cluster (the dashboard gauges) and the body computer also store the mileage. On some Fords, Bell&#8217;s OBD can read the body computer&#8217;s.</li>
+  <li><strong>Distance since codes were cleared.</strong> Most newer cars count how far they&#8217;ve gone since the trouble codes were last cleared. That number shouldn&#8217;t be more than the car&#8217;s total mileage.</li>
+  <li><strong>Engine hours.</strong> Some cars count how long the engine has run. That should roughly fit the miles.</li>
+</ul>
 
-    <h2>What a scan can't tell you.</h2>
-    <p>The mileage can be changed in more than one computer, and older cars may not report it at all. Look at a vehicle history report, the service records, the title, and wear on the pedals, seat and steering wheel too. Have a mechanic you choose inspect the car before you buy.</p>
+<h2>How to compare</h2>
+<ol>
+  <li>Read the dashboard. Write down the mileage.</li>
+  <li>Scan the car. Read the mileage each computer reports, if any does.</li>
+  <li>Check one more number. The &#8220;distance since codes cleared&#8221; shouldn&#8217;t be more than the dashboard mileage.</li>
+</ol>
 
-    <h2>How Bell's OBD checks this.</h2>
-    <p>The app's <a href="inspection.html">Pre-Purchase Report</a> does the comparing for you. Type in the dashboard reading, and the app checks it against any mileage it could read from the car's computers. It flags any mismatch, with a question to ask the seller.</p>
-    <p>On older cars there is often no stored mileage to compare. The app still checks what you typed against the distance since the codes were cleared and the engine hours, when the car reports them. It also checks it against the last mileage on a history report, if you type that in. These catch less, so the paperwork matters more.</p>
+<h2>What a mismatch means</h2>
+<table class="half">
+  <thead><tr><th scope="col">What you see</th><th scope="col">What it can mean</th></tr></thead>
+  <tbody>
+    <tr><td>A computer reads <strong>more</strong> miles than the dashboard</td><td>The odometer may have been rolled back, or the instrument cluster was replaced. Ask for paperwork.</td></tr>
+    <tr><td>A computer reads <strong>fewer</strong> miles</td><td>Usually that computer was replaced at some point and started counting from a lower number.</td></tr>
+    <tr><td>Distance since codes cleared is more than the odometer</td><td>The odometer may have been rolled back or replaced, or the engine computer came from another car. Ask for paperwork, and don&#8217;t buy until it is explained.</td></tr>
+    <tr><td>Everything agrees</td><td>A good sign. It doesn&#8217;t rule out every kind of tampering.</td></tr>
+  </tbody>
+</table>
+<p>There can be an honest reason: odometers do get replaced. Under federal law, if a replacement can&#8217;t be set to the same mileage, it must be set to zero. A written notice with the old mileage and date must be attached to the left door frame. Look for that notice.</p>
 
-    <div class="cta-row">
-      <a class="btn-primary" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
-      <a class="btn-second" href="demo.html">Try the demo first <span class="cta-sub">no car needed</span></a>
-    </div>
+<h2>What a scan can&#8217;t tell you</h2>
+<p>The mileage can be changed in more than one computer, and older cars may not report it at all. Look at a vehicle history report, the service records, the title, and wear on the pedals, seat and steering wheel too. Have a mechanic you choose inspect the car before you buy.</p>
 
-    <div class="sources">
-      <p><strong>Sources</strong></p>
-      <ul>
-        <li><a href="https://www.flhsmv.gov/safety-center/consumer-education/fraud/odometer-fraud-warning/" rel="noopener">Florida Highway Safety and Motor Vehicles: odometer fraud (quotes NHTSA)</a></li>
-        <li><a href="https://www.nhtsa.gov/odometer-fraud" rel="noopener">NHTSA: odometer fraud</a></li>
-        <li><a href="https://www.wisconsindot.gov/Pages/about-wisdot/newsroom/news-rel/051225odometerday.aspx" rel="noopener">Wisconsin DOT: odometer fraud news release</a></li>
-        <li><a href="https://www.law.cornell.edu/regulations/california/13-CCR-1968.2" rel="noopener">13 CCR 1968.2, section (g)(4.2.2) (odometer reporting)</a></li>
-        <li><a href="https://en.wikipedia.org/wiki/OBD-II_PIDs" rel="noopener">OBD-II PIDs (PID A6, odometer)</a></li>
-        <li><a href="https://www.law.cornell.edu/uscode/text/49/32704" rel="noopener">49 U.S.C. 32704 (odometer service and repair)</a></li>
-      </ul>
-      <p>General information, not legal advice. If you think a car's odometer was changed, contact your state's motor vehicle agency or attorney general.</p>
-    </div>
-  </div>
-</section>
+<h2>How my app checks this</h2>
+<p>The app&#8217;s <a href="inspection.html">Pre-Purchase Report</a> does the comparing for you. Type in the dashboard reading, and the app checks it against any mileage it could read from the car&#8217;s computers. It flags any mismatch, with a question to ask the seller.</p>
+<p>On older cars there is often no stored mileage to compare. The app still checks what you typed against the distance since the codes were cleared and the engine hours, when the car reports them. It also checks it against the last mileage on a history report, if you type that in. These catch less, so the paperwork matters more.</p>
+<p class="get"><a class="button" href="download.html">Get the free app</a> <a href="demo.html#check">Try the demo first</a></p>
+<p>The app is free during the beta. On Windows it&#8217;s in the Microsoft Store (U.S. only), and Android is a beta. The iPhone app is <a href="iphone.html">coming to TestFlight</a>. The demo needs no car.</p>
+<p>A scan can also show signs that <a href="guide-cleared-codes.html">the check engine light was cleared</a>.</p>
 
-<section class="next" aria-label="Where to go next">
-  <div class="wrap">
-    <div class="more-grid">
-      <a class="more" href="guide-cleared-codes.html"><strong>Was the light cleared?</strong><span>The signs a scan can read.</span></a>
-      <a class="more" href="download.html"><strong>Get the free app</strong><span>Free during the beta. Windows from the Microsoft Store (U.S. only), Android beta, iPhone by email.</span></a>
-    </div>
-  </div>
+<h2 id="sources">Sources</h2>
+<ul>
+  <li><a href="https://www.flhsmv.gov/safety-center/consumer-education/fraud/odometer-fraud-warning/" rel="noopener">Florida Highway Safety and Motor Vehicles: odometer fraud (quotes NHTSA)</a></li>
+  <li><a href="https://www.nhtsa.gov/odometer-fraud" rel="noopener">NHTSA: odometer fraud</a></li>
+  <li><a href="https://www.wisconsindot.gov/Pages/about-wisdot/newsroom/news-rel/051225odometerday.aspx" rel="noopener">Wisconsin DOT: odometer fraud news release</a></li>
+  <li><a href="https://www.law.cornell.edu/regulations/california/13-CCR-1968.2" rel="noopener">13 CCR 1968.2, section (g)(4.2.2) (odometer reporting)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/OBD-II_PIDs" rel="noopener">OBD-II PIDs (PID A6, odometer)</a></li>
+  <li><a href="https://www.law.cornell.edu/uscode/text/49/32704" rel="noopener">49 U.S.C. 32704 (odometer service and repair)</a></li>
+</ul>
+<p>General information, not legal advice. If you think a car&#8217;s odometer was changed, contact your state&#8217;s motor vehicle agency or attorney general.</p>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

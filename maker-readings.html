@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manufacturer readings and their sources — Bell's OBD</title>
 <meta name="description" content="Every manufacturer-specific reading Bell's OBD asks a car for, with the public sources each one comes from. Shared under CC BY-SA 4.0.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,193 +24,157 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
+<style>
+table.makes tbody th{width:32%}
+table.makes td p{margin-bottom:.5em}
+@media (max-width:359px){th,td{padding-right:.3em}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section id="maker-readings">
-  <div class="wrap guide">
-    <div class="sec-head">
-      <span class="eyebrow">Data sources</span>
-      <h1>The extra readings, and where they come from.</h1>
-    </div>
-    <div class="answer">
-      <p><strong>In short:</strong> besides the standard OBD-II sensors, the app asks some makes&#8217; computers for a few extra readings, such as transmission fluid temperature or each tire&#8217;s pressure. Car makers don&#8217;t publish these requests, so each one comes from public sources. This page lists every one the app uses.</p>
-      <p>Checking a used car? You can skip this page. <a href="inspection.html">See what the used-car check looks at</a>.</p>
-    </div>
+<h1>The extra readings my app asks for, and where they come from</h1>
+<p>Besides the standard OBD-II sensors, the app asks some makes&#8217; computers for a few extra readings, such as transmission fluid temperature or each tire&#8217;s pressure. Car makers don&#8217;t publish these requests, so each one comes from public sources. This page lists every one the app uses.</p>
+<p>Checking a used car? You can skip this page. <a href="inspection.html">See what the used-car check looks at</a>.</p>
 
-    <h2>How to read the tables.</h2>
-    <ul>
-      <li><strong>Read-only.</strong> None of these requests changes anything in the car.</li>
-      <li><strong>Confirmed</strong> means at least two independent public sources agree on it. Entries marked <em>not yet confirmed</em> are shown in the app with &#8220;(unconfirmed)&#8221; after the name.</li>
-      <li>The app shows a value only when the car answers and the result is believable. It uses the units you chose. The raw reply goes to the diagnostic log, so it can be checked against the dashboard.</li>
-      <li>The Ford values and the tire pressures are in every current version. The values for other makes are new in 3.2, in the Android beta (from 3.2.63) and the Windows app from the Microsoft Store.</li>
-    </ul>
+<h2>How to read the tables</h2>
+<ul>
+  <li>These requests are read-only. None of them changes anything in the car.</li>
+  <li><strong>Confirmed</strong> means at least two independent public sources agree on it. Entries marked <strong>not yet confirmed</strong> are shown in the app with &#8220;(unconfirmed)&#8221; after the name.</li>
+  <li>The app shows a value only when the car answers and the result is believable. It uses the units you chose. The raw reply goes to the diagnostic log, so it can be checked against the dashboard.</li>
+  <li>The Ford values and the tire pressures are in every current version. The values for other makes are new in 3.2, in the Android beta (from 3.2.63) and the Windows app from the Microsoft Store.</li>
+</ul>
 
-    <h2 id="ford">Ford, Lincoln and Mercury: extra values</h2>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Unit</th></tr>
-      <tr><td>Coolant temperature. Confirmed</td><td>&#176;C</td></tr>
-      <tr><td>Engine speed. Confirmed</td><td>rpm</td></tr>
-      <tr><td>Fuel level. Confirmed</td><td>%</td></tr>
-      <tr><td>Transmission fluid temperature. Confirmed</td><td>&#176;C</td></tr>
-      <tr><td>Transmission fluid temperature (transmission module). <em>Not yet confirmed</em></td><td>&#176;C</td></tr>
-      <tr><td>Transmission fluid temperature (alt.). <em>Not yet confirmed</em></td><td>&#176;F</td></tr>
-      <tr><td>Engine oil life remaining. Confirmed</td><td>%</td></tr>
-      <tr><td>Odometer. Confirmed</td><td>km</td></tr>
-      <tr><td>Odometer (body module). Confirmed</td><td>km</td></tr>
-      <tr><td>Battery state of charge (12-volt). Confirmed</td><td>%</td></tr>
-      <tr><td>Battery temperature (12-volt). Confirmed</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDLink support article &#8220;Display transmission temperature gauge&#8221; (support.obdlink.com), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi Ford PID list</a>, <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_ PID reference</a>, <a href="https://github.com/dheera/python-fordreader/blob/master/fordreader.py" target="_blank" rel="noopener">python-fordreader</a> and OBDb (<a href="https://github.com/OBDb/Ford-F-150" target="_blank" rel="noopener">F-150</a>, <a href="https://github.com/OBDb/Ford-Edge" target="_blank" rel="noopener">Edge</a>, <a href="https://github.com/OBDb/Ford-Escape" target="_blank" rel="noopener">Escape</a>, <a href="https://github.com/OBDb/Ford" target="_blank" rel="noopener">Ford</a>).</p>
+<h2 id="ford">Ford, Lincoln and Mercury: extra values</h2>
+<table>
+  <thead><tr><th scope="col">Reading</th><th scope="col">Unit</th><th scope="col">Confirmed?</th></tr></thead>
+  <tbody>
+    <tr><td>Coolant temperature</td><td>&#176;C</td><td>Confirmed</td></tr>
+    <tr><td>Engine speed</td><td>rpm</td><td>Confirmed</td></tr>
+    <tr><td>Fuel level</td><td>%</td><td>Confirmed</td></tr>
+    <tr><td>Transmission fluid temperature</td><td>&#176;C</td><td>Confirmed</td></tr>
+    <tr><td>Transmission fluid temperature (transmission module)</td><td>&#176;C</td><td>Not yet confirmed</td></tr>
+    <tr><td>Transmission fluid temperature (alt.)</td><td>&#176;F</td><td>Not yet confirmed</td></tr>
+    <tr><td>Engine oil life remaining</td><td>%</td><td>Confirmed</td></tr>
+    <tr><td>Odometer</td><td>km</td><td>Confirmed</td></tr>
+    <tr><td>Odometer (body module)</td><td>km</td><td>Confirmed</td></tr>
+    <tr><td>Battery state of charge (12-volt)</td><td>%</td><td>Confirmed</td></tr>
+    <tr><td>Battery temperature (12-volt)</td><td>&#176;C</td><td>Confirmed</td></tr>
+  </tbody>
+</table>
+<p>Sources: OBDLink support article &#8220;Display transmission temperature gauge&#8221; (support.obdlink.com), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi Ford PID list</a>, <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_ PID reference</a>, <a href="https://github.com/dheera/python-fordreader/blob/master/fordreader.py" target="_blank" rel="noopener">python-fordreader</a> and OBDb (<a href="https://github.com/OBDb/Ford-F-150" target="_blank" rel="noopener">F-150</a>, <a href="https://github.com/OBDb/Ford-Edge" target="_blank" rel="noopener">Edge</a>, <a href="https://github.com/OBDb/Ford-Escape" target="_blank" rel="noopener">Escape</a>, <a href="https://github.com/OBDb/Ford" target="_blank" rel="noopener">Ford</a>).</p>
 
-    <h2 id="tires">Tire pressures</h2>
-    <p>The app asks the car&#8217;s tire-pressure computer what each tire reads. Every reading below has at least two independent public sources.</p>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Unit</th></tr>
-      <tr><td>Ford and Lincoln: left front, right front, right rear, left rear, then the inner rear tires on dual-wheel trucks</td><td>psi</td></tr>
-      <tr><td>GM: tires 1 to 4 (the sources disagree which is which wheel)</td><td>kPa</td></tr>
-      <tr><td>Honda and Acura (CAN units, 2013 on): pressures</td><td>kPa</td></tr>
-      <tr><td>Honda and Acura: tire temperatures</td><td>&#176;C</td></tr>
-      <tr><td>Hyundai, Kia and Genesis: pressure and temperature</td><td>psi, &#176;C</td></tr>
-      <tr><td>Subaru: four tires</td><td>psi</td></tr>
-      <tr><td>Jaguar and Land Rover: pressures</td><td>bar</td></tr>
-      <tr><td>Jaguar and Land Rover: temperatures</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a> (several models per make), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi</a> and <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_</a> (Ford), <a href="https://github.com/meatpiHQ/wican-fw/tree/main/vehicle_profiles" target="_blank" rel="noopener">WiCAN vehicle profiles</a> (Ford, GM, Hyundai and Kia, Subaru), <a href="https://github.com/jtn0123/VoltTracker/blob/main/mobile/android/app/src/main/kotlin/com/volttracker/obdpoc/BcmTirePressure.kt" target="_blank" rel="noopener">VoltTracker</a> (GM), <a href="https://github.com/huhwhatbruh/HondaDiagnosticSuite" target="_blank" rel="noopener">HondaDiagnosticSuite</a> (Honda), <a href="https://github.com/nickn17/evDash/blob/master/src/CarKiaEniro.cpp" target="_blank" rel="noopener">evDash</a> (Kia) and <a href="https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3" target="_blank" rel="noopener">OVMS</a> (Hyundai and Kia, Jaguar and Land Rover). Where the sources disagree which rear tire is which, the app doesn&#8217;t name the side.</p>
+<h2 id="tires">Tire pressures</h2>
+<p>The app asks the car&#8217;s tire-pressure computer what each tire reads. Every reading below has at least two independent public sources.</p>
+<table>
+  <thead><tr><th scope="col">Reading</th><th scope="col">Unit</th></tr></thead>
+  <tbody>
+    <tr><td>Ford and Lincoln: left front, right front, right rear, left rear, then the inner rear tires on dual-wheel trucks</td><td>psi</td></tr>
+    <tr><td>GM: tires 1 to 4 (the sources disagree which is which wheel)</td><td>kPa</td></tr>
+    <tr><td>Honda and Acura (CAN units, 2013 on): pressures</td><td>kPa</td></tr>
+    <tr><td>Honda and Acura: tire temperatures</td><td>&#176;C</td></tr>
+    <tr><td>Hyundai, Kia and Genesis: pressure and temperature</td><td>psi, &#176;C</td></tr>
+    <tr><td>Subaru: four tires</td><td>psi</td></tr>
+    <tr><td>Jaguar and Land Rover: pressures</td><td>bar</td></tr>
+    <tr><td>Jaguar and Land Rover: temperatures</td><td>&#176;C</td></tr>
+  </tbody>
+</table>
+<p>Sources: <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a> (several models per make), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi</a> and <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_</a> (Ford), <a href="https://github.com/meatpiHQ/wican-fw/tree/main/vehicle_profiles" target="_blank" rel="noopener">WiCAN vehicle profiles</a> (Ford, GM, Hyundai and Kia, Subaru), <a href="https://github.com/jtn0123/VoltTracker/blob/main/mobile/android/app/src/main/kotlin/com/volttracker/obdpoc/BcmTirePressure.kt" target="_blank" rel="noopener">VoltTracker</a> (GM), <a href="https://github.com/huhwhatbruh/HondaDiagnosticSuite" target="_blank" rel="noopener">HondaDiagnosticSuite</a> (Honda), <a href="https://github.com/nickn17/evDash/blob/master/src/CarKiaEniro.cpp" target="_blank" rel="noopener">evDash</a> (Kia) and <a href="https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3" target="_blank" rel="noopener">OVMS</a> (Hyundai and Kia, Jaguar and Land Rover). Where the sources disagree which rear tire is which, the app doesn&#8217;t name the side.</p>
 
-    <h2 id="other-makes">Other makes: extra values (new in 3.2)</h2>
-    <p>Two independent sources confirm each one, named under its table.</p>
-    <h3>GM (Chevrolet, GMC, Buick, Cadillac)</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Unit</th></tr>
-      <tr><td>Transmission fluid temperature</td><td>&#176;C</td></tr>
-      <tr><td>Engine oil temperature</td><td>&#176;C</td></tr>
-      <tr><td>Engine oil pressure</td><td>kPa</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Chevrolet-Tahoe" target="_blank" rel="noopener">Chevrolet Tahoe</a>, <a href="https://github.com/OBDb/Chevrolet-Colorado" target="_blank" rel="noopener">Chevrolet Colorado</a>) and <a href="https://github.com/janimm/RealDash-extras/blob/master/OBD2/realdash_obd2_gm_ls.xml" target="_blank" rel="noopener">RealDash-extras GM LS</a>.</p>
-    <h3>Toyota and Lexus</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Unit</th></tr>
-      <tr><td>Transmission fluid temperature (pan)</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Toyota-4Runner" target="_blank" rel="noopener">Toyota 4Runner</a>) and the TacomaWorld forum thread &#8220;Transmission fluid temperature PIDs for Torque Pro&#8221; (page 5).</p>
-    <h3>Honda and Acura</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Unit</th></tr>
-      <tr><td>Transmission fluid temperature</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: the OBDLink support article &#8220;Display transmission temperature gauge&#8221; (support.obdlink.com) and OBDb (<a href="https://github.com/OBDb/Honda-Odyssey" target="_blank" rel="noopener">Honda Odyssey</a>).</p>
-    <h3>Ram, Jeep and Dodge</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Unit</th></tr>
-      <tr><td>Transmission fluid temperature</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Ram-1500" target="_blank" rel="noopener">Ram 1500</a>) and the <a href="https://github.com/PowerBroker2/ELMduino/blob/master/examples/ESP32_CustomHeader/ESP32_CustomHeader.ino" target="_blank" rel="noopener">ELMduino custom-header example</a>.</p>
-    <h3>Subaru</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Unit</th></tr>
-      <tr><td>CVT fluid temperature</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Subaru-Outback" target="_blank" rel="noopener">Subaru Outback</a>) and the <a href="https://github.com/meatpiHQ/wican-fw/blob/main/vehicle_profiles/subaru/outback_gen6.json" target="_blank" rel="noopener">WiCAN Outback profile</a>.</p>
-    <h3>Volkswagen and Audi</h3>
-    <div class="tbl"><table>
-      <tr><th>Reading</th><th>Unit</th></tr>
-      <tr><td>Engine oil temperature</td><td>&#176;C</td></tr>
-    </table></div>
-    <p>Sources: OBDb (<a href="https://github.com/OBDb/Volkswagen-Atlas" target="_blank" rel="noopener">Volkswagen Atlas</a>) and the <a href="https://github.com/mival/carscanner-manual/blob/main/torque/octavia-dkza-pids.csv" target="_blank" rel="noopener">Car Scanner manual (Octavia)</a>.</p>
+<h2 id="other-makes">Other makes: extra values (new in 3.2)</h2>
+<p>Two independent sources confirm each one. They&#8217;re named under the readings, and each reading has its unit after it.</p>
+<table class="makes">
+  <thead><tr><th scope="col">Make</th><th scope="col">Readings and sources</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">GM (Chevrolet, GMC, Buick, Cadillac)</th><td><p>Transmission fluid temperature, &#176;C<br>Engine oil temperature, &#176;C<br>Engine oil pressure, kPa</p>
+      <p>Sources: OBDb (<a href="https://github.com/OBDb/Chevrolet-Tahoe" target="_blank" rel="noopener">Chevrolet Tahoe</a>, <a href="https://github.com/OBDb/Chevrolet-Colorado" target="_blank" rel="noopener">Chevrolet Colorado</a>) and <a href="https://github.com/janimm/RealDash-extras/blob/master/OBD2/realdash_obd2_gm_ls.xml" target="_blank" rel="noopener">RealDash-extras GM LS</a>.</p></td></tr>
+    <tr><th scope="row">Toyota and Lexus</th><td><p>Transmission fluid temperature (pan), &#176;C</p>
+      <p>Sources: OBDb (<a href="https://github.com/OBDb/Toyota-4Runner" target="_blank" rel="noopener">Toyota 4Runner</a>) and the TacomaWorld forum thread &#8220;Transmission fluid temperature PIDs for Torque Pro&#8221; (page 5).</p></td></tr>
+    <tr><th scope="row">Honda and Acura</th><td><p>Transmission fluid temperature, &#176;C</p>
+      <p>Sources: the OBDLink support article &#8220;Display transmission temperature gauge&#8221; (support.obdlink.com) and OBDb (<a href="https://github.com/OBDb/Honda-Odyssey" target="_blank" rel="noopener">Honda Odyssey</a>).</p></td></tr>
+    <tr><th scope="row">Ram, Jeep and Dodge</th><td><p>Transmission fluid temperature, &#176;C</p>
+      <p>Sources: OBDb (<a href="https://github.com/OBDb/Ram-1500" target="_blank" rel="noopener">Ram 1500</a>) and the <a href="https://github.com/PowerBroker2/ELMduino/blob/master/examples/ESP32_CustomHeader/ESP32_CustomHeader.ino" target="_blank" rel="noopener">ELMduino custom-header example</a>.</p></td></tr>
+    <tr><th scope="row">Subaru</th><td><p>CVT fluid temperature, &#176;C</p>
+      <p>Sources: OBDb (<a href="https://github.com/OBDb/Subaru-Outback" target="_blank" rel="noopener">Subaru Outback</a>) and the <a href="https://github.com/meatpiHQ/wican-fw/blob/main/vehicle_profiles/subaru/outback_gen6.json" target="_blank" rel="noopener">WiCAN Outback profile</a>.</p></td></tr>
+    <tr><th scope="row">Volkswagen and Audi</th><td><p>Engine oil temperature, &#176;C</p>
+      <p>Sources: OBDb (<a href="https://github.com/OBDb/Volkswagen-Atlas" target="_blank" rel="noopener">Volkswagen Atlas</a>) and the <a href="https://github.com/mival/carscanner-manual/blob/main/torque/octavia-dkza-pids.csv" target="_blank" rel="noopener">Car Scanner manual (Octavia)</a>.</p></td></tr>
+  </tbody>
+</table>
 
-    <h2 id="license">License and credit</h2>
-    <p>Some manufacturer readings use data from <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a>, the open community database of vehicle signals, licensed CC BY-SA 4.0. Thank you to OBDb and to everyone who shared the other sources named above.</p>
-    <p>This list, and the readings in the app that come from OBDb, are shared under the same license, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0): you may copy and adapt it if you credit Bell&#8217;s OBD and OBDb and share your version under the same terms. The rest of this website and the apps are not covered by this license.</p>
-    <p>Spotted a reading that&#8217;s wrong for your car? Turn on the diagnostic log and read the values. Then send the log to <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</p>
-  </div>
-</section>
-
-<section class="next" aria-label="Where to go next">
-  <div class="wrap">
-    <div class="more-grid">
-      <a class="more" href="download.html"><strong>Get the free app</strong><span>Free during the beta. Windows from the Microsoft Store, Android beta, iPhone by email.</span></a>
-      <a class="more" href="faq.html"><strong>Questions</strong><span>Will it work on my car?</span></a>
-    </div>
-  </div>
+<h2 id="license">License and credit</h2>
+<p>Some manufacturer readings use data from <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a>, the open community database of vehicle signals, licensed CC BY-SA 4.0. Thank you to OBDb and to everyone who shared the other sources named above.</p>
+<p>This list, and the readings in the app that come from OBDb, are shared under the same license, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0): you may copy and adapt it if you credit Bell&#8217;s OBD and OBDb and share your version under the same terms. The rest of this website and the apps are not covered by this license.</p>
+<p>Spotted a reading that&#8217;s wrong for your car? Turn on the diagnostic log and read the values. Then send the log to <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</p>
+<p class="get"><a href="download.html" data-iph="beta">Get the free app</a> <a href="faq.html">Will it work on my car?</a></p>
+<p>The app is free during the beta. On Windows it&#8217;s in the Microsoft Store (U.S. only), and Android is a beta. The iPhone app is <a href="iphone.html">coming to TestFlight</a>.</p>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

@@ -9,141 +9,139 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Check a report — Bell's OBD</title>
 <meta name="description" content="See what the Bell's OBD app wrote when it made a report, and compare it with the copy you were given.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
 <style>
-  .rc{border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;background:var(--surface)}
-  .rc.ok{border-color:#177a43}.rc.bad{border-color:#cf3a31}
-  .rc h2{margin:0 0 6px;font-size:1.25rem}
-  .rc-num{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.04em}
-  .rc dl{margin:14px 0 0}.rc dt{color:var(--muted);font-size:.88rem}.rc dd{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
-  .rc pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.92rem;margin:10px 0 0}
-  [hidden]{display:none!important}
+/* The typeface squeezes a space between two digits ("21 18:57" looks like "2118:57"). This turns that off. */
+body{font-variant-ligatures:no-contextual}
+#num{font-size:1.45rem;font-weight:700;letter-spacing:.04em}
+dl{margin:0 0 1.05em;border-bottom:1px solid var(--ink)}
+dt{padding-top:.55em;border-top:1px solid var(--rule);color:var(--soft);font-size:1rem}
+dt:first-child{border-top-color:var(--ink)}
+dd{margin:0;padding-bottom:.6em;font-weight:700;line-height:1.42;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:.6em 0 1.05em}
+.caution h2{margin-top:0;color:var(--warn)}
+#main:focus,#pages:focus{outline:0}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section>
-  <div class="wrap guide">
-    <div class="sec-head">
-      <span class="eyebrow">Check a report</span>
-      <h1>Is this report the way the app made it?</h1>
-    </div>
+<h1>Is this report the way the app made it?</h1>
 
-    <div id="none">
-      <p>Scan the code on a Bell&#8217;s OBD report with your phone&#8217;s camera, or tap the link in the PDF. This page then shows what the app wrote, so you can compare it with the copy you were given.</p>
-      <p>A report number alone can&#8217;t be looked up. I don&#8217;t keep copies of anyone&#8217;s reports: the report is inside the code itself.</p>
-    </div>
+<div id="none">
+  <p>Scan the code on a Bell&#8217;s OBD report with your phone&#8217;s camera, or tap the link in the PDF. This page then shows what the app wrote, so you can compare it with the copy you were given.</p>
+  <p>A report number alone can&#8217;t be looked up. I don&#8217;t keep copies of anyone&#8217;s reports: the report is inside the code itself.</p>
+</div>
 
-    <div id="ok" class="rc ok" role="status" hidden>
-      <h2>Now compare it with your copy</h2>
-      <p>This is what was sealed when the report was made. <strong>If anything here is different from your copy, your copy was changed.</strong></p>
-      <p>The seal is a tamper check. It shows this report matches what the app wrote, not that the scan is real or came from a particular car. Check those for yourself below.</p>
-      <p style="margin-top:12px">Report number<br><span class="rc-num" id="num"></span></p>
-      <dl id="facts"></dl>
-      <details id="full" hidden><summary>Every word of the report</summary><pre id="text"></pre></details>
-    </div>
+<div id="ok" role="status" hidden>
+  <h2>Now compare it with your copy</h2>
+  <p>This is what was sealed when the report was made. <strong>If anything here is different from your copy, your copy was changed.</strong></p>
+  <p>The seal is a tamper check. It shows this report matches what the app wrote, not that the scan is real or came from a particular car. Check those for yourself below.</p>
+  <p>Report number<br><span id="num"></span></p>
+  <dl id="facts"></dl>
+  <details id="full" hidden><summary>Every word of the report</summary><pre id="text"></pre></details>
+</div>
 
-    <div id="bad" class="rc bad" role="alert" hidden>
-      <h2 id="badT"></h2>
-      <p id="badP"></p>
-    </div>
+<div id="bad" class="caution" role="alert" hidden>
+  <h2 id="badT"></h2>
+  <p id="badP"></p>
+</div>
 
-    <div id="limits" hidden>
-      <h2>What this can&#8217;t show</h2>
-      <ul>
-        <li><strong>That the scan came from this car.</strong> Compare the VIN above with the plate on the dashboard and the title.</li>
-        <li><strong>That it&#8217;s recent.</strong> Look at the date. An old report can still check out.</li>
-        <li><strong>That the seller&#8217;s own answers are true.</strong> The walk-through and history details are what the person typed in.</li>
-        <li><strong>That it can&#8217;t be faked at all.</strong> The seal makes changes easy to spot. A skilled person could still make a false one, and photos aren&#8217;t covered by it.</li>
-      </ul>
-      <p>The surest check is your own scan. <a href="inspection.html">Run it yourself with the free app</a>.</p>
-    </div>
+<div id="limits" hidden>
+  <h2>What this can&#8217;t show</h2>
+  <ul>
+    <li><strong>That the scan came from this car.</strong> Compare the VIN above with the plate on the dashboard and the title.</li>
+    <li><strong>That it&#8217;s recent.</strong> Look at the date. An old report can still check out.</li>
+    <li><strong>That the seller&#8217;s own answers are true.</strong> The walk-through and history details are what the person typed in.</li>
+    <li><strong>That it can&#8217;t be faked at all.</strong> The seal makes changes easy to spot. A skilled person could still make a false one, and photos aren&#8217;t covered by it.</li>
+  </ul>
+  <p>The surest check is your own scan. <a href="inspection.html">Run it yourself with the free app</a>.</p>
+</div>
 
-    <p class="fine">Private: the report is in the part of the link after &#8220;#&#8221;, which your browser doesn&#8217;t send to this site. It is read and checked on your own device. Anyone you give the link or the PDF to can read the report, including the VIN.</p>
-  </div>
+<p>Private: the report is in the part of the link after &#8220;#&#8221;, which your browser doesn&#8217;t send to this site. It is read and checked on your own device. Anyone you give the link or the PDF to can read the report, including the VIN.</p>
 </section>
 </main>
-
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<script>
+// The report is in this page's address, after the "#". A jump within the page (Skip to content, All pages)
+// moves there without changing the address, so the report stays on the screen.
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href="#main"],a[href="#pages"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  var t=document.getElementById(a.getAttribute("href").slice(1));if(!t)return;
+  e.preventDefault();t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView();
+});
+</script>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 <script>
 (function(){
   "use strict";

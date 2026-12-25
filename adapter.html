@@ -19,264 +19,173 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
 <style>
-  :root{
-    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
-    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
-    --accent:#cf7718; --accent-ink:#8a4b08; --on-accent:#ffffff;
-    --good:#177a43;
-    --display:"Space Grotesk",system-ui,sans-serif;
-    --body:"Inter",system-ui,-apple-system,sans-serif;
-  }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; --on-accent:#1b1205; --good:#43cf82; color-scheme:dark;
-  }}
-  :root[data-theme="dark"]{
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; --on-accent:#1b1205; --good:#43cf82; color-scheme:dark;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-  header{border-bottom:1px solid var(--line);background:var(--surface)}
-  header .wrap{max-width:1040px;display:flex;align-items:center;gap:14px;padding-block:14px}
-  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none;color:inherit}
-  .mark{width:26px;height:26px}
-  .back{margin-left:auto;font-size:.9rem;color:var(--accent-ink);text-decoration:none}
-  .back:hover{text-decoration:underline}
-  main .wrap{padding-block:clamp(28px,6vw,52px)}
-  h1{font-family:var(--display);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 10px}
-  h2{font-family:var(--display);font-size:1.2rem;margin:38px 0 12px;letter-spacing:-.01em}
-  p{margin:0 0 14px}
-  a{color:var(--accent-ink)}
-  .lead{font-size:1.05rem;color:var(--muted);max-width:56ch}
-  .carrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 18px}
-  .carrow label{font-weight:600;font-size:.95rem}
-  .carrow select{font:inherit;font-size:.98rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;max-width:100%}
-  .carrow select:focus-visible,.buy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .rec{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:20px 20px 18px}
-  .rec-for{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
-  .gear-name{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.2}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-  .tag{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
-  .tag.tested{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
-  .tag.best{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink)}
-  .why{margin:0 0 10px}
-  .detail{color:var(--muted);font-size:.93rem;margin:0 0 14px}
-  .works{font-size:.86rem;color:var(--muted);margin:0 0 16px}
-  .works b{color:var(--good);font-weight:600}
-  .buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;background:var(--accent-fill);color:var(--on-accent);font-weight:700;text-decoration:none}
-  .buy:hover{filter:brightness(1.05)}
-  .buy.soft{background:var(--surface-2);color:var(--fg);min-height:40px;padding:8px 14px;font-weight:600;font-size:.92rem}
-  .mk-list{display:grid;gap:10px}
-  .mk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-  .mk h3{font-family:var(--display);font-size:1rem;margin:0 0 2px;line-height:1.3}
-  .mk-pick{font-weight:700;margin:0 0 6px}
-  .mk .detail{margin:0}
-  .tips{margin:0 0 14px;padding-left:20px;display:grid;gap:8px}
-  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
-  .shots img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+/* The two menus */
+.pickers{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:1.5em 0}
+.pickers label{display:block;font-weight:700;margin-bottom:.25em}
+.pickers select{width:100%;min-height:48px}
+/* The answer */
+#rec p.short{font-weight:700}
+#rec h2{margin-top:1.4em}
+#rec .fold{border:0}
+details.more{margin-bottom:.8em}
+.tags{color:var(--soft);margin-bottom:.5em}
+.mk-pick{font-weight:700;margin-bottom:.3em}
+/* Folded lists */
+.fold{border-top:1px solid var(--rule)}
+.fold>summary{padding:.7em 0}
+.fold-in{padding-bottom:.6em}
+.fold-in>h3:first-child,#all .gear:first-child h3{margin-top:.6em}
+#photos+p{border-top:1px solid var(--rule);padding-top:1em}
+.scroll{margin-bottom:1.05em}
+.scroll table{min-width:32em;margin-bottom:0}
+th small,td small{display:block;font-size:1rem;font-weight:400;color:var(--soft)}
+.devtbl td.n{font-weight:700}
+.mktbl td.ct{width:36%}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.05em}
 .shots.one{grid-template-columns:minmax(0,360px)}
-  @media (max-width:560px){.shots{grid-template-columns:1fr}}
-  .gear-list{display:grid;gap:12px}
-  .gear{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-  .gear .gear-name{font-size:1.05rem}
-  .gear .detail{margin-bottom:10px}
-  .gear.is-pick{border-color:var(--accent)}
-  .fine{font-size:.85rem;color:var(--muted);margin-top:26px}
-  .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:14px 16px;margin:22px 0 0;font-size:.93rem}
-  footer{border-top:1px solid var(--line);background:var(--surface-2);margin-top:40px}
-  footer .wrap{padding-block:26px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-  footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
-  footer a{color:var(--muted)}
-  header.site{position:relative}
-  header.site nav.top{margin-left:auto;display:flex;gap:20px;font-size:.95rem;font-weight:500}
-  header.site nav.top a{color:var(--muted);text-decoration:none;white-space:nowrap}
-  header.site nav.top a:hover,header.site nav.top a[aria-current]{color:var(--fg)}
-  .menu{margin-left:14px}
-  @media (max-width:980px){header.site nav.top{display:none}.menu{margin-left:auto}}
-  .menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--fg)}
-  .menu summary::-webkit-details-marker{display:none}
-  .menu summary::after{content:none}
-  .menu[open] summary{border-color:var(--accent)}
-  .menu nav{position:absolute;left:0;right:0;top:100%;z-index:30;margin:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;padding:6px 20px 14px}
-  .menu nav a{padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;font-size:.95rem}
-/* Adapters by device (adapter.html) */
-.devwrap{overflow-x:auto;margin-top:12px}
-table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
-.devtbl th,.devtbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.devtbl thead th{font-family:var(--body);font-size:.82rem;color:var(--muted);font-weight:600}
-.devtbl tbody th{font-weight:600}
-.devtbl tbody th small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;margin-top:2px}
-.devtbl td.y{color:var(--ok,inherit)}
-.devtbl td.n{color:var(--bad,inherit);font-weight:600}
-.devtbl td.u{color:var(--muted)}
-.devnote{font-size:.9rem;color:var(--muted);margin-top:10px}
-.mktbl td.ct{font-variant-numeric:tabular-nums}
-.mktbl td.ct small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
-.mktbl td.mn{font-size:.88rem}
-@media (min-width:700px){.mktbl td.ct{width:34%}}
-@media (max-width:520px){.devtbl th,.devtbl td{padding:8px 6px;font-size:.85rem}}
-  /* Skip link, filled-button color with readable contrast, footer link touch size. */
-  :root{--accent-fill:#a85c0c}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-fill:var(--accent)}}
-  :root[data-theme="dark"]{--accent-fill:var(--accent)}
-  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--surface,#fff);color:var(--fg,#191b1e);padding:10px 16px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
-  .skip:focus{left:0}
-  footer nav a{display:inline-block;padding-block:2px}
-  .fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:16px 0 0}
-  .fold>summary{cursor:pointer;font-weight:600;padding:13px 18px;border-radius:14px}
-  .fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .fold-in{padding:2px 18px 16px}
-  .fold h3{font-family:var(--display);font-size:1.05rem;margin:26px 0 10px}
-  .fold-in>h3:first-child{margin-top:10px}
-  .fold .mk h3{font-size:1rem;margin:0 0 2px}
-  .fold .mk{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 4px}
-  .carrow.pickers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
-  .pickers>div{display:grid;gap:5px}
-  .pickers select{width:100%}
-  @media (max-width:560px){.carrow.pickers{grid-template-columns:1fr}}
-  .short{font-size:1.08rem;font-weight:600;margin:0 0 14px}
-  #rec .rec+.rec{margin-top:14px}
-  .rec.second{border-top-color:var(--line)}
-  .rec.second .rec-for{color:var(--muted)}
-  .rec .fine,.gear .fine{margin:0 0 14px}
-  .price{font-size:.93rem;margin:0 0 10px}
-  .more{margin:0 0 14px;font-size:.93rem}
-  .more>summary{cursor:pointer;font-weight:600;color:var(--accent-ink);padding:6px 0}
-  .more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .more .detail{margin:4px 0 10px}
-  .nolink{font-size:.93rem;font-weight:600;margin:0}
-  .under{font-size:.93rem;margin:14px 0 0}
-  .after{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 0}
+.clip video{max-width:290px}
+@media (max-width:560px){.pickers,.shots{grid-template-columns:1fr}}
+/* On a phone the two three-column tables become one column. */
+@media (max-width:560px){
+  .stack{min-width:0!important}
+  .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stack,.stack tbody,.stack tr,.stack tbody th,.stack td{display:block;width:auto!important}
+  .stack tr{border-top:1px solid var(--rule);padding:.6em 0}
+  .stack tbody tr:first-child{border-top:0}
+  .stack tbody th,.stack td{border:0;padding:0 0 .35em}
+  .stack td.ct::before{content:"Manufacturer codes explained: "}
+  .stack td.mn::before{content:"What to know: "}
+}
+@media (min-width:1040px){#mine{position:absolute;top:0;left:676px;margin:0}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html" aria-current="page">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html" aria-current="page">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
-  <div class="wrap">
-    <h1 id="title">The right adapter for your car.</h1>
-    <p class="lead" id="lead">An adapter is a small plug for the port under the dashboard, sold separately. Pick your phone and the car&#8217;s make to see which one to get. Have one already? Try it first. The app tests it and tells you what it can&#8217;t reach.</p>
-    <p><strong>What I&#8217;ve tested:</strong> Vgate adapters, on iPhone and a Windows PC. I haven&#8217;t checked any wireless adapter on Android myself yet.</p>
-    <p>As an Amazon Associate I earn from qualifying purchases. Vgate (maker of the iCar Pro and vLinker) sent me two free iCar Pro adapters: one to test and one for a <a href="giveaway.html">giveaway</a>. Vgate names Bell's OBD on its iCar Pro Amazon listing, and it asked me to link that page. None of this changes what I recommend.</p>
+<h1 id="title">The right adapter for your car</h1>
+<p id="lead">An adapter is a small plug for the port under the dashboard, sold separately. Pick your phone and the car&#8217;s make to see which one to get. Have one already? Try it first. The app tests it and shows what it can and can&#8217;t do, as far as the app can tell.</p>
+<p><strong>What I&#8217;ve tested:</strong> Vgate adapters, on iPhone and a Windows PC. I haven&#8217;t checked any wireless adapter on Android myself yet.</p>
+<p>As an Amazon Associate I earn from qualifying purchases. Vgate (maker of the iCar Pro and vLinker) sent me two free iCar Pro adapters: one to test and one for a <a href="giveaway.html">giveaway</a>. Vgate names Bell's OBD on its iCar Pro Amazon listing, and it asked me to link that page. None of this changes what I recommend.</p>
 
-    <div class="carrow pickers">
-      <div><label for="dev">What will you run the app on?</label>
-      <select id="dev"></select></div>
-      <div><label for="make">What make is the car?</label>
-      <select id="make"></select></div>
-    </div>
+<noscript><p>These two menus need JavaScript. Without it, the lists further down this page still show every make, phone and PC.</p></noscript>
+<div class="pickers">
+<div><label for="dev">What will you run the app on?</label>
+<select id="dev"></select></div>
+<div><label for="make">What make is the car?</label>
+<select id="make"></select></div>
+</div>
 
-    <div id="rec" aria-live="polite"><p class="short">Start with the low-cost Vgate iCar Pro: it’s the one I’ve tested.</p><section class="rec"><div class="rec-for">Tested by me</div><div class="gear-name">Vgate iCar Pro Bluetooth 4.0 (BLE)</div><div class="tags"><span class="tag tested">Tested on iPhone and PC</span><span class="tag">Budget</span><span class="tag">Bluetooth LE</span></div><p class="price">Price in <a href="https://www.vgatemall.com/products-detail/i-9/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$34.99</b> on December 25, 2026. Other stores set their own prices.</p><p class="why">I’ve read engine codes with it on five cars, from a 2007 Chevrolet Silverado diesel to a 2016 Ford Escape. How far it reaches beyond the engine, into the airbags, ABS and other systems, depends on the car.</p><p class="works">Tested by me on iPhone and a Windows PC. Not checked yet on Android.</p><details class="more"><summary>More from my tests</summary><p class="detail">In my tests it connected fast and read the engine codes on all five cars I tried. It doesn’t reach every computer on every car: on a 2014 Dodge Grand Caravan the airbag and transmission computers didn’t answer, and on a 2010 Honda Civic it couldn’t read the tire pressures. On a 2016 Ford Escape it dropped some readings at highway speed, and the app got them back within a few seconds; I’m still finding out why. Sleeps by itself, so it won’t drain the battery. Still unplug it when you’re done: anyone near the car could connect to a wireless adapter left plugged in. <a href="#tested">Every car I have results for</a>.</p></details><p class="fine">Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><p class="why">On the Amazon page, pick the BLE 4.0 version. The Bluetooth 3.0 one doesn’t work with iPhone.</p><a class="buy" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View Vgate iCar Pro Bluetooth 4.0 (BLE) on Amazon →</a></section><p class="under"><a href="#dev">Choose your phone or PC</a> above, and I’ll also show the adapter that may reach more.</p><p class="under"><strong>If the airbag or ABS computer doesn’t answer,</strong> it hasn’t been checked. That doesn’t mean it’s fine.</p></div>
+<div id="rec" aria-live="polite"><p class="short">Start with the low-cost Vgate iCar Pro: it’s the one I’ve tested.</p><section class="rec"><h2>Vgate iCar Pro Bluetooth 4.0 (BLE)</h2><p class="tags">Tested on iPhone and PC. Budget, Bluetooth LE.</p><p class="price">Price in <a href="https://www.vgatemall.com/products-detail/i-9/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$34.99</b> on December 25, 2026. Other stores set their own prices.</p><p>I’ve read engine codes with it on five cars, from a 2007 Chevrolet Silverado diesel to a 2016 Ford Escape. How far it reaches beyond the engine, into the airbags, ABS and other systems, depends on the car.</p><p>Tested by me on iPhone and a Windows PC. Not checked yet on Android.</p><details class="more"><summary>More from my tests</summary><p>In my tests it connected fast and read the engine codes on all five cars I tried. It doesn’t reach every computer on every car: on a 2014 Dodge Grand Caravan the airbag and transmission computers didn’t answer, and on a 2010 Honda Civic it couldn’t read the tire pressures. On a 2016 Ford Escape it dropped some readings at highway speed, and the app got them back within a few seconds; I’m still finding out why. Sleeps by itself, so it won’t drain the battery. Still unplug it when you’re done: anyone near the car could connect to a wireless adapter left plugged in. <a href="#tested">Every car I have results for</a>.</p></details><p>Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><p>On the Amazon page, pick the BLE 4.0 version. The Bluetooth 3.0 one doesn’t work with iPhone.</p><p><a class="buy" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View Vgate iCar Pro Bluetooth 4.0 (BLE) on Amazon</a></p></section><p><a href="#dev">Choose your phone or PC</a> above, and I’ll also show the adapter that may reach more.</p><p><strong>If the airbag or ABS computer doesn’t answer,</strong> it hasn’t been checked. That doesn’t mean it’s fine.</p></div>
 
-    <p class="fine" style="margin-top:14px">The OBDLink links open OBDLink&#8217;s own Amazon page for that adapter, and the other adapter links open that adapter&#8217;s own Amazon product page, except the Wi-Fi adapter with a switch, which opens an Amazon search. Check the listing for current price and details. I'm not affiliated with these brands, except that Vgate gave me free adapters (see the top of this page). As an Amazon Associate I earn from qualifying purchases.</p>
+<p>The OBDLink links open OBDLink&#8217;s own Amazon page for that adapter, and the other adapter links open that adapter&#8217;s own Amazon product page, except the Wi-Fi adapter with a switch, which opens an Amazon search. Check the listing for current price and details. I'm not affiliated with these brands, except that Vgate gave me free adapters (see the top of this page). As an Amazon Associate I earn from qualifying purchases.</p>
 
-    <section id="bymake">
-      <p style="margin:18px 0 0">Bell&#8217;s OBD can&#8217;t read a Tesla or a motorcycle, with any adapter.</p>
-      <details class="fold">
-      <summary>Which adapter may reach more, for every make</summary>
-      <div class="fold-in">
-      <p class="detail">None of the picks below is tested by me yet. They go by the makers&#8217; specifications.</p>
-      <div class="mk-list">
-        <div class="mk"><h3>Ford / Lincoln / Mercury · Mazda</h3><p class="mk-pick"><a href="#g-mx-plus">OBDLink MX+</a> (Android, PC) · <a href="#g-vlinker-mc">Vgate vLinker MC+</a> (iPhone)</p><p class="detail">Ford and Mazda put climate, doors and parking aid (and Ford&#8217;s SYNC) on a second, slower network in the car (MS-CAN). OBDLink says the MX+ (Android or PC) switches to it by itself and reads everything else too. On iPhone, Vgate says the vLinker MC+ does the same; I haven&#8217;t tested one with Bell&#8217;s OBD yet. The OBDLink CX can&#8217;t reach it. A cheap adapter with a switch for this network also works. Any adapter reads the engine and transmission, and usually the ABS and airbags, but not on every model: on a 2007 Ford F-150 I tested, the airbag computer didn&#8217;t answer.</p></div>
-        <div class="mk"><h3>Chevrolet / GMC / Buick / Cadillac</h3><p class="mk-pick"><a href="#g-mx-plus">OBDLink MX+</a> (Android, PC) · <a href="#g-vlinker-mc">Vgate vLinker MC+</a> (iPhone)</p><p class="detail">Many GM vehicles from about 2005 to 2016 put the radio, climate and keyless entry on a separate single-wire network. OBDLink says the MX+ (Android or PC) switches to it by itself and reads everything else too, including the older network GM used before 2008. On iPhone, Vgate says the vLinker MC+ does the same; I haven&#8217;t tested one with Bell&#8217;s OBD yet. On a 2017 or newer GM, the OBDLink CX reads every system Bell&#8217;s OBD reaches.</p></div>
-        <div class="mk"><h3>Jaguar / Land Rover</h3><p class="mk-pick"><a href="#g-mx-plus">OBDLink MX+</a> (Android, PC) · <a href="#g-vlinker-mc">Vgate vLinker MC+</a> (iPhone)</p><p class="detail">Jaguar and Land Rover models from about 2005 to 2016 put climate, doors, seats and parking aid on a second, slower network in the car (MS-CAN). OBDLink says the MX+ (Android or PC) switches to it by itself and reads everything else too. On iPhone, Vgate says the vLinker MC+ does the same; I haven&#8217;t tested one with Bell&#8217;s OBD yet. On a 2017 or newer model, the OBDLink CX reads every system Bell&#8217;s OBD reaches.</p></div>
-        <div class="mk"><h3>BMW / MINI</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a> (iPhone, Android) · <a href="#g-mx-plus">OBDLink MX+</a> (PC)</p><p class="detail">BMW and MINI body computers need a kind of message that cheap copy adapters can&#8217;t send. OBDLink says its adapters send it; a basic adapter still reads the engine&#8217;s check engine codes.</p></div>
-        <div class="mk"><h3>Toyota / Lexus / Scion</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a> (iPhone, Android) · <a href="#g-mx-plus">OBDLink MX+</a> (PC)</p><p class="detail">On newer models, most systems read on any adapter. On many models from 1998 to 2012, other computers are on an older wire, and from 3.2.67 the Android beta reads only the ABS computer there. A few Toyota/Lexus body computers need a kind of message that OBDLink says its adapters send.</p></div>
-        <div class="mk"><h3>Volkswagen / Audi / Porsche · Mercedes-Benz</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a> (iPhone, Android) · <a href="#g-mx-plus">OBDLink MX+</a> (PC)</p><p class="detail">These cars have many modules and read best with a fast, fully featured adapter like an OBDLink. (On VW and Audi models from before about 2010, Bell&#8217;s OBD reads the engine but not the other computers, whatever adapter you use.)</p></div>
-        <div class="mk"><h3>Volvo</h3><p class="mk-pick"><a href="#g-veepeak">Veepeak OBDCheck BLE+</a></p><p class="detail">On a Volvo, Bell&#8217;s OBD reads the standard engine codes, plus any other computer that answers in the standard way. A good ordinary adapter does that, so there&#8217;s no need to pay for more. On many older Volvos the transmission and other computers only answer in Volvo&#8217;s own way. From 3.2.67, the Android beta asks that way on the 850 (1996 and 1997) and the 1998 S70, V70 and C70, and counts their codes without naming them. On other Volvos, Bell&#8217;s OBD doesn&#8217;t speak it. Most Volvos from about 1999 to 2018 also have a second network (climate, dash, doors and, on some, airbags). Bell&#8217;s OBD can&#8217;t read it on a Volvo yet, with any adapter. By OBDLink&#8217;s specifications, the MX+ (Android or PC) has the wiring that network uses (2005 and newer Volvos), but it won&#8217;t read more of your Volvo in Bell&#8217;s OBD today, and I can&#8217;t promise it will later. Volvo&#8217;s newer design (such as the XC90 from 2016 and the XC60 from 2018) doesn&#8217;t appear to have that network at the plug, so an MX+ would add nothing there. A Volvo dealer&#8217;s own tool (VIDA) reads every computer.</p></div>
-        <div class="mk"><h3>Chrysler / Dodge / Jeep / Ram · Honda / Acura · Nissan / Infiniti · Hyundai / Kia / Genesis · Mitsubishi · Subaru · Suzuki</h3><p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a> (iPhone, Android) · <a href="#g-mx-plus">OBDLink MX+</a> (PC)</p><p class="detail">These mostly use the standard diagnostic network. By OBDLink&#8217;s specifications, the CX reads every system Bell&#8217;s OBD reaches on them and keeps up with long code lists that cheap adapters can cut short, and your phone keeps its internet. A budget Veepeak OBDCheck BLE+ reads the same systems if you&#8217;d rather spend less. For a Chrysler, Dodge, Jeep or Ram from before 2008, which uses the older J1850 network, get an OBDLink MX+ instead, or on iPhone a vLinker MC+, which Vgate says reads it.</p></div>
-        <div class="mk"><h3>Tesla</h3><p class="mk-pick">Not supported</p><p class="detail">Bell&#8217;s OBD can&#8217;t read Teslas. Even ones with an OBD-style plug don&#8217;t answer the standard requests the app uses, so there&#8217;s no adapter I can recommend for one. Hybrids and plug-in hybrids from other makers have a gas engine and a standard OBD-II port, so they work.</p></div>
-        <div class="mk"><h3>Motorcycles</h3><p class="mk-pick">Not supported</p><p class="detail">Bell&#8217;s OBD reads cars and light trucks, not motorcycles. For Honda, Kawasaki and Suzuki bikes, HealTech Electronics makes the <a href="https://www.healtech-electronics.com/products/obd/" target="_blank" rel="noopener">OBD Tool</a>: an interface with its own Windows PC software that reads and clears codes and shows live data. Check HealTech&#8217;s list for your bike&#8217;s model and year. In the US, HealTech <a href="https://www.healtech-electronics.com/wheretobuy/" target="_blank" rel="noopener">lists</a> Podium Superbike and SportBike Track Gear as its main dealers. Buy from a HealTech dealer: HealTech says cheap copies don&#8217;t work with its software. I don&#8217;t earn anything from these links.</p></div>
-        <div class="mk"><h3>Saab · Isuzu · any other make</h3><p class="mk-pick"><a href="#g-mx-plus">OBDLink MX+</a> (Android, PC) · <a href="#g-vlinker-mc">Vgate vLinker MC+</a> (iPhone)</p><p class="detail">By OBDLink&#8217;s specifications, the MX+ works with every car this app supports. On iPhone, Vgate says the vLinker MC+ does the same; I haven&#8217;t tested one with Bell&#8217;s OBD yet.</p></div>
-      </div>
-      </div>
-      </details>
-    </section>
+<figure class="side" id="mine">
+<img src="img/vgate-icar-pro-ble-face.webp" width="720" height="540" alt="Face of the black Vgate adapter, with iCar Pro and OBDII Diagnostic Interface in gold letters">
+<figcaption>The iCar Pro BLE I test with, one of the two Vgate sent me. I cleaned up the photo and put it on a plain background. <a href="#photos">More photos, and how the first drive went</a></figcaption>
+</figure>
 
+<section id="bymake">
+<p>Bell&#8217;s OBD can&#8217;t read a Tesla or a motorcycle, with any adapter.</p>
+<details class="fold">
+<summary>Which adapter may reach more, for every make</summary>
+<div class="fold-in">
+<p>None of the picks below is tested by me yet. They go by the makers&#8217; specifications.</p>
 
-    <h2>Before you buy.</h2>
-    <ul class="tips">
-      <li><strong>What one costs.</strong> In the makers&#8217; own shops, the adapters I list ran from about $34 to $140 on December 25, 2026. Other stores set their own prices.</li>
-      <li><strong>On an iPhone, get Bluetooth LE or Wi-Fi.</strong> Bluetooth LE (low energy, often listed as BLE) is a different kind from classic Bluetooth. Classic Bluetooth adapters such as the OBDLink MX+ work with Android and PC only.</li>
-      <li><strong>Want to keep your internet? Get Bluetooth LE.</strong> A Wi-Fi adapter takes over your phone&#8217;s Wi-Fi. While you&#8217;re joined to it, anything the app looks up online needs cellular data.</li>
-      <li><strong>Some cars need a better adapter for body modules.</strong> These are the separate computers that run things like doors and climate. Ford, Mazda, GM (about 2005 to 2016), Jaguar/Land Rover (about 2005 to 2016) and BMW/MINI keep some where a basic adapter can&#8217;t reach.</li>
-      <li><strong>Unbranded &#8220;ELM327&#8221; copies (cheap no-name adapters) are a gamble.</strong> Many cut long code lists short or can&#8217;t send what some body modules need. If you have one, the app tells you what it can and can&#8217;t do on your car.</li>
-    </ul>
+<h3>Ford / Lincoln / Mercury · Mazda</h3>
+<p class="mk-pick"><a href="#g-mx-plus">OBDLink MX+</a> (Android, PC) or <a href="#g-vlinker-mc">Vgate vLinker MC+</a> (iPhone)</p>
+<p>Ford and Mazda put climate, doors and parking aid (and Ford&#8217;s SYNC) on a second, slower network in the car (MS-CAN). OBDLink says the MX+ (Android or PC) switches to it by itself and reads everything else too. On iPhone, Vgate says the vLinker MC+ does the same; I haven&#8217;t tested one with Bell&#8217;s OBD yet. The OBDLink CX can&#8217;t reach it. A cheap adapter with a switch for this network also works. Any adapter reads the engine and transmission, and usually the ABS and airbags, but not on every model: on a 2007 Ford F-150 I tested, the airbag computer didn&#8217;t answer.</p>
+<h3>Chevrolet / GMC / Buick / Cadillac</h3>
+<p class="mk-pick"><a href="#g-mx-plus">OBDLink MX+</a> (Android, PC) or <a href="#g-vlinker-mc">Vgate vLinker MC+</a> (iPhone)</p>
+<p>Many GM vehicles from about 2005 to 2016 put the radio, climate and keyless entry on a separate single-wire network. OBDLink says the MX+ (Android or PC) switches to it by itself and reads everything else too, including the older network GM used before 2008. On iPhone, Vgate says the vLinker MC+ does the same; I haven&#8217;t tested one with Bell&#8217;s OBD yet. On a 2017 or newer GM, the OBDLink CX reads every system Bell&#8217;s OBD reaches.</p>
+<h3>Jaguar / Land Rover</h3>
+<p class="mk-pick"><a href="#g-mx-plus">OBDLink MX+</a> (Android, PC) or <a href="#g-vlinker-mc">Vgate vLinker MC+</a> (iPhone)</p>
+<p>Jaguar and Land Rover models from about 2005 to 2016 put climate, doors, seats and parking aid on a second, slower network in the car (MS-CAN). OBDLink says the MX+ (Android or PC) switches to it by itself and reads everything else too. On iPhone, Vgate says the vLinker MC+ does the same; I haven&#8217;t tested one with Bell&#8217;s OBD yet. On a 2017 or newer model, the OBDLink CX reads every system Bell&#8217;s OBD reaches.</p>
+<h3>BMW / MINI</h3>
+<p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a> (iPhone, Android) or <a href="#g-mx-plus">OBDLink MX+</a> (PC)</p>
+<p>BMW and MINI body computers need a kind of message that cheap copy adapters can&#8217;t send. OBDLink says its adapters send it; a basic adapter still reads the engine&#8217;s check engine codes.</p>
+<h3>Toyota / Lexus / Scion</h3>
+<p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a> (iPhone, Android) or <a href="#g-mx-plus">OBDLink MX+</a> (PC)</p>
+<p>On newer models, most systems read on any adapter. On many models from 1998 to 2012, other computers are on an older wire, and from 3.2.67 the Android beta reads only the ABS computer there. A few Toyota/Lexus body computers need a kind of message that OBDLink says its adapters send.</p>
+<h3>Volkswagen / Audi / Porsche · Mercedes-Benz</h3>
+<p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a> (iPhone, Android) or <a href="#g-mx-plus">OBDLink MX+</a> (PC)</p>
+<p>These cars have many modules and read best with a fast, fully featured adapter like an OBDLink. (On VW and Audi models from before about 2010, Bell&#8217;s OBD reads the engine but not the other computers, whatever adapter you use.)</p>
+<h3>Volvo</h3>
+<p class="mk-pick"><a href="#g-veepeak">Veepeak OBDCheck BLE+</a></p>
+<p>On a Volvo, Bell&#8217;s OBD reads the standard engine codes, plus any other computer that answers in the standard way. A good ordinary adapter does that, so there&#8217;s no need to pay for more. On many older Volvos the transmission and other computers only answer in Volvo&#8217;s own way. From 3.2.67, the Android beta asks that way on the 850 (1996 and 1997) and the 1998 S70, V70 and C70, and counts their codes without naming them. On other Volvos, Bell&#8217;s OBD doesn&#8217;t speak it. Most Volvos from about 1999 to 2018 also have a second network (climate, dash, doors and, on some, airbags). Bell&#8217;s OBD can&#8217;t read it on a Volvo yet, with any adapter. By OBDLink&#8217;s specifications, the MX+ (Android or PC) has the wiring that network uses (2005 and newer Volvos), but it won&#8217;t read more of your Volvo in Bell&#8217;s OBD today, and I can&#8217;t promise it will later. Volvo&#8217;s newer design (such as the XC90 from 2016 and the XC60 from 2018) doesn&#8217;t appear to have that network at the plug, so an MX+ would add nothing there. A Volvo dealer&#8217;s own tool (VIDA) reads every computer.</p>
+<h3>Chrysler / Dodge / Jeep / Ram · Honda / Acura · Nissan / Infiniti · Hyundai / Kia / Genesis · Mitsubishi · Subaru · Suzuki</h3>
+<p class="mk-pick"><a href="#g-obdlink-cx">OBDLink CX</a> (iPhone, Android) or <a href="#g-mx-plus">OBDLink MX+</a> (PC)</p>
+<p>These mostly use the standard diagnostic network. By OBDLink&#8217;s specifications, the CX reads every system Bell&#8217;s OBD reaches on them and keeps up with long code lists that cheap adapters can cut short, and your phone keeps its internet. A budget Veepeak OBDCheck BLE+ reads the same systems if you&#8217;d rather spend less. For a Chrysler, Dodge, Jeep or Ram from before 2008, which uses the older J1850 network, get an OBDLink MX+ instead, or on iPhone a vLinker MC+, which Vgate says reads it.</p>
+<h3>Tesla</h3>
+<p class="mk-pick">Not supported</p>
+<p>Bell&#8217;s OBD can&#8217;t read Teslas. Even ones with an OBD-style plug don&#8217;t answer the standard requests the app uses, so there&#8217;s no adapter I can recommend for one. Hybrids and plug-in hybrids from other makers have a gas engine and a standard OBD-II port, so they work.</p>
+<h3>Motorcycles</h3>
+<p class="mk-pick">Not supported</p>
+<p>Bell&#8217;s OBD reads cars and light trucks, not motorcycles. For Honda, Kawasaki and Suzuki bikes, HealTech Electronics makes the <a href="https://www.healtech-electronics.com/products/obd/" target="_blank" rel="noopener">OBD Tool</a>: an interface with its own Windows PC software that reads and clears codes and shows live data. Check HealTech&#8217;s list for your bike&#8217;s model and year. In the US, HealTech <a href="https://www.healtech-electronics.com/wheretobuy/" target="_blank" rel="noopener">lists</a> Podium Superbike and SportBike Track Gear as its main dealers. Buy from a HealTech dealer: HealTech says cheap copies don&#8217;t work with its software. I don&#8217;t earn anything from these links.</p>
+<h3>Saab · Isuzu · any other make</h3>
+<p class="mk-pick"><a href="#g-mx-plus">OBDLink MX+</a> (Android, PC) or <a href="#g-vlinker-mc">Vgate vLinker MC+</a> (iPhone)</p>
+<p>By OBDLink&#8217;s specifications, the MX+ works with every car this app supports. On iPhone, Vgate says the vLinker MC+ does the same; I haven&#8217;t tested one with Bell&#8217;s OBD yet.</p>
+</div>
+</details>
+</section>
 
-    <section id="getapp">
-    <h2>Got your adapter? Get the app.</h2>
-    <p>Free during the beta, with no card. Install now and you keep every feature free forever. Then scan your own car once, so you know how it works.</p>
-    <div class="after"><a class="buy" href="download.html">Get the free app</a><a href="demo.html">Try the demo first</a></div>
-    </section>
+<h2>Before you buy</h2>
+<ul>
+<li><strong>What one costs.</strong> In the makers&#8217; own shops, the adapters I list ran from about $34 to $140 on December 25, 2026. Other stores set their own prices.</li>
+<li><strong>On an iPhone, get Bluetooth LE or Wi-Fi.</strong> Bluetooth LE (low energy, often listed as BLE) is a different kind from classic Bluetooth. Classic Bluetooth adapters such as the OBDLink MX+ work with Android and PC only.</li>
+<li><strong>Want to keep your internet? Get Bluetooth LE.</strong> A Wi-Fi adapter takes over your phone&#8217;s Wi-Fi. While you&#8217;re joined to it, anything the app looks up online needs cellular data.</li>
+<li><strong>Some cars need a better adapter for body modules.</strong> These are the separate computers that run things like doors and climate. Ford, Mazda, GM (about 2005 to 2016), Jaguar/Land Rover (about 2005 to 2016) and BMW/MINI keep some where a basic adapter can&#8217;t reach.</li>
+<li><strong>Unbranded &#8220;ELM327&#8221; copies (cheap no-name adapters) are a gamble.</strong> Many cut long code lists short or can&#8217;t send what some body modules need. If you have one, the app tells you what it can and can&#8217;t do on your car.</li>
+</ul>
 
-    <h2>The details.</h2>
-    <details class="fold" id="by-device">
-      <summary>Which ones work with your phone or PC</summary>
-      <div class="fold-in">
-    <p>&#8220;Tested by me&#8221; means I ran Bell&#8217;s OBD with it on a real car (<a href="#tested">my tests</a>). &#8220;Yes&#8221; means the adapter&#8217;s maker says it works; I haven&#8217;t tried those myself. &#8220;Not checked&#8221; means nobody has confirmed it for me yet, either way.</p>
-    <div class="devwrap" role="region" aria-label="Adapters by device" tabindex="0"><table class="devtbl"><thead><tr><th scope="col">Adapter</th><th scope="col">iPhone</th><th scope="col">Android</th><th scope="col">Windows PC</th></tr></thead><tbody><tr><th scope="row"><a href="#g-vgate-ble">Vgate iCar Pro Bluetooth 4.0</a><small>Budget · Bluetooth LE · Tested on iPhone and PC</small></th><td class="y">Tested by me (Dec 2026)</td><td class="u">Not checked</td><td class="y">Tested by me (Dec 2026)</td></tr><tr><th scope="row"><a href="#g-vgate-wifi">Vgate iCar Pro Wi-Fi</a><small>Budget · Wi-Fi</small></th><td class="u">Not confirmed: I tested a Vgate Wi-Fi adapter, but didn&#8217;t note its exact model</td><td class="u">Not checked</td><td class="u">Not confirmed: same Vgate Wi-Fi adapter, exact model not noted</td></tr><tr><th scope="row"><a href="#g-veepeak">Veepeak OBDCheck BLE+</a><small>Budget · Bluetooth LE</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><th scope="row"><a href="#g-ms-switch">Wi-Fi ELM327 with HS/MS-CAN switch</a><small>Budget · Wi-Fi · no single maker to go by</small></th><td class="u">Should work; not checked</td><td class="u">Should work; not checked</td><td class="u">Should work; not checked</td></tr><tr><th scope="row"><a href="#g-vlinker-fs">vLinker FS (BLE)</a><small>Mid-range · Bluetooth LE</small></th><td class="y">Yes, after a one-time switch to BLE mode</td><td class="y">Yes</td><td class="u">Not checked</td></tr><tr><th scope="row"><a href="#g-obdlink-cx">OBDLink CX</a><small>Mid-range · Bluetooth LE</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="u">Not checked: OBDLink lists iPhone and Android only, and the PC needs Bluetooth LE</td></tr><tr><th scope="row"><a href="#g-mx-plus">OBDLink MX+</a><small>Premium · classic Bluetooth</small></th><td class="n">Works only in apps OBDLink has approved; Bell&#8217;s OBD isn&#8217;t one yet</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><th scope="row"><a href="#g-vlinker-mc">Vgate vLinker MC+</a><small>Mid-range · Bluetooth LE + classic</small></th><td class="u">Vgate says yes (Bluetooth LE); not tested yet</td><td class="u">Vgate says yes; not tested yet</td><td class="u">Vgate says yes; not tested yet</td></tr><tr><th scope="row">OBDLink LX<small>Classic Bluetooth</small></th><td class="n">Maker says no (<a href="https://www.obdlink.com/products/obdlink-mxp/" target="_blank" rel="noopener">OBDLink</a>, Dec 2026)</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><th scope="row">Unbranded &#8220;ELM327 v1.5&#8221;<small>No-name copies · ELM Electronics never made a v1.5 chip</small></th><td class="u">Not checked (classic Bluetooth ones won&#8217;t connect)</td><td class="y">Worked in <a href="#tested">one real-car log</a></td><td class="u">Not checked</td></tr></tbody></table></div>
-      </div>
-    </details>
-    <details class="fold" id="list">
-      <summary>Every adapter on my list</summary>
-      <div class="fold-in">
-    <p>Each one says whether I&#8217;ve tested it or I&#8217;m going by its maker&#8217;s specifications.</p>
-    <div class="gear-list" id="all"><div id="g-vgate-ble" class="gear is-pick"><div class="gear-name">Vgate iCar Pro Bluetooth 4.0 (BLE)</div><div class="tags"><span class="tag tested">Tested on iPhone and PC</span><span class="tag best">Where I’d start</span><span class="tag">Budget</span><span class="tag">Bluetooth LE</span></div><p class="price">Price in <a href="https://www.vgatemall.com/products-detail/i-9/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$34.99</b> on December 25, 2026. Other stores set their own prices.</p><p class="detail">In my tests it connected fast and read the engine codes on all five cars I tried. It doesn’t reach every computer on every car: on a 2014 Dodge Grand Caravan the airbag and transmission computers didn’t answer, and on a 2010 Honda Civic it couldn’t read the tire pressures. On a 2016 Ford Escape it dropped some readings at highway speed, and the app got them back within a few seconds; I’m still finding out why. Sleeps by itself, so it won’t drain the battery. Still unplug it when you’re done: anyone near the car could connect to a wireless adapter left plugged in. On the Amazon page, pick the BLE 4.0 version: the Bluetooth 3.0 one doesn’t work with iPhone. Tested by me on iPhone and a Windows PC. Not checked yet on Android.</p><p class="fine">Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><a class="buy soft" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-vgate-wifi" class="gear"><div class="gear-name">Vgate iCar Pro Wi-Fi</div><div class="tags"><span class="tag">Exact model not confirmed</span><span class="tag best">Wi-Fi option</span><span class="tag">Budget</span></div><p class="price">Price in <a href="https://www.vgatemall.com/products-detail/i-14/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$33.99</b> on December 25, 2026. Other stores set their own prices.</p><p class="detail">Wi-Fi instead of Bluetooth: your device joins its network, so there’s no internet while connected. Pick this only if you specifically want Wi-Fi. I tested a Vgate Wi-Fi adapter on iPhone and a Windows PC, but I didn’t note its exact model, so I can’t say it was this one. Not checked yet on Android.</p><p class="fine">Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><a class="buy soft" href="https://www.amazon.com/dp/B06XGB4QL7?tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-mx-plus" class="gear"><div class="gear-name">OBDLink MX+</div><div class="tags"><span class="tag">Not yet tested by me</span><span class="tag best">Widest coverage</span><span class="tag">Premium</span><span class="tag">Bluetooth (classic)</span></div><p class="price">Price in <a href="https://www.obdlink.com/products/obdlink-mxp/" target="_blank" rel="noopener">OBDLink’s own shop</a>: <b>$139.95</b> on December 25, 2026. Other stores set their own prices.</p><p class="detail">By OBDLink’s specifications, it does everything in this app on Android and PC, including the Ford/Mazda (MS-CAN) and GM single-wire body networks, which it switches to by itself. OBDLink says it’s very fast. It uses classic Bluetooth: iPhones only reach it in apps OBDLink has approved, and Bell’s OBD isn’t one yet. Should work on Android and PC (from the maker’s specifications).</p><p class="nolink">It doesn’t suit every phone and PC. <a href="#dev">Choose yours</a> to see if it fits.</p></div><div id="g-vlinker-mc" class="gear"><div class="gear-name">Vgate vLinker MC+</div><div class="tags"><span class="tag">Not yet tested by me</span><span class="tag best">Covers iPhone too</span><span class="tag">Mid-range</span><span class="tag">Bluetooth LE + classic</span></div><p class="price">Price in <a href="https://www.vgatemall.com/products-detail/i-5/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$68.99</b> on December 25, 2026. Other stores set their own prices.</p><p class="detail">Bluetooth LE for iPhone and classic Bluetooth for Android and PC, so one adapter covers every device. Vgate says it also reaches the Ford/Mazda (MS-CAN) and GM single-wire body networks and the older J1850 network. I haven’t tested one with Bell’s OBD yet. Should work on iPhone, Android and PC (from the maker’s specifications).</p><p class="fine">Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><a class="buy soft" href="https://www.amazon.com/dp/B088LW211V?tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-obdlink-cx" class="gear"><div class="gear-name">OBDLink CX</div><div class="tags"><span class="tag">Not yet tested by me</span><span class="tag best">Fast Bluetooth LE</span><span class="tag">Mid-range</span></div><p class="price">Price in <a href="https://www.obdlink.com/products/obdlink-cx/" target="_blank" rel="noopener">OBDLink’s own shop</a>: <b>$79.95</b> on December 25, 2026. Other stores set their own prices.</p><p class="detail">OBDLink says it’s fast and reaches more manufacturer modules than the cheap ones. It doesn’t reach Ford/Mazda MS-CAN body modules. OBDLink doesn’t list Windows; a PC would need Bluetooth LE, and I haven’t checked it. Should work on iPhone and Android (from the maker’s specifications).</p><p class="nolink">It doesn’t suit every phone and PC. <a href="#dev">Choose yours</a> to see if it fits.</p></div><div id="g-vlinker-fs" class="gear"><div class="gear-name">vLinker FS (BLE)</div><div class="tags"><span class="tag">Not yet tested by me</span><span class="tag best">Ford/Mazda</span><span class="tag">Mid-range</span><span class="tag">Bluetooth LE</span></div><p class="price">Price in <a href="https://www.vgatemall.com/products/i-2/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$66.69</b> on December 25, 2026. Other stores set their own prices.</p><p class="detail">Built for Ford/Mazda. Vgate says it reaches the Ford/Mazda body network (MS-CAN) by itself; on Android over USB, the app couldn’t listen on that network yet in the first real-truck log. On iPhone, first switch it to Bluetooth LE mode with Vgate’s free VgateFwUpdater app. You only do this once. Should work on iPhone and Android (from the maker’s specifications).</p><p class="fine">Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><p class="nolink">It doesn’t suit every phone and PC. <a href="#dev">Choose yours</a> to see if it fits.</p></div><div id="g-veepeak" class="gear"><div class="gear-name">Veepeak OBDCheck BLE+</div><div class="tags"><span class="tag">Not yet tested by me</span><span class="tag best">Budget Bluetooth LE</span></div><p class="price">Price in <a href="https://veepeak.com/products/obdcheck-ble-plus" target="_blank" rel="noopener">Veepeak’s own shop</a>: <b>$41.99</b> on December 25, 2026. Other stores set their own prices.</p><p class="detail">A low-cost Bluetooth LE adapter for iPhone and Android. By Veepeak’s specifications it reads everything this app needs, except the extra body networks on some Ford, Mazda, GM, Jaguar and Land Rover models. Should work on iPhone, Android and PC (from the maker’s specifications).</p><a class="buy soft" href="https://www.amazon.com/dp/B076XVQMVS?tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div><div id="g-ms-switch" class="gear"><div class="gear-name">Wi-Fi ELM327 with HS/MS-CAN switch</div><div class="tags"><span class="tag">Not yet tested by me</span><span class="tag best">Ford MS-CAN on a budget</span><span class="tag">Wi-Fi</span></div><p class="price">No maker’s own price: several no-name sellers make these.</p><p class="detail">A low-cost way to reach Ford climate, door, SYNC and parking-aid modules (MS-CAN). Flip its switch as the app guides you. Should work on iPhone, Android and PC over Wi-Fi. No single maker stands behind these, and I haven’t tested one.</p><a class="buy soft" href="https://www.amazon.com/s?k=ELM327+WiFi+HS-CAN+MS-CAN+switch+FORScan&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View on Amazon →</a></div></div>
-      </div>
-    </details>
-    <details class="fold" id="tested">
-      <summary>Tested on real cars: what happened</summary>
-      <div class="fold-in">
-    <p>These are the adapters I&#8217;ve seen run Bell&#8217;s OBD on a real car, from my own test drives and testers&#8217; diagnostic logs. I picked the others on my list from their makers&#8217; specifications and published reviews.</p>
-    <div class="devwrap" role="region" aria-label="Adapters tested on real cars" tabindex="0"><table class="devtbl"><thead><tr><th scope="col">Adapter</th><th scope="col">Cars</th><th scope="col">What happened</th></tr></thead><tbody>
+<section id="getapp">
+<h2>When you have your adapter, get the app</h2>
+<p>Free during the beta, with no card. Install now and you keep every feature free forever. Then scan your own car once, so you know how it works.</p>
+<p class="get"><a class="button" href="download.html" data-iph="beta">Get the free app</a> <a href="demo.html">Try the demo first</a></p>
+</section>
+
+<h2>The details</h2>
+<details class="fold" id="by-device">
+<summary>Which ones work with your phone or PC</summary>
+<div class="fold-in">
+<p>&#8220;Tested by me&#8221; means I ran Bell&#8217;s OBD with it on a real car (<a href="#tested">my tests</a>). &#8220;Yes&#8221; means the adapter&#8217;s maker says it works; I haven&#8217;t tried those myself. &#8220;Not checked&#8221; means nobody has confirmed it for me yet, either way.</p>
+<div class="scroll" role="region" aria-label="Adapters by device" tabindex="0"><table class="devtbl"><thead><tr><th scope="col">Adapter</th><th scope="col">iPhone</th><th scope="col">Android</th><th scope="col">Windows PC</th></tr></thead><tbody><tr><th scope="row"><a href="#g-vgate-ble">Vgate iCar Pro Bluetooth 4.0</a><small>Budget · Bluetooth LE · Tested on iPhone and PC</small></th><td class="y">Tested by me (Dec 2026)</td><td class="u">Not checked</td><td class="y">Tested by me (Dec 2026)</td></tr><tr><th scope="row"><a href="#g-vgate-wifi">Vgate iCar Pro Wi-Fi</a><small>Budget · Wi-Fi</small></th><td class="u">Not confirmed: I tested a Vgate Wi-Fi adapter, but didn&#8217;t note its exact model</td><td class="u">Not checked</td><td class="u">Not confirmed: same Vgate Wi-Fi adapter, exact model not noted</td></tr><tr><th scope="row"><a href="#g-veepeak">Veepeak OBDCheck BLE+</a><small>Budget · Bluetooth LE</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><th scope="row"><a href="#g-ms-switch">Wi-Fi ELM327 with HS/MS-CAN switch</a><small>Budget · Wi-Fi · no single maker to go by</small></th><td class="u">Should work; not checked</td><td class="u">Should work; not checked</td><td class="u">Should work; not checked</td></tr><tr><th scope="row"><a href="#g-vlinker-fs">vLinker FS (BLE)</a><small>Mid-range · Bluetooth LE</small></th><td class="y">Yes, after a one-time switch to BLE mode</td><td class="y">Yes</td><td class="u">Not checked</td></tr><tr><th scope="row"><a href="#g-obdlink-cx">OBDLink CX</a><small>Mid-range · Bluetooth LE</small></th><td class="y">Yes</td><td class="y">Yes</td><td class="u">Not checked: OBDLink lists iPhone and Android only, and the PC needs Bluetooth LE</td></tr><tr><th scope="row"><a href="#g-mx-plus">OBDLink MX+</a><small>Premium · classic Bluetooth</small></th><td class="n">Works only in apps OBDLink has approved; Bell&#8217;s OBD isn&#8217;t one yet</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><th scope="row"><a href="#g-vlinker-mc">Vgate vLinker MC+</a><small>Mid-range · Bluetooth LE + classic</small></th><td class="u">Vgate says yes (Bluetooth LE); not tested yet</td><td class="u">Vgate says yes; not tested yet</td><td class="u">Vgate says yes; not tested yet</td></tr><tr><th scope="row">OBDLink LX<small>Classic Bluetooth</small></th><td class="n">Maker says no (<a href="https://www.obdlink.com/products/obdlink-mxp/" target="_blank" rel="noopener">OBDLink</a>, Dec 2026)</td><td class="y">Yes</td><td class="y">Yes</td></tr><tr><th scope="row">Unbranded &#8220;ELM327 v1.5&#8221;<small>No-name copies · ELM Electronics never made a v1.5 chip</small></th><td class="u">Not checked (classic Bluetooth ones won&#8217;t connect)</td><td class="y">Worked in <a href="#tested">one real-car log</a></td><td class="u">Not checked</td></tr></tbody></table></div>
+</div>
+</details>
+<details class="fold" id="list">
+<summary>Every adapter on my list</summary>
+<div class="fold-in">
+<p>Each one says whether I&#8217;ve tested it or I&#8217;m going by its maker&#8217;s specifications.</p>
+<div id="all"><div id="g-vgate-ble" class="gear is-pick"><h3>Vgate iCar Pro Bluetooth 4.0 (BLE)</h3><p class="tags">Tested on iPhone and PC. Where I’d start. Budget, Bluetooth LE.</p><p class="price">Price in <a href="https://www.vgatemall.com/products-detail/i-9/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$34.99</b> on December 25, 2026. Other stores set their own prices.</p><p>In my tests it connected fast and read the engine codes on all five cars I tried. It doesn’t reach every computer on every car: on a 2014 Dodge Grand Caravan the airbag and transmission computers didn’t answer, and on a 2010 Honda Civic it couldn’t read the tire pressures. On a 2016 Ford Escape it dropped some readings at highway speed, and the app got them back within a few seconds; I’m still finding out why. Sleeps by itself, so it won’t drain the battery. Still unplug it when you’re done: anyone near the car could connect to a wireless adapter left plugged in. On the Amazon page, pick the BLE 4.0 version: the Bluetooth 3.0 one doesn’t work with iPhone. Tested by me on iPhone and a Windows PC. Not checked yet on Android.</p><p>Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><p><a class="buy" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View Vgate iCar Pro Bluetooth 4.0 (BLE) on Amazon</a></p></div><div id="g-vgate-wifi" class="gear"><h3>Vgate iCar Pro Wi-Fi</h3><p class="tags">Exact model not confirmed. Wi-Fi option. Budget.</p><p class="price">Price in <a href="https://www.vgatemall.com/products-detail/i-14/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$33.99</b> on December 25, 2026. Other stores set their own prices.</p><p>Wi-Fi instead of Bluetooth: your device joins its network, so there’s no internet while connected. Pick this only if you specifically want Wi-Fi. I tested a Vgate Wi-Fi adapter on iPhone and a Windows PC, but I didn’t note its exact model, so I can’t say it was this one. Not checked yet on Android.</p><p>Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><p><a class="buy" href="https://www.amazon.com/dp/B06XGB4QL7?tag=bellsobd-20" target="_blank" rel="sponsored noopener">View Vgate iCar Pro Wi-Fi on Amazon</a></p></div><div id="g-mx-plus" class="gear"><h3>OBDLink MX+</h3><p class="tags">Not yet tested by me. Widest coverage. Premium, Bluetooth (classic).</p><p class="price">Price in <a href="https://www.obdlink.com/products/obdlink-mxp/" target="_blank" rel="noopener">OBDLink’s own shop</a>: <b>$139.95</b> on December 25, 2026. Other stores set their own prices.</p><p>By OBDLink’s specifications, it does everything in this app on Android and PC, including the Ford/Mazda (MS-CAN) and GM single-wire body networks, which it switches to by itself. OBDLink says it’s very fast. It uses classic Bluetooth: iPhones only reach it in apps OBDLink has approved, and Bell’s OBD isn’t one yet. Should work on Android and PC (from the maker’s specifications).</p><p class="nolink">It doesn’t suit every phone and PC. <a href="#dev">Choose yours</a> to see if it fits.</p></div><div id="g-vlinker-mc" class="gear"><h3>Vgate vLinker MC+</h3><p class="tags">Not yet tested by me. Covers iPhone too. Mid-range, Bluetooth LE + classic.</p><p class="price">Price in <a href="https://www.vgatemall.com/products-detail/i-5/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$68.99</b> on December 25, 2026. Other stores set their own prices.</p><p>Bluetooth LE for iPhone and classic Bluetooth for Android and PC, so one adapter covers every device. Vgate says it also reaches the Ford/Mazda (MS-CAN) and GM single-wire body networks and the older J1850 network. I haven’t tested one with Bell’s OBD yet. Should work on iPhone, Android and PC (from the maker’s specifications).</p><p>Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><p><a class="buy" href="https://www.amazon.com/dp/B088LW211V?tag=bellsobd-20" target="_blank" rel="sponsored noopener">View Vgate vLinker MC+ on Amazon</a></p></div><div id="g-obdlink-cx" class="gear"><h3>OBDLink CX</h3><p class="tags">Not yet tested by me. Fast Bluetooth LE. Mid-range.</p><p class="price">Price in <a href="https://www.obdlink.com/products/obdlink-cx/" target="_blank" rel="noopener">OBDLink’s own shop</a>: <b>$79.95</b> on December 25, 2026. Other stores set their own prices.</p><p>OBDLink says it’s fast and reaches more manufacturer modules than the cheap ones. It doesn’t reach Ford/Mazda MS-CAN body modules. OBDLink doesn’t list Windows; a PC would need Bluetooth LE, and I haven’t checked it. Should work on iPhone and Android (from the maker’s specifications).</p><p class="nolink">It doesn’t suit every phone and PC. <a href="#dev">Choose yours</a> to see if it fits.</p></div><div id="g-vlinker-fs" class="gear"><h3>vLinker FS (BLE)</h3><p class="tags">Not yet tested by me. Ford/Mazda. Mid-range, Bluetooth LE.</p><p class="price">Price in <a href="https://www.vgatemall.com/products/i-2/" target="_blank" rel="noopener">Vgate’s own shop</a>: <b>$66.69</b> on December 25, 2026. Other stores set their own prices.</p><p>Built for Ford/Mazda. Vgate says it reaches the Ford/Mazda body network (MS-CAN) by itself; on Android over USB, the app couldn’t listen on that network yet in the first real-truck log. On iPhone, first switch it to Bluetooth LE mode with Vgate’s free VgateFwUpdater app. You only do this once. Should work on iPhone and Android (from the maker’s specifications).</p><p>Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.</p><p class="nolink">It doesn’t suit every phone and PC. <a href="#dev">Choose yours</a> to see if it fits.</p></div><div id="g-veepeak" class="gear"><h3>Veepeak OBDCheck BLE+</h3><p class="tags">Not yet tested by me. Budget Bluetooth LE.</p><p class="price">Price in <a href="https://veepeak.com/products/obdcheck-ble-plus" target="_blank" rel="noopener">Veepeak’s own shop</a>: <b>$41.99</b> on December 25, 2026. Other stores set their own prices.</p><p>A low-cost Bluetooth LE adapter for iPhone and Android. By Veepeak’s specifications it reads everything this app needs, except the extra body networks on some Ford, Mazda, GM, Jaguar and Land Rover models. Should work on iPhone, Android and PC (from the maker’s specifications).</p><p><a class="buy" href="https://www.amazon.com/dp/B076XVQMVS?tag=bellsobd-20" target="_blank" rel="sponsored noopener">View Veepeak OBDCheck BLE+ on Amazon</a></p></div><div id="g-ms-switch" class="gear"><h3>Wi-Fi ELM327 with HS/MS-CAN switch</h3><p class="tags">Not yet tested by me. Ford MS-CAN on a budget. Wi-Fi.</p><p class="price">No maker’s own price: several no-name sellers make these.</p><p>A low-cost way to reach Ford climate, door, SYNC and parking-aid modules (MS-CAN). Flip its switch as the app guides you. Should work on iPhone, Android and PC over Wi-Fi. No single maker stands behind these, and I haven’t tested one.</p><p><a class="buy" href="https://www.amazon.com/s?k=ELM327+WiFi+HS-CAN+MS-CAN+switch+FORScan&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View Wi-Fi ELM327 with HS/MS-CAN switch on Amazon</a></p></div></div>
+</div>
+</details>
+<details class="fold" id="tested">
+<summary>Tested on real cars: what happened</summary>
+<div class="fold-in">
+<p>These are the adapters I&#8217;ve seen run Bell&#8217;s OBD on a real car, from my own test drives and testers&#8217; diagnostic logs. I picked the others on my list from their makers&#8217; specifications and published reviews.</p>
+<div class="scroll" role="region" aria-label="Adapters tested on real cars" tabindex="0"><table class="devtbl stack"><thead><tr><th scope="col">Adapter</th><th scope="col">Cars</th><th scope="col">What happened</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#g-vgate-ble">Vgate iCar Pro Bluetooth 4.0</a><small>Bluetooth LE, on iPhone</small></th><td>2010 Honda Civic, 2012 Ford Escape, 2016 Ford Escape, 2014 Dodge Grand Caravan, 2007 Chevrolet Silverado 3500 diesel</td><td>Read the engine codes on all five. On the Civic it connected in about 4 seconds, and a 3½-minute night drive with the HUD had no errors. On the 2016 Escape it dropped some readings on the highway, and the app got them back within about five seconds; I&#8217;m still finding out why.</td></tr>
 <tr><th scope="row"><a href="#g-vgate-ble">Vgate iCar Pro Bluetooth 4.0</a><small>Bluetooth LE, on a Windows laptop</small></th><td>2010 Honda Civic</td><td>Connected, and the app named the adapter by itself. It read one stored code, P0420, that wasn&#8217;t failing at the time. It couldn&#8217;t read the tire pressures: this Honda&#8217;s tire-pressure computer uses an older wiring format that ELM327-type adapters don&#8217;t speak.</td></tr>
 <tr><th scope="row">Vgate Wi-Fi (my first test adapter)<small>Wi-Fi, on iPhone</small></th><td>Chevrolet box truck, 2010 Honda Civic, 2016 Ford Escape</td><td>Connected and scanned all three. On a long drive in the box truck, a handful of requests out of about 36,000 got a network error, and the app carried on.</td></tr>
@@ -284,96 +193,129 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
 <tr><th scope="row">No-name ELM327 v1.5<small>Bluetooth LE, on Android</small></th><td>Toyota diesel</td><td>Connected and read codes from 9 of the car&#8217;s computers.</td></tr>
 <tr><th scope="row">vLinker FS cable<small>USB, on Android</small></th><td>2007 Ford F-150</td><td>Connected over USB and stayed connected, with no errors. The engine computer, the instrument cluster and the anti-lock brakes (ABS) answered; the airbag computer didn&#8217;t. <a href="compare.html#tested">Everything it checked, and the limits</a>.</td></tr>
 </tbody></table></div>
-    <figure style="margin:16px 0 20px;max-width:560px">
-      <a href="img/pc-adapter.webp"><img src="img/pc-adapter.webp" loading="lazy" decoding="async" width="1200" height="935" alt="Photo of the Windows app connected to an adapter. It lists the adapter as a Vgate iCar Pro that works as an ELM327 v2.3, the brand as Vgate, the car network as ISO 15765 CAN 29-bit 500k, and the battery voltage." style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"></a>
-      <figcaption style="font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.45">The Windows app naming my Vgate iCar Pro by itself, on the 2010 Honda Civic, December 21, 2026. A photo of my laptop&#8217;s screen, straightened and cropped.</figcaption>
-    </figure>
-    <p class="devnote">Tried Bell&#8217;s OBD with an adapter that isn&#8217;t here? Send feedback from the app with your car and adapter. I&#8217;ll add it, good result or bad.</p>
-      </div>
-    </details>
-    <details class="fold" id="by-make">
-      <summary>What the app reads, by make</summary>
-      <div class="fold-in">
-    <p>Bell&#8217;s OBD asks every computer it can reach for codes. On some makes that isn&#8217;t all of them, and the table&#8217;s last column says where. Standard codes are explained on every car.</p>
-    <p>The table counts the extra manufacturer codes the app can explain for each make, by system.</p>
-    <div class="devwrap" role="region" aria-label="Code meanings by make" tabindex="0"><table class="devtbl mktbl"><thead><tr><th scope="col">Make</th><th scope="col">Manufacturer codes explained</th><th scope="col">What to know</th></tr></thead><tbody><tr><th scope="row">Ford / Lincoln / Mercury</th><td class="ct"><b>2,402</b><small>424 engine &amp; transmission · 488 brakes &amp; chassis · 1,189 body &amp; airbags · 301 network</small></td><td class="mn">Climate, doors, parking aid and SYNC are on Ford&#8217;s second network (MS-CAN): needs an OBDLink MX+ or an adapter with an MS-CAN switch.</td></tr><tr><th scope="row">Chrysler / Dodge / Jeep / Ram</th><td class="ct"><b>787</b><small>115 engine &amp; transmission · 63 brakes &amp; chassis · 547 body &amp; airbags · 62 network</small></td><td class="mn">Before 2008 (older J1850 network): not the OBDLink CX; an OBDLink MX+ reads it.</td></tr><tr><th scope="row">Chevrolet / GMC / Buick / Cadillac</th><td class="ct"><b>534</b><small>430 engine &amp; transmission · 15 brakes &amp; chassis · 43 body &amp; airbags · 46 network</small></td><td class="mn">About 2005&#8211;2016: radio, climate and keyless entry are on a single-wire network: needs an OBDLink MX+.</td></tr><tr><th scope="row">Volkswagen / Audi / Porsche</th><td class="ct"><b>530</b><small>530 engine &amp; transmission</small></td><td class="mn">VW and Audi from before about 2010: engine only, whatever the adapter.</td></tr><tr><th scope="row">Toyota / Lexus / Scion</th><td class="ct"><b>279</b><small>86 engine &amp; transmission · 64 brakes &amp; chassis · 127 body &amp; airbags · 2 network</small></td><td class="mn">A few body computers need a kind of message that OBDLink says its adapters send.</td></tr><tr><th scope="row">Mitsubishi</th><td class="ct"><b>253</b><small>43 engine &amp; transmission · 37 brakes &amp; chassis · 149 body &amp; airbags · 24 network</small></td><td class="mn">Standard network: any adapter.</td></tr><tr><th scope="row">BMW / MINI</th><td class="ct"><b>250</b><small>250 engine &amp; transmission</small></td><td class="mn">Body computers need an OBDLink; a basic adapter reads the engine.</td></tr><tr><th scope="row">Hyundai / Kia / Genesis</th><td class="ct"><b>242</b><small>105 engine &amp; transmission · 45 brakes &amp; chassis · 84 body &amp; airbags · 8 network</small></td><td class="mn">Standard network: any adapter. On the 2003 and 2004 Hyundai Tiburon, the automatic transmission computer is on an older wire that the Android beta asks from 3.2.67.</td></tr><tr><th scope="row">Mazda</th><td class="ct"><b>235</b><small>233 engine &amp; transmission · 2 body &amp; airbags</small></td><td class="mn">Body modules on MS-CAN, as on Ford: needs an OBDLink MX+ or a switch adapter.</td></tr><tr><th scope="row">Honda / Acura</th><td class="ct"><b>224</b><small>123 engine &amp; transmission · 100 body &amp; airbags · 1 network</small></td><td class="mn">Standard network: any adapter. On some 2005 to 2014 models, the body, gauges and climate computers are on an older wire that the Android beta asks from 3.2.67. The app can&#8217;t read the airbag or ABS on that wire.</td></tr><tr><th scope="row">Nissan / Infiniti</th><td class="ct"><b>180</b><small>91 engine &amp; transmission · 62 brakes &amp; chassis · 18 body &amp; airbags · 9 network</small></td><td class="mn">Standard network: any adapter. On a few older models, some computers are on an older wire that the Android beta asks from 3.2.67 (<a href="updates.html#whats-new">which models</a>).</td></tr><tr><th scope="row">Jaguar / Land Rover</th><td class="ct"><b>165</b><small>163 engine &amp; transmission · 2 brakes &amp; chassis</small></td><td class="mn">About 2005&#8211;2016: body modules on MS-CAN need an OBDLink MX+.</td></tr><tr><th scope="row">Subaru</th><td class="ct"><b>153</b><small>122 engine &amp; transmission · 18 body &amp; airbags · 13 network</small></td><td class="mn">Standard network: any adapter.</td></tr><tr><th scope="row">Volvo</th><td class="ct"><b>122</b><small>122 engine &amp; transmission</small></td><td class="mn">Standard engine codes, plus any other computer that answers in the standard way. On many older Volvos the transmission and other computers only answer in Volvo&#8217;s own way, which Bell&#8217;s OBD speaks only on the 850 (1996 and 1997) and the 1998 S70, V70 and C70 (Android beta, from 3.2.67; codes counted, not named). Most from about 1999 to 2018 have a second network the app can&#8217;t read yet, with any adapter.</td></tr><tr><th scope="row">Saab</th><td class="ct"><b>94</b><small>94 engine &amp; transmission</small></td><td class="mn">Meanings used only on the 2000&#8211;2002 9-3 and 9-5 they were checked on.</td></tr><tr><th scope="row">Isuzu</th><td class="ct"><b>61</b><small>61 engine &amp; transmission</small></td><td class="mn">Meanings used only on the 1996&#8211;2002 Isuzu-built models they were checked on.</td></tr><tr><th scope="row">Suzuki</th><td class="ct"><b>60</b><small>21 engine &amp; transmission · 17 brakes &amp; chassis · 22 body &amp; airbags</small></td><td class="mn">Standard network: any adapter. On a few older models, some computers are on an older wire that the Android beta asks from 3.2.67 (<a href="updates.html#whats-new">which models</a>).</td></tr><tr><th scope="row">Mercedes-Benz</th><td class="ct"><b>57</b><small>57 engine &amp; transmission</small></td><td class="mn">Many modules; OBDLink says its adapters read them quickly.</td></tr><tr><th scope="row">Tesla</th><td class="ct">&#8212;</td><td class="mn">Not supported.</td></tr></tbody></table></div>
-    <p class="devnote">These counts were made with version 3.1.2 of the Android beta. The current Android beta and the Windows app from the Microsoft Store explain more codes for some makes.</p>
-    <p class="devnote">Whether the brakes, airbag and transmission computers answer depends on the car and the adapter. The right-hand column lists every limit I know of. A code with no manufacturer meaning still shows, with its system and a plain-English note. Manufacturer meanings come from my own list plus the open-source <a href="https://github.com/Wal33D/dtc-database" target="_blank" rel="noopener">dtc-database</a> (MIT license). Some manufacturer readings, such as the Ford extra values and the tire pressures, use data from <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a> (CC BY-SA 4.0): <a href="maker-readings.html">every manufacturer reading and its sources</a>.</p>
-      </div>
-    </details>
-    <details class="fold">
-      <summary>Pairing on a PC, older adapters and USB cables</summary>
-      <div class="fold-in">
-        <ul class="tips">
-          <li><strong>Classic Bluetooth on a PC.</strong> Pair it in Windows Settings first. The app then finds it. Any classic Bluetooth adapter works on Android and PC only.</li>
-          <li><strong>Bluetooth LE on a PC.</strong> No pairing needed: the app looks for it nearby. If it isn&#8217;t found, pair it in Windows Settings and try again.</li>
-          <li><strong>Older &#8220;Bluetooth 3.0&#8221; versions of cheap adapters.</strong> These don&#8217;t work with iPhone.</li>
-          <li><strong>USB cables and pro tools.</strong> The Android and Windows apps also take a USB cable adapter. The Windows app takes a professional J2534 pass-thru tool too (install its maker&#8217;s driver first).</li>
-          <li><strong>CSS Electronics CANsub.</strong> The Android and Windows apps both list it. I haven&#8217;t been able to test that on a real unit yet.</li>
-        </ul>
-      </div>
-    </details>
-    <details class="fold" id="photos">
-      <summary>See the adapters, and how the first drive went</summary>
-      <div class="fold-in">
-    <h3>My Vgate Wi-Fi test unit.</h3>
-    <p>These are photos of my own test unit, not stock pictures: the front, the face with its status lights, and the 16-pin plug that goes into the car. This used test unit is not the giveaway prize: the adapter I&#8217;m giving away is a new Vgate iCar Pro, still sealed in its box. <a href="giveaway.html">Giveaway rules</a>.</p>
-    <div class="shots">
-      <img src="img/vgate-wifi-front.webp" width="720" height="540" loading="lazy" alt="Front of a black Vgate OBD-II adapter with an orange band">
-      <img src="img/vgate-wifi-face.webp" width="720" height="540" loading="lazy" alt="Face of the Vgate adapter: Wi-Fi, car and battery lights, a power button, and the words Supports all OBDII protocols">
-      <img src="img/vgate-wifi-plug.webp" width="720" height="540" loading="lazy" alt="The adapter's 16-pin OBD-II plug">
-    </div>
+<figure class="screen">
+<a href="img/pc-adapter.webp"><img src="img/pc-adapter.webp" loading="lazy" decoding="async" width="1200" height="935" alt="Photo of the Windows app connected to an adapter. It lists the adapter as a Vgate iCar Pro that works as an ELM327 v2.3, the brand as Vgate, the car network as ISO 15765 CAN 29-bit 500k, and the battery voltage."></a>
+<figcaption>The Windows app naming my Vgate iCar Pro by itself, on the 2010 Honda Civic, December 21, 2026. A photo of my laptop&#8217;s screen, straightened and cropped.</figcaption>
+</figure>
+<p>Tried Bell&#8217;s OBD with an adapter that isn&#8217;t here? Send feedback from the app with your car and adapter. I&#8217;ll add it, good result or bad.</p>
+</div>
+</details>
+<details class="fold" id="by-make">
+<summary>What the app reads, by make</summary>
+<div class="fold-in">
+<p>Bell&#8217;s OBD asks every computer it can reach for codes. On some makes that isn&#8217;t all of them, and &#8220;What to know&#8221; in the table says where. Standard codes are explained on every car.</p>
+<p>The table counts the extra manufacturer codes the app can explain for each make, by system.</p>
+<div class="scroll" role="region" aria-label="Code meanings by make" tabindex="0"><table class="devtbl mktbl stack"><thead><tr><th scope="col">Make</th><th scope="col">Manufacturer codes explained</th><th scope="col">What to know</th></tr></thead><tbody><tr><th scope="row">Ford / Lincoln / Mercury</th><td class="ct"><b>2,402</b><small>424 engine &amp; transmission · 488 brakes &amp; chassis · 1,189 body &amp; airbags · 301 network</small></td><td class="mn">Climate, doors, parking aid and SYNC are on Ford&#8217;s second network (MS-CAN): needs an OBDLink MX+ or an adapter with an MS-CAN switch.</td></tr><tr><th scope="row">Chrysler / Dodge / Jeep / Ram</th><td class="ct"><b>787</b><small>115 engine &amp; transmission · 63 brakes &amp; chassis · 547 body &amp; airbags · 62 network</small></td><td class="mn">Before 2008 (older J1850 network): not the OBDLink CX; an OBDLink MX+ reads it.</td></tr><tr><th scope="row">Chevrolet / GMC / Buick / Cadillac</th><td class="ct"><b>534</b><small>430 engine &amp; transmission · 15 brakes &amp; chassis · 43 body &amp; airbags · 46 network</small></td><td class="mn">About 2005&#8211;2016: radio, climate and keyless entry are on a single-wire network: needs an OBDLink MX+.</td></tr><tr><th scope="row">Volkswagen / Audi / Porsche</th><td class="ct"><b>530</b><small>530 engine &amp; transmission</small></td><td class="mn">VW and Audi from before about 2010: engine only, whatever the adapter.</td></tr><tr><th scope="row">Toyota / Lexus / Scion</th><td class="ct"><b>279</b><small>86 engine &amp; transmission · 64 brakes &amp; chassis · 127 body &amp; airbags · 2 network</small></td><td class="mn">A few body computers need a kind of message that OBDLink says its adapters send.</td></tr><tr><th scope="row">Mitsubishi</th><td class="ct"><b>253</b><small>43 engine &amp; transmission · 37 brakes &amp; chassis · 149 body &amp; airbags · 24 network</small></td><td class="mn">Standard network: any adapter.</td></tr><tr><th scope="row">BMW / MINI</th><td class="ct"><b>250</b><small>250 engine &amp; transmission</small></td><td class="mn">Body computers need an OBDLink; a basic adapter reads the engine.</td></tr><tr><th scope="row">Hyundai / Kia / Genesis</th><td class="ct"><b>242</b><small>105 engine &amp; transmission · 45 brakes &amp; chassis · 84 body &amp; airbags · 8 network</small></td><td class="mn">Standard network: any adapter. On the 2003 and 2004 Hyundai Tiburon, the automatic transmission computer is on an older wire that the Android beta asks from 3.2.67.</td></tr><tr><th scope="row">Mazda</th><td class="ct"><b>235</b><small>233 engine &amp; transmission · 2 body &amp; airbags</small></td><td class="mn">Body modules on MS-CAN, as on Ford: needs an OBDLink MX+ or a switch adapter.</td></tr><tr><th scope="row">Honda / Acura</th><td class="ct"><b>224</b><small>123 engine &amp; transmission · 100 body &amp; airbags · 1 network</small></td><td class="mn">Standard network: any adapter. On some 2005 to 2014 models, the body, gauges and climate computers are on an older wire that the Android beta asks from 3.2.67. The app can&#8217;t read the airbag or ABS on that wire.</td></tr><tr><th scope="row">Nissan / Infiniti</th><td class="ct"><b>180</b><small>91 engine &amp; transmission · 62 brakes &amp; chassis · 18 body &amp; airbags · 9 network</small></td><td class="mn">Standard network: any adapter. On a few older models, some computers are on an older wire that the Android beta asks from 3.2.67 (<a href="updates.html#whats-new">which models</a>).</td></tr><tr><th scope="row">Jaguar / Land Rover</th><td class="ct"><b>165</b><small>163 engine &amp; transmission · 2 brakes &amp; chassis</small></td><td class="mn">About 2005&#8211;2016: body modules on MS-CAN need an OBDLink MX+.</td></tr><tr><th scope="row">Subaru</th><td class="ct"><b>153</b><small>122 engine &amp; transmission · 18 body &amp; airbags · 13 network</small></td><td class="mn">Standard network: any adapter.</td></tr><tr><th scope="row">Volvo</th><td class="ct"><b>122</b><small>122 engine &amp; transmission</small></td><td class="mn">Standard engine codes, plus any other computer that answers in the standard way. On many older Volvos the transmission and other computers only answer in Volvo&#8217;s own way, which Bell&#8217;s OBD speaks only on the 850 (1996 and 1997) and the 1998 S70, V70 and C70 (Android beta, from 3.2.67; codes counted, not named). Most from about 1999 to 2018 have a second network the app can&#8217;t read yet, with any adapter.</td></tr><tr><th scope="row">Saab</th><td class="ct"><b>94</b><small>94 engine &amp; transmission</small></td><td class="mn">Meanings used only on the 2000&#8211;2002 9-3 and 9-5 they were checked on.</td></tr><tr><th scope="row">Isuzu</th><td class="ct"><b>61</b><small>61 engine &amp; transmission</small></td><td class="mn">Meanings used only on the 1996&#8211;2002 Isuzu-built models they were checked on.</td></tr><tr><th scope="row">Suzuki</th><td class="ct"><b>60</b><small>21 engine &amp; transmission · 17 brakes &amp; chassis · 22 body &amp; airbags</small></td><td class="mn">Standard network: any adapter. On a few older models, some computers are on an older wire that the Android beta asks from 3.2.67 (<a href="updates.html#whats-new">which models</a>).</td></tr><tr><th scope="row">Mercedes-Benz</th><td class="ct"><b>57</b><small>57 engine &amp; transmission</small></td><td class="mn">Many modules; OBDLink says its adapters read them quickly.</td></tr><tr><th scope="row">Tesla</th><td class="ct">&#8212;</td><td class="mn">Not supported.</td></tr></tbody></table></div>
+<p>The OBDLink MX+ works with Bell&#8217;s OBD on Android and PC, not on iPhone. On iPhone, Vgate says the vLinker MC+ reaches the same networks; I haven&#8217;t tested one with Bell&#8217;s OBD yet.</p>
+<p>These counts were made with version 3.1.2 of the Android beta. The current Android beta and the Windows app from the Microsoft Store explain more codes for some makes.</p>
+<p>Whether the brakes, airbag and transmission computers answer depends on the car and the adapter. &#8220;What to know&#8221; in the table lists every limit I know of. A code with no manufacturer meaning still shows, with its system and a plain-English note. Manufacturer meanings come from my own list plus the open-source <a href="https://github.com/Wal33D/dtc-database" target="_blank" rel="noopener">dtc-database</a> (MIT license). Some manufacturer readings, such as the Ford extra values and the tire pressures, use data from <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a> (CC BY-SA 4.0): <a href="maker-readings.html">every manufacturer reading and its sources</a>.</p>
+</div>
+</details>
+<details class="fold">
+<summary>Pairing on a PC, older adapters and USB cables</summary>
+<div class="fold-in">
+<ul>
+<li><strong>Classic Bluetooth on a PC.</strong> Pair it in Windows Settings first. The app then finds it. Any classic Bluetooth adapter works on Android and PC only.</li>
+<li><strong>Bluetooth LE on a PC.</strong> No pairing needed: the app looks for it nearby. If it isn&#8217;t found, pair it in Windows Settings and try again.</li>
+<li><strong>Older &#8220;Bluetooth 3.0&#8221; versions of cheap adapters.</strong> These don&#8217;t work with iPhone.</li>
+<li><strong>USB cables and pro tools.</strong> The Android and Windows apps also take a USB cable adapter. The Windows app takes a professional J2534 pass-thru tool too (install its maker&#8217;s driver first).</li>
+<li><strong>CSS Electronics CANsub.</strong> The Android and Windows apps both list it. I haven&#8217;t been able to test that on a real unit yet.</li>
+</ul>
+</div>
+</details>
+<details class="fold" id="photos">
+<summary>See the adapters, and how the first drive went</summary>
+<div class="fold-in">
+<h3>My Vgate Wi-Fi test unit</h3>
+<p>These are photos of my own test unit, not stock pictures: the front, the face with its status lights, and the 16-pin plug that goes into the car. This used test unit is not the giveaway prize: the adapter I&#8217;m giving away is a new Vgate iCar Pro, still sealed in its box. <a href="giveaway.html">Giveaway rules</a>.</p>
+<div class="shots">
+<img src="img/vgate-wifi-front.webp" width="720" height="540" loading="lazy" alt="Front of a black Vgate OBD-II adapter with an orange band">
+<img src="img/vgate-wifi-face.webp" width="720" height="540" loading="lazy" alt="Face of the Vgate adapter: Wi-Fi, car and battery lights, a power button, and the words Supports all OBDII protocols">
+<img src="img/vgate-wifi-plug.webp" width="720" height="540" loading="lazy" alt="The adapter's 16-pin OBD-II plug">
+</div>
 
-    <h3>The two iCar Pro adapters Vgate sent me.</h3>
-    <p>Vgate sent me these two iCar Pro Bluetooth adapters free of charge. This is my own photo from the day they arrived, December 16, 2026, both still sealed. I cleaned up the picture and put the boxes on a plain background. I&#8217;ve opened one to test with Bell&#8217;s OBD (it&#8217;s shown below). The other stays sealed: it&#8217;s the prize in the <a href="giveaway.html">giveaway</a>.</p>
-    <div class="shots one">
-      <img src="img/vgate-icar-pro-sealed.webp" width="720" height="540" loading="lazy" alt="Two sealed white Vgate iCar Pro boxes side by side">
-    </div>
-    <p>I say thank you to Vgate in this 40-second video (with captions). The sticker carrying one box&#8217;s own codes is blurred. The giveaway I mention is a free drawing; <a href="giveaway.html">the rules are here</a>.</p>
-    <video controls playsinline preload="none" poster="img/vgate-thanks-poster.webp" width="540" height="960" style="display:block;width:100%;max-width:300px;height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#000;margin:.6rem 0 1rem">
-      <source src="video/vgate-thanks.mp4" type="video/mp4">
-      <track kind="captions" src="video/vgate-thanks.vtt" srclang="en" label="English" default>
-      Your browser can&#8217;t play this video.
-    </video>
+<h3>The two iCar Pro adapters Vgate sent me</h3>
+<p>Vgate sent me these two iCar Pro Bluetooth adapters free of charge. This is my own photo from the day they arrived, December 16, 2026, both still sealed. I cleaned up the picture and put the boxes on a plain background. I&#8217;ve opened one to test with Bell&#8217;s OBD (it&#8217;s shown below). The other stays sealed: it&#8217;s the prize in the <a href="giveaway.html">giveaway</a>.</p>
+<div class="shots one">
+<img src="img/vgate-icar-pro-sealed.webp" width="720" height="540" loading="lazy" alt="Two sealed white Vgate iCar Pro boxes side by side">
+</div>
+<p>I say thank you to Vgate in this 40-second video (with captions). The sticker carrying one box&#8217;s own codes is blurred. The giveaway I mention is a free drawing; <a href="giveaway.html">the rules are here</a>.</p>
+<div class="clip"><video controls playsinline preload="none" poster="img/vgate-thanks-poster.webp" width="540" height="960" aria-label="Christopher Bell thanking Vgate for two iCar Pro adapters">
+<source src="video/vgate-thanks.mp4" type="video/mp4">
+<track kind="captions" src="video/vgate-thanks.vtt" srclang="en" label="English" default>
+Your browser can&#8217;t play this video.
+</video></div>
 
-    <h3 id="icar-pro-ble">The one I opened: an iCar Pro BLE.</h3>
-    <p>I opened one of the two on December 16, 2026. These are my own photos of it, cleaned up and put on a plain background: the face, the 16-pin plug, and the label on its box. The label names the version: iCar Pro BLE. (A sticker covers the end of that line. I cropped it out because it carries that box&#8217;s own codes.)</p>
-    <p>My first test was the same day, on a 2016 Ford Escape with the iPhone app. It connected in about 7 seconds, read the engine&#8217;s codes and live readings, and 8 of the car&#8217;s computers answered the full health report. While driving, about 1 live reading in 40 came back as an error, and once the readings stopped for about five seconds before the app recovered. I don&#8217;t know yet whether that was the adapter, how it was seated in the plug, or the car. I&#8217;ll update this when I do.</p>
-    <div class="shots">
-      <img src="img/vgate-icar-pro-ble-face.webp" width="720" height="540" loading="lazy" alt="Face of the black Vgate adapter, with iCar Pro and OBDII Diagnostic Interface in gold letters">
-      <img src="img/vgate-icar-pro-ble-plug.webp" width="720" height="540" loading="lazy" alt="The iCar Pro adapter's 16-pin OBD-II plug">
-      <img src="img/vgate-icar-pro-ble-label.webp" width="720" height="540" loading="lazy" alt="Label on the box: iCar Pro BLE, Designed and Assembled by Vgate, FCC ID 2A45F-CV235">
-    </div>
-    <p>I open the box in this 50-second video (with captions). The giveaway I mention is a free drawing: you enter by emailing me what you think of Bell&#8217;s OBD, and trying the free web demo counts too. <a href="giveaway.html">The rules are here</a>.</p>
-    <video controls playsinline preload="none" poster="img/vgate-unboxing-poster.webp" width="540" height="960" style="display:block;width:100%;max-width:300px;height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#000;margin:.6rem 0 1rem">
-      <source src="video/vgate-unboxing.mp4" type="video/mp4">
-      <track kind="captions" src="video/vgate-unboxing.vtt" srclang="en" label="English" default>
-      Your browser can&#8217;t play this video.
-    </video>
-      </div>
-    </details>
+<h3 id="icar-pro-ble">The one I opened: an iCar Pro BLE</h3>
+<p>I opened one of the two on December 16, 2026. These are my own photos of it, cleaned up and put on a plain background: the face, the 16-pin plug, and the label on its box. The label names the version: iCar Pro BLE. (A sticker covers the end of that line. I cropped it out because it carries that box&#8217;s own codes.)</p>
+<p>My first test was the same day, on a 2016 Ford Escape with the iPhone app. It connected in about 7 seconds, read the engine&#8217;s codes and live readings, and 8 of the car&#8217;s computers answered the full health report. While driving, about 1 live reading in 40 came back as an error, and once the readings stopped for about five seconds before the app recovered. I don&#8217;t know yet whether that was the adapter, how it was seated in the plug, or the car. I&#8217;ll update this when I do.</p>
+<div class="shots">
+<img src="img/vgate-icar-pro-ble-face.webp" width="720" height="540" loading="lazy" alt="Face of the black Vgate adapter, with iCar Pro and OBDII Diagnostic Interface in gold letters">
+<img src="img/vgate-icar-pro-ble-plug.webp" width="720" height="540" loading="lazy" alt="The iCar Pro adapter's 16-pin OBD-II plug">
+<img src="img/vgate-icar-pro-ble-label.webp" width="720" height="540" loading="lazy" alt="Label on the box: iCar Pro BLE, Designed and Assembled by Vgate, FCC ID 2A45F-CV235">
+</div>
+<p>I open the box in this 50-second video (with captions). The giveaway I mention is a free drawing: you enter by emailing me what you think of Bell&#8217;s OBD, and trying the free web demo counts too. <a href="giveaway.html">The rules are here</a>.</p>
+<div class="clip"><video controls playsinline preload="none" poster="img/vgate-unboxing-poster.webp" width="540" height="960" aria-label="Christopher Bell opening the iCar Pro box">
+<source src="video/vgate-unboxing.mp4" type="video/mp4">
+<track kind="captions" src="video/vgate-unboxing.vtt" srclang="en" label="English" default>
+Your browser can&#8217;t play this video.
+</video></div>
+</div>
+</details>
 
-    <div class="note">Questions? Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</div>
-  </div>
+<p id="ask">Questions? Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</p>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Christopher A Bell</span>
-    <nav>
-      <a href="guides.html">Guides</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html" aria-current="page">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
-
+</div>
 <script>
 (function(){
-  // A visitor picks a device and a make. The first card is the adapter I've tested (Vgate iCar Pro BLE);
+  // A visitor picks a device and a make. The first one is the adapter I've tested (Vgate iCar Pro BLE);
   // the second is the one that may reach more on that make, from the same per-make advice as the apps
   // (shopping.dart / Shopping.swift). The apps open this page as adapter.html?pick=<slug>&car=<make>:
   // then the app's pick comes first, because the visitor's own adapter already fell short.
@@ -435,15 +377,15 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
   function listFor(k){return GEAR.filter(function(x){return fordish(k)||!x.fordOnly;});}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function amazon(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q).replace(/%20/g,'+')+'&tag=bellsobd-20';}
-  // Skip the tier or connection tag when the highlight tag already says it ("Budget Bluetooth LE").
+  // Skip the tier or connection when the highlight already says it ("Budget Bluetooth LE").
   function has(t,w){return t.toLowerCase().indexOf(w.toLowerCase())>=0;}
-  // The green badge only names the devices I tested on: an Android visitor doesn't get one.
+  // This line only names the devices I tested on: an Android visitor is told I haven't checked it there.
   function testTag(g){
-    if(!g.tested)return '<span class="tag">'+esc(g.tag||'Not yet tested by me')+'</span>';
-    if(dev()==='android')return '<span class="tag">Not checked on Android yet</span>';
-    return '<span class="tag tested">'+(dev()==='iphone'?'Tested by me on iPhone':dev()==='windows'?'Tested by me on a Windows PC':esc(g.tt))+'</span>';
+    if(!g.tested)return esc(g.tag||'Not yet tested by me');
+    if(dev()==='android')return 'Not checked on Android yet';
+    return dev()==='iphone'?'Tested by me on iPhone':dev()==='windows'?'Tested by me on a Windows PC':esc(g.tt);
   }
-  function tags(g,best,k){var b=best?(k==='mazda'&&g.bm||g.best):'';return '<div class="tags">'+testTag(g)+(best?'<span class="tag best">'+esc(b)+'</span>':'')+(has(b,g.tier)?'':'<span class="tag">'+esc(g.tier)+'</span>')+(has(b,g.conn)?'':'<span class="tag">'+esc(g.conn)+'</span>')+'</div>';}
+  function tags(g,best,k){var b=best?(k==='mazda'&&g.bm||g.best):'';var r=[g.tier,g.conn].filter(function(t){return !has(b,t);});return '<p class="tags">'+testTag(g)+'.'+(b?' '+esc(b)+'.':'')+(r.length?' '+esc(r.join(', '))+'.':'')+'</p>';}
   function works(g){
     if(g.w)return esc(g.tested&&dev()==='android'?'Not checked by me on Android yet. I’ve used it on iPhone and a Windows PC, and Vgate lists it for Android.':g.w);
     return 'Should work with Bell’s OBD on <b>'+esc(g.on)+'</b>. Not yet tested by me: from the maker’s specifications.';
@@ -497,21 +439,21 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
   }
 
   var VG='Vgate gave me free adapters for testing and my giveaway. They don’t pay me or choose my picks.';
-  function vg(x){return /^(vgate|vlinker)/.test(x.id)?'<p class="fine">'+esc(VG)+'</p>':'';}
-  var TESLA='Bell’s OBD can’t read Teslas. Even ones with an OBD-style plug don’t answer the standard requests the app uses, and Tesla’s diagnostics only work with Tesla’s own tools. There’s no adapter I can recommend for a Tesla, so please don’t buy one for this app.';
+  function vg(x){return /^(vgate|vlinker)/.test(x.id)?'<p>'+esc(VG)+'</p>':'';}
+  var TESLA='Bell’s OBD can’t read Teslas. Even ones with an OBD-style plug don’t answer the standard requests the app uses. There’s no adapter I can recommend for a Tesla, so please don’t buy one for this app.';
   function price(g){
     if(!g.p)return '<p class="price">No maker’s own price: several no-name sellers make these.</p>';
     return '<p class="price">Price in <a href="'+esc(g.src)+'" target="_blank" rel="noopener">'+esc(g.shop)+'</a>: <b>'+esc(g.p)+'</b> on '+PRICED+'. Other stores set their own prices.</p>';
   }
-  function buy(g,big){
-    if(fits(g))return '<a class="buy'+(big?'':' soft')+'" href="'+esc(g.u||amazon(g.q))+'" target="_blank" rel="sponsored noopener">'+(big?'View '+esc(g.n)+' on Amazon →':'View on Amazon →')+'</a>';
+  function buy(g){
+    if(fits(g))return '<p><a class="buy" href="'+esc(g.u||amazon(g.q))+'" target="_blank" rel="sponsored noopener">View '+esc(g.n)+' on Amazon</a></p>';
     if(!dev())return '<p class="nolink">It doesn’t suit every phone and PC. <a href="#dev">Choose yours</a> to see if it fits.</p>';
     return '<p class="nolink">'+(dev()==='iphone'?'No link here: it doesn’t work with Bell’s OBD on iPhone.':'No link here: I haven’t confirmed that it works on a Windows PC.')+'</p>';
   }
   function cards(k,pick){
     return listFor(k).map(function(x){
-      return '<div id="g-'+x.id+'" class="gear'+(x.id===pick?' is-pick':'')+'"><div class="gear-name">'+esc(x.n)+'</div>'+tags(x,true,k)+price(x)+
-        '<p class="detail">'+esc(desc(x,k))+worksOn(x)+'</p>'+vg(x)+buy(x)+'</div>';
+      return '<div id="g-'+x.id+'" class="gear'+(x.id===pick?' is-pick':'')+'"><h3>'+esc(x.n)+'</h3>'+tags(x,true,k)+price(x)+
+        '<p>'+esc(desc(x,k))+worksOn(x)+'</p>'+vg(x)+buy(x)+'</div>';
     }).join('');
   }
 
@@ -544,18 +486,17 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
     }[k]||(k?'By the makers’ specifications, a pricier one reads the same systems on '+(s==='Isuzu'?'an ':'a ')+s+'.':'');
     return '<p class="short">'+(dev()==='android'?'Start with the low-cost Vgate iCar Pro. I haven’t checked it on Android yet.':'Start with the low-cost Vgate iCar Pro: it’s the one I’ve tested.')+(more?' '+esc(more):'')+'</p>';
   }
-  // An iPhone visitor needs the app from me first, so an adapter isn't bought for nothing.
-  function betaNote(){return dev()==='iphone'?'<p><strong>Get the app before the adapter.</strong> The iPhone app is a private beta. <a href="download.html#iphone">Ask me for it by email</a> first.</p>':'';}
+  // An iPhone visitor can't get the app yet, so an adapter isn't bought for nothing.
+  function betaNote(){return dev()==='iphone'?'<div class="caution" role="note"><p><strong>Wait for the app before you buy an adapter.</strong> The iPhone app is <a href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. I’m waiting on Apple and don’t have a date yet.</p></div>':'';}
   function first(k){
     var g=gear('vgate-ble');
-    return '<section class="rec"><div class="rec-for">'+(dev()==='android'?'Where I’d start':'Tested by me')+'</div>'+
-      '<div class="gear-name">'+esc(g.n)+'</div>'+tags(g,false,k)+price(g)+
-      '<p class="why">'+esc(did(k))+'</p>'+
-      (dev()==='iphone'?'':'<p class="works">'+(dev()==='windows'?'On a Windows PC, my results so far are from one car, a 2010 Honda Civic.':works(g))+'</p>')+
-      '<details class="more"><summary>More from my tests</summary><p class="detail">'+esc(desc(g,k).split(' On the Amazon page')[0])+' <a href="#tested">Every car I have results for</a>.</p></details>'+
+    return '<section class="rec"><h2>'+(dev()==='android'?'Where I’d start: ':'')+esc(g.n)+'</h2>'+tags(g,false,k)+price(g)+
+      '<p>'+esc(did(k))+'</p>'+
+      (dev()==='iphone'?'':'<p>'+(dev()==='windows'?'On a Windows PC, my results so far are from one car, a 2010 Honda Civic.':works(g))+'</p>')+
+      '<details class="more"><summary>More from my tests</summary><p>'+esc(desc(g,k).split(' On the Amazon page')[0])+' <a href="#tested">Every car I have results for</a>.</p></details>'+
       vg(g)+
-      '<p class="why">On the Amazon page, pick the BLE 4.0 version. The Bluetooth 3.0 one doesn’t work with iPhone.</p>'+
-      buy(g,true)+'</section>';
+      '<p>On the Amazon page, pick the BLE 4.0 version. The Bluetooth 3.0 one doesn’t work with iPhone.</p>'+
+      buy(g)+'</section>';
   }
   // Makes where the second adapter's extra reach is the point; on the rest it is speed.
   var REACH={ford:1,mazda:1,gm:1,jaguarLandRover:1,bmw:1,toyota:1,other:1,saab:1,isuzu:1};
@@ -575,46 +516,57 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
   }
   function second(k){
     var a=advice(k),g=forDevice(a[0]),s=k==='other'?'your car':makeRow(k)[2];
-    return '<section class="rec second"><div class="rec-for">'+(REACH[k]?'May reach more':'May be faster')+'</div>'+
-      '<div class="gear-name">'+esc(g.n)+'</div>'+tags(g,false,k)+price(g)+
-      '<p class="why">'+reason(k,g)+(g.id!==a[0]&&a[0]==='obdlink-cx'?' On a PC it’s the MX+, because OBDLink doesn’t list Windows for its cheaper CX.':'')+'</p>'+
-      '<p class="works">'+works(g)+'</p>'+
-      '<details class="more"><summary>More about this one'+(k==='other'?'':' and '+esc(s))+'</summary><p class="detail">'+esc(a[1])+'</p><p class="detail">'+esc(desc(g,k))+' <a href="#by-make">What the app reads on each make</a>.</p></details>'+
-      vg(g)+buy(g,true)+'</section>';
+    return '<section class="rec second"><h2>'+(REACH[k]?'May reach more':'May be faster')+': '+esc(g.n)+'</h2>'+tags(g,false,k)+price(g)+
+      '<p>'+reason(k,g)+(g.id!==a[0]&&a[0]==='obdlink-cx'?' On a PC it’s the MX+, because OBDLink doesn’t list Windows for its cheaper CX.':'')+'</p>'+
+      '<p>'+works(g)+'</p>'+
+      '<details class="more"><summary>More about this one'+(k==='other'?'':' and '+esc(s))+'</summary><p>'+esc(a[1])+'</p><p>'+esc(desc(g,k))+' <a href="#by-make">What the app reads on each make</a>.</p></details>'+
+      vg(g)+buy(g)+'</section>';
   }
   function under(k){
     var h='';
     if(fromApp)h='';
-    else if(k==='volvo')h+='<details class="fold"><summary>What Bell’s OBD can and can’t read on a Volvo</summary><div class="fold-in"><p class="detail">'+esc(advice(k)[1])+'</p><p class="detail">Another low-cost choice that I haven’t tested: the <a href="#g-veepeak">Veepeak OBDCheck BLE+</a>.</p></div></details>';
-    else if(!dev())h+='<p class="under"><a href="#dev">Choose your phone or PC</a> above, and I’ll also show the adapter that may reach more.</p>';
-    else if(!k){var w=forDevice('mx-plus');h+='<p class="under">Want the widest coverage? By its maker’s specifications, that’s the <a href="#g-'+w.id+'">'+esc(w.n)+'</a>. I haven’t tested it yet. Choose the make above to see if your car needs it.</p>';}
-    if(dev()==='android')h+='<p class="under">Seen working with the Android app so far, in test logs: a vLinker FS USB cable on a 2007 Ford F-150, and a no-name Bluetooth adapter on a Toyota diesel. <a href="#tested">What happened</a>.</p>';
-    return h+'<p class="under"><strong>If the airbag or ABS computer doesn’t answer,</strong> it hasn’t been checked. That doesn’t mean it’s fine.</p>';
+    else if(k==='volvo')h+='<details class="fold"><summary>What Bell’s OBD can and can’t read on a Volvo</summary><div class="fold-in"><p>'+esc(advice(k)[1])+'</p><p>Another low-cost choice that I haven’t tested: the <a href="#g-veepeak">Veepeak OBDCheck BLE+</a>.</p></div></details>';
+    else if(!dev())h+='<p><a href="#dev">Choose your phone or PC</a> above, and I’ll also show the adapter that may reach more.</p>';
+    else if(!k){var w=forDevice('mx-plus');h+='<p>Want the widest coverage? By its maker’s specifications, that’s the <a href="#g-'+w.id+'">'+esc(w.n)+'</a>. I haven’t tested it yet. Choose the make above to see if your car needs it.</p>';}
+    if(dev()==='android')h+='<p>Seen working with the Android app so far, in test logs: a vLinker FS USB cable on a 2007 Ford F-150, and a no-name Bluetooth adapter on a Toyota diesel. <a href="#tested">What happened</a>.</p>';
+    return h+'<p><strong>If the airbag or ABS computer doesn’t answer,</strong> it hasn’t been checked. That doesn’t mean it’s fine.</p>';
   }
   // From the app: the adapter it named (it knows the connected one), or this make's pick, comes first.
   function appCard(k){
     var kk=k||'other',a=advice(kk),named=forced&&k===car,g=forDevice(named?forced.id:a[0]),same=named?forced.id===a[0]:true;
-    return '<section class="rec"><div class="rec-for">'+(!same?'The adapter the app pointed to':kk!=='other'?'Recommended for your '+esc(makeRow(kk)[2]):'Widest coverage, by the maker’s specifications')+'</div>'+
-      '<div class="gear-name">'+esc(g.n)+'</div>'+tags(g,kk!=='other',k)+price(g)+
-      '<p class="why">'+(same&&k!=='volvo'?reason(kk,g):esc(desc(g,k)))+(g.id!==(named?forced.id:a[0])&&dev()==='windows'?' On a PC it’s the MX+, because OBDLink doesn’t list Windows for its cheaper CX.':'')+'</p>'+
-      (same?'<p class="works">'+works(g)+'</p><details class="more"><summary>More about this one'+(kk==='other'?'':' and '+esc(makeRow(kk)[2]))+'</summary><p class="detail">'+esc(a[1])+'</p>'+(k==='volvo'?'':'<p class="detail">'+esc(desc(g,k))+'</p>')+'</details>':'<p class="works">'+works(g)+'</p>')+
-      vg(g)+buy(g,true)+'</section>'+
-      (g.id==='vgate-ble'?'':'<p class="under">The low-cost one I’ve tested is the <a href="#g-vgate-ble">Vgate iCar Pro</a>. If that’s the one you have, another like it won’t reach more.</p>');
+    return '<section class="rec"><h2>'+(!same?'The adapter the app pointed to':kk!=='other'?'Recommended for your '+esc(makeRow(kk)[2]):'Widest coverage, by the maker’s specifications')+': '+esc(g.n)+'</h2>'+tags(g,kk!=='other',k)+price(g)+
+      '<p>'+(same&&k!=='volvo'?reason(kk,g):esc(desc(g,k)))+(g.id!==(named?forced.id:a[0])&&dev()==='windows'?' On a PC it’s the MX+, because OBDLink doesn’t list Windows for its cheaper CX.':'')+'</p>'+
+      (same?'<p>'+works(g)+'</p><details class="more"><summary>More about this one'+(kk==='other'?'':' and '+esc(makeRow(kk)[2]))+'</summary><p>'+esc(a[1])+'</p>'+(k==='volvo'?'':'<p>'+esc(desc(g,k))+'</p>')+'</details>':'<p>'+works(g)+'</p>')+
+      vg(g)+buy(g)+'</section>'+
+      (g.id==='vgate-ble'?'':'<p>The low-cost one I’ve tested is the <a href="#g-vgate-ble">Vgate iCar Pro</a>. If that’s the one you have, another like it won’t reach more.</p>');
+  }
+  // An adapter's name links to its entry in the list. The list depends on the make, so a name with no entry
+  // is plain text until there is one.
+  function links(){
+    document.querySelectorAll('a[href^="#g-"],a[data-href]').forEach(function(a){
+      var h=a.getAttribute('data-href')||a.getAttribute('href');
+      if(document.getElementById(h.slice(1))){a.setAttribute('href',h);a.removeAttribute('data-href');}
+      else{a.setAttribute('data-href',h);a.removeAttribute('href');}
+    });
   }
   function render(){
     var k=sel.value,rec=document.getElementById('rec'),list=document.getElementById('list');
-    // The list of every make's pick is for before a make is chosen; after, the cards above say it.
+    // The list of every make's pick is for before a make is chosen; after, the text above says it.
     var bm=document.getElementById('bymake'); if(bm) bm.hidden=!!k;
     if(list)list.hidden=k==='tesla';
+    // No adapter reads a Tesla, so these two tables don't apply.
+    ['by-device','by-make'].forEach(function(id){var t=document.getElementById(id);if(t)t.hidden=k==='tesla';});
     if(k==='tesla'){
-      rec.innerHTML='<section class="rec"><div class="rec-for">Tesla</div><div class="gear-name">Teslas aren’t supported</div><p class="why" style="margin-top:10px">'+esc(TESLA)+'</p><p class="detail">Hybrids and plug-in hybrids from other makers have a gas engine and a standard OBD-II port, so they work.</p></section>';
+      rec.innerHTML='<section class="rec"><h2>Teslas aren’t supported</h2><p>'+esc(TESLA)+'</p><p>Hybrids and plug-in hybrids from other makers have a gas engine and a standard OBD-II port, so they work.</p></section>';
       document.getElementById('all').innerHTML='';
+      links();
       return;
     }
     if(fromApp)rec.innerHTML=appCard(k)+under(k);
-    else rec.innerHTML=shortAnswer(k)+betaNote()+first(k)+(k&&k!=='volvo'&&dev()?second(k):'')+under(k);
+    else rec.innerHTML=betaNote()+shortAnswer(k)+first(k)+(k&&k!=='volvo'&&dev()?second(k):'')+under(k);
     var pick=fromApp?forDevice(forced&&k===car?forced.id:advice(k||'other')[0]).id:'vgate-ble';
     document.getElementById('all').innerHTML=cards(k,pick);
+    links();
   }
   sel.onchange=selDev.onchange=function(){
     // Kept in the address, so a reload or a shared link shows the same answer. from=site: not opened by the app.

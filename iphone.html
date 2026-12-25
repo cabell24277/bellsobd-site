@@ -9,12 +9,12 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>iPhone private beta · Bell's OBD</title>
-<meta name="description" content="The Bell's OBD iPhone app is in private beta. Email me for instructions.">
+<title>iPhone app: coming to TestFlight · Bell's OBD</title>
+<meta name="description" content="The Bell's OBD iPhone app is moving to TestFlight, Apple's own app for trying apps that aren't in the App Store yet. No date yet. When it's ready, the link will be here.">
 <link rel="canonical" href="https://bellsobd.com/iphone.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="iPhone private beta · Bell's OBD">
-<meta property="og:description" content="The Bell's OBD iPhone app is in private beta. Email me for instructions.">
+<meta property="og:title" content="iPhone app: coming to TestFlight · Bell's OBD">
+<meta property="og:description" content="The Bell's OBD iPhone app is moving to TestFlight, Apple's own app for trying apps that aren't in the App Store yet. No date yet. When it's ready, the link will be here.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/iphone.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-home.png">
@@ -42,7 +42,7 @@
     --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
   .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
   header{border-bottom:1px solid var(--line);background:var(--surface)}
   header .wrap{max-width:1040px;display:flex;align-items:center;gap:14px;padding-block:14px}
@@ -77,6 +77,8 @@
   .fix dd{margin:4px 0 0}
   .cta{display:inline-block;background:var(--accent-fill);color:var(--bg);font-weight:600;text-decoration:none;border-radius:12px;padding:11px 18px;margin:4px 0 8px}
   .cta:hover{filter:brightness(1.05)}
+  .ctas{display:flex;flex-wrap:wrap;gap:4px 10px}
+  .cta2{background:var(--surface);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
   code{font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
   header.site{position:relative}
   header.site nav.top{margin-left:auto;display:flex;gap:20px;font-size:.95rem;font-weight:500}
@@ -98,6 +100,7 @@
   .skip:focus{left:0}
   footer nav a{display:inline-block;padding-block:2px}
 </style>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -125,12 +128,13 @@
       <nav aria-label="All pages">
       <a href="/">Home</a>
       <a href="inspection.html">Used-car check</a>
+      <a href="sellers.html">Selling a car?</a>
       <a href="sample-report.html">Sample report</a>
       <a href="demo.html">Demo</a>
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
       <a href="download.html">Download</a>
-      <a href="iphone.html" aria-current="page">iPhone beta</a>
+      <a href="iphone.html" aria-current="page">iPhone app</a>
       <a href="pricing.html">Pricing</a>
       <a href="features.html">Features</a>
       <a href="faq.html">Questions</a>
@@ -142,24 +146,24 @@
 
 <main id="main">
   <div class="wrap">
-    <h1>Bell's OBD on your iPhone.</h1>
+    <h1>The iPhone app is moving to TestFlight</h1>
     <p class="updated">Updated December 25, 2026</p>
 
-    <p class="lead">The iPhone app is a private beta. It isn&#8217;t on the App Store yet, and the app file isn&#8217;t posted anywhere to download. Email <a href="mailto:support@bellsobd.com?subject=iPhone">support@bellsobd.com</a> and I&#8217;ll send the newest build and the install steps myself.</p>
-    <p><a class="cta" href="mailto:support@bellsobd.com?subject=iPhone%20beta&amp;body=iPhone%20model%3A%20%0AiOS%20version%3A%20%0AComputer%20(Windows%20PC%20or%20Mac)%3A%20%0A">Email me for the beta</a><br>Tell me your iPhone model, iOS version and computer.</p>
-    <p><strong>Want to see it now?</strong> The <a href="demo.html">demo</a> runs in any browser, iPhone included. Have an Android phone or a Windows PC too? Those apps are on the <a href="download.html">download page</a> and install in about a minute. (The Windows app is in the United States only.)</p>
+    <p class="lead">TestFlight is Apple&#8217;s own app for trying apps that aren&#8217;t in the App Store yet. You won&#8217;t need a computer, a cable or a weekly reinstall.</p>
+    <p>I&#8217;ve applied for my Apple developer account and I&#8217;m waiting on approval. After that, Apple also has to review the first build, so I don&#8217;t have a date yet. When it&#8217;s ready, the link will be right here. I&#8217;ve stopped sending the app by email in the meantime.</p>
+    <p>You can use the demo in your browser, and read a sample report, on your iPhone today.</p>
+    <p class="ctas"><a class="cta" href="demo.html#check">Try the demo</a> <a class="cta cta2" href="sample-report.html">Read a sample report</a></p>
+    <p><strong>Have an Android phone or a Windows PC too?</strong> Those apps are on the <a href="download.html">download page</a> and install in about a minute. (The Windows app is in the United States only.)</p>
 
-    <h2 id="before-you-ask">What it takes.</h2>
+    <h2 id="before-you-ask">What you&#8217;ll need.</h2>
     <ul>
       <li><strong>An iPhone</strong> with iOS 16 or newer.</li>
-      <li><strong>A Windows PC or Mac,</strong> and a cable that connects your iPhone to it.</li>
-      <li><strong>An OBD-II adapter,</strong> sold separately. On iPhone, it must be Bluetooth LE or Wi-Fi. Classic Bluetooth adapters, such as the OBDLink MX+ and the Bluetooth 3.0 versions of cheap adapters, won&#8217;t connect to Bell&#8217;s OBD. <a href="adapter.html">Which adapter to get</a></li>
-      <li><strong>About 15 minutes the first time.</strong> You install it with Sideloadly, a free program from another company. It asks for your Apple ID password so Apple can sign the app. I never see it.</li>
-      <li><strong>A quick reinstall every 7 days.</strong> With a free Apple ID, that&#8217;s how long Apple lets an app you install yourself run. You do it from your computer, and it takes a minute or two.</li>
+      <li><strong>An OBD-II adapter,</strong> sold separately. On iPhone, it must be Bluetooth LE or Wi-Fi. Classic Bluetooth adapters, such as the OBDLink MX+ and the Bluetooth 3.0 versions of cheap adapters, won&#8217;t connect to Bell&#8217;s OBD. <a href="adapter.html">Which adapter to get</a>. Wait for the app before you buy one just for your iPhone.</li>
     </ul>
 
     <h2 id="getting-new-versions">Already have the iPhone app?</h2>
-    <p><strong>Please keep it up to date.</strong> I work on Bell&#8217;s OBD every day to fix bugs, so new builds come out often. The iPhone app can&#8217;t update itself during the private beta. I&#8217;ll email you when there&#8217;s a new build. You can also <a href="mailto:support@bellsobd.com?subject=iPhone">email me</a> any time for the newest one. Your 7-day reinstall is a good time to ask.</p>
+    <p>You can keep using and reinstalling the copy you have. New versions will come through TestFlight.</p>
+    <p>Keep the app file I emailed you: you need it for each 7-day reinstall. If a reinstall gives you trouble, email <a href="mailto:support@bellsobd.com?subject=iPhone">support@bellsobd.com</a> and I&#8217;ll help.</p>
 
     <p class="updated" style="margin-top:28px">iPhone and App Store are trademarks of Apple Inc. Bell's OBD isn't affiliated with Apple.</p>
   </div>
@@ -170,7 +174,7 @@
     <span>© 2026 Christopher A Bell</span>
     <nav>
       <a href="guides.html">Guides</a>
-      <a href="iphone.html" aria-current="page">iPhone beta</a>
+      <a href="iphone.html" aria-current="page">iPhone app</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Use</a>
       <a href="mailto:support@bellsobd.com">Support</a>

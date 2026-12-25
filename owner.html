@@ -8,69 +8,64 @@
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashboard — Bell's OBD</title>
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="fonts/fonts.css">
 <!-- The owner's private dashboard. It is not linked from any page and is kept out of search.
      The page holds no numbers: it shows them only after GitHub confirms that the key pasted
      here belongs to an allowed account, and the key is sent nowhere but api.github.com. -->
 <style>
+  /* The site's typeface and colors (new-look.css), written out here so a change to that file can't upset the tables below. */
+  @font-face{font-family:"Andada Pro";src:url(fonts/andada-pro-latin-wght-normal.woff2) format("woff2");font-weight:400 840;font-display:swap}
   :root{
-    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
-    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
-    --accent:#cf7718; --accent-ink:#8a4b08; --accent-fill:#a85c0c; --track:#f5e4d1;
-    --good:#177a43; --danger:#cf3a31;
-    --display:"Space Grotesk",system-ui,sans-serif;
-    --body:"Inter",system-ui,-apple-system,sans-serif;
+    --bg:#fff; --surface:#fff; --surface-2:#f0f0ee;
+    --fg:#1d1f21; --muted:#55595e; --line:#b9bcbf; --link:#16508f; --logo:#cf7718;
+    --accent:#cf7718; --accent-fill:#a85c0c; --track:#f5e4d1;
+    --good:#177a43; --danger:#a3341c; color-scheme:light dark;
   }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; --accent-fill:#eea648; --track:#493b2a;
-    --good:#43cf82; --danger:#f05a50; color-scheme:dark;
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#17191b; --surface:#17191b; --surface-2:#26292c;
+    --fg:#e6e6e3; --muted:#a9adb1; --line:#53575b; --link:#92bdf0; --logo:#eea648;
+    --accent:#eea648; --accent-fill:#eea648; --track:#493b2a;
+    --good:#43cf82; --danger:#f0937b;
   }}
-  :root[data-theme="dark"]{
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; --accent-fill:#eea648; --track:#493b2a;
-    --good:#43cf82; --danger:#f05a50; color-scheme:dark;
-  }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.5 "Andada Pro",Georgia,serif;font-variant-numeric:lining-nums;overflow-wrap:break-word}
   .wrap{max-width:860px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+  h1,h2,h3{font-weight:700;line-height:1.2;margin:0}
   p{margin:0}
-  a{color:var(--accent-ink)}
-  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.17em}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--logo);outline-offset:2px}
   /* Headings and notices that focus is moved to (after Unlock, Lock or a problem) */
   [tabindex="-1"]:focus{outline:none}
 
   /* header */
-  header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+  header.top{border-bottom:1px solid var(--line)}
   header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:14px}
+  .mark{width:30px;height:30px;flex:none}
   .titles{flex:1 1 220px;min-width:0}
   h1{font-size:1.35rem}
-  .when{color:var(--muted);font-size:.9rem;margin-top:2px}
+  .when{color:var(--muted);font-size:1rem;margin-top:2px}
   .actions{display:flex;gap:8px;flex:none}
-  button{font:inherit;font-weight:600;font-size:.95rem;border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;border:1px solid transparent;background:var(--accent-fill);color:var(--bg)}
-  button.quiet{background:var(--surface);color:var(--fg);border-color:var(--line)}
+  button{font:inherit;font-weight:600;font-size:1rem;border-radius:0;padding:9px 16px;min-height:44px;cursor:pointer;border:1px solid var(--link);background:var(--link);color:var(--bg)}
+  button.quiet{background:none;color:var(--link)}
   button:disabled,button[aria-disabled="true"]{opacity:.55;cursor:default}
 
   /* locked view */
   .gate{max-width:540px;margin:28px auto 48px}
   .gate .lead{font-size:1.02rem}
-  .gate .fine{color:var(--muted);font-size:.88rem;margin-top:6px}
+  .gate .fine{color:var(--muted);font-size:1rem;margin-top:6px}
   .keyrow{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
   .keyrow label.k{display:block;font-weight:600;margin-bottom:6px}
-  .keyrow input.k{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .keyrow input.k{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--muted);border-radius:0;background:var(--bg);color:var(--fg);font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
   .check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;cursor:pointer}
-  .check input{width:20px;height:20px;margin:0;accent-color:var(--accent-fill)}
+  .check input{width:20px;height:20px;margin:0;accent-color:var(--link)}
   .keyrow button{margin-top:6px;width:100%}
-  .msg{margin-top:12px;font-size:.95rem}
+  .msg{margin-top:12px;font-size:1rem}
   .msg:empty{display:none}
   .msg.bad{border-left:3px solid var(--danger);padding-left:10px}
   details.howto{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 16px}
@@ -80,7 +75,8 @@
   details.howto[open] summary::after{content:"\2212"}
   details.howto ol{margin:0 0 12px;padding-left:1.3em}
   details.howto li{margin:6px 0}
-  details.howto p{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  li::marker{font-variant-numeric:lining-nums proportional-nums}
+  details.howto p{color:var(--muted);font-size:1rem;margin:0 0 14px}
 
   /* dashboard */
   .dash{padding-bottom:48px}
@@ -96,35 +92,35 @@
   .meter{height:10px;border-radius:999px;background:var(--track);overflow:hidden;margin-top:12px}
   .meter span{display:block;height:100%;border-radius:999px;background:var(--accent-fill);min-width:0}
   .chips{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:12px}
-  .chip{background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:.9rem}
+  .chip{background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:1rem}
   .chip b{font-weight:650}
-  .note{color:var(--muted);font-size:.88rem;margin-top:10px}
+  .note{color:var(--muted);font-size:1rem;margin-top:10px}
   .cardhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
-  .cardhead .sub{color:var(--muted);font-size:.9rem}
+  .cardhead .sub{color:var(--muted);font-size:1rem}
   .changes{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
   .changes li{display:grid;grid-template-columns:4.2em 1fr;gap:10px;align-items:baseline;min-width:0}
-  .changes .d{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .changes .d{font-weight:700;text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
   .changes .t{min-width:0;overflow-wrap:anywhere}
   .more{margin-top:10px}
   .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
   .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
   .tile .n{font-weight:650;font-size:1.9rem;line-height:1.05;overflow-wrap:anywhere}
-  .tile .l{color:var(--fg);font-size:.88rem;margin-top:6px}
-  .tile .s{color:var(--muted);font-size:.8rem;margin-top:2px}
+  .tile .l{color:var(--fg);font-size:1rem;margin-top:6px}
+  .tile .s{color:var(--muted);font-size:1rem;margin-top:2px}
   .tile.lead{border-left:3px solid var(--accent)}
-  .jump{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:24px;font-size:.88rem}
+  .jump{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:24px;font-size:1rem}
   .jump a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--surface)}
   .sec{margin-top:30px;min-width:0}
   .sec h2{font-size:1.15rem;margin-bottom:10px}
   .sec>h2+.note{margin-top:0;margin-bottom:10px}
   .tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--line);border-radius:14px}
-  table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:1rem}
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-  thead th{color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;vertical-align:bottom}
+  thead th{color:var(--muted);font-weight:600;font-size:1rem;vertical-align:bottom}
   tbody th{font-weight:500;white-space:normal;min-width:10em;overflow-wrap:anywhere}
   thead th:first-child,tbody th{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
-  .num{text-align:right;font-variant-numeric:tabular-nums}
-  td.mine{color:var(--muted);font-size:.85rem}
+  .num{text-align:right;font-variant-numeric:lining-nums tabular-nums}
+  td.mine{color:var(--muted);font-size:1rem}
   td.none{color:var(--muted);white-space:normal}
   tbody tr:last-child>*{border-bottom:0}
   .sec h3.h3{font-size:1rem;margin:18px 0 8px}
@@ -132,19 +128,20 @@
   .note + .tablebox{margin-top:10px}
   table.tight tbody th{min-width:0;white-space:nowrap}
   @media (max-width:560px){
-    table{font-size:.86rem}
+    table{font-size:1rem}
     th,td{padding:8px 10px}
     tbody th{min-width:8.5em}
   }
-  .notes p{color:var(--muted);font-size:.88rem;margin-top:10px}
+  .notes p{color:var(--muted);font-size:1rem;margin-top:10px}
   .device{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-  .device span{color:var(--muted);font-size:.9rem}
+  .device span{color:var(--muted);font-size:1rem}
   @media (prefers-reduced-motion:reduce){.data{transition:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/></svg>
     <div class="titles">
       <h1>Bell's OBD dashboard</h1>
       <p class="when" id="when" role="status" aria-live="polite" hidden></p>

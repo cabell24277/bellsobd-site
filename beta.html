@@ -30,6 +30,7 @@
   .beta-later h2{font-size:clamp(1.3rem,3.4vw,1.7rem)}
   .beta-later ul{margin:14px 0 0;padding-left:20px;display:grid;gap:10px}
 </style>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,12 +59,13 @@
       <nav aria-label="All pages">
       <a href="/">Home</a>
       <a href="inspection.html">Used-car check</a>
+      <a href="sellers.html">Selling a car?</a>
       <a href="sample-report.html">Sample report</a>
       <a href="demo.html">Demo</a>
       <a href="adapter.html">Adapter</a>
       <a href="guides.html">Guides</a>
       <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
+      <a href="iphone.html">iPhone app</a>
       <a href="pricing.html">Pricing</a>
       <a href="features.html">Features</a>
       <a href="faq.html">Questions</a>
@@ -82,7 +84,7 @@
       <p>I&#8217;m looking for owners of all makes, models and years. You don&#8217;t need to be a mechanic. If you can plug in an adapter and tap &#8220;Check this car&#8221;, you can help. Then tell me how it went.</p>
     </div>
     <div class="cta-row">
-      <a class="btn-primary" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
+      <a class="btn-primary" href="download.html" data-iph="beta">Get the free app <span class="cta-sub">Android or Windows</span></a>
       <a class="btn-second" href="demo.html">Try the demo first</a>
     </div>
     <h2 class="vh beta-recruit">What you get and what I ask</h2>
@@ -91,8 +93,8 @@
         <h3>What you get</h3>
         <ul class="ticks">
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span>Every feature free, Pro included. Install during the beta and you keep them free forever.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span>Every new build, early and free</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span>A direct line to me. Your feedback shapes the app.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span>New Android builds early and free, as soon as I post them. Windows updates come through the Microsoft Store and can be a few versions behind.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg> <span>You can email me directly, and what you tell me helps decide what I fix.</span></li>
         </ul>
       </div>
       <div class="beta-col">
@@ -105,7 +107,7 @@
       </div>
     </div>
     <h2 class="vh">What testers said</h2>
-    <div class="quotes" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));max-width:52rem">
+    <div class="quotes" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));max-width:52rem">
       <figure class="quote">
         <blockquote><p>All works well. So far no issues.</p></blockquote>
         <figcaption><span class="qname">Android beta tester</span><span class="qtag">By email, December 2026. Quoted with permission.</span></figcaption>
@@ -126,8 +128,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
       <div class="prereq-body">
       <p><strong>A line or two is plenty.</strong> Tap <strong>Send feedback</strong> in the app, or email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>. Thank you for helping.</p>
-      <p><strong>On an iPhone?</strong> The iPhone app is a private beta. Email <a href="mailto:support@bellsobd.com?subject=iPhone">support@bellsobd.com</a> and I&#8217;ll send you the newest build and the install steps myself.</p>
-      <p><strong>Keep your app up to date.</strong> I work on Bell&#8217;s OBD every day, so new builds come out often. The Android beta tells you when there&#8217;s a new one. The Microsoft Store updates the Windows app. On iPhone, email me for the newest build.</p>
+      <p><strong>Keep your app up to date.</strong> I work on Bell&#8217;s OBD every day, so new builds come out often. The Android beta tells you when there&#8217;s a new one. The Microsoft Store updates the Windows app. On iPhone, new versions will come through TestFlight.</p>
       </div>
     </div>
     <div class="beta-recruit beta-later">
@@ -145,7 +146,7 @@
 <section class="next" aria-label="Where to go next">
   <div class="wrap">
     <div class="more-grid">
-      <a class="more" href="download.html"><strong>Get the free app</strong><span>Android from this site, with 1 to 3 warning screens the first time. Windows from the Microsoft Store, United States only. iPhone by email.</span></a>
+      <a class="more" href="download.html"><strong>Get the free app</strong><span>Android from this site, with 1 to 3 warning screens the first time. Windows from the Microsoft Store, United States only. iPhone: coming to TestFlight.</span></a>
       <a class="more" href="updates.html"><strong>What's new</strong><span>What changed in each build.</span></a>
     </div>
   </div>
@@ -167,10 +168,9 @@
       <a href="guides.html">Guides</a>
       <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
       <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
+      <a href="iphone.html">iPhone app</a>
       <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
       <a href="compare.html">How it compares</a>
       <a href="updates.html">What's new</a>

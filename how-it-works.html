@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How it works: a one-minute tour — Bell's OBD</title>
 <meta name="description" content="An animated walk-through of Bell's OBD: plug in the adapter, scan the car and read what each code means in plain English.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,125 +24,113 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
+<style>
+.tourframe{display:block;width:100%;max-width:384px;border:0;background:transparent;color-scheme:normal}
+#tour li{margin-bottom:.7em}
+/* On a phone the player lines up in the middle; on a wide screen it runs beside the words. */
+.tourwrap{display:flex;justify-content:center}
+@media (min-width:1040px){
+  #tour{display:flow-root;width:1012px}
+  #tour>:not(.tourwrap){max-width:600px}
+  .tourwrap{float:right;width:384px;margin-top:-26px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section id="tour">
-  <div class="wrap">
-    <div class="sec-head" style="max-width:52ch">
-      <span class="eyebrow">Watch how it works</span>
-      <h1>A one-minute tour.</h1>
-      <p>Plug in, scan, and read it in plain English. Here&#8217;s how it goes.</p>
-    </div>
-    <div class="tourwrap">
-      <iframe id="tourFrame" class="tourframe" src="tour.html" title="How Bell's OBD works, an animated walkthrough" loading="lazy" scrolling="no" style="height:1120px"></iframe>
-    </div>
-    <div class="sec-head" style="max-width:62ch;margin-top:28px">
-      <h2>The same thing, in five steps.</h2>
-      <ol class="hsteps">
-        <li><strong>Plug it in.</strong> An OBD-II adapter, sold separately, goes in the port under the dashboard on the driver&#8217;s side. No tools needed.</li>
-        <li><strong>Connect.</strong> Turn the key to On and open the app. It connects to the adapter over Bluetooth, Wi-Fi or USB, with no account. It reads the car&#8217;s VIN (vehicle ID number) and make, so what it shows fits your car.</li>
-        <li><strong>Run the scan.</strong> In about 30 seconds it checks the engine, transmission, ABS (anti-lock brakes), airbags and more. On some older models it takes up to 45 seconds longer. How far it reaches depends on the car and the adapter, and the app tells you what it can&#8217;t reach.</li>
-        <li><strong>Read it.</strong> You get a summary by system: a red flag where it found a problem, a green check where it didn&#8217;t. Open any code to see what it means, how urgent it is, whether it&#8217;s safe to keep driving and the most likely cause.</li>
-        <li><strong>Buying used?</strong> After a test drive, tap &#8220;Buying this car? Check it&#8221; and &#8220;Check this car&#8221;. You get a score, a verdict, questions for the seller and a PDF to save or send.</li>
-      </ol>
-      <p>The score isn&#8217;t a guarantee, and it never tells you to buy. A scan can&#8217;t see brakes, tires, rust, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.</p>
-      <p>There&#8217;s more when you want it: fuel mileage and engine health, oil-light resets, relearns after a repair, a smog-readiness check and a report for your mechanic.</p>
-      <p>The tour shows the iPhone app, which is a private beta: <a href="iphone.html">email me to join</a>. The Android and Windows apps look slightly different, and you can get those now.</p>
-    </div>
-    <div class="cta-row">
-      <a class="btn-primary" href="demo.html">Try the demo <span class="cta-sub">no car needed</span></a>
-      <a class="btn-second" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
-    </div>
-  </div>
-</section>
+<h1>How Bell&#8217;s OBD works: a <span class="nb">one-minute</span> tour</h1>
+<p>Plug in, scan, and read it in plain English. Here&#8217;s how it goes.</p>
 
-<section class="next" aria-label="Where to go next">
-  <div class="wrap">
-    <div class="more-grid">
-      <a class="more" href="inspection.html"><strong>Check a used car</strong><span>What the Pre-Purchase Report checks.</span></a>
-      <a class="more" href="features.html"><strong>Everything it does</strong><span>Codes from the engine, ABS, airbags and more, live data and recalls.</span></a>
-    </div>
-  </div>
+<div class="tourwrap">
+  <iframe id="tourFrame" class="tourframe" src="tour.html" title="How Bell's OBD works, an animated walkthrough" loading="lazy" scrolling="no" style="height:1120px"></iframe>
+</div>
+
+<p>The tour shows the iPhone app, which is <a href="iphone.html">coming to TestFlight</a>, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. The Android and Windows apps look slightly different, and you can get those now.</p>
+
+<h2>The same thing, in five steps</h2>
+<ol>
+  <li><strong>Plug it in.</strong> An OBD-II adapter, sold separately, goes in the port under the dashboard on the driver&#8217;s side. No tools needed.</li>
+  <li><strong>Connect.</strong> Turn the key to On and open the app. It connects to the adapter over Bluetooth, Wi-Fi or USB, with no account. It reads the car&#8217;s VIN (vehicle ID number) and make, so what it shows fits your car.</li>
+  <li><strong>Run the scan.</strong> In about 30 seconds it checks the engine, transmission, ABS (anti-lock brakes), airbags and more. On some older models it takes up to 45 seconds longer. How far it reaches depends on the car and the adapter. The app tells you what it knows it couldn&#8217;t reach. If airbags or ABS aren&#8217;t named in the results, treat them as unchecked.</li>
+  <li><strong>Read it.</strong> You get a summary by system: a red flag where it found a problem, a green check where it didn&#8217;t. Open any code to see what it means, how urgent it is, whether it&#8217;s safe to keep driving and the most likely cause.</li>
+  <li><strong>Buying used?</strong> After a test drive, tap &#8220;Buying this car? Check it&#8221; and &#8220;Check this car&#8221;. You get a score, a verdict, questions for the seller and a PDF to save or send.</li>
+</ol>
+<p>The score isn&#8217;t a guarantee, and it never tells you to buy. A scan can&#8217;t see brakes, tires, rust, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.</p>
+<p>There&#8217;s more when you want it: fuel mileage and engine health, oil-light resets, relearns after a repair, a smog-readiness check and a report for your mechanic.</p>
+
+<p class="get"><a class="button" href="demo.html">Try the demo</a> <a href="download.html">Get the free app</a></p>
+<p>The demo needs no car. The app you can get now is for Android or Windows.</p>
+<p>Next, see <a href="inspection.html">what the Pre-Purchase Report checks</a> on a used car, or <a href="features.html">everything the app does</a>: codes from the engine, ABS, airbags and more, live data and recalls.</p>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html" aria-current="page">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 <script>
 (function(){
   var f=document.getElementById('tourFrame');

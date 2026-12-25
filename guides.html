@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guides — Bell's OBD</title>
 <meta name="description" content="Plain-English guides: common trouble codes, dashboard warning lights, checking a used car, cleared codes, mileage, and reading codes on older cars.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,125 +24,124 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="new-look.css">
+<script src="site.js" defer></script>
+<style>
+ul.plain{list-style:none;padding-left:0}
+ul.plain li{margin-bottom:.8em}
+.codes th{width:9.5em}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html" aria-current="page">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html" aria-current="page">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html" aria-current="page">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section id="guides">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Guides</span>
-      <h1>Plain-English guides.</h1>
-      <p>Buying a car, or got a light on? Start here. Each guide says where its information comes from. A guide isn&#8217;t a diagnosis, so have a mechanic check anything that affects how the car drives.</p>
-    </div>
-    <h2 style="margin:28px 0 12px;font-size:1.25rem">Buying a used car?</h2>
-    <div class="more-grid">
-      <a class="more" href="guide-check-used-car.html"><strong>How to check a used car before you buy</strong><span>Eight checks, with sources, and a printable checklist.</span></a>
-      <a class="more" href="scan-vs-history-vs-mechanic.html"><strong>Scan, history report or mechanic?</strong><span>What each one catches, what it misses and what it costs.</span></a>
-      <a class="more" href="guide-check-engine-light-used-car.html"><strong>Buying a car with the check engine light on</strong><span>Dealer or private seller, how to check that the light works, and what to do.</span></a>
-      <a class="more" href="guide-cleared-codes.html"><strong>How to tell if the check engine light was cleared</strong><span>The signs to look for, and what they do and don&#8217;t prove.</span></a>
-      <a class="more" href="guide-mileage.html"><strong>How to tell if the odometer was rolled back</strong><span>Compare the dashboard with the mileage the car&#8217;s computers report, and what to check on older cars.</span></a>
-    </div>
-    <h2 style="margin:28px 0 12px;font-size:1.25rem">Got a trouble code?</h2>
-    <div class="more-grid">
-      <a class="more" href="code-p0420.html"><strong>P0420</strong><span>The catalytic converter isn&#8217;t cleaning the exhaust well enough.</span></a>
-      <a class="more" href="code-p0300.html"><strong>P0300 to P0304</strong><span>The engine is misfiring.</span></a>
-      <a class="more" href="code-p0171.html"><strong>P0171</strong><span>Too much air or too little fuel.</span></a>
-      <a class="more" href="code-p0442.html"><strong>P0442, P0455 and P0456</strong><span>A leak in the fuel vapor system. Check the gas cap first.</span></a>
-      <a class="more" href="code-p0128.html"><strong>P0128</strong><span>The engine is taking too long to warm up.</span></a>
-    </div>
-    <h2 style="margin:28px 0 12px;font-size:1.25rem">A warning light, or an older car?</h2>
-    <div class="more-grid">
-      <a class="more" href="warning-lights.html"><strong>Dashboard warning lights</strong><span>What each symbol means, how urgent it is and what to do.</span></a>
-      <a class="more" href="older-cars.html"><strong>Cars from 1981 to 1995</strong><span>Read the codes the check engine light flashes.</span></a>
-    </div>
-    <h2 style="margin:28px 0 12px;font-size:1.25rem">Where the readings come from.</h2>
-    <div class="more-grid">
-      <a class="more" href="maker-readings.html"><strong>Manufacturer readings and their sources</strong><span>Every manufacturer-specific reading the app asks a car for.</span></a>
-    </div>
+<h1>Plain-English guides</h1>
+<p>Buying a car, or got a light on? Start here. Each guide says where its information comes from. A guide isn&#8217;t a diagnosis, so have a mechanic check anything that affects how the car drives.</p>
 
-    <div class="cta-row">
-      <a class="btn-primary" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
-      <a class="btn-second" href="demo.html">Try the demo first <span class="cta-sub">no car needed</span></a>
-    </div>
-  </div>
+<div class="by">
+  <img src="img/chris.jpg" width="640" height="860" alt="Chris Bell">
+  <p>I&#8217;m Chris Bell. I make Bell&#8217;s OBD, a car scanner app, in Jonesville, Virginia. <a href="about.html">About me</a></p>
+</div>
+
+<h2>Buying a used car?</h2>
+<ul class="plain">
+  <li><a href="guide-check-used-car.html">How to check a used car before you buy</a><br>Eight checks, with sources, and a <a href="guide-check-used-car.html#checklist">printable checklist</a>.</li>
+  <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a><br>What each one catches, what it misses and what it costs.</li>
+  <li><a href="guide-check-engine-light-used-car.html">Buying a car with the check engine light on</a><br>Dealer or private seller, how to check that the light works, and what to do.</li>
+  <li><a href="guide-cleared-codes.html">How to tell if the check engine light was cleared</a><br>The signs to look for, and what they do and don&#8217;t prove.</li>
+  <li><a href="guide-mileage.html">How to tell if the odometer was rolled back</a><br>Compare the dashboard with the mileage the car&#8217;s computers report, and what to check on older cars.</li>
+</ul>
+
+<h2>Got a trouble code?</h2>
+<table class="codes">
+  <thead><tr><th scope="col">Code</th><th scope="col">What it means</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="code-p0128.html">P0128</a></th><td>The engine is taking too long to warm up.</td></tr>
+    <tr><th scope="row"><a href="code-p0171.html">P0171</a></th><td>Too much air or too little fuel.</td></tr>
+    <tr><th scope="row"><a href="code-p0300.html">P0300 to P0304</a></th><td>The engine is misfiring.</td></tr>
+    <tr><th scope="row"><a href="code-p0420.html">P0420</a></th><td>The catalytic converter isn&#8217;t cleaning the exhaust well enough.</td></tr>
+    <tr><th scope="row"><a href="code-p0442.html">P0442, P0455 and P0456</a></th><td>A leak in the fuel vapor system. Check the gas cap first.</td></tr>
+  </tbody>
+</table>
+
+<h2>A warning light, or an older car?</h2>
+<ul class="plain">
+  <li><a href="warning-lights.html">Dashboard warning lights</a><br>What each symbol means, how urgent it is and what to do.</li>
+  <li><a href="older-cars.html">Cars from 1981 to 1995</a><br>Read the codes the check engine light flashes.</li>
+</ul>
+
+<h2>Where the readings come from</h2>
+<p><a href="maker-readings.html">Manufacturer readings and their sources</a> lists every manufacturer-specific reading the app asks a car for.</p>
+
+<h2>Try the app</h2>
+<p class="get"><a class="button" href="download.html">Get the free app</a> <a href="demo.html">Try the demo first</a></p>
+<p>The app runs on Android and Windows. The demo needs no car.</p>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html" aria-current="page">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html" aria-current="page">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="new-look.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bell's OBD","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 7 or newer, Windows 10 and 11","description":"A used-car check and plain-English OBD-II scanner app: scan a used car before you buy for signs the codes were cleared, mileage that doesn't add up (mostly 2019 and newer cars, and some Fords), and questions for the seller; and find out what a check engine light means. Free beta; needs an OBD-II adapter.","url":"https://bellsobd.com/","downloadUrl":"https://bellsobd.com/download.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Bell's OBD next to an Innova 5310 scanner","description":"A 2012 Ford, an inexpensive Vgate Wi-Fi adapter and a Windows laptop: the Pre-Purchase Report, the score and how it was worked out, and the same car on an Innova 5310.","thumbnailUrl":"https://bellsobd.com/img/video-innova-poster-2.webp","uploadDate":"2026-12-13","duration":"PT1M52S","contentUrl":"https://bellsobd.com/video/bellsobd-vs-innova-5310-small.mp4"}</script>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
   <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
   <nav aria-label="Main">
     <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
     <a href="sample-report.html">Sample report</a>
     <a href="demo.html">Demo</a>
     <a href="adapter.html">Adapter</a>
@@ -53,10 +55,10 @@
   <figcaption>That&#8217;s me.</figcaption>
 </figure>
 
-<p>I&#8217;m Chris Bell, and I make a car scanner app called Bell&#8217;s OBD by myself in Jonesville, Virginia. You plug a small adapter in under the dashboard and run the app on your phone or laptop. In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app couldn&#8217;t read, and what to ask the seller.</p>
+<p>I&#8217;m Chris Bell, and I make a car scanner app called Bell&#8217;s OBD by myself in Jonesville, Virginia. You plug a small adapter in under the dashboard and run the app on your phone or laptop. In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app knows it couldn&#8217;t read, and what to ask the seller.</p>
 
-<p class="get"><a class="button" id="heroGet" href="download.html">Get the free app</a> <a id="heroDemo" href="demo.html">Try the demo</a></p>
-<p id="heroIph" hidden>If you&#8217;re on an iPhone, the demo and the sample report work in your browser now. The app itself is a private beta, so <a href="iphone.html">email me to join</a>.</p>
+<p class="get"><a class="button" id="heroGet" href="download.html">Get the free app</a> <a id="heroDemo" href="demo.html#check">Try the demo</a></p>
+<p id="heroIph" hidden>If you&#8217;re on an iPhone, you can&#8217;t download the app yet. It&#8217;s <a href="iphone.html">coming to TestFlight</a>, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. Seeing a car soon? Take my <a href="guide-check-used-car.html#checklist">free checklist</a>, and have a mechanic you choose inspect the car before you pay. The <a href="demo.html#check">demo</a> and the <a href="sample-report.html">sample report</a> work in your browser now.</p>
 
 <p>You don&#8217;t need a car for the demo. The app itself runs on Android and Windows. It&#8217;s free during the beta, with no card. Install now and you keep every feature free forever. The adapter is sold separately. On Windows, it&#8217;s in the Microsoft Store (U.S. only). <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
 
@@ -99,23 +101,26 @@
 <p class="small">Innova and 5310 are trademarks of their owner; Bell&#8217;s OBD is not affiliated with Innova.</p>
 </section>
 
-<h2>Why I made it</h2>
+<section class="short" aria-labelledby="made-h">
+<h2 id="made-h">Why I made it</h2>
 
 <p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. I originally just wanted it to be a plain English OBDII scanner, and it&#8217;s developed into so much more.</p>
+
+<p>On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back, with problems that were there all along.</p>
 
 <figure class="side cap">
   <img src="img/vgate-thanks-poster.webp" loading="lazy" decoding="async" width="540" height="960" alt="Chris Bell in an Operation Iraqi Freedom cap, holding up two white Vgate iCar Pro boxes.">
   <figcaption>Me with the two iCar Pro adapters Vgate sent me for free. I test with one. The other is the prize in <a href="#win">the giveaway</a>.</figcaption>
 </figure>
 
-<p>On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back, with problems that were there all along.</p>
 <p>I&#8217;m a U.S. Army veteran. I design, direct and test Bell&#8217;s OBD myself, and it&#8217;s built with the help of Claude (Anthropic), an AI coding assistant. It isn&#8217;t connected to any other company named Bell. There&#8217;s <a href="about.html">more about me and why I built it</a>, and <a href="about.html#how-its-built">how each version gets checked</a> before it goes out.</p>
+</section>
 
-<section id="how" aria-labelledby="how-h">
+<section id="how" class="short" aria-labelledby="how-h">
 <h2 id="how-h">How to check a car with it</h2>
 
 <ol>
-  <li>Get <a href="download.html">the app</a> and <a href="adapter.html">an adapter</a>, then scan your own car once so you know how it works.</li>
+  <li>Get <a href="download.html">the app</a> and <a href="adapter.html">an adapter</a>, then scan your own car once so you know how it works. Only have an iPhone? <a href="iphone.html">Wait for the app</a> before you buy an adapter.</li>
   <li>On Android, open the app once with a signal before you go, because some car lots have none. <a href="faq.html#internet">Why</a></li>
   <li>At the car, ask to plug in. Most sellers will say yes. If they say no, that tells you something too.</li>
   <li>Test drive it until the engine is warm, and leave it running.</li>
@@ -163,7 +168,7 @@
   <figcaption>A real car this time: a 2010 Honda Civic with no sign of cleared codes. It&#8217;s a photo of my laptop&#8217;s screen, December 21, 2026.</figcaption>
 </figure>
 
-<p>What the app knows it couldn&#8217;t read goes on its own list, not in the score. If no airbag computer answers, for example, the report says the airbags weren&#8217;t checked. That&#8217;s missing information, not a pass. So don&#8217;t go by the headline alone, above all on Windows: <a href="download.html#win-headline">here&#8217;s why</a>.</p>
+<p><strong>The report can say &#8220;No red flags found&#8221; even when the airbag or ABS (anti-lock brake) computer was never read, above all in the Windows app.</strong> Check which computers it read: <a href="download.html#win-headline">how to tell</a>. What the app knows it couldn&#8217;t read goes on its own list, not in the score. That&#8217;s missing information, not a pass.</p>
 <p>The score counts the problems found. It isn&#8217;t a guarantee, and it never tells you to buy. That&#8217;s your call. <a href="inspection.html">More about the used-car check</a></p>
 </section>
 
@@ -183,21 +188,25 @@
   <figcaption>My Vgate Wi-Fi adapter.</figcaption>
 </figure>
 
-<p>The app runs on Android 7 or newer, and on Windows 10 or 11. On Windows you get it from the Microsoft Store, in the United States only. The Android beta downloads from this site. It isn&#8217;t in Google Play yet, so Android shows 1 to 3 warning screens the first time, and <a href="download.html#dl-android">the download page shows what to tap</a>. The iPhone app is a private beta: <a href="iphone.html">email me to join</a>.</p>
-<p>The adapter is sold separately. In the makers&#8217; own shops, the ones I list ran from about $34 to $140 on December 25, 2026. Have one already? Try it first. A budget one reads engine codes. How far it reaches into brakes and airbags depends on the car and the adapter, and the app tells you what it can&#8217;t reach. <a href="adapter.html">Which one to get</a></p>
-<p><a id="endGet" href="download.html">Get the free app</a> or <a href="demo.html">try the demo first</a></p>
+<p>The app runs on Android 7 or newer, and on Windows 10 or 11. On Windows you get it from the Microsoft Store, in the United States only. The Android beta downloads from this site. It isn&#8217;t in Google Play yet, so Android shows 1 to 3 warning screens the first time, and <a href="download.html#dl-android">the download page shows what to tap</a>. The iPhone app is <a href="iphone.html">coming to TestFlight</a>, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet.</p>
+<p>The adapter is sold separately. In the makers&#8217; own shops, the ones I list ran from about $34 to $140 on December 25, 2026. Have one already? Try it first. A budget one reads engine codes. How far it reaches into brakes and airbags depends on the car and the adapter. The app tells you what it knows it couldn&#8217;t reach. If airbags or ABS aren&#8217;t named in the results, treat them as unchecked. <a href="adapter.html">Which one to get</a></p>
+<p><a id="endGet" href="download.html">Get the free app</a> or <a href="demo.html#check">try the demo first</a></p>
 </section>
 
 <section id="owners" class="short" aria-labelledby="owners-h">
-<h2 id="owners-h">If the check engine light is on in your own car</h2>
+<h2 id="owners-h">If the check engine light is on, or you&#8217;re working on your own car</h2>
 
-<p>The same app tells you what the code means, how urgent it is and the most likely cause, in plain English. Start with <a href="warning-lights.html">what a warning light means</a>.</p>
+<p>The same app tells you what each code means, how urgent it is and the most likely cause, in plain English. It also shows live data with graphs, and clears codes. All of that is free during the beta.</p>
+<p>Start with <a href="warning-lights.html">what a warning light means</a>, or see <a href="features.html">everything it does</a>.</p>
 
 <figure class="side screen code">
   <a href="img/app-code.webp"><img src="img/app-code.webp" loading="lazy" decoding="async" width="800" height="1777" alt="Screenshot of one trouble code explained in the Android app, in Demo mode: C0035-13, left front wheel speed sensor circuit, with what it means, what it affects, whether you can drive and the most likely cause."></a>
   <figcaption>How the app explains one code. Demo mode again: the fault is simulated.</figcaption>
 </figure>
 </section>
+
+<h2>If you&#8217;re selling your own car</h2>
+<p>Run the check and give buyers a dated report of what the car&#8217;s computers say. It has no score, and it says it came from you. <a href="sellers.html">How it works for sellers</a></p>
 
 <h2>Tell me how it went</h2>
 <p>If you try it, <a href="mailto:support@bellsobd.com">email me</a> what you think, good or bad. All of it gets read.</p>
@@ -223,16 +232,15 @@
         <li><a href="/" aria-current="page">Home</a></li>
         <li><a href="download.html">Download</a></li>
         <li><a href="demo.html">Demo</a></li>
-        <li><a href="iphone.html">iPhone beta</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
         <li><a href="adapter.html">Adapter</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="beta.html">Help test the beta</a></li>
       </ul>
     </div>
     <div>
-      <h2>How it works</h2>
+      <h2>More about the app</h2>
       <ul>
-        <li><a href="how-it-works.html">How it works</a></li>
         <li><a href="features.html">Features</a></li>
         <li><a href="compare.html">How it compares</a></li>
         <li><a href="older-cars.html">1981 to 1995 cars</a></li>
@@ -261,7 +269,7 @@
   function set(el,t,h){if(el){el.textContent=t;el.href=h;}}
   if(/Android/i.test(ua)){set(a,'Get it for Android','download.html#dl-android');set(e,'Get it for Android','download.html#dl-android');}
   else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){
-    set(a,'See a sample report','sample-report.html');set(e,'Ask for the iPhone beta','iphone.html');
+    set(a,'See a sample report','sample-report.html');set(e,'About the iPhone app','iphone.html');
     var p=document.getElementById('heroIph');if(p)p.hidden=false;
   }
   else if(/Windows/i.test(ua)){set(a,'Get it for Windows','download.html#dl-windows');set(e,'Get it for Windows','download.html#dl-windows');}
