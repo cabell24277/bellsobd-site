@@ -106,7 +106,7 @@ footer .small{max-width:46em}
 
 /* Phone and tablet: his photo sits beside the opening words, so the button shows on the first screen. */
 @media (max-width:1039px){
-  figure.me{float:right;width:42%;max-width:230px;margin:.35em 0 .5em 1em}
+  figure.me{float:right;width:31%;max-width:230px;margin:.35em 0 .4em .9em}
   .get{clear:both}
   figure.side{max-width:380px}
 }
