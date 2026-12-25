@@ -7,6 +7,8 @@
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,235 +25,176 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-  :root{
-    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
-    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
-    --accent:#cf7718; --accent-ink:#8a4b08;
-    --display:"Space Grotesk",system-ui,sans-serif;
-    --body:"Inter",system-ui,-apple-system,sans-serif;
-  }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
-  }}
-  :root[data-theme="dark"]{
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-  .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-  header{border-bottom:1px solid var(--line);background:var(--surface)}
-  header .wrap{max-width:1040px;display:flex;align-items:center;gap:14px;padding-block:14px}
-  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none;color:inherit}
-  .mark{width:26px;height:26px}
-  .back{margin-left:auto;font-size:.9rem;color:var(--accent-ink);text-decoration:none}
-  .back:hover{text-decoration:underline}
-  main .wrap{padding-block:clamp(32px,6vw,56px)}
-  h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
-  .updated{color:var(--muted);font-size:.9rem;margin:0 0 28px}
-  h2{font-family:var(--display);font-size:1.2rem;margin:34px 0 10px;letter-spacing:-.01em}
-  p{margin:0 0 14px}
-  ul{margin:0 0 14px;padding-left:1.2em}
-  li{margin-bottom:9px}
-  a{color:var(--accent-ink)}
-  .lead{font-size:1.08rem}
-  .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 18px;margin:24px 0;font-size:.95rem}
-  strong.caps{text-transform:uppercase;letter-spacing:.02em;font-size:.95em}
-  footer{border-top:1px solid var(--line);background:var(--surface-2);margin-top:40px}
-  footer .wrap{padding-block:26px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-  footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
-  footer a{color:var(--muted)}
-  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 14px}
-  .steps>li{counter-increment:s;position:relative;padding:0 0 0 46px;margin:0 0 22px}
-  .steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--accent-fill);color:var(--bg);font-family:var(--display);font-weight:700;display:flex;align-items:center;justify-content:center}
-  .steps h3{font-family:var(--display);font-size:1.05rem;margin:3px 0 6px}
-  .steps p{margin:0 0 8px}
-  .where{display:inline-block;font-size:.8rem;font-weight:600;color:var(--accent-ink);border:1px solid var(--accent);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px;font-family:var(--body)}
-  .path{font-weight:600}
-  .need li{margin-bottom:6px}
-  .fix dt{font-weight:600;margin-top:14px}
-  .fix dd{margin:4px 0 0}
-  .cta{display:inline-block;background:var(--accent-fill);color:var(--bg);font-weight:600;text-decoration:none;border-radius:12px;padding:11px 18px;margin:4px 0 8px}
-  .cta:hover{filter:brightness(1.05)}
-  code{font-size:.92em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
-  header.site{position:relative}
-  header.site nav.top{margin-left:auto;display:flex;gap:20px;font-size:.95rem;font-weight:500}
-  header.site nav.top a{color:var(--muted);text-decoration:none;white-space:nowrap}
-  header.site nav.top a:hover{color:var(--fg)}
-  .menu{margin-left:14px}
-  @media (max-width:980px){header.site nav.top{display:none}.menu{margin-left:auto}}
-  .menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--fg)}
-  .menu summary::-webkit-details-marker{display:none}
-  .menu summary::after{content:none}
-  .menu[open] summary{border-color:var(--accent)}
-  .menu nav{position:absolute;left:0;right:0;top:100%;z-index:30;margin:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;padding:6px 20px 14px}
-  .menu nav a{padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;font-size:.95rem}
-  /* Skip link, filled-button color with readable contrast, footer link touch size. */
-  :root{--accent-fill:#a85c0c}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-fill:var(--accent)}}
-  :root[data-theme="dark"]{--accent-fill:var(--accent)}
-  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--surface,#fff);color:var(--fg,#191b1e);padding:10px 16px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
-  .skip:focus{left:0}
-  footer nav a{display:inline-block;padding-block:2px}
-</style>
+<link rel="stylesheet" href="new-look.css">
 <script src="site.js" defer></script>
+<style>
+code{font:inherit;font-weight:700}
+.steps>li{margin-bottom:1.3em}
+.steps>li::marker{font-weight:700}
+.steps h3{margin:0 0 .3em}
+.steps p{margin-bottom:.5em}
+.where{font-weight:400;color:var(--soft)}
+.fix dt{font-weight:700;margin-top:1em}
+.fix dd{margin:.15em 0 0}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sellers.html">Selling a car?</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone app</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell&#8217;s OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
-  <div class="wrap">
-    <h1>Reinstall Bell's OBD on your iPhone.</h1>
-    <p class="updated">Updated December 25, 2026 · For people who already have the app. Please don&#8217;t share this page.</p>
+<h1>Reinstall Bell&#8217;s OBD on your iPhone</h1>
+<p class="small">Updated December 25, 2026. For people who already have the app. Please don&#8217;t share this page.</p>
 
-    <p class="lead">You can keep using and reinstalling the copy you have. You connect your iPhone to your computer with a cable, and <strong>Sideloadly</strong>, a free program for Windows and Mac, puts the app on your phone. Set aside about 15 minutes if it&#8217;s your first time or a new computer.</p>
+<p>You can keep using and reinstalling the copy you have. You connect your iPhone to your computer with a cable, and <strong>Sideloadly</strong>, a free program for Windows and Mac, puts the app on your phone. Set aside about 15 minutes if it&#8217;s your first time or a new computer.</p>
 
-    <div class="note">
-      <strong>Keep the file I emailed you.</strong> It&#8217;s named <strong>BellsOBD-iPhone.ipa</strong>, and you need it for every reinstall. I&#8217;ve stopped sending the app by email. Don&#8217;t have the file? The iPhone app is <a href="iphone.html">moving to TestFlight</a>, and the link will be on that page when it&#8217;s ready.
-    </div>
+<p><strong>Keep the file I emailed you.</strong> It&#8217;s named <strong>BellsOBD-iPhone.ipa</strong>, and you need it for every reinstall. I&#8217;ve stopped sending the app by email. Don&#8217;t have the file? The iPhone app is <a href="iphone.html">moving to TestFlight</a>, and the link will be on that page when it&#8217;s ready.</p>
 
-    <h2 id="what-you-need">What you need.</h2>
-    <ul class="need">
-      <li>An iPhone with <strong>iOS 16 or newer</strong> (check in <span class="path">Settings › General › About</span>).</li>
-      <li>A <strong>Windows PC or a Mac</strong>, and a cable that connects your iPhone to it.</li>
-      <li>An <strong>Apple ID</strong> (the free one you use for the App Store is fine).</li>
-      <li>The <strong>Bell's OBD file</strong> I emailed you. Its name ends in <code>.ipa</code>.</li>
-    </ul>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+  <li>An iPhone with <strong>iOS 16 or newer</strong> (check in Settings › General › About).</li>
+  <li>A <strong>Windows PC or a Mac</strong>, and a cable that connects your iPhone to it.</li>
+  <li>An <strong>Apple ID</strong> (the free one you use for the App Store is fine).</li>
+  <li>The <strong>Bell&#8217;s OBD file</strong> I emailed you. Its name ends in <code>.ipa</code>.</li>
+</ul>
 
-    <div class="note">
-      <strong>About your Apple ID password.</strong> Sideloadly is made by another company, not by Apple or me. It asks for the password so Apple can sign the app for your phone. Sideloadly says it sends the password only to Apple. I never see it. If you&#8217;d rather not use your main Apple ID, make a second free one at appleid.apple.com and use that.
-    </div>
+<div class="caution" role="note">
+  <p><strong>About your Apple ID password.</strong> Sideloadly is made by another company, not by Apple or me. It asks for the password so Apple can sign the app for your phone. Sideloadly says it sends the password only to Apple. I never see it. If you&#8217;d rather not use your main Apple ID, make a second free one at appleid.apple.com and use that.</p>
+</div>
 
-    <h2 id="install">Install it.</h2>
-    <ol class="steps">
-      <li>
-        <h3>Windows only: install iTunes and iCloud, not the Microsoft Store versions <span class="where">PC</span></h3>
-        <p>Sideloadly needs them to talk to your iPhone. On a Mac, skip this step.</p>
-        <p>Get them from <a href="https://sideloadly.io" target="_blank" rel="noopener">sideloadly.io</a>. Click its Windows download, and a box opens with the iTunes and iCloud links. They go to Apple&#8217;s own servers. The Microsoft Store versions often stop Sideloadly from seeing your phone. If you have those, uninstall them first.</p>
-      </li>
-      <li>
-        <h3>Download and install Sideloadly <span class="where">Computer</span></h3>
-        <p>Go to <a href="https://sideloadly.io" target="_blank" rel="noopener">sideloadly.io</a>, download the version for Windows or Mac, and install it. Only download it from that site.</p>
-      </li>
-      <li>
-        <h3>Save the app file <span class="where">Computer</span></h3>
-        <p>Save the <code>.ipa</code> file from my email somewhere easy to find, like your Desktop. If it arrived as a <code>.zip</code>, open the zip and take the <code>.ipa</code> out.</p>
-      </li>
-      <li>
-        <h3>Connect your iPhone <span class="where">iPhone</span></h3>
-        <p>Plug your iPhone into the computer and unlock it. If it asks <strong>Trust This Computer?</strong>, tap <strong>Trust</strong> and enter your passcode.</p>
-      </li>
-      <li>
-        <h3>Load the app into Sideloadly <span class="where">Computer</span></h3>
-        <p>Open Sideloadly. Your iPhone should appear in the <strong>iDevice</strong> box at the top. Drag the <code>.ipa</code> file onto the big <strong>IPA</strong> icon (or click the icon and choose the file).</p>
-      </li>
-      <li>
-        <h3>Enter your Apple ID and press Start <span class="where">Computer</span></h3>
-        <p>Type your Apple ID email in the <strong>Apple account</strong> box and click <strong>Start</strong>. When asked, enter your Apple ID password. If Apple sends a 6-digit code to your devices, type it into Sideloadly.</p>
-        <p>Leave the phone connected until the bottom of Sideloadly says <strong>Done</strong>. That takes a minute or two.</p>
-      </li>
-      <li>
-        <h3>Turn on Developer Mode <span class="where">iPhone</span></h3>
-        <p>Apple requires this for apps you install yourself. Open <span class="path">Settings › Privacy &amp; Security</span>, scroll to the bottom, tap <strong>Developer Mode</strong> and turn it on. Tap <strong>Restart</strong>. When the phone comes back on, tap <strong>Turn On</strong> and enter your passcode.</p>
-        <p>You only do this once. Developer Mode shows up only after an app has been installed this way, so do step 6 first.</p>
-      </li>
-      <li>
-        <h3>Trust your Apple ID for apps <span class="where">iPhone</span></h3>
-        <p>Open <span class="path">Settings › General › VPN &amp; Device Management</span>. Under <strong>Developer App</strong>, tap your Apple ID email, then tap <strong>Trust</strong> and <strong>Trust</strong> again.</p>
-      </li>
-      <li>
-        <h3>Open Bell's OBD <span class="where">iPhone</span></h3>
-        <p>Find <strong>Bell's OBD</strong> on your home screen and open it. When it asks, allow <strong>Bluetooth</strong> (for Bluetooth LE, or low-energy, adapters) and <strong>Local Network</strong> (for Wi-Fi adapters). Tapped Don't Allow by mistake? Turn them on in <span class="path">Settings › Bell's OBD</span>.</p>
-        <p>No adapter yet? Tap <strong>Just looking? See a simulation of your car</strong> to try the app, and see <a href="adapter.html">which adapter to get</a>.</p>
-      </li>
-    </ol>
+<h2 id="install">Install it</h2>
+<ol class="steps">
+  <li>
+    <h3>Windows only: install iTunes and iCloud, not the Microsoft Store versions <span class="where">(PC)</span></h3>
+    <p>Sideloadly needs them to talk to your iPhone. On a Mac, skip this step.</p>
+    <p>Get them from <a href="https://sideloadly.io" target="_blank" rel="noopener">sideloadly.io</a>. Click its Windows download, and a box opens with the iTunes and iCloud links. They go to Apple&#8217;s own servers. The Microsoft Store versions often stop Sideloadly from seeing your phone. If you have those, uninstall them first.</p>
+  </li>
+  <li>
+    <h3>Download and install Sideloadly <span class="where">(computer)</span></h3>
+    <p>Go to <a href="https://sideloadly.io" target="_blank" rel="noopener">sideloadly.io</a>, download the version for Windows or Mac, and install it. Only download it from that site.</p>
+  </li>
+  <li>
+    <h3>Save the app file <span class="where">(computer)</span></h3>
+    <p>Save the <code>.ipa</code> file from my email somewhere easy to find, like your Desktop. If it arrived as a <code>.zip</code>, open the zip and take the <code>.ipa</code> out.</p>
+  </li>
+  <li>
+    <h3>Connect your iPhone <span class="where">(iPhone)</span></h3>
+    <p>Plug your iPhone into the computer and unlock it. If it asks <strong>Trust This Computer?</strong>, tap <strong>Trust</strong> and enter your passcode.</p>
+  </li>
+  <li>
+    <h3>Load the app into Sideloadly <span class="where">(computer)</span></h3>
+    <p>Open Sideloadly. Your iPhone should appear in the <strong>iDevice</strong> box at the top. Drag the <code>.ipa</code> file onto the big <strong>IPA</strong> icon (or click the icon and choose the file).</p>
+  </li>
+  <li>
+    <h3>Enter your Apple ID and press Start <span class="where">(computer)</span></h3>
+    <p>Type your Apple ID email in the <strong>Apple account</strong> box and click <strong>Start</strong>. When asked, enter your Apple ID password. If Apple sends a 6-digit code to your devices, type it into Sideloadly.</p>
+    <p>Leave the phone connected until the bottom of Sideloadly says <strong>Done</strong>. That takes a minute or two.</p>
+  </li>
+  <li>
+    <h3>Turn on Developer Mode <span class="where">(iPhone)</span></h3>
+    <p>Apple requires this for apps you install yourself. Open <strong>Settings › Privacy &amp; Security</strong>, scroll to the bottom, tap <strong>Developer Mode</strong> and turn it on. Tap <strong>Restart</strong>. When the phone comes back on, tap <strong>Turn On</strong> and enter your passcode.</p>
+    <p>You only do this once. Developer Mode shows up only after an app has been installed this way, so do step 6 first.</p>
+  </li>
+  <li>
+    <h3>Trust your Apple ID for apps <span class="where">(iPhone)</span></h3>
+    <p>Open <strong>Settings › General › VPN &amp; Device Management</strong>. Under <strong>Developer App</strong>, tap your Apple ID email, then tap <strong>Trust</strong> and <strong>Trust</strong> again.</p>
+  </li>
+  <li>
+    <h3>Open Bell&#8217;s OBD <span class="where">(iPhone)</span></h3>
+    <p>Find <strong>Bell&#8217;s OBD</strong> on your home screen and open it. When it asks, allow <strong>Bluetooth</strong> (for Bluetooth LE, or low-energy, adapters) and <strong>Local Network</strong> (for Wi-Fi adapters). Tapped Don&#8217;t Allow by mistake? Turn them on in <strong>Settings › Bell&#8217;s OBD</strong>.</p>
+    <p>No adapter yet? Tap <strong>Just looking? See a simulation of your car</strong> to try the app, and see <a href="adapter.html">which adapter to get</a>.</p>
+  </li>
+</ol>
 
-    <h2 id="every-7-days">Every 7 days, reinstall it.</h2>
-    <p>With a free Apple ID, Apple only lets apps you install yourself run for <strong>7 days</strong>. After that, Bell's OBD won't open. Nothing is lost. Plug your iPhone back in, open Sideloadly and repeat steps 4 to 6 with the same file. You can skip steps 7 and 8.</p>
-    <p>A paid Apple Developer account makes it last a year instead, but you don't need one.</p>
+<h2 id="every-7-days">Every 7 days, reinstall it</h2>
+<p>With a free Apple ID, Apple only lets apps you install yourself run for <strong>7 days</strong>. After that, Bell&#8217;s OBD won&#8217;t open. Nothing is lost. Plug your iPhone back in, open Sideloadly and repeat steps 4 to 6 with the same file. You can skip steps 7 and 8.</p>
+<p>A paid Apple Developer account makes it last a year instead, but you don&#8217;t need one.</p>
 
-    <h2 id="getting-new-versions">Getting new versions.</h2>
-    <p>New versions will come through TestFlight, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. When it&#8217;s ready, the link will be on the <a href="iphone.html">iPhone page</a>.</p>
-    <p>Until then, keep reinstalling the copy you have. Use the same Apple ID every time so your settings and saved cars stay put.</p>
+<h2 id="getting-new-versions">Getting new versions</h2>
+<p>New versions will come through TestFlight, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. When it&#8217;s ready, the link will be on the <a href="iphone.html">iPhone page</a>.</p>
+<p>Until then, keep reinstalling the copy you have. Use the same Apple ID every time so your settings and saved cars stay put.</p>
+<p>To keep every feature free once the app is in the App Store, you&#8217;ll need <a href="iphone.html#keep-it-free">an unlock code from me</a>.</p>
 
-    <h2 id="help">If something goes wrong.</h2>
-    <dl class="fix">
-      <dt>Sideloadly doesn't show my iPhone.</dt>
-      <dd>Unlock the phone and tap Trust if it asks. Try another cable or USB port. On Windows, make sure iTunes and iCloud came from the links on sideloadly.io, not the Microsoft Store (step 1), then restart Sideloadly.</dd>
-      <dt>It stays at 0% after "Files cached for auto-refresh".</dt>
-      <dd>Turn off Personal Hotspot on the iPhone while Sideloadly installs (Settings › Personal Hotspot, turn off Allow Others to Join). With it on, the computer may use the iPhone's internet over the same cable, and the install can stall. Turn it back on when it&#8217;s done.</dd>
-      <dt>It says I've reached the maximum number of apps.</dt>
-      <dd>A free Apple ID can have 3 self-installed apps on a phone at once. Delete one you don't need, then try again.</dd>
-      <dt>The iPhone says "Untrusted Developer".</dt>
-      <dd>Do step 8, then open the app again.</dd>
-      <dt>I can't find Developer Mode.</dt>
-      <dd>It only appears once an app has been installed with Sideloadly. Finish step 6, then look again in Settings › Privacy &amp; Security.</dd>
-      <dt>The app stopped opening after a week.</dt>
-      <dd>That's Apple's 7-day limit for free Apple IDs. Reinstall it with steps 4 to 6.</dd>
-      <dt>Something else?</dt>
-      <dd>Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a> with what happened and a screenshot of the Sideloadly window, and I'll help.</dd>
-    </dl>
+<h2 id="help">If something goes wrong</h2>
+<dl class="fix">
+  <dt>Sideloadly doesn&#8217;t show my iPhone.</dt>
+  <dd>Unlock the phone and tap Trust if it asks. Try another cable or USB port. On Windows, make sure iTunes and iCloud came from the links on sideloadly.io, not the Microsoft Store (step 1), then restart Sideloadly.</dd>
+  <dt>It stays at 0% after &#8220;Files cached for auto-refresh&#8221;.</dt>
+  <dd>Turn off Personal Hotspot on the iPhone while Sideloadly installs (Settings › Personal Hotspot, turn off Allow Others to Join). With it on, the computer may use the iPhone&#8217;s internet over the same cable, and the install can stall. Turn it back on when it&#8217;s done.</dd>
+  <dt>It says I&#8217;ve reached the maximum number of apps.</dt>
+  <dd>A free Apple ID can have 3 self-installed apps on a phone at once. Delete one you don&#8217;t need, then try again.</dd>
+  <dt>The iPhone says &#8220;Untrusted Developer&#8221;.</dt>
+  <dd>Do step 8, then open the app again.</dd>
+  <dt>I can&#8217;t find Developer Mode.</dt>
+  <dd>It only appears once an app has been installed with Sideloadly. Finish step 6, then look again in Settings › Privacy &amp; Security.</dd>
+  <dt>The app stopped opening after a week.</dt>
+  <dd>That&#8217;s Apple&#8217;s 7-day limit for free Apple IDs. Reinstall it with steps 4 to 6.</dd>
+  <dt>Something else?</dt>
+  <dd>Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a> with what happened and a screenshot of the Sideloadly window, and I&#8217;ll help.</dd>
+</dl>
 
-    <p class="updated" style="margin-top:28px">Sideloadly, iPhone and Apple ID belong to their owners. Bell's OBD isn't affiliated with Sideloadly or Apple.</p>
-  </div>
+<p class="small">Sideloadly, iPhone and Apple ID belong to their owners. Bell&#8217;s OBD isn&#8217;t affiliated with Sideloadly or Apple.</p>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Christopher A Bell</span>
-    <nav>
-      <a href="guides.html">Guides</a>
-      <a href="iphone.html">iPhone app</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

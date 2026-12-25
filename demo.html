@@ -60,7 +60,7 @@ button.plain:hover{text-decoration-thickness:2px}
 /* The phone is a copy of the app's own screen. It keeps the app's typeface, sizes and colors, so what follows
    first undoes the site's basic rules (text, links, lists, form controls) inside it. */
 .demo-phone{font-family:"Inter",system-ui,-apple-system,sans-serif;--surface:#fff;--line:#e4e3dd;--accent:#cf7718;--fg:#191b1e;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  font-size:1rem;line-height:1.6;font-variant-numeric:normal;color:var(--fg);-webkit-font-smoothing:antialiased}
+  font-size:1rem;line-height:1.6;font-variant-numeric:normal;font-variant-ligatures:normal;color:var(--fg);-webkit-font-smoothing:antialiased}
 @media (prefers-color-scheme:dark){.demo-phone{--surface:#1a1d22;--line:#2b2f36;--accent:#eea648;--fg:#eceef1}}
 :where(.demo-phone) p{margin:0;text-wrap:wrap}
 :where(.demo-phone) :is(ul,ol){margin:revert;padding:revert}
@@ -78,7 +78,7 @@ button.plain:hover{text-decoration-thickness:2px}
 .demo-phone summary::after{content:"+";font-family:var(--mono);font-size:1.3rem;color:var(--accent);flex:none}
 .demo-phone details[open] summary::after{content:"\2212"}
 .demo-phone{--ibtn:#fff;--ia:#165cbe;--ibg:#f1f1f6;--icard:#fff;--ifg:#11131a;--imut:#70707a;--iln:#e3e3ea;--ired:#e5402f;--igrn:#28a745;--iorg:#f08a16;
-  width:min(332px,92vw);background:#0b0c0f;border:10px solid #0b0c0f;border-radius:44px;box-shadow:0 28px 66px -30px rgba(0,0,0,.6);overflow:hidden}
+  width:min(332px,92vw);background:#0b0c0f;border:10px solid #0b0c0f;border-radius:44px;overflow:hidden}
 @media (prefers-color-scheme:dark){.demo-phone{--ibtn:#11131a;--ia:#5a97ff;--ibg:#000;--icard:#1c1c1e;--ifg:#f2f2f6;--imut:#9999a1;--iln:#2c2c2e;--ired:#ff6a5a;--igrn:#43cf82;--iorg:#ffb340}}
 .demo-screen{background:var(--ibg);color:var(--ifg);min-height:560px;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;text-align:left}
 .ic{display:inline-flex;flex:none;line-height:0}
@@ -169,7 +169,7 @@ button.plain:hover{text-decoration-thickness:2px}
 .dfnd .ic{width:19px;height:19px;flex:none;margin-top:1px}
 .dfnd small{display:block;color:var(--imut);font-size:.79rem;margin-top:2px}
 .dacthint{font-size:.74rem;color:var(--imut);line-height:1.35}
-/* bottom tab bar — the app's 4 tabs */
+/* bottom tab bar: the app's 4 tabs */
 .dtabs{display:flex;background:var(--icard);border-top:1px solid var(--iln);padding:7px 2px 10px}
 .dtabb{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--imut);padding:2px 0}
 .dtabb .ic{width:23px;height:23px}
@@ -299,7 +299,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
 
 <div class="page">
 <header class="top">
-  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell&#8217;s OBD</a>
   <nav aria-label="Main">
     <a href="inspection.html">Used-car check</a>
     <a class="more" href="sellers.html">Selling a car?</a>
@@ -315,7 +315,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
 <main id="main">
 <section id="demo">
 <h1 id="dcHead">Try the scanner right here</h1>
-<p id="dcLead">The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code. Buying a car? <a href="#check" id="dcToCheck">Go straight to the used-car check</a>. Selling one? <a href="#sell" id="dcToSell">See the seller's report</a>.</p>
+<p id="dcLead">The app&#8217;s Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code. Buying a car? <a href="#check" id="dcToCheck">Go straight to the used-car check</a>. Selling one? <a href="#sell" id="dcToSell">See the seller&#8217;s report</a>.</p>
 <p id="dcGoRow" hidden><button type="button" id="dcGo">Check this car</button></p>
 
 <form id="carPick" aria-label="Choose the demo car" onsubmit="return false">
@@ -326,7 +326,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     <label class="cp-f cp-m"><span>Model</span><select id="dcModel"></select></label>
   </div>
   <p id="dcNote" hidden></p>
-  <p>Made-up results; it doesn't connect to your car.</p>
+  <p>Made-up results; it doesn&#8217;t connect to your car.</p>
 </form>
 
 <div class="demo-row">
@@ -339,7 +339,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
 
 <div class="beside">
 <p>In the used-car check for buyers, every car starts at 100 and loses points for each problem found. A 100 would mean the app found no problems in what it could read, not that the car is perfect.</p>
-<p>The problems are made up, and the same car always shows the same ones. Pick another car to see others, or <span class="nb"><button type="button" class="plain" id="dcClean">see this car with nothing wrong</button>.</span> Fully electric cars aren't in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app's own Demo Mode is a gas engine; on a real diesel the app runs them for real).</p>
+<p>The problems are made up, and the same car always shows the same ones. Pick another car to see others, or <span class="nb"><button type="button" class="plain" id="dcClean">see this car with nothing wrong</button>.</span> Fully electric cars aren&#8217;t in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app&#8217;s own Demo Mode is a gas engine; on a real diesel the app runs them for real).</p>
 <div id="dcNext" hidden>
   <h2>Try it on your own car</h2>
   <p id="dcNextFit"></p>
@@ -353,7 +353,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
 <section aria-labelledby="next-h">
 <h2 id="next-h">Where to go next</h2>
 <p class="get"><a href="download.html" data-iph="beta">Get the free app</a></p>
-<p>It's free during the beta. Windows from the Microsoft Store, Android beta. iPhone: coming to TestFlight.</p>
+<p>It&#8217;s free during the beta. Windows from the Microsoft Store, Android beta. iPhone: coming to TestFlight.</p>
 <p>Not sure <a href="adapter.html">which adapter to buy</a>? That page has the right one for your make. Buying a used car? <a href="inspection.html">See the one-tap report and a sample report</a>.</p>
 </section>
 </main>
@@ -853,7 +853,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     on('dInspect',function(){inspectStart('My Car',home);});
   }
   // Cleared codes stay cleared on the next scan; starting the simulation again puts them back.
-  function rescan(){if(CLEARED)CLEARMSG='';else rollFaults(CAR);scanning(results);}
+  function rescan(){count('web-demo-start');if(CLEARED)CLEARMSG='';else rollFaults(CAR);scanning(results);}
   function scanning(next,erase){
     armBell();RING=!erase&&(!next||next===results);
     var id=scanScreen({title:'My Car',view:'scan',lg:true,body:

@@ -41,11 +41,11 @@
   body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
     padding-block:26px 34px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:100%}
 
-  .phone{font-size:1rem;line-height:normal;font-variant-numeric:normal;overflow-wrap:normal}
+  .phone{font-size:1rem;line-height:normal;font-variant-numeric:normal;font-variant-ligatures:normal;overflow-wrap:normal}
   .player{width:min(336px,94vw);display:flex;flex-direction:column;gap:0}
-  .phone{background:var(--bezel);border:10px solid var(--bezel);border-radius:46px;overflow:hidden;box-shadow:0 30px 70px -32px rgba(0,0,0,.6);transition:border-color .35s ease,border-radius .35s ease,background .35s ease}
+  .phone{background:var(--bezel);border:10px solid var(--bezel);border-radius:46px;overflow:hidden;transition:border-color .35s ease,border-radius .35s ease,background .35s ease}
   /* "bare" = an illustration scene (the real world), not an app screen: drop the phone bezel */
-  .phone.bare{background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:0 22px 54px -36px rgba(0,0,0,.5)}
+  .phone.bare{background:var(--panel);border:1px solid var(--line);border-radius:28px}
   .appscreen{background:var(--ibg);color:var(--ifg);height:566px;overflow:hidden;position:relative;
     font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;text-align:left;display:flex;flex-direction:column}
   .phone.bare .appscreen{background:transparent}
@@ -500,12 +500,14 @@
 
   // report our height so the parent can size the iframe with no inner scrollbar
   // Embedded: size to the content (not the frame), with room for the longest captions, and never
-  // shrink while it plays so the page doesn't jump. The demo is just below, so say so.
+  // shrink while it plays so the page doesn't jump. The page's demo link is below its five steps, so say so.
   var embedded=window.parent!==window,maxH=0;
   if(embedded){
     document.body.style.minHeight='0';
     var tiny=document.querySelector('p.tiny');
-    if(tiny)tiny.textContent='A visual walkthrough of the app. Try the live demo: the link is just below.';
+    var own=document.querySelectorAll('p.tiny')[1]; // the page around it has its own copyright line
+    if(own)own.hidden=true;
+    if(tiny)tiny.textContent='A visual walkthrough of the app. Try the live demo: the link is below the five steps.';
   }
   function postH(){
     var h=embedded?Math.ceil(document.body.getBoundingClientRect().height)+48:document.documentElement.scrollHeight;

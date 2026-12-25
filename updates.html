@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What's new in each build — Bell's OBD</title>
 <meta name="description" content="Release notes for every Bell's OBD beta build on Android, Windows and iPhone, and how to update.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,97 +24,70 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
-<style>
-  .vers{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;max-width:72ch}
-  .vers li{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:11px 16px}
-  .know{margin-top:18px;max-width:72ch}
-  .know h2{font-size:1.15rem}
-  .know ul{margin:10px 0 0;padding-left:1.2em;display:grid;gap:8px}
-  .relh{font-size:clamp(1.2rem,3vw,1.5rem);margin-top:32px}
-  .relh + .rels{margin-top:12px}
-  .rel .rels{margin:4px 0 14px}
-  .rel[open] .rel:not([open])>summary::after{content:"+"}
-</style>
+<link rel="stylesheet" href="new-look.css">
 <script src="site.js" defer></script>
+<style>
+.caution ul{margin:0}
+.caution li strong:first-child{color:inherit}
+/* One fold for each build */
+.rel{border-top:1px solid var(--rule)}
+.rels{border-bottom:1px solid var(--rule);margin-bottom:1.6em}
+.rel>summary{padding:.7em 0}
+.rel .rels{margin:0 0 1em 1.1em}
+.rel .rels .rel:first-child{border-top:0}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sellers.html">Selling a car?</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone app</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell&#8217;s OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
 <section id="whats-new-page">
-  <div class="wrap">
-    <div class="sec-head" style="max-width:54ch">
-      <span class="eyebrow">Updates</span>
-      <h1>What's new in each build.</h1>
-      <p>Going to look at a car you might buy? Update to the newest version before you go.</p>
-    </div>
-    <ul class="vers">
-      <li><strong>Android:</strong> <span id="latestBeta">3.2.67 beta (build 67)</span><span id="latestDate">, December 25</span>. <a href="#whats-new">What changed</a></li>
-      <li><strong>Windows:</strong> 3.2.63, December 22. From the Microsoft Store, United States only.</li>
-      <li><strong>iPhone:</strong> <a href="iphone.html">Coming to TestFlight</a>, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. The changes in 3.2.67 aren&#8217;t out on iPhone yet.</li>
-    </ul>
-    <div class="callout know">
-      <h2>If you&#8217;re buying a car, know this.</h2>
-      <ul>
-        <li><strong>Used an older version?</strong> If you checked a car with the Windows app before 3.2.63, or the Android app before 3.2.65, check it again before you buy.</li>
-        <li><strong>Corrected code answers.</strong> 3.2.65 for Android corrected more than 100 plain-English answers, including brake, steering and airbag codes. The Windows app doesn&#8217;t have those corrections yet.</li>
-        <li><strong>&#8220;No red flags found&#8221;.</strong> The Windows app can still say this when the airbag or ABS computer was never read. <a href="download.html#win-headline">What to look for in the report</a>. On Android, since 3.2.67, the headline itself says so when neither one was read.</li>
-      </ul>
-    </div>
-    <div class="prereq prereq-sm beta-fresh" id="update" role="note">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg>
-      <p><strong>Beta testers: please update to the newest build.</strong> Builds older than 2.8 don&#8217;t have the protection against a look-alike adapter that 2.8 added. Open the app and tap <strong>Update now</strong> at the bottom (on Android, then <strong>Install update</strong> once it has downloaded), or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>. <strong>Windows beta:</strong> the Windows app now comes from the Microsoft Store, so <strong>Update now</strong> opens Bell&#8217;s OBD there. Install it from the Store, then remove the beta in Control Panel &#8250; Programs and Features (<a href="download.html#dl-windows">more on the download page</a>). I post a new build when it&#8217;s ready. <strong>Already have the iPhone app?</strong> New versions will come through TestFlight (<a href="iphone.html#getting-new-versions">what to do until then</a>).</p>
-    </div>
-    <h2 class="relh">What changed, newest first.</h2>
-    <div class="rels">
-    <details class="rel" id="whats-new">
-      <summary>New features in 3.2.67 beta (Android build 67, released Friday, December 25)</summary>
-      <p>A fix for older cars, more computers read on some models, and clearer answers. These changes aren&#8217;t out on iPhone yet.</p>
-      <ul>
-          <li><strong>A fix for older cars:</strong> on cars that use the older single-wire connection (K-line), the app no longer tries to wake computers it has no checked address for. If that wire is busy, the scan stops there and says so. It keeps the engine codes it read and never calls the car clean.</li>
-          <li><strong>More computers on some models, by itself:</strong> on the models below, every scan and report now also asks the computers on that older wire, last, after the rest of the scan. It only reads, takes up to 45 seconds, and says which computers it couldn&#8217;t reach. It asks the ABS computer only when the car is standing still.
+<h1>What&#8217;s new in each build</h1>
+<p>Going to look at a car you might buy? Update to the newest version before you go.</p>
+<table class="answers">
+  <tbody>
+    <tr><th scope="row">Android</th><td><span id="latestBeta">3.2.67 beta (build 67)</span><span id="latestDate">, December 25</span>. <a href="#whats-new">What changed</a></td></tr>
+    <tr><th scope="row">Windows</th><td>3.2.63, December 22. From the Microsoft Store, United States only.</td></tr>
+    <tr><th scope="row">iPhone</th><td><a href="iphone.html">Coming to TestFlight</a>, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. The changes in 3.2.67 aren&#8217;t out on iPhone yet.</td></tr>
+  </tbody>
+</table>
+<div class="caution" role="note">
+  <p><strong>If you&#8217;re buying a car, know this.</strong></p>
+  <ul>
+    <li><strong>Used an older version?</strong> If you checked a car with the Windows app before 3.2.63, or the Android app before 3.2.65, check it again before you buy.</li>
+    <li><strong>Corrected code answers.</strong> 3.2.65 for Android corrected more than 100 plain-English answers, including brake, steering and airbag codes. The Windows app doesn&#8217;t have those corrections yet.</li>
+    <li><strong>&#8220;No red flags found&#8221;.</strong> The Windows app can still say this when the airbag or ABS computer was never read. <a href="download.html#win-headline">What to look for in the report</a>. On Android, since 3.2.67, the headline itself says so when neither one was read.</li>
+  </ul>
+</div>
+<section id="update" aria-labelledby="update-h">
+<h2 id="update-h">Beta testers: please update to the newest build</h2>
+<p>Builds older than 2.8 don&#8217;t have the protection against a look-alike adapter that 2.8 added. Open the app and tap <strong>Update now</strong> at the bottom (on Android, then <strong>Install update</strong> once it has downloaded), or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>.</p>
+<p><strong>Windows beta:</strong> the Windows app now comes from the Microsoft Store, so <strong>Update now</strong> opens Bell&#8217;s OBD there. Install it from the Store, then remove the beta in Control Panel &#8250; Programs and Features (<a href="download.html#dl-windows">more on the download page</a>).</p>
+<p>I post a new build when it&#8217;s ready. <strong>Already have the iPhone app?</strong> New versions will come through TestFlight (<a href="iphone.html#getting-new-versions">what to do until then</a>).</p>
+</section>
+<h2>What changed, newest first</h2>
+<div class="rels">
+<details class="rel" id="whats-new">
+  <summary>New features in 3.2.67 beta (Android build 67, released Friday, December 25)</summary>
+  <p>A fix for older cars, more computers read on some models, and clearer answers. These changes aren&#8217;t out on iPhone yet.</p>
+  <ul>
+    <li><strong>A fix for older cars:</strong> on cars that use the older single-wire connection (K-line), the app no longer tries to wake computers it has no checked address for. If that wire is busy, the scan stops there and says so. It keeps the engine codes it read and never calls the car clean.</li>
+    <li><strong>More computers on some models, by itself:</strong> on the models below, every scan and report now also asks the computers on that older wire, last, after the rest of the scan. It only reads, takes up to 45 seconds, and says which computers it couldn&#8217;t reach. It asks the ABS computer only when the car is standing still.
             <ul>
               <li>Honda and Acura, 2005 to 2014: Civic, Accord, Crosstour, CR-V, Odyssey, Pilot, Ridgeline, Fit, TL, TSX, RL, MDX and RDX (body, gauges, climate and similar computers; not the airbag or ABS). Years vary by model.</li>
               <li>Nissan Pathfinder, Frontier and Xterra (2005 to 2007), Nissan 350Z (2003 to 2007) and Infiniti FX35 and FX45 (2003 to 2008).</li>
@@ -122,244 +96,250 @@
               <li>Many Toyota, Lexus and Scion models from 1998 to 2012: the ABS computer only.</li>
             </ul>
             I built this from published sources and have not tried most of these cars myself. If you have one, please send feedback with the log.</li>
-          <li><strong>An honest headline when only the engine was read:</strong> if no computer but the engine&#8217;s gave its codes, the Pre-Purchase Report now says &#8220;No engine trouble found, other computers not checked&#8221; in grey instead of &#8220;No red flags found&#8221;. The Full Health Report no longer turns green on those cars. If other computers were read but neither the airbag nor the ABS computer was, it says &#8220;No trouble found in what was read, airbag and ABS not checked&#8221;, also in grey. If a small code is listed, both headlines say &#8220;No serious&#8221; trouble instead. And if the car counts more trouble codes than the app could read, or a code list was cut off partway, the report says &#8220;Not enough data&#8221; with no score.</li>
-          <li><strong>A shift light that sets itself:</strong> the shift light learns the car&#8217;s gears as you drive and picks its own shift point. You can still set your own.</li>
-          <li><strong>Electrical clues:</strong> after a scan, the app lists what the car&#8217;s computers noticed about their own wiring and power, in plain words. These are notes only and never change the result.</li>
-          <li><strong>A calmer fuel level:</strong> the fuel level no longer jumps as fuel sloshes while you drive, and the app says when it is showing a steadied reading.</li>
-          <li><strong>Fuel sender check:</strong> a new parked check on the Fuel page watches the fuel level reading for a short while, and you can note what the dash gauge shows to compare.</li>
-          <li><strong>Unplugging forgets the last car:</strong> when the adapter disconnects, the app forgets what it read, so one car&#8217;s readings are never shown as the next car&#8217;s. The diagnostic log marks the spot with a line.</li>
-          <li><strong>Cleared codes, said more carefully:</strong> where the app can&#8217;t be sure, it now says codes &#8220;may have been cleared&#8221; instead of stating it as fact.</li>
-          <li><strong>Feedback and its log travel together:</strong> when you send feedback with the log, your answers are also written at the top of the copy you send.</li>
-          <li><strong>A more private diagnostic log:</strong> the log now also hides pieces of the VIN when the car sends it a few characters at a time.</li>
-      </ul>
-      <p><strong>Terms and privacy:</strong> the <a href="privacy.html#usage">anonymous usage counts</a> now also count the brand and the model of a car you scan, as names from a fixed list, never the VIN. The app&#8217;s first screen comes back once, and nothing is counted until you accept it again. The counts are on unless you turn them off, there or any time in Settings. The app also saves, for each car, the gears the shift light has learned and your fuel sender check results.</p>
-    </details>
-    <details class="rel">
-      <summary>New features in 3.2.66 beta (Android build 66, released Thursday, December 24)</summary>
-      <p>Fixes and clearer answers for the Android app. The iPhone and Windows apps are not affected.</p>
-      <ul>
-          <li><strong>A second try for engine codes:</strong> if the car has a brief hiccup when the app asks for engine codes, the app asks once more. If they still can&#8217;t be read, it says so and never calls the car clean.</li>
-          <li><strong>Extra Ford tires are gone:</strong> the tire pressure page no longer shows two &#8220;inner&#8221; rear tires on Fords that can&#8217;t have dual rear wheels.</li>
-          <li><strong>Clearer tire pressure message:</strong> when the pressures seem to be on a second network your adapter can&#8217;t reach, the app says so in plain words instead of offering to read them again.</li>
-          <li><strong>Older codes, not active now:</strong> My Car lists these apart, each with its title and explanation. They happened at some point since the codes were last cleared, and they aren&#8217;t counted as problems.</li>
-          <li><strong>Better battery voltage:</strong> when the adapter&#8217;s reading and the car&#8217;s own are half a volt or more apart, the app uses the car&#8217;s. Before, it took a full volt.</li>
-          <li><strong>Clearer Ford answers:</strong> B1D06 names the left turn signal, B109B names the license plate light, and C1001 is explained as the backup camera.</li>
-          <li><strong>P0420 and P0430 (catalytic converter):</strong> a clearer tip about the federal emissions warranty, which may still cover the converter on a U.S. car (8 years or 80,000 miles, whichever comes first).</li>
-          <li><strong>Failure type 09</strong> on a code now reads &#8220;Component failure&#8221;.</li>
-          <li><strong>A more private diagnostic log:</strong> when the app checks which computers are there, the log hides what the car sends on its own, because on some cars that includes pieces of the VIN.</li>
-      </ul>
-      <p><strong>Updating from a version older than 3.2.65?</strong> Read the 3.2.65 notes below too. You&#8217;ll be asked once to accept the terms again.</p>
-    </details>
-    <details class="rel">
-      <summary>New features in 3.2.65 beta (Android build 65, released Wednesday, December 23)</summary>
-      <p>The first Android update since 3.1.2, so it brings what the Windows app got in 3.2 and 3.2.63, and more. The iPhone app is not affected.</p>
-      <p><strong>Known problem, fixed in 3.2.66:</strong> on some Fords, the tire pressure page in 3.2.65 can show two extra &#8220;inner&#8221; rear tires at a low pressure, on a car that has only four tires. Update to 3.2.66 and they&#8217;re gone.</p>
-      <ul>
-          <li><strong>A clearer Pre-Purchase Report:</strong> what&#8217;s wrong in plain words, what to do next, and past problems that can be expensive. If the app couldn&#8217;t read the engine&#8217;s codes, the report says so and gives no score.</li>
-          <li><strong>Clearer about what wasn&#8217;t read:</strong> if the engine, airbag or ABS computer didn&#8217;t give its codes, or the app knows it couldn&#8217;t read a car&#8217;s second network, it says so instead of &#8220;all clear&#8221;.</li>
-          <li><strong>Corrected code answers:</strong> I corrected more than 100 plain-English answers, including brake, steering and airbag codes. If a code worried you before, look at it again.</li>
-          <li><strong>One page that finds your adapter:</strong> tap <strong>Connect &amp; scan</strong> and it tries each kind of connection by itself, shows what it&#8217;s doing, and says what to check if nothing connects.</li>
-          <li><strong>Checks your car when you open the app,</strong> through an adapter you&#8217;ve used before. You can switch it off on My Car.</li>
-          <li><strong>Your car&#8217;s model name</strong> in reports, the lot list and your maintenance records.</li>
-          <li><strong>&#8220;Check this report&#8221;:</strong> a code and a link on PDF reports that make a changed copy easy to spot. They can&#8217;t prove which car was scanned. <a href="faq.html#check-report">How to check a report</a>.</li>
-          <li><strong>New tools:</strong> a tire check with coins, a dashboard-light guide, a speed alert, a shift light for cars with a clutch pedal, and vehicle software info.</li>
-          <li><strong>Your choice of units</strong> for speed, temperature, pressure and fuel.</li>
-          <li><strong>A facts-only report for sellers,</strong> <a href="maker-readings.html">extra readings for more makes</a>, and more trouble codes explained.</li>
-          <li><strong>Steadier Bluetooth, USB and Wi-Fi connections</strong> and bug fixes.</li>
-      </ul>
-      <p><strong>If you checked a car with an older version, check it again before you buy.</strong></p>
-      <p><strong>Terms and privacy:</strong> you&#8217;ll be asked once to accept the terms again. The app now names each car by itself, by sending the first 11 characters of its VIN to NHTSA; no setting turns this off (<a href="privacy.html#naming">what is sent</a>). The terms now say how I may use and quote <a href="terms.html#feedback">your feedback</a>. The anonymous usage counts now also count a step failing or taking too long, a Pre-Purchase Report being started, which kinds of computer answer a scan, and the version number the adapter&#8217;s chip reports. Never your VIN, your codes or anything that identifies you or your car. They&#8217;re on unless you turn them off, there or any time in Settings (<a href="privacy.html#usage">what is counted</a>).</p>
-    </details>
-    <details class="rel">
-      <summary>New features in 3.2.63 (Windows from the Microsoft Store, version 3.2.63.0, released Tuesday, December 22)</summary>
-      <p>A clearer report when you&#8217;re buying a used car, faster connections and more accurate results. This update is for the Windows app from the Microsoft Store. Android got these changes in 3.2.65, the first Android build after 3.1.2; where a page says &#8220;the Android beta (from 3.2.63)&#8221;, it means 3.2.65 or newer.</p>
-      <ul>
-          <li><strong>A clearer Pre-Purchase Report:</strong> what&#8217;s wrong in plain words, what to do next, and past problems that can be expensive.</li>
-          <li><strong>&#8220;Check this report&#8221;:</strong> a code and a link on PDF reports that make a changed copy easy to spot. They can&#8217;t prove which car was scanned. <a href="faq.html#check-report">How to check a report</a>.</li>
-          <li><strong>Your car&#8217;s model name</strong> in reports, the lot list and your maintenance records.</li>
-          <li><strong>Faster, steadier connections</strong>, especially over Bluetooth.</li>
-          <li><strong>More accurate results,</strong> bug fixes and reliability improvements.</li>
-      </ul>
-      <p><strong>If you checked a car with an older version, check it again before you buy.</strong></p>
-      <p><strong>Terms and privacy:</strong> you&#8217;ll be asked once to accept the terms again. The anonymous usage counts now also count a Pre-Purchase Report being started, which kinds of computer answer a scan, and the version number the adapter&#8217;s chip reports. Never your VIN, your codes or anything that identifies you or your car. They&#8217;re on unless you turn them off, there or any time in Settings (<a href="privacy.html#usage">what is counted</a>). The privacy statement also says that a report includes the car&#8217;s VIN.</p>
-    </details>
-    <details class="rel" id="older">
-      <summary>Older versions: 2.8 to 3.2 (December 12 to 19)</summary>
-    <div class="rels">
-    <details class="rel">
-      <summary>New features in 3.2 (Windows from the Microsoft Store, version 3.2.56.0, released Saturday, December 19)</summary>
-      <p>For the Windows app from the Microsoft Store.</p>
-      <ul>
-          <li><strong>Checks your car when you open the app,</strong> through an adapter you&#8217;ve used before. You can switch it off on My Car.</li>
-          <li><strong>New tools:</strong> a tire check, a dashboard-light guide, a speed alert, a shift light and vehicle software info.</li>
-          <li><strong>A facts-only report for sellers,</strong> extra readings for more makes, and more trouble codes explained.</li>
-          <li><strong>More accurate results,</strong> clearer wording and bug fixes.</li>
-      </ul>
-      <p><strong>Terms and privacy:</strong> the app now names each car by itself, by sending the first 11 characters of its VIN to NHTSA; no setting turns this off (<a href="privacy.html#naming">what is sent</a>). The terms now say how I may use and quote <a href="terms.html#feedback">your feedback</a>. The anonymous counts also count a step failing or taking too long (<a href="privacy.html#usage">what is counted</a>).</p>
-    </details>
-    <details class="rel">
-      <summary>New features in 3.1.2 beta build 52 (Android and Windows, released Thursday, December 17)</summary>
-      <p>Makes connecting to your adapter easier. The iPhone app is not affected and stayed at build 48.</p>
-      <ul>
-          <li><strong>No more guessing your adapter type:</strong> leave <strong>Adapter type</strong> on My Car set to <strong>Automatic</strong> and the app finds the adapter by itself, then remembers the kind that worked. If a type you picked doesn&#8217;t connect, it tries the others.</li>
-          <li><strong>Bluetooth LE on Windows without pairing:</strong> adapters such as the Vgate iCar Pro BLE no longer have to be paired in Windows Settings first; the app looks for them nearby. If yours isn&#8217;t found, pair it in Windows Settings and try again.</li>
-      </ul>
-    </details>
-    <details class="rel">
-      <summary>New features in 3.1.2 beta (Android and Windows build 51, released Thursday, December 17)</summary>
-      <p>Makes the first scan with a real car easier to get right. The iPhone app is not affected and stayed at build 48.</p>
-      <ul>
-          <li><strong>A clear next step when the car doesn&#8217;t answer:</strong> instead of a technical error, the app tells you to turn the key to ON (or start the engine) and push the adapter all the way in, then scan again. A car that didn&#8217;t answer is never shown as all clear.</li>
-          <li><strong>Your first scan always finishes:</strong> opening Live Data or the Dashboard (HUD) during a scan no longer stops it. They start by themselves as soon as the scan is done.</li>
-          <li><strong>Still waiting for your adapter?</strong> After trying the app with the sample car, you can ask it to remind you on My Car when your adapter should have arrived. The reminder stays on your device.</li>
-          <li><strong>Shared reports</strong> now say where the app comes from (bellsobd.com).</li>
-      </ul>
-    </details>
-    <details class="rel">
-      <summary>New features in 3.1.1 beta (Android and Windows build 50, released Tuesday, December 15)</summary>
-      <p>A security update for Android and Windows. Nothing else changes; the iPhone app is not affected and stayed at build 48.</p>
-      <ul>
-          <li><strong>Safer updates:</strong> the app now accepts update files only from the Bell&#8217;s OBD download releases, and on Windows it never starts an update by itself: it downloads and checks the update, then waits for you to tap <strong>Restart to update</strong>.</li>
-          <li><strong>Tighter build permissions:</strong> the steps that build the beta can no longer change anything unless they need to.</li>
-      </ul>
-    </details>
-    <details class="rel">
-      <summary>New features in 3.1 beta (Android and Windows build 48, iPhone build 48, released Monday, December 14)</summary>
-      <p>Adds tools for car lots, a smog pre-check, Watch this car, Connect by itself, printing and Save as on Android and Windows, more makes and code meanings, and more CANsub support. The Pre-Purchase Inspection is now called the Pre-Purchase Report.</p>
-      <ul>
-          <li><strong>For car lots (new, still being tested):</strong> the Lot list keeps each car by VIN with every report saved for it, compares a car&#8217;s two latest reports (codes gone, codes new, self-tests finished since, distance driven, and whether codes were cleared in between) and exports the list as a spreadsheet (CSV). Type your business name and dealer license once in Settings, and a stock number on each report; they print on the Vehicle Condition Report, and the PDF&#8217;s file name has the VIN, stock number and date. <strong>Ready to list?</strong> is a checklist for your own use: no trouble codes, self-tests finished, driven enough since the last clear, odometers and VINs agree, recall check done, and your own note that the state safety inspection is done. It is never on the buyer&#8217;s report. Everything stays on the device. <a href="sellers.html">For sellers and dealers</a>.</li>
-          <li><strong>Since the codes were last cleared:</strong> every report now shows what the car remembers about its last code clear: distance, engine running time, warm-ups, an estimated date on cars that report engine running time (read it as the latest possible date, because engine hours aren&#8217;t calendar days), and which self-tests haven&#8217;t finished. When the seller cleared the codes with the app, the seller&#8217;s report says so, and a recent clear counts in the score the same as any other.</li>
-          <li><strong>A new name:</strong> the Pre-Purchase Inspection is now called the Pre-Purchase Report, and its button reads Check this car.</li>
-          <li><strong>A clearer score:</strong> the report says how many checks it read and how many it couldn&#8217;t, and that the score isn&#8217;t a guarantee. Missing information is listed on its own right after &#8220;What matters most&#8221;, never counted as good, and there is no score at all when the trouble codes couldn&#8217;t be read. <a href="sample-report.html">See a sample report</a>.</li>
-          <li><strong>A faster check:</strong> the Pre-Purchase Report uses a scan you made a few minutes earlier instead of reading everything again, and doesn&#8217;t resend settings the adapter already has.</li>
-          <li><strong>Smog pre-check (new, still being tested):</strong> checks the car against the published smog-check rules for its model year: the check engine light, trouble codes and which emissions self-checks have finished. It uses the federal rules unless you pick California. It is a pre-check, not a guarantee that the car will pass.</li>
-          <li><strong>Hybrid battery reading:</strong> on hybrids that report it, the app shows a percentage the car gives for its high-voltage battery. The app calls it &#8220;life left&#8221;, but it may only be the charge at that moment. Don&#8217;t judge the battery by it. Ask a dealer for that make to test it.</li>
-          <li><strong>Watch this car (off unless you turn it on):</strong> My Car tells you when NHTSA, the U.S. safety agency, adds a recall for your model. The app checks every two weeks when it opens, and also shows what owners of the model report and what maintenance is due. <a href="privacy.html">What is sent</a>.</li>
-          <li><strong>Connect by itself (off unless you turn it on):</strong> the app connects on its own, but only to an adapter you&#8217;ve already used, and lets go of the adapter when the car is turned off. An electric smart fortwo is left out, with a reminder to unplug the adapter.</li>
-          <li><strong>Help with the first scan:</strong> on Android and Windows, a step-by-step card on My Car until your first real scan, with can&#8217;t-connect tips that open by themselves if connecting fails. On iPhone, clearer can&#8217;t-connect tips in Easy Check. In all apps, a slower second try for Wi-Fi adapters that refuse the first connection.</li>
-          <li><strong>Vgate Wi-Fi adapters named:</strong> the adapter check can tell a Vgate Wi-Fi adapter from its Wi-Fi network name, VLINK. Windows, and Android 11 and older, read it for you; on iPhone you can type the name your phone shows; on Android 12 and newer, pick the brand from the menu.</li>
-          <li><strong>Print and Save as (Android and Windows):</strong> reports can be printed (on Windows through your web browser) or saved where you choose with Save as&#8230;.</li>
-          <li><strong>Compare sensors and replay recordings (Android and Windows):</strong> put up to four sensors on one graph. Recordings are kept and can be played back.</li>
-          <li><strong>Emails with the log on Windows:</strong> the feedback and diagnostic-log emails now open with the log already attached in Outlook, Thunderbird and similar programs. If that doesn&#8217;t work, File Explorer opens at the log file. Emails with the log now say it may be kept as a test recording, with a line to opt out.</li>
-          <li><strong>More from Ford cars:</strong> oil life, battery temperature and fuel level, each value confirmed by two sources. The Pre-Purchase Report no longer reads the instrument cluster&#8217;s trip counter as an odometer.</li>
-          <li><strong>Changing settings (coding):</strong> the app doesn&#8217;t change a car&#8217;s settings, and now points to tools that do: FORScan, VCDS and BimmerCode.</li>
-          <li><strong>The newest cars:</strong> on cars that use the newest OBD standard, the app now says why when it can&#8217;t read the self-tests, smog readiness, the fuel vapor (EVAP) test or the freeze frame, instead of showing nothing.</li>
-          <li><strong>CANsub (new, still being tested):</strong> Find my CANsub looks for it on your network. The app picks the car network&#8217;s data speed for newer high-speed networks (CAN FD) and corrects it if it&#8217;s wrong, listens before it talks so the car never gets a message at the wrong speed, shows the CANsub&#8217;s channel list, and the adapter check says whether the CANsub hears the car.</li>
-          <li><strong>More cars and codes:</strong> about 140 more maker codes recognized from the VIN; 193 more manufacturer code meanings (Mercedes, Suzuki, Nissan, Toyota, Subaru, Hyundai and Kia, Honda), each with a plain-English answer; Saab and Isuzu are now their own makes, with 94 Saab and 61 Isuzu code meanings used only on the models and years they were checked on; and Daewoo, Eagle, Geo, Isuzu, Oldsmobile, Plymouth, Saab and Smart in the demo garage, plus more models.</li>
-          <li><strong>A note under &#8220;Can I drive?&#8221;:</strong> the answers are general information based on the trouble code alone. They can&#8217;t see the car&#8217;s actual condition and aren&#8217;t a safety inspection. The note is on reports and in the terms too.</li>
-          <li><strong>Clearer wording:</strong> &#8220;emissions self-checks&#8221; instead of &#8220;readiness monitors&#8221;, &#8220;Check for cleared codes&#8221; instead of &#8220;erased codes&#8221;, the freeze frame explained before you clear codes, a next step when an update fails, and a clearer code summary on reports. The iPhone app is now named Bell&#8217;s OBD everywhere. The giveaway rules in the app now match the website (the age to enter is 19 in Alabama and Nebraska and 21 in Mississippi).</li>
-          <li><strong>Notices:</strong> the first-launch screen shows once more, with links to the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. Adapter buttons open this website&#8217;s <a href="adapter.html">adapter page</a>. Clearer warnings before anything that sends commands to the car, and for the HUD and the performance timer. On Windows, the app&#8217;s file details show its name and copyright. Adapter advice no longer suggests the discontinued OBDLink MX Wi-Fi.</li>
-          <li><strong>Security:</strong> unlocks are now stored where they can&#8217;t be edited by hand.</li>
-          <li><strong>Fixes:</strong> the cleared-codes check no longer credits a code clear made on a different car. With an OBDLink adapter, the app now counts a switch to the car&#8217;s second network only when the adapter confirms it.</li>
-        </ul>
-    </details>
-    <details class="rel">
-      <summary>New features in 3.0 beta (Android and Windows build 47, iPhone build 47, released Monday, December 14)</summary>
-      <p>Adds seller mode, a vehicle history report counted in the inspection score, support for the CANsub (a professional tool you can use instead of an OBD adapter), and anonymous counts of which features are used.</p>
-      <ul>
-          <li><strong>Seller mode:</strong> selling your car? Switch the inspection to &#8220;I&#8217;m selling&#8221; and it becomes a Vehicle Condition Report for buyers. It says the seller made it, lists the questions a buyer is likely to ask, and any buyer can run the same check to confirm it. <a href="sellers.html">For sellers and dealers</a>.</li>
-          <li><strong>History report in the score:</strong> mark what a Carfax, AutoCheck or other history report says (accidents, structural damage, airbags, title brands such as salvage, odometer rollback, recalls, how the car was used, service, owners and last mileage). The app checks it against the scan and counts it in the score. The score reads &#8220;Score so far&#8221; until the scan, the walk-through and the history report are all in, then &#8220;Full score&#8221;. No history company lets an app read a report, so you type the details in, and the report says they were typed in.</li>
-          <li><strong>A boost gauge for every turbo:</strong> the live gauges can now show turbo boost worked out from intake pressure, so it works on turbo cars that have no boost sensor of their own (a 2016 Escape EcoBoost, for one). It reads below zero when the engine is pulling vacuum.</li>
-          <li><strong>The app shows your adapter&#8217;s real name:</strong> the app now asks the adapter what it is. Vgate vLinker and Carista EVO adapters answer with their own product name, and the app shows it. A name-brand adapter is no longer labeled a clone.</li>
-          <li><strong>Battery test checks the adapter:</strong> some adapters read voltage a volt or more low. The battery test now compares the adapter&#8217;s reading with the car&#8217;s own, and when they disagree it uses the car&#8217;s and says so.</li>
-          <li><strong>Each tire&#8217;s pressure:</strong> on Ford and Lincoln, GM, Hyundai, Kia and Genesis, Subaru, Jaguar and Land Rover, and Honda and Acura models with a sensor in each tire, the app can ask the car&#8217;s tire pressure computer what each tire reads, and its temperature where the car reports it. Some cars don&#8217;t say which rear tire is which, and the app says so. Sensors sleep while the car is parked, so drive a few minutes first. Hondas and Acuras from about 2006 to 2011 use an older Honda-only connection that these adapters can&#8217;t reach, and cars that judge tire pressure from wheel speed have no sensors to read. The inspection now also asks whether the tire pressure light is on.</li>
-          <li><strong>CANsub support (new, still being tested):</strong> the app can now use a CANsub.2 from CSS Electronics, a professional car-network interface, instead of an OBD adapter. Choose CANsub as the adapter and type the device ID printed on it. On Windows it can be plugged in by USB; on any device it can connect over your network, with the CANsub plugged into your router. The app checks the CANsub&#8217;s security certificate before it sends anything. It works with most cars from about 2008 on, including the newest ones. Older cars, and some Ford and Mazda body systems, need a regular OBD adapter.</li>
-          <li><strong>64 more manufacturer codes:</strong> heated seats, the seat weight sensors the airbag computer uses, humidity sensors and inside temperature sensors on Chrysler, Jeep and Dodge, Mitsubishi, GM, Toyota and Honda, each with a plain-English answer. The generic humidity sensor codes (P00F2 to P00F6) are now explained as the engine&#8217;s sensor, not a heating problem.</li>
-          <li><strong>The log goes with every email to me:</strong> any email the app writes to support@bellsobd.com now comes with the diagnostic log, so I can answer without asking for it. On iPhone and Android it&#8217;s attached for you; on Windows the app opens File Explorer at the log file for you to attach. It goes to no other address, and you see it before you send. <a href="privacy.html">What the log holds</a>.</li>
-          <li><strong>Fixes:</strong> a report now shows the battery voltage read during that scan, not the one from when the adapter connected. On iPhone, the Inspect button no longer does nothing while the background check is running, and the clear button after the quick engine check says it clears the engine computer only. The diagnostic log no longer hides parts of ordinary replies from the car behind stars. On Android 12 and newer, the app finds paired classic Bluetooth adapters without needing location permission; before, it could miss them. Six transmission code meanings are corrected, and the demo adds the F-350 Super Duty and other heavy-duty pickups.</li>
-          <li><strong>Safer commands:</strong> when the app checks which tests a computer offers, it no longer sends a request that some older cars take as an order to start a test. Typed commands can&#8217;t put a computer into its programming mode. And when a car answers &#8220;busy&#8221;, the app asks again only for readings, never for a change to the car.</li>
-          <li><strong>Updated privacy policy and terms:</strong> the same wording now in all three apps and on this site. It adds what the app keeps after it&#8217;s deleted, that reports aren&#8217;t a professional inspection, how purchases and update checks work, and links from the iPhone app to the full <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms</a>. The app asks you to accept them again.</li>
-          <li><strong>Which features are used:</strong> the anonymous usage counts now also count which features are used (an inspection run, a report saved, codes cleared), never what they showed. The first screen explains it again, and the same switch turns it off. <a href="privacy.html#usage">What is counted</a>.</li>
-        </ul>
-    </details>
-    <details class="rel">
-      <summary>New features in 2.9 beta (Android and Windows build 46, iPhone build 46, released Saturday, December 12)</summary>
-      <p>Adds a full walk-through on the inspection that fits the exact model, a Carfax link on its report, the all-clear bell on Android and Windows, and anonymous usage counts you can turn off.</p>
-      <ul>
-          <li><strong>A walk-through for what a scan can&#8217;t see:</strong> the inspection&#8217;s 10 checks become 21, in the order you walk around the car: paperwork, body and glass, tires, brakes and suspension, frame, leaks and exhaust underneath, oil, coolant, belts and hoses, seat belts and airbags, wear against the mileage, the spare and keys, start-up and the test drive. Each says what to look for, and a problem goes on the report with a question for the seller.</li>
-          <li><strong>Fitted to the exact model:</strong> one tap asks NHTSA, the U.S. safety agency, what model the VIN belongs to. An electric car is no longer asked about oil or exhaust and gets charging and battery checks; hybrids, diesels, pickups, four-wheel drive and convertibles get their own. The report then names what owners of that model and year complain about most, and marks the matching checks. Only the first 11 characters of the VIN are sent, which name the model, not the one car. NHTSA files some models under other names; when it does, the report says the complaints couldn&#8217;t be read.</li>
-          <li><strong>Copyright on every page:</strong> the inspection PDF from Android and Windows now carries the copyright notice in every page&#8217;s footer, and the notice at the end of every report covers the checklist as well as the wording, format and scoring.</li>
-          <li><strong>Name-brand Wi-Fi adapters:</strong> a Wi-Fi adapter has no Bluetooth name to recognize it by, so the adapter check lets you pick its brand, and no longer calls a name-brand adapter a copy.</li>
-          <li><strong>Carfax link on the inspection:</strong> a scan can&#8217;t see reported accidents, earlier owners or service records, so the report and its PDF now link Carfax&#8217;s order page with the car&#8217;s VIN filled in. Carfax charges for its reports; I&#8217;m not affiliated with Carfax and earn nothing from it.</li>
-          <li><strong>The all-clear bell on Android and Windows:</strong> when a scan you started finds no problems, the app rings the bell the iPhone app already has: &#8220;If you hear the ding, it&#8217;s in the green.&#8221; Settings turns it off.</li>
-          <li><strong>Anonymous usage counts:</strong> the beta now counts how it&#8217;s used (installs, Demo Mode, connections and scans that worked or failed, adapter brands, makes and model years) so I can see where it fails. No VIN, code or identifier is sent. The first screen explains it before anything is counted, and one switch turns it off. <a href="privacy.html#usage">What is counted</a>.</li>
-          <li><strong>Privacy and terms on first launch (Android and Windows):</strong> the app shows its privacy statement and disclaimer the first time it opens, as the iPhone app does, and keeps them under Settings.</li>
-          <li><strong>The beta closes at 75 real testers:</strong> new testers can join until 75 different installs have finished a scan of a real car through a real adapter. This replaces the limit of 150 downloads, which counted people who never plugged in.</li>
-        </ul>
-    </details>
-    <details class="rel">
-      <summary>New features in 2.8 beta (Android and Windows build 45, iPhone build 45, released Saturday, December 12)</summary>
-      <p>The pre-purchase inspection moves to the home screen and checks more, the app reads codes from the newest cars, and it shows which tire a tire pressure code is about.</p>
-      <p>First released as build 44 on Saturday, December 12, a little early, because it adds protection against a look-alike adapter (another device pretending to be yours). Build 45, later that day, adds a copyright line to every report. 2.9 followed that evening.</p>
-        <ul>
-          <li><strong>Inspection first:</strong> &#8220;Buying a used car?&#8221; is now the first card on the home screen, and the report shows how the score was worked out: each finding and the points it cost.</li>
-          <li><strong>More inspection checks:</strong> how many engine starts the engine computer has counted (very few for the mileage means it was replaced or wiped), software versions a dealer can compare with the factory&#8217;s, a missing catalytic converter self-check (a sign the engine software was modified), an engine running hot or never warming up, an engine that was already warm when it was started (run before you arrived, which hides cold-start problems), fuel control that has stopped using its oxygen sensors, and the snapshot the car saved when a fault happened. The report also lists what it read from the car.</li>
-          <li><strong>Reads codes from the newest cars:</strong> California requires a newer diagnostic system from the 2027 model year, and some 2025 Fords and the 2026 Honda Passport already use it. The app reads their codes, live data, VIN and the snapshot saved when a fault happened (freeze frame), and says whether each code is failing right now. It can&#8217;t yet read their emissions self-checks (readiness), self-test results or EVAP test.</li>
-          <li><strong>Fairer driving score:</strong> hard acceleration and braking are now measured over a full second. Before, ordinary driving could be counted as hard.</li>
-          <li><strong>Bidirectional controls (switching a part on to test it):</strong> the adapter check now says whether your adapter can run them on your car, and links one that can. The app also says when the car&#8217;s own security gateway blocks them (most 2018 and newer Chrysler, Dodge, Jeep and Ram), because no adapter gets past that. Tests you add yourself can now reach more computers on GM, Toyota, Lexus, BMW and MINI cars. The app also offers a few tests others have published (lights, a buzzer, a turn signal, the rear defogger) for certain Toyota, Chevrolet Volt, Kia and Hyundai models, to add if your car matches.</li>
-          <li><strong>Protection against a look-alike adapter:</strong> the app remembers the Bluetooth and Wi-Fi adapters you&#8217;ve used and connects to those first. One it hasn&#8217;t seen before, or one that answers differently than last time, can read the car but can&#8217;t change it until you tap <strong>Yes, this is my adapter</strong>. If the adapter passes on car data the app didn&#8217;t ask for, that&#8217;s a sign something else is using it, so commands that change the car stop until you reconnect. The app only reaches a Wi-Fi adapter on your own local network. These adapters have no lock of their own, and the app can&#8217;t detect a device that relays everything unchanged, so unplug yours when you&#8217;re done.</li>
-          <li><strong>Your reports, my design:</strong> every report now ends with a copyright line. Share your report freely; its format, wording and scoring may not be copied into another product. The <a href="terms.html">Terms of Use</a> say the same, and the iPhone app asks you to accept the updated terms.</li>
-          <li><strong>Two battery resets:</strong> after fitting a new battery, Ford&#8217;s battery monitor reset and BMW&#8217;s battery registration (2005 to 2013 models) can be added from <strong>Published resets</strong> in the custom commands. Each names the car it was recorded on and where it was published.</li>
-          <li><strong>Harder to crash:</strong> damaged saved settings, oversized numbers typed into a field and garbled replies from an adapter no longer stop the app. On Android and Windows, a screen that fails shows a message instead of closing the app.</li>
-          <li><strong>1,426 more manufacturer codes:</strong> airbag, body, brake and network codes for Chrysler, Dodge, Jeep, Ram, Mitsubishi, Toyota, Lexus, Hyundai, Kia, Honda, Acura, GM, Nissan, Infiniti and Subaru, each with a plain-English answer. They come from the makers&#8217; service manuals for 2003 to 2013 models, and each was found in the manuals for two different models. Fourteen meanings the app already had were corrected against those manuals, and where one model uses a code differently, the app now says so.</li>
-          <li><strong>A walk-around checklist</strong> for what a scan can&#8217;t see: title, flood signs, body, tires, leaks, cold start, warning lights, test drive, features and service records. Mark each OK or Problem; problems go on the report with a question for the seller.</li>
-          <li><strong>A hidden check engine light:</strong> if you saw the light go out but the engine computer says it&#8217;s on, the report flags it.</li>
-          <li><strong>Misfires by cylinder,</strong> and <strong>what matters most</strong> at the top of the report and the PDF.</li>
-          <li><strong>Which tire?</strong> Tire pressure sensor codes on GM, Nissan and Ford now show the tire on a car diagram (Ford&#8217;s from F-150 and Super Duty manuals, so other Ford models may differ). Hyundai&#8217;s show the tire only on a 2019 or newer Santa Fe or Palisade, once you confirm the model. Toyota and Chrysler number their sensors instead, so the app explains how a tire shop finds the wheel.</li>
-          <li><strong>Tell me in one tap:</strong> from the second time you open the app, a card asks how it&#8217;s working for you. Thumbs up or down is anonymous, and either one offers to write me a note.</li>
-          <li><strong>From 2.7:</strong> enter the iCar Pro giveaway from the app. Tap <strong>Enter</strong> on the card at the top of My Car.</li>
-          <li><strong>From 2.6, the adapter safety check:</strong> the app names your exact adapter (for example an OBDLink MX+, or a copy of an ELM327 chip), lists what it can and can&#8217;t do on your car, and links the adapter that does what yours can&#8217;t. If your adapter garbles its replies, the app won&#8217;t send commands that change the car through it.</li>
-        </ul>
-    </details>
-    </div>
-    </details>
-    </div>
-    <div class="rel-note"><p><strong>Built from published specifications, and still being confirmed on real cars.</strong> Reading the newest cars, the published tests and the two battery resets were built from the published standard or from commands others have published, and checked on a simulated car. Testers are confirming them on real cars. Have one? <a href="mailto:support@bellsobd.com?subject=Real-car%20result">Tell me how it goes</a>.</p></div>
-  </div>
-</section>
-
-<section class="next" aria-label="Where to go next">
-  <div class="wrap">
-    <div class="more-grid">
-      <a class="more" href="download.html"><strong>Download</strong><span>Windows from the Microsoft Store, Android beta. iPhone: coming to TestFlight.</span></a>
-      <a class="more" href="beta.html"><strong>Help test the beta</strong><span>What testers get, and what I ask.</span></a>
-    </div>
-  </div>
+    <li><strong>An honest headline when only the engine was read:</strong> if no computer but the engine&#8217;s gave its codes, the Pre-Purchase Report now says &#8220;No engine trouble found, other computers not checked&#8221; in grey instead of &#8220;No red flags found&#8221;. The Full Health Report no longer turns green on those cars. If other computers were read but neither the airbag nor the ABS computer was, it says &#8220;No trouble found in what was read, airbag and ABS not checked&#8221;, also in grey. If a small code is listed, both headlines say &#8220;No serious&#8221; trouble instead. And if the car counts more trouble codes than the app could read, or a code list was cut off partway, the report says &#8220;Not enough data&#8221; with no score.</li>
+    <li><strong>A shift light that sets itself:</strong> the shift light learns the car&#8217;s gears as you drive and picks its own shift point. You can still set your own.</li>
+    <li><strong>Electrical clues:</strong> after a scan, the app lists what the car&#8217;s computers noticed about their own wiring and power, in plain words. These are notes only and never change the result.</li>
+    <li><strong>A calmer fuel level:</strong> the fuel level no longer jumps as fuel sloshes while you drive, and the app says when it is showing a steadied reading.</li>
+    <li><strong>Fuel sender check:</strong> a new parked check on the Fuel page watches the fuel level reading for a short while, and you can note what the dash gauge shows to compare.</li>
+    <li><strong>Unplugging forgets the last car:</strong> when the adapter disconnects, the app forgets what it read, so one car&#8217;s readings are never shown as the next car&#8217;s. The diagnostic log marks the spot with a line.</li>
+    <li><strong>Cleared codes, said more carefully:</strong> where the app can&#8217;t be sure, it now says codes &#8220;may have been cleared&#8221; instead of stating it as fact.</li>
+    <li><strong>Feedback and its log travel together:</strong> when you send feedback with the log, your answers are also written at the top of the copy you send.</li>
+    <li><strong>A more private diagnostic log:</strong> the log now also hides pieces of the VIN when the car sends it a few characters at a time.</li>
+  </ul>
+  <p><strong>Terms and privacy:</strong> the <a href="privacy.html#usage">anonymous usage counts</a> now also count the brand and the model of a car you scan, as names from a fixed list, never the VIN. The app&#8217;s first screen comes back once, and nothing is counted until you accept it again. The counts are on unless you turn them off, there or any time in Settings. The app also saves, for each car, the gears the shift light has learned and your fuel sender check results.</p>
+</details>
+<details class="rel">
+  <summary>New features in 3.2.66 beta (Android build 66, released Thursday, December 24)</summary>
+  <p>Fixes and clearer answers for the Android app. The iPhone and Windows apps are not affected.</p>
+  <ul>
+    <li><strong>A second try for engine codes:</strong> if the car has a brief hiccup when the app asks for engine codes, the app asks once more. If they still can&#8217;t be read, it says so and never calls the car clean.</li>
+    <li><strong>Extra Ford tires are gone:</strong> the tire pressure page no longer shows two &#8220;inner&#8221; rear tires on Fords that can&#8217;t have dual rear wheels.</li>
+    <li><strong>Clearer tire pressure message:</strong> when the pressures seem to be on a second network your adapter can&#8217;t reach, the app says so in plain words instead of offering to read them again.</li>
+    <li><strong>Older codes, not active now:</strong> My Car lists these apart, each with its title and explanation. They happened at some point since the codes were last cleared, and they aren&#8217;t counted as problems.</li>
+    <li><strong>Better battery voltage:</strong> when the adapter&#8217;s reading and the car&#8217;s own are half a volt or more apart, the app uses the car&#8217;s. Before, it took a full volt.</li>
+    <li><strong>Clearer Ford answers:</strong> B1D06 names the left turn signal, B109B names the license plate light, and C1001 is explained as the backup camera.</li>
+    <li><strong>P0420 and P0430 (catalytic converter):</strong> a clearer tip about the federal emissions warranty, which may still cover the converter on a U.S. car (8 years or 80,000 miles, whichever comes first).</li>
+    <li><strong>Failure type 09</strong> on a code now reads &#8220;Component failure&#8221;.</li>
+    <li><strong>A more private diagnostic log:</strong> when the app checks which computers are there, the log hides what the car sends on its own, because on some cars that includes pieces of the VIN.</li>
+  </ul>
+  <p><strong>Updating from a version older than 3.2.65?</strong> Read the 3.2.65 notes below too. You&#8217;ll be asked once to accept the terms again.</p>
+</details>
+<details class="rel">
+  <summary>New features in 3.2.65 beta (Android build 65, released Wednesday, December 23)</summary>
+  <p>The first Android update since 3.1.2, so it brings what the Windows app got in 3.2 and 3.2.63, and more. The iPhone app is not affected.</p>
+  <p><strong>Known problem, fixed in 3.2.66:</strong> on some Fords, the tire pressure page in 3.2.65 can show two extra &#8220;inner&#8221; rear tires at a low pressure, on a car that has only four tires. Update to 3.2.66 and they&#8217;re gone.</p>
+  <ul>
+    <li><strong>A clearer Pre-Purchase Report:</strong> what&#8217;s wrong in plain words, what to do next, and past problems that can be expensive. If the app couldn&#8217;t read the engine&#8217;s codes, the report says so and gives no score.</li>
+    <li><strong>Clearer about what wasn&#8217;t read:</strong> if the engine, airbag or ABS computer didn&#8217;t give its codes, or the app knows it couldn&#8217;t read a car&#8217;s second network, it says so instead of &#8220;all clear&#8221;.</li>
+    <li><strong>Corrected code answers:</strong> I corrected more than 100 plain-English answers, including brake, steering and airbag codes. If a code worried you before, look at it again.</li>
+    <li><strong>One page that finds your adapter:</strong> tap <strong>Connect &amp; scan</strong> and it tries each kind of connection by itself, shows what it&#8217;s doing, and says what to check if nothing connects.</li>
+    <li><strong>Checks your car when you open the app,</strong> through an adapter you&#8217;ve used before. You can switch it off on My Car.</li>
+    <li><strong>Your car&#8217;s model name</strong> in reports, the lot list and your maintenance records.</li>
+    <li><strong>&#8220;Check this report&#8221;:</strong> a code and a link on PDF reports that make a changed copy easy to spot. They can&#8217;t prove which car was scanned. <a href="faq.html#check-report">How to check a report</a>.</li>
+    <li><strong>New tools:</strong> a tire check with coins, a dashboard-light guide, a speed alert, a shift light for cars with a clutch pedal, and vehicle software info.</li>
+    <li><strong>Your choice of units</strong> for speed, temperature, pressure and fuel.</li>
+    <li><strong>A facts-only report for sellers,</strong> <a href="maker-readings.html">extra readings for more makes</a>, and more trouble codes explained.</li>
+    <li><strong>Steadier Bluetooth, USB and Wi-Fi connections</strong> and bug fixes.</li>
+  </ul>
+  <p><strong>If you checked a car with an older version, check it again before you buy.</strong></p>
+  <p><strong>Terms and privacy:</strong> you&#8217;ll be asked once to accept the terms again. The app now names each car by itself, by sending the first 11 characters of its VIN to NHTSA; no setting turns this off (<a href="privacy.html#naming">what is sent</a>). The terms now say how I may use and quote <a href="terms.html#feedback">your feedback</a>. The anonymous usage counts now also count a step failing or taking too long, a Pre-Purchase Report being started, which kinds of computer answer a scan, and the version number the adapter&#8217;s chip reports. Never your VIN, your codes or anything that identifies you or your car. They&#8217;re on unless you turn them off, there or any time in Settings (<a href="privacy.html#usage">what is counted</a>).</p>
+</details>
+<details class="rel">
+  <summary>New features in 3.2.63 (Windows from the Microsoft Store, version 3.2.63.0, released Tuesday, December 22)</summary>
+  <p>A clearer report when you&#8217;re buying a used car, faster connections and more accurate results. This update is for the Windows app from the Microsoft Store. Android got these changes in 3.2.65, the first Android build after 3.1.2; where a page says &#8220;the Android beta (from 3.2.63)&#8221;, it means 3.2.65 or newer.</p>
+  <ul>
+    <li><strong>A clearer Pre-Purchase Report:</strong> what&#8217;s wrong in plain words, what to do next, and past problems that can be expensive.</li>
+    <li><strong>&#8220;Check this report&#8221;:</strong> a code and a link on PDF reports that make a changed copy easy to spot. They can&#8217;t prove which car was scanned. <a href="faq.html#check-report">How to check a report</a>.</li>
+    <li><strong>Your car&#8217;s model name</strong> in reports, the lot list and your maintenance records.</li>
+    <li><strong>Faster, steadier connections</strong>, especially over Bluetooth.</li>
+    <li><strong>More accurate results,</strong> bug fixes and reliability improvements.</li>
+  </ul>
+  <p><strong>If you checked a car with an older version, check it again before you buy.</strong></p>
+  <p><strong>Terms and privacy:</strong> you&#8217;ll be asked once to accept the terms again. The anonymous usage counts now also count a Pre-Purchase Report being started, which kinds of computer answer a scan, and the version number the adapter&#8217;s chip reports. Never your VIN, your codes or anything that identifies you or your car. They&#8217;re on unless you turn them off, there or any time in Settings (<a href="privacy.html#usage">what is counted</a>). The privacy statement also says that a report includes the car&#8217;s VIN.</p>
+</details>
+<details class="rel" id="older">
+  <summary>Older versions: 2.8 to 3.2 (December 12 to 19)</summary>
+<div class="rels">
+<details class="rel">
+  <summary>New features in 3.2 (Windows from the Microsoft Store, version 3.2.56.0, released Saturday, December 19)</summary>
+  <p>For the Windows app from the Microsoft Store.</p>
+  <ul>
+    <li><strong>Checks your car when you open the app,</strong> through an adapter you&#8217;ve used before. You can switch it off on My Car.</li>
+    <li><strong>New tools:</strong> a tire check, a dashboard-light guide, a speed alert, a shift light and vehicle software info.</li>
+    <li><strong>A facts-only report for sellers,</strong> extra readings for more makes, and more trouble codes explained.</li>
+    <li><strong>More accurate results,</strong> clearer wording and bug fixes.</li>
+  </ul>
+  <p><strong>Terms and privacy:</strong> the app now names each car by itself, by sending the first 11 characters of its VIN to NHTSA; no setting turns this off (<a href="privacy.html#naming">what is sent</a>). The terms now say how I may use and quote <a href="terms.html#feedback">your feedback</a>. The anonymous counts also count a step failing or taking too long (<a href="privacy.html#usage">what is counted</a>).</p>
+</details>
+<details class="rel">
+  <summary>New features in 3.1.2 beta build 52 (Android and Windows, released Thursday, December 17)</summary>
+  <p>Makes connecting to your adapter easier. The iPhone app is not affected and stayed at build 48.</p>
+  <ul>
+    <li><strong>No more guessing your adapter type:</strong> leave <strong>Adapter type</strong> on My Car set to <strong>Automatic</strong> and the app finds the adapter by itself, then remembers the kind that worked. If a type you picked doesn&#8217;t connect, it tries the others.</li>
+    <li><strong>Bluetooth LE on Windows without pairing:</strong> adapters such as the Vgate iCar Pro BLE no longer have to be paired in Windows Settings first; the app looks for them nearby. If yours isn&#8217;t found, pair it in Windows Settings and try again.</li>
+  </ul>
+</details>
+<details class="rel">
+  <summary>New features in 3.1.2 beta (Android and Windows build 51, released Thursday, December 17)</summary>
+  <p>Makes the first scan with a real car easier to get right. The iPhone app is not affected and stayed at build 48.</p>
+  <ul>
+    <li><strong>A clear next step when the car doesn&#8217;t answer:</strong> instead of a technical error, the app tells you to turn the key to ON (or start the engine) and push the adapter all the way in, then scan again. A car that didn&#8217;t answer is never shown as all clear.</li>
+    <li><strong>Your first scan always finishes:</strong> opening Live Data or the Dashboard (HUD) during a scan no longer stops it. They start by themselves as soon as the scan is done.</li>
+    <li><strong>Still waiting for your adapter?</strong> After trying the app with the sample car, you can ask it to remind you on My Car when your adapter should have arrived. The reminder stays on your device.</li>
+    <li><strong>Shared reports</strong> now say where the app comes from (bellsobd.com).</li>
+  </ul>
+</details>
+<details class="rel">
+  <summary>New features in 3.1.1 beta (Android and Windows build 50, released Tuesday, December 15)</summary>
+  <p>A security update for Android and Windows. Nothing else changes; the iPhone app is not affected and stayed at build 48.</p>
+  <ul>
+    <li><strong>Safer updates:</strong> the app now accepts update files only from the Bell&#8217;s OBD download releases, and on Windows it never starts an update by itself: it downloads and checks the update, then waits for you to tap <strong>Restart to update</strong>.</li>
+    <li><strong>Tighter build permissions:</strong> the steps that build the beta can no longer change anything unless they need to.</li>
+  </ul>
+</details>
+<details class="rel">
+  <summary>New features in 3.1 beta (Android and Windows build 48, iPhone build 48, released Monday, December 14)</summary>
+  <p>Adds tools for car lots, a smog pre-check, Watch this car, Connect by itself, printing and Save as on Android and Windows, more makes and code meanings, and more CANsub support. The Pre-Purchase Inspection is now called the Pre-Purchase Report.</p>
+  <ul>
+    <li><strong>For car lots (new, still being tested):</strong> the Lot list keeps each car by VIN with every report saved for it, compares a car&#8217;s two latest reports (codes gone, codes new, self-tests finished since, distance driven, and whether codes were cleared in between) and exports the list as a spreadsheet (CSV). Type your business name and dealer license once in Settings, and a stock number on each report; they print on the Vehicle Condition Report, and the PDF&#8217;s file name has the VIN, stock number and date. <strong>Ready to list?</strong> is a checklist for your own use: no trouble codes, self-tests finished, driven enough since the last clear, odometers and VINs agree, recall check done, and your own note that the state safety inspection is done. It is never on the buyer&#8217;s report. Everything stays on the device. <a href="sellers.html">For sellers and dealers</a>.</li>
+    <li><strong>Since the codes were last cleared:</strong> every report now shows what the car remembers about its last code clear: distance, engine running time, warm-ups, an estimated date on cars that report engine running time (read it as the latest possible date, because engine hours aren&#8217;t calendar days), and which self-tests haven&#8217;t finished. When the seller cleared the codes with the app, the seller&#8217;s report says so, and a recent clear counts in the score the same as any other.</li>
+    <li><strong>A new name:</strong> the Pre-Purchase Inspection is now called the Pre-Purchase Report, and its button reads Check this car.</li>
+    <li><strong>A clearer score:</strong> the report says how many checks it read and how many it couldn&#8217;t, and that the score isn&#8217;t a guarantee. Missing information is listed on its own right after &#8220;What matters most&#8221;, never counted as good, and there is no score at all when the trouble codes couldn&#8217;t be read. <a href="sample-report.html">See a sample report</a>.</li>
+    <li><strong>A faster check:</strong> the Pre-Purchase Report uses a scan you made a few minutes earlier instead of reading everything again, and doesn&#8217;t resend settings the adapter already has.</li>
+    <li><strong>Smog pre-check (new, still being tested):</strong> checks the car against the published smog-check rules for its model year: the check engine light, trouble codes and which emissions self-checks have finished. It uses the federal rules unless you pick California. It is a pre-check, not a guarantee that the car will pass.</li>
+    <li><strong>Hybrid battery reading:</strong> on hybrids that report it, the app shows a percentage the car gives for its high-voltage battery. The app calls it &#8220;life left&#8221;, but it may only be the charge at that moment. Don&#8217;t judge the battery by it. Ask a dealer for that make to test it.</li>
+    <li><strong>Watch this car (off unless you turn it on):</strong> My Car tells you when NHTSA, the U.S. safety agency, adds a recall for your model. The app checks every two weeks when it opens, and also shows what owners of the model report and what maintenance is due. <a href="privacy.html">What is sent</a>.</li>
+    <li><strong>Connect by itself (off unless you turn it on):</strong> the app connects on its own, but only to an adapter you&#8217;ve already used, and lets go of the adapter when the car is turned off. An electric smart fortwo is left out, with a reminder to unplug the adapter.</li>
+    <li><strong>Help with the first scan:</strong> on Android and Windows, a step-by-step card on My Car until your first real scan, with can&#8217;t-connect tips that open by themselves if connecting fails. On iPhone, clearer can&#8217;t-connect tips in Easy Check. In all apps, a slower second try for Wi-Fi adapters that refuse the first connection.</li>
+    <li><strong>Vgate Wi-Fi adapters named:</strong> the adapter check can tell a Vgate Wi-Fi adapter from its Wi-Fi network name, VLINK. Windows, and Android 11 and older, read it for you; on iPhone you can type the name your phone shows; on Android 12 and newer, pick the brand from the menu.</li>
+    <li><strong>Print and Save as (Android and Windows):</strong> reports can be printed (on Windows through your web browser) or saved where you choose with Save as&#8230;.</li>
+    <li><strong>Compare sensors and replay recordings (Android and Windows):</strong> put up to four sensors on one graph. Recordings are kept and can be played back.</li>
+    <li><strong>Emails with the log on Windows:</strong> the feedback and diagnostic-log emails now open with the log already attached in Outlook, Thunderbird and similar programs. If that doesn&#8217;t work, File Explorer opens at the log file. Emails with the log now say it may be kept as a test recording, with a line to opt out.</li>
+    <li><strong>More from Ford cars:</strong> oil life, battery temperature and fuel level, each value confirmed by two sources. The Pre-Purchase Report no longer reads the instrument cluster&#8217;s trip counter as an odometer.</li>
+    <li><strong>Changing settings (coding):</strong> the app doesn&#8217;t change a car&#8217;s settings, and now points to tools that do: FORScan, VCDS and BimmerCode.</li>
+    <li><strong>The newest cars:</strong> on cars that use the newest OBD standard, the app now says why when it can&#8217;t read the self-tests, smog readiness, the fuel vapor (EVAP) test or the freeze frame, instead of showing nothing.</li>
+    <li><strong>CANsub (new, still being tested):</strong> Find my CANsub looks for it on your network. The app picks the car network&#8217;s data speed for newer high-speed networks (CAN FD) and corrects it if it&#8217;s wrong, listens before it talks so the car never gets a message at the wrong speed, shows the CANsub&#8217;s channel list, and the adapter check says whether the CANsub hears the car.</li>
+    <li><strong>More cars and codes:</strong> about 140 more maker codes recognized from the VIN; 193 more manufacturer code meanings (Mercedes, Suzuki, Nissan, Toyota, Subaru, Hyundai and Kia, Honda), each with a plain-English answer; Saab and Isuzu are now their own makes, with 94 Saab and 61 Isuzu code meanings used only on the models and years they were checked on; and Daewoo, Eagle, Geo, Isuzu, Oldsmobile, Plymouth, Saab and Smart in the demo garage, plus more models.</li>
+    <li><strong>A note under &#8220;Can I drive?&#8221;:</strong> the answers are general information based on the trouble code alone. They can&#8217;t see the car&#8217;s actual condition and aren&#8217;t a safety inspection. The note is on reports and in the terms too.</li>
+    <li><strong>Clearer wording:</strong> &#8220;emissions self-checks&#8221; instead of &#8220;readiness monitors&#8221;, &#8220;Check for cleared codes&#8221; instead of &#8220;erased codes&#8221;, the freeze frame explained before you clear codes, a next step when an update fails, and a clearer code summary on reports. The iPhone app is now named Bell&#8217;s OBD everywhere. The giveaway rules in the app now match the website (the age to enter is 19 in Alabama and Nebraska and 21 in Mississippi).</li>
+    <li><strong>Notices:</strong> the first-launch screen shows once more, with links to the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. Adapter buttons open this website&#8217;s <a href="adapter.html">adapter page</a>. Clearer warnings before anything that sends commands to the car, and for the HUD and the performance timer. On Windows, the app&#8217;s file details show its name and copyright. Adapter advice no longer suggests the discontinued OBDLink MX Wi-Fi.</li>
+    <li><strong>Security:</strong> unlocks are now stored where they can&#8217;t be edited by hand.</li>
+    <li><strong>Fixes:</strong> the cleared-codes check no longer credits a code clear made on a different car. With an OBDLink adapter, the app now counts a switch to the car&#8217;s second network only when the adapter confirms it.</li>
+  </ul>
+</details>
+<details class="rel">
+  <summary>New features in 3.0 beta (Android and Windows build 47, iPhone build 47, released Monday, December 14)</summary>
+  <p>Adds seller mode, a vehicle history report counted in the inspection score, support for the CANsub (a professional tool you can use instead of an OBD adapter), and anonymous counts of which features are used.</p>
+  <ul>
+    <li><strong>Seller mode:</strong> selling your car? Switch the inspection to &#8220;I&#8217;m selling&#8221; and it becomes a Vehicle Condition Report for buyers. It says the seller made it, lists the questions a buyer is likely to ask, and any buyer can run the same check to confirm it. <a href="sellers.html">For sellers and dealers</a>.</li>
+    <li><strong>History report in the score:</strong> mark what a Carfax, AutoCheck or other history report says (accidents, structural damage, airbags, title brands such as salvage, odometer rollback, recalls, how the car was used, service, owners and last mileage). The app checks it against the scan and counts it in the score. The score reads &#8220;Score so far&#8221; until the scan, the walk-through and the history report are all in, then &#8220;Full score&#8221;. No history company lets an app read a report, so you type the details in, and the report says they were typed in.</li>
+    <li><strong>A boost gauge for every turbo:</strong> the live gauges can now show turbo boost worked out from intake pressure, so it works on turbo cars that have no boost sensor of their own (a 2016 Escape EcoBoost, for one). It reads below zero when the engine is pulling vacuum.</li>
+    <li><strong>The app shows your adapter&#8217;s real name:</strong> the app now asks the adapter what it is. Vgate vLinker and Carista EVO adapters answer with their own product name, and the app shows it. A name-brand adapter is no longer labeled a clone.</li>
+    <li><strong>Battery test checks the adapter:</strong> some adapters read voltage a volt or more low. The battery test now compares the adapter&#8217;s reading with the car&#8217;s own, and when they disagree it uses the car&#8217;s and says so.</li>
+    <li><strong>Each tire&#8217;s pressure:</strong> on Ford and Lincoln, GM, Hyundai, Kia and Genesis, Subaru, Jaguar and Land Rover, and Honda and Acura models with a sensor in each tire, the app can ask the car&#8217;s tire pressure computer what each tire reads, and its temperature where the car reports it. Some cars don&#8217;t say which rear tire is which, and the app says so. Sensors sleep while the car is parked, so drive a few minutes first. Hondas and Acuras from about 2006 to 2011 use an older Honda-only connection that these adapters can&#8217;t reach, and cars that judge tire pressure from wheel speed have no sensors to read. The inspection now also asks whether the tire pressure light is on.</li>
+    <li><strong>CANsub support (new, still being tested):</strong> the app can now use a CANsub.2 from CSS Electronics, a professional car-network interface, instead of an OBD adapter. Choose CANsub as the adapter and type the device ID printed on it. On Windows it can be plugged in by USB; on any device it can connect over your network, with the CANsub plugged into your router. The app checks the CANsub&#8217;s security certificate before it sends anything. It works with most cars from about 2008 on, including the newest ones. Older cars, and some Ford and Mazda body systems, need a regular OBD adapter.</li>
+    <li><strong>64 more manufacturer codes:</strong> heated seats, the seat weight sensors the airbag computer uses, humidity sensors and inside temperature sensors on Chrysler, Jeep and Dodge, Mitsubishi, GM, Toyota and Honda, each with a plain-English answer. The generic humidity sensor codes (P00F2 to P00F6) are now explained as the engine&#8217;s sensor, not a heating problem.</li>
+    <li><strong>The log goes with every email to me:</strong> any email the app writes to support@bellsobd.com now comes with the diagnostic log, so I can answer without asking for it. On iPhone and Android it&#8217;s attached for you; on Windows the app opens File Explorer at the log file for you to attach. It goes to no other address, and you see it before you send. <a href="privacy.html">What the log holds</a>.</li>
+    <li><strong>Fixes:</strong> a report now shows the battery voltage read during that scan, not the one from when the adapter connected. On iPhone, the Inspect button no longer does nothing while the background check is running, and the clear button after the quick engine check says it clears the engine computer only. The diagnostic log no longer hides parts of ordinary replies from the car behind stars. On Android 12 and newer, the app finds paired classic Bluetooth adapters without needing location permission; before, it could miss them. Six transmission code meanings are corrected, and the demo adds the F-350 Super Duty and other heavy-duty pickups.</li>
+    <li><strong>Safer commands:</strong> when the app checks which tests a computer offers, it no longer sends a request that some older cars take as an order to start a test. Typed commands can&#8217;t put a computer into its programming mode. And when a car answers &#8220;busy&#8221;, the app asks again only for readings, never for a change to the car.</li>
+    <li><strong>Updated privacy policy and terms:</strong> the same wording now in all three apps and on this site. It adds what the app keeps after it&#8217;s deleted, that reports aren&#8217;t a professional inspection, how purchases and update checks work, and links from the iPhone app to the full <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms</a>. The app asks you to accept them again.</li>
+    <li><strong>Which features are used:</strong> the anonymous usage counts now also count which features are used (an inspection run, a report saved, codes cleared), never what they showed. The first screen explains it again, and the same switch turns it off. <a href="privacy.html#usage">What is counted</a>.</li>
+  </ul>
+</details>
+<details class="rel">
+  <summary>New features in 2.9 beta (Android and Windows build 46, iPhone build 46, released Saturday, December 12)</summary>
+  <p>Adds a full walk-through on the inspection that fits the exact model, a Carfax link on its report, the all-clear bell on Android and Windows, and anonymous usage counts you can turn off.</p>
+  <ul>
+    <li><strong>A walk-through for what a scan can&#8217;t see:</strong> the inspection&#8217;s 10 checks become 21, in the order you walk around the car: paperwork, body and glass, tires, brakes and suspension, frame, leaks and exhaust underneath, oil, coolant, belts and hoses, seat belts and airbags, wear against the mileage, the spare and keys, start-up and the test drive. Each says what to look for, and a problem goes on the report with a question for the seller.</li>
+    <li><strong>Fitted to the exact model:</strong> one tap asks NHTSA, the U.S. safety agency, what model the VIN belongs to. An electric car is no longer asked about oil or exhaust and gets charging and battery checks; hybrids, diesels, pickups, four-wheel drive and convertibles get their own. The report then names what owners of that model and year complain about most, and marks the matching checks. Only the first 11 characters of the VIN are sent, which name the model, not the one car. NHTSA files some models under other names; when it does, the report says the complaints couldn&#8217;t be read.</li>
+    <li><strong>Copyright on every page:</strong> the inspection PDF from Android and Windows now carries the copyright notice in every page&#8217;s footer, and the notice at the end of every report covers the checklist as well as the wording, format and scoring.</li>
+    <li><strong>Name-brand Wi-Fi adapters:</strong> a Wi-Fi adapter has no Bluetooth name to recognize it by, so the adapter check lets you pick its brand, and no longer calls a name-brand adapter a copy.</li>
+    <li><strong>Carfax link on the inspection:</strong> a scan can&#8217;t see reported accidents, earlier owners or service records, so the report and its PDF now link Carfax&#8217;s order page with the car&#8217;s VIN filled in. Carfax charges for its reports; I&#8217;m not affiliated with Carfax and earn nothing from it.</li>
+    <li><strong>The all-clear bell on Android and Windows:</strong> when a scan you started finds no problems, the app rings the bell the iPhone app already has: &#8220;If you hear the ding, it&#8217;s in the green.&#8221; Settings turns it off.</li>
+    <li><strong>Anonymous usage counts:</strong> the beta now counts how it&#8217;s used (installs, Demo Mode, connections and scans that worked or failed, adapter brands, makes and model years) so I can see where it fails. No VIN, code or identifier is sent. The first screen explains it before anything is counted, and one switch turns it off. <a href="privacy.html#usage">What is counted</a>.</li>
+    <li><strong>Privacy and terms on first launch (Android and Windows):</strong> the app shows its privacy statement and disclaimer the first time it opens, as the iPhone app does, and keeps them under Settings.</li>
+    <li><strong>The beta closes at 75 real testers:</strong> new testers can join until 75 different installs have finished a scan of a real car through a real adapter. This replaces the limit of 150 downloads, which counted people who never plugged in.</li>
+  </ul>
+</details>
+<details class="rel">
+  <summary>New features in 2.8 beta (Android and Windows build 45, iPhone build 45, released Saturday, December 12)</summary>
+  <p>The pre-purchase inspection moves to the home screen and checks more, the app reads codes from the newest cars, and it shows which tire a tire pressure code is about.</p>
+  <p>First released as build 44 on Saturday, December 12, a little early, because it adds protection against a look-alike adapter (another device pretending to be yours). Build 45, later that day, adds a copyright line to every report. 2.9 followed that evening.</p>
+  <ul>
+    <li><strong>Inspection first:</strong> &#8220;Buying a used car?&#8221; is now the first card on the home screen, and the report shows how the score was worked out: each finding and the points it cost.</li>
+    <li><strong>More inspection checks:</strong> how many engine starts the engine computer has counted (very few for the mileage means it was replaced or wiped), software versions a dealer can compare with the factory&#8217;s, a missing catalytic converter self-check (a sign the engine software was modified), an engine running hot or never warming up, an engine that was already warm when it was started (run before you arrived, which hides cold-start problems), fuel control that has stopped using its oxygen sensors, and the snapshot the car saved when a fault happened. The report also lists what it read from the car.</li>
+    <li><strong>Reads codes from the newest cars:</strong> California requires a newer diagnostic system from the 2027 model year, and some 2025 Fords and the 2026 Honda Passport already use it. The app reads their codes, live data, VIN and the snapshot saved when a fault happened (freeze frame), and says whether each code is failing right now. It can&#8217;t yet read their emissions self-checks (readiness), self-test results or EVAP test.</li>
+    <li><strong>Fairer driving score:</strong> hard acceleration and braking are now measured over a full second. Before, ordinary driving could be counted as hard.</li>
+    <li><strong>Bidirectional controls (switching a part on to test it):</strong> the adapter check now says whether your adapter can run them on your car, and links one that can. The app also says when the car&#8217;s own security gateway blocks them (most 2018 and newer Chrysler, Dodge, Jeep and Ram), because no adapter gets past that. Tests you add yourself can now reach more computers on GM, Toyota, Lexus, BMW and MINI cars. The app also offers a few tests others have published (lights, a buzzer, a turn signal, the rear defogger) for certain Toyota, Chevrolet Volt, Kia and Hyundai models, to add if your car matches.</li>
+    <li><strong>Protection against a look-alike adapter:</strong> the app remembers the Bluetooth and Wi-Fi adapters you&#8217;ve used and connects to those first. One it hasn&#8217;t seen before, or one that answers differently than last time, can read the car but can&#8217;t change it until you tap <strong>Yes, this is my adapter</strong>. If the adapter passes on car data the app didn&#8217;t ask for, that&#8217;s a sign something else is using it, so commands that change the car stop until you reconnect. The app only reaches a Wi-Fi adapter on your own local network. These adapters have no lock of their own, and the app can&#8217;t detect a device that relays everything unchanged, so unplug yours when you&#8217;re done.</li>
+    <li><strong>Your reports, my design:</strong> every report now ends with a copyright line. Share your report freely; its format, wording and scoring may not be copied into another product. The <a href="terms.html">Terms of Use</a> say the same, and the iPhone app asks you to accept the updated terms.</li>
+    <li><strong>Two battery resets:</strong> after fitting a new battery, Ford&#8217;s battery monitor reset and BMW&#8217;s battery registration (2005 to 2013 models) can be added from <strong>Published resets</strong> in the custom commands. Each names the car it was recorded on and where it was published.</li>
+    <li><strong>Harder to crash:</strong> damaged saved settings, oversized numbers typed into a field and garbled replies from an adapter no longer stop the app. On Android and Windows, a screen that fails shows a message instead of closing the app.</li>
+    <li><strong>1,426 more manufacturer codes:</strong> airbag, body, brake and network codes for Chrysler, Dodge, Jeep, Ram, Mitsubishi, Toyota, Lexus, Hyundai, Kia, Honda, Acura, GM, Nissan, Infiniti and Subaru, each with a plain-English answer. They come from the makers&#8217; service manuals for 2003 to 2013 models, and each was found in the manuals for two different models. Fourteen meanings the app already had were corrected against those manuals, and where one model uses a code differently, the app now says so.</li>
+    <li><strong>A walk-around checklist</strong> for what a scan can&#8217;t see: title, flood signs, body, tires, leaks, cold start, warning lights, test drive, features and service records. Mark each OK or Problem; problems go on the report with a question for the seller.</li>
+    <li><strong>A hidden check engine light:</strong> if you saw the light go out but the engine computer says it&#8217;s on, the report flags it.</li>
+    <li><strong>Misfires by cylinder,</strong> and <strong>what matters most</strong> at the top of the report and the PDF.</li>
+    <li><strong>Which tire?</strong> Tire pressure sensor codes on GM, Nissan and Ford now show the tire on a car diagram (Ford&#8217;s from F-150 and Super Duty manuals, so other Ford models may differ). Hyundai&#8217;s show the tire only on a 2019 or newer Santa Fe or Palisade, once you confirm the model. Toyota and Chrysler number their sensors instead, so the app explains how a tire shop finds the wheel.</li>
+    <li><strong>Tell me in one tap:</strong> from the second time you open the app, a card asks how it&#8217;s working for you. Thumbs up or down is anonymous, and either one offers to write me a note.</li>
+    <li><strong>From 2.7:</strong> enter the iCar Pro giveaway from the app. Tap <strong>Enter</strong> on the card at the top of My Car.</li>
+    <li><strong>From 2.6, the adapter safety check:</strong> the app names your exact adapter (for example an OBDLink MX+, or a copy of an ELM327 chip), lists what it can and can&#8217;t do on your car, and links the adapter that does what yours can&#8217;t. If your adapter garbles its replies, the app won&#8217;t send commands that change the car through it.</li>
+  </ul>
+</details>
+</div>
+</details>
+</div>
+<p><strong>Built from published specifications, and still being confirmed on real cars.</strong> Reading the newest cars, the published tests and the two battery resets were built from the published standard or from commands others have published, and checked on a simulated car. Testers are confirming them on real cars. Have one? <a href="mailto:support@bellsobd.com?subject=Real-car%20result">Tell me how it goes</a>.</p>
+<p>If you don&#8217;t have the app yet, <a href="download.html">the download page</a> has Windows from the Microsoft Store and the Android beta. The iPhone app is coming to TestFlight. To help test, read <a href="beta.html">what testers get, and what I ask</a>.</p>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone app</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html" aria-current="page">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html" aria-current="page">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 <script>
 // A link to an entry opens it.
 (function(){

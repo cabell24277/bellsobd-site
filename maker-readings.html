@@ -29,7 +29,6 @@
 <style>
 table.makes tbody th{width:32%}
 table.makes td p{margin-bottom:.5em}
-@media (max-width:359px){th,td{padding-right:.3em}}
 </style>
 </head>
 <body>
@@ -37,7 +36,7 @@ table.makes td p{margin-bottom:.5em}
 
 <div class="page">
 <header class="top">
-  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell&#8217;s OBD</a>
   <nav aria-label="Main">
     <a href="inspection.html">Used-car check</a>
     <a class="more" href="sellers.html">Selling a car?</a>
@@ -65,6 +64,7 @@ table.makes td p{margin-bottom:.5em}
 </ul>
 
 <h2 id="ford">Ford, Lincoln and Mercury: extra values</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Extra values for Ford, Lincoln and Mercury">
 <table>
   <thead><tr><th scope="col">Reading</th><th scope="col">Unit</th><th scope="col">Confirmed?</th></tr></thead>
   <tbody>
@@ -81,6 +81,7 @@ table.makes td p{margin-bottom:.5em}
     <tr><td>Battery temperature (12-volt)</td><td>&#176;C</td><td>Confirmed</td></tr>
   </tbody>
 </table>
+</div>
 <p>Sources: OBDLink support article &#8220;Display transmission temperature gauge&#8221; (support.obdlink.com), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi Ford PID list</a>, <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_ PID reference</a>, <a href="https://github.com/dheera/python-fordreader/blob/master/fordreader.py" target="_blank" rel="noopener">python-fordreader</a> and OBDb (<a href="https://github.com/OBDb/Ford-F-150" target="_blank" rel="noopener">F-150</a>, <a href="https://github.com/OBDb/Ford-Edge" target="_blank" rel="noopener">Edge</a>, <a href="https://github.com/OBDb/Ford-Escape" target="_blank" rel="noopener">Escape</a>, <a href="https://github.com/OBDb/Ford" target="_blank" rel="noopener">Ford</a>).</p>
 
 <h2 id="tires">Tire pressures</h2>
@@ -102,7 +103,7 @@ table.makes td p{margin-bottom:.5em}
 
 <h2 id="other-makes">Other makes: extra values (new in 3.2)</h2>
 <p>Two independent sources confirm each one. They&#8217;re named under the readings, and each reading has its unit after it.</p>
-<table class="makes">
+<table class="makes stack">
   <thead><tr><th scope="col">Make</th><th scope="col">Readings and sources</th></tr></thead>
   <tbody>
     <tr><th scope="row">GM (Chevrolet, GMC, Buick, Cadillac)</th><td><p>Transmission fluid temperature, &#176;C<br>Engine oil temperature, &#176;C<br>Engine oil pressure, kPa</p>

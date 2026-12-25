@@ -6,6 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,129 +24,44 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-  :root{
-    --bg:#f6f6f3; --surface:#ffffff; --surface-2:#f0efea;
-    --fg:#191b1e; --muted:#5b6066; --line:#e4e3dd;
-    --accent:#cf7718; --accent-ink:#8a4b08;
-    --display:"Space Grotesk",system-ui,sans-serif;
-    --body:"Inter",system-ui,-apple-system,sans-serif;
-  }
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
-  }}
-  :root[data-theme="dark"]{
-    --bg:#111317; --surface:#1a1d22; --surface-2:#22262c;
-    --fg:#eceef1; --muted:#9aa1aa; --line:#2b2f36;
-    --accent:#eea648; --accent-ink:#f2bd72; color-scheme:dark;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-  .wrap{max-width:760px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-  header{border-bottom:1px solid var(--line);background:var(--surface)}
-  header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px}
-  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:1.05rem;text-decoration:none;color:inherit}
-  .mark{width:26px;height:26px}
-  .back{margin-left:auto;font-size:.9rem;color:var(--accent-ink);text-decoration:none}
-  .back:hover{text-decoration:underline}
-  main .wrap{padding-block:clamp(32px,6vw,56px)}
-  h1{font-family:var(--display);font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.1;letter-spacing:-.015em;margin:0 0 6px}
-  .updated{color:var(--muted);font-size:.9rem;margin:0 0 28px}
-  h2{font-family:var(--display);font-size:1.2rem;margin:34px 0 10px;letter-spacing:-.01em}
-  p{margin:0 0 14px}
-  ul{margin:0 0 14px;padding-left:1.2em}
-  li{margin-bottom:9px}
-  a{color:var(--accent-ink)}
-  .lead{font-size:1.08rem}
-  .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px 18px;margin:24px 0;font-size:.95rem}
-  code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px;font-size:.9em}
-  footer{border-top:1px solid var(--line);background:var(--surface-2);margin-top:40px}
-  footer .wrap{padding-block:26px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-  footer nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
-  footer a{color:var(--muted)}
-  header.site{position:relative}
-  header.site nav.top{display:none}
-  .menu{margin-left:auto}
-  .menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--fg)}
-  .menu summary::-webkit-details-marker{display:none}
-  .menu summary::after{content:none}
-  .menu[open] summary{border-color:var(--accent)}
-  .menu nav{position:absolute;left:0;right:0;top:100%;z-index:30;margin:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 14px 26px rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 18px;padding:6px 20px 14px}
-  .menu nav a{padding:11px 0;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;font-size:.95rem}
-  /* Skip link, filled-button color with readable contrast, footer link touch size. */
-  :root{--accent-fill:#a85c0c}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent-fill:var(--accent)}}
-  :root[data-theme="dark"]{--accent-fill:var(--accent)}
-  .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--surface,#fff);color:var(--fg,#191b1e);padding:10px 16px;border-radius:0 0 10px 0;font-weight:600;text-decoration:none}
-  .skip:focus{left:0}
-  footer nav a{display:inline-block;padding-block:2px}
-</style>
+<link rel="stylesheet" href="new-look.css">
 <script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sellers.html">Selling a car?</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone app</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell&#8217;s OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a class="more" href="sellers.html">Selling a car?</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
-  <div class="wrap">
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 25, 2026</p>
+<h1>Privacy Policy</h1>
+<p class="small">Last updated: December 25, 2026</p>
 
-    <p class="lead">Bell's OBD is built to keep your information on your own device: your iPhone, Android phone or Windows PC. There are no accounts and no advertising, and nothing that identifies you is sent to the developer. Beta versions and the Windows app from the Microsoft Store send anonymous usage counts, which you can turn off. From version 3.2.67, these include the brand and model of a car you scan, as names from a fixed list. The Windows app from the Microsoft Store, the iPhone beta (from build 52) and, from version 3.2.63, the Android beta also send the first 11 characters of a car&#8217;s VIN to NHTSA on their own, to name its model (see <a href="#naming">Naming your car</a>).</p>
+<p>Bell's OBD is built to keep your information on your own device: your iPhone, Android phone or Windows PC. There are no accounts and no advertising, and nothing that identifies you is sent to the developer. Beta versions and the Windows app from the Microsoft Store send anonymous usage counts, which you can turn off. From version 3.2.67, these include the brand and model of a car you scan, as names from a fixed list. The Windows app from the Microsoft Store, the iPhone beta (from build 52) and, from version 3.2.63, the Android beta also send the first 11 characters of a car&#8217;s VIN to NHTSA on their own, to name its model (see <a href="#naming">Naming your car</a>).</p>
 
-    <h2>Who I am</h2>
-    <p>Bell's OBD is made by Christopher A Bell, Jonesville, Virginia, USA. Privacy questions: <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</p>
+<h2>Who I am</h2>
+<p>Bell's OBD is made by Christopher A Bell, Jonesville, Virginia, USA. Privacy questions: <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>.</p>
 
-    <h2>What I collect</h2>
-    <p>I don't sell or share your personal information, and I don't use it for ads. The only personal information I receive is what you choose to email me (a beta tester email, feedback, a diagnostic log or a giveaway entry, described below). Apart from what you choose to email me (such as a diagnostic log), the only vehicle information that reaches me is the anonymous totals described under <a href="#usage">Anonymous usage counts</a>. The trouble codes, VIN and sensor readings the app reads from your vehicle stay on your device unless you send them yourself, for example in a report you share. The exceptions are the lookups listed below: the app&#8217;s own requests to NHTSA send only the first 11 characters of the VIN, the recall check copies the whole VIN for you to paste into NHTSA&#8217;s site, and the Carfax link, if you tap it, sends the whole VIN to Carfax. Scan results are discarded when you disconnect or close the app, except for the items listed below.</p>
+<h2>What I collect</h2>
+<p>I don't sell or share your personal information, and I don't use it for ads. The only personal information I receive is what you choose to email me (a beta tester email, feedback, a diagnostic log, a giveaway entry or an unlock code request, described below). Apart from what you choose to email me (such as a diagnostic log), the only vehicle information that reaches me is the anonymous totals described under <a href="#usage">Anonymous usage counts</a>. The trouble codes, VIN and sensor readings the app reads from your vehicle stay on your device unless you send them yourself, for example in a report you share. The exceptions are the lookups listed below: the app&#8217;s own requests to NHTSA send only the first 11 characters of the VIN, the recall check copies the whole VIN for you to paste into NHTSA&#8217;s site, and the Carfax link, if you tap it, sends the whole VIN to Carfax. Scan results are discarded when you disconnect or close the app, except for the items listed below.</p>
 
-    <h2>What is saved on your device</h2>
-    <p>The only things saved are your own settings (units, chosen sensors and gauges, custom commands and tests), your Cleared Codes History, what the car reported about its last code clear each time you checked it (kept with its VIN, up to the last 50 checks), your fuel-economy settings for each car (kept with its VIN), the tire-pressure-sensor answer for each model (kept with the first 11 characters of its VIN), the VIN you last checked for recalls, which computers the app found in each car you scanned (kept with that car's VIN so the next scan is faster), the adapters you've accepted and any brand you told the app an adapter is, your maintenance schedule and log, your performance-timer runs, the car you asked the app to watch for recalls, the result of the last smog pre-check (kept with the first 11 characters of that car&#8217;s VIN, so the app can tell you when the car becomes ready), your lot list if you use it (its cars, VINs, stock numbers and saved reports, and the business name and dealer licence number you type in), and the diagnostic log described below. The Windows app from the Microsoft Store, the iPhone beta (from build 52) and the Android beta (from 3.2.63) also save, by themselves, the make, model, trim, engine and, from 3.2.63, weight class and body type NHTSA gave for each car you scanned (kept under the first 11 characters of its VIN) and each car&#8217;s software IDs and module part and serial numbers (kept with that car&#8217;s VIN, to spot changes at its next check); these stay until you delete the app. The iPhone beta (from build 52) also saves a giveaway entry you started but haven&#8217;t sent yet (what you typed); it is removed once you send it or the giveaway closes. Versions that have a shift light also save its setting for each car (kept with its VIN). From version 3.2.67, the app also saves, for each car (kept with its VIN), the gears its shift light has learned, the results of its parked fuel sender check, and any dash fuel gauge readings you type in to compare. The Windows app from the Microsoft Store and the Android beta (from 3.2.63) also save the answers you type in an unfinished inspection, including any VIN, price, stock number or history-report link you typed (kept for up to a day, with the first 11 characters of the scanned car&#8217;s VIN so they come back only for that car; after that they are deleted the next time the app opens), any tire photos you add in the tire check (the app&#8217;s own copy, made without the photo&#8217;s location or camera details, kept with an unfinished inspection&#8217;s answers, otherwise only until that inspection is closed or the app is next opened) and, for a Wi-Fi adapter, its address, so the app can find it again. They stay on this device, and the app never sends them to the developer (from version 3.2.67, the anonymous usage counts may count a car&#8217;s brand and model as names from a fixed list; see <a href="#usage">Anonymous usage counts</a>) (the diagnostic log leaves only in an email you send me, as described below). You can delete your Cleared Codes History at any time. Deleting the app removes everything except the few numbers described under Free-check count below and, on Windows, files the app saved in Documents\Bells OBD (recordings, log copies, and reports, printouts and spreadsheets you saved, printed or exported), which you delete yourself.</p>
+<h2>What is saved on your device</h2>
+<p>The only things saved are your own settings (units, chosen sensors and gauges, custom commands and tests), your Cleared Codes History, what the car reported about its last code clear each time you checked it (kept with its VIN, up to the last 50 checks), your fuel-economy settings for each car (kept with its VIN), the tire-pressure-sensor answer for each model (kept with the first 11 characters of its VIN), the VIN you last checked for recalls, which computers the app found in each car you scanned (kept with that car's VIN so the next scan is faster), the adapters you've accepted and any brand you told the app an adapter is, your maintenance schedule and log, your performance-timer runs, the car you asked the app to watch for recalls, the result of the last smog pre-check (kept with the first 11 characters of that car&#8217;s VIN, so the app can tell you when the car becomes ready), your lot list if you use it (its cars, VINs, stock numbers and saved reports, and the business name and dealer licence number you type in), and the diagnostic log described below. The Windows app from the Microsoft Store, the iPhone beta (from build 52) and the Android beta (from 3.2.63) also save, by themselves, the make, model, trim, engine and, from 3.2.63, weight class and body type NHTSA gave for each car you scanned (kept under the first 11 characters of its VIN) and each car&#8217;s software IDs and module part and serial numbers (kept with that car&#8217;s VIN, to spot changes at its next check); these stay until you delete the app. The iPhone beta (from build 52) also saves a giveaway entry you started but haven&#8217;t sent yet (what you typed); it is removed once you send it or the giveaway closes. Versions that have a shift light also save its setting for each car (kept with its VIN). From version 3.2.67, the app also saves, for each car (kept with its VIN), the gears its shift light has learned, the results of its parked fuel sender check, and any dash fuel gauge readings you type in to compare. The Windows app from the Microsoft Store and the Android beta (from 3.2.63) also save the answers you type in an unfinished inspection, including any VIN, price, stock number or history-report link you typed (kept for up to a day, with the first 11 characters of the scanned car&#8217;s VIN so they come back only for that car; after that they are deleted the next time the app opens), any tire photos you add in the tire check (the app&#8217;s own copy, made without the photo&#8217;s location or camera details, kept with an unfinished inspection&#8217;s answers, otherwise only until that inspection is closed or the app is next opened) and, for a Wi-Fi adapter, its address, so the app can find it again. They stay on this device, and the app never sends them to the developer (from version 3.2.67, the anonymous usage counts may count a car&#8217;s brand and model as names from a fixed list; see <a href="#usage">Anonymous usage counts</a>) (the diagnostic log leaves only in an email you send me, as described below). You can delete your Cleared Codes History at any time. Deleting the app removes everything except the few numbers described under Free-check count below and, on Windows, files the app saved in Documents\Bells OBD (recordings, log copies, and reports, printouts and spreadsheets you saved, printed or exported), which you delete yourself.</p>
 
-    <h2 id="leaves">When information leaves your device</h2>
-    <p>Information leaves your device only in these cases. Most happen only when you ask; usage counts, update checks and, in the Windows app from the Microsoft Store, the iPhone beta (from build 52) and the Android beta (from 3.2.63), naming your car happen on their own:</p>
-    <ul>
+<h2 id="leaves">When information leaves your device</h2>
+<p>Information leaves your device only in these cases. Most happen only when you ask; usage counts, update checks and, in the Windows app from the Microsoft Store, the iPhone beta (from build 52) and the Android beta (from 3.2.63), naming your car happen on their own:</p>
+<ul>
       <li><strong>Safety recalls.</strong> When you check recalls, the app copies the VIN and opens the recall page of NHTSA (the U.S. government's vehicle-safety agency) in your browser, where you paste it in. The app itself sends nothing. NHTSA's privacy policy applies.</li>
       <li><strong>Model lookup.</strong> If you tap the button on a Pre-Purchase Report that fits its checks to the exact model, the app sends the first 11 characters of the VIN to NHTSA and reads back what model it is and what its owners have reported. Those characters name the make, model and year, not the single car. Nothing goes to me, except that the anonymous usage counts, if they are on, may count the car&#8217;s brand and model as names from a fixed list (see <a href="#usage">Anonymous usage counts</a>). NHTSA's privacy policy applies.</li>
       <li id="naming"><strong>Naming your car (exact model; the Windows app from the Microsoft Store, the iPhone beta from build 52, and the Android beta from 3.2.63).</strong> When the app reads the VIN of a car it hasn&#8217;t named before, it sends the first 11 characters of the VIN to NHTSA&#8217;s VIN decoder and shows the make, model, trim and engine it reads back. Those characters name the make, model and year, not the single car; the last six (its serial number) aren&#8217;t sent for this. The answer is kept on your device, so the same car is named again without asking NHTSA again; after an update, the app may ask once more. This happens by itself, and there is no setting to turn it off. From 3.2.63, if there&#8217;s no internet at that moment, the app keeps only those 11 characters, in memory, and tries again once it can (for example after you disconnect); closing the app drops them. As with any web request, NHTSA sees your device&#8217;s IP address. Nothing goes to me, except that the anonymous usage counts, if they are on, may count the car&#8217;s brand and model as names from a fixed list (see <a href="#usage">Anonymous usage counts</a>). NHTSA&#8217;s privacy policy applies.</li>
@@ -163,20 +80,21 @@
       <li id="usage"><strong>Anonymous usage counts (beta versions and the Microsoft Store version).</strong> To see how the app is used and where it fails, beta versions and the Windows app from the Microsoft Store count a few things: the app being installed, its first use on each new day, week and month, an install&#8217;s first use on a real car (from version 3.2.67, that is the first time it gets real data from a car: live data, a readiness, freeze-frame or self-test reading, a scan or a report; in older versions, its first finished scan; this is how the website knows when the beta is full), Demo Mode started and finished, an adapter connecting or failing to (and the kind of failure), the car being identified, a scan starting, finishing, being cancelled or failing (and the kind of failure), the adapter&#8217;s brand and connection type, and the car&#8217;s make and model year. From version 3.2 on (in the Android beta, from 3.2.63), they also count a step such as connecting, scanning, clearing codes or live data failing or taking too long (only which step and the kind of trouble, never the error&#8217;s text). From version 3.2.63, they also count a Pre-Purchase Report being started, which kinds of computer answered a scan (engine, transmission, 4WD/AWD, brakes/ABS, airbags or body) and the version number the adapter&#8217;s chip reports (for example ELM327 v1.5).<br><br>From version 3.2.67, they also count the brand and the model of a car you scan, when the app has named it. The brand and the model are counted only as names from a fixed list built into the app (about 60 brands and about 540 models); any other counts as &#8220;other brand&#8221; or &#8220;other model&#8221;. The model count names the brand and the model together (for example &#8220;Ford F-150&#8221;). The model year is a separate count, and the app never puts it in the same count as the brand or the model, so no count says &#8220;2019 Ford F-150&#8221;. The brand is not the same thing as the older make count: the make is only the maker&#8217;s group, worked out from the VIN (for example GM), and the brand is the name on the car (for example Chevrolet). The app asks NHTSA nothing extra for this. It uses the name it already looked up to show you your car (see <a href="#naming">Naming your car</a>; the name can also come from the model lookup or Watch this car). A car the app couldn&#8217;t name has no brand or model counted, only the make and model year read from its VIN.<br><br>They also count which features are used (for example that a Pre-Purchase Report was run, a report was saved or codes were cleared), never what a feature showed. Each count is one download of a tiny image from GitHub whose name is the thing counted (for example &#8220;scan finished, Android&#8221;, &#8220;make: Ford&#8221; or &#8220;model: Ford F-150&#8221;). I see only the totals, which GitHub also shows publicly.<br><br>The app sends no VIN, no trouble code, no location and no ID number for you, your device or your car. For the brand and the model it sends only a name from its own fixed list, never text read from the car or from NHTSA. So nothing in a count says who you are.<br><br>One thing to know: a brand or model count says more about a car than the other counts do. While only a few people use the app, a brand or model with a count of 1 is one person&#8217;s car. The totals are public and change over time, so someone watching them could guess that counts that went up together (for example a make, a model, a model year and an adapter brand) came from the same car. If you have also told me what you drive, for example in the beta tester email or in a diagnostic log you sent me, I could work out that a low count is yours.<br><br>As with any download, GitHub sees the IP address each count comes from, and an IP address can show roughly where a device is. The counts from one scan are sent one after another, so GitHub could see that one address asked for each of them. GitHub handles those requests under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub&#8217;s own privacy statement</a>.<br><br>If you&#8217;d rather not add your car, turn the counts off before you scan it. One switch turns off all the counts (there is no separate switch for the model), and the app works the same without them. A count already sent can&#8217;t be taken back.<br><br>Counts waiting to be sent (at most 400, for example while your device is on a Wi-Fi adapter&#8217;s network) are kept in the app&#8217;s own storage on your device. So is a short list of the once-only counts the app has already sent, so it doesn&#8217;t send them twice; from version 3.2.67 that list can hold brand and model names from the fixed list, and it stays until you delete the app. Every count is sent over an encrypted (HTTPS) connection, and turning the counts off deletes any still waiting. The totals are kept for as long as the counters exist; because a count carries no name or ID number, I can&#8217;t find or delete one person&#8217;s counts. The app&#8217;s first screen explains this before anything is sent. When version 3.2.67 adds the brand and model counts, that screen comes back once, and nothing is counted until you accept it again. The counts are on unless you turn them off there or in Settings (Tools on iPhone), which you can do at any time. Versions from the App Store and Google Play don&#8217;t send these counts.</li>
       <li><strong>Vehicle history report.</strong> If you tap the Carfax report button on a Pre-Purchase Report, or follow the same link printed in the report, your browser opens Carfax&#8217;s order page with the car&#8217;s VIN filled in, so Carfax receives the VIN. Carfax&#8217;s privacy policy applies. Bell&#8217;s OBD isn&#8217;t affiliated with Carfax and earns nothing from it.</li>
       <li><strong>One-tap rating.</strong> Until you answer, the app now and then asks, &#8220;How&#8217;s Bell&#8217;s OBD working for you?&#8221; This is separate from the usage counts. If you tap thumbs up or down, it downloads one tiny image from GitHub that stands for your answer and your platform (for example &#8220;thumbs down, iPhone&#8221;), so I can count the answers. I only see the totals. Nothing else is sent: no name, VIN, car, adapter or app data. As with any download, GitHub sees your device&#8217;s IP address. Like the usage counts, it is sent over an encrypted (HTTPS) connection. If you skip it, nothing is sent.</li>
-      <li><strong>Update checks.</strong> The Android and Windows apps check bellsobd.com for a newer version (or, if bellsobd.com can't be reached, a copy of the same update file on GitHub). The Android copy from this website downloads its updates from GitHub, where the files are hosted. Copies not from Google Play or the Microsoft Store must make this check at least once every 20 uses. The Windows app from the Microsoft Store makes the same check but gets its updates from the Store; its <strong>Update now</strong> button opens the app&#8217;s Store page. The older Windows beta no longer downloads installers: its <strong>Update now</strong> button opens Bell&#8217;s OBD&#8217;s page in the Microsoft Store. The iPhone app makes the same check (with bellsobd.com, or the same copy on GitHub); during the beta its updates are downloaded from GitHub through bellsobd.com, and after release they come from the App Store. Like any website visit, these requests include your device's IP address (and, on iPhone, the app&#8217;s build number); no personal information or vehicle data is sent. GitHub's privacy policy applies to the downloads.</li>
-    </ul>
+      <li><strong>Update checks.</strong> The Android and Windows apps check bellsobd.com for a newer version (or, if bellsobd.com can't be reached, a copy of the same update file on GitHub). The Android copy from this website downloads its updates from GitHub, where the files are hosted. Copies not from Google Play or the Microsoft Store must make this check at least once every 20 uses. The Windows app from the Microsoft Store makes the same check but gets its updates from the Store; its <strong>Update now</strong> button opens the app&#8217;s Store page. The older Windows beta no longer downloads installers: its <strong>Update now</strong> button opens Bell&#8217;s OBD&#8217;s page in the Microsoft Store. The iPhone app makes the same check (with bellsobd.com, or the same copy on GitHub) but never downloads or installs an update itself: when a newer test version is out, its notice only opens a page of this website in your browser or starts an email to me. New test versions will come through TestFlight, and after release updates will come from the App Store. Like any website visit, these requests include your device's IP address (and, on iPhone, the app&#8217;s build number); no personal information or vehicle data is sent. GitHub's privacy policy applies to the downloads.</li>
+</ul>
 
-    <h2>Device access</h2>
-    <p>Bluetooth and local-network access are used only to talk to your OBD-II adapter. On Android 11 and older, Android requires Location permission before an app can look for Bluetooth adapters; the app never reads or stores your location for that. Maintenance reminders, if you turn them on, stay on your device: the iPhone app shows them as notifications, and the Android and Windows apps show them on the Service screen. Nothing is sent to a server. On Windows, a small helper program on your own PC lets the app talk to Bluetooth LE adapters and professional pass-through tools; it opens no network connections.</p>
+<h2>Device access</h2>
+<p>Bluetooth and local-network access are used only to talk to your OBD-II adapter. On Android 11 and older, Android requires Location permission before an app can look for Bluetooth adapters; the app never reads or stores your location for that. Maintenance reminders, if you turn them on, stay on your device: the iPhone app shows them as notifications, and the Android and Windows apps show them on the Service screen. Nothing is sent to a server. On Windows, a small helper program on your own PC lets the app talk to Bluetooth LE adapters and professional pass-through tools; it opens no network connections.</p>
 
-    <h2>This website</h2>
-    <p>bellsobd.com has no accounts, cookies or ads. Its fonts and pages are served from bellsobd.com itself.</p>
-    <ul>
+<h2>This website</h2>
+<p>bellsobd.com has no accounts, cookies or ads. Its fonts and pages are served from bellsobd.com itself.</p>
+<ul>
       <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP address and browser details when you visit. GitHub's privacy statement applies.</li>
       <li><strong>Beta tester email.</strong> Beta versions of the app ask once for your first name, last initial, the vehicle you&#8217;re testing on and your adapter, and turn them into an email for you to send to support@bellsobd.com from your own email app. Notes you send from the app, with the diagnostic log attached, reach me the same way. The app and this site don&#8217;t send or keep any of it. I use what you send only for beta testing and to help you with the app, and I don&#8217;t sell or share it or add you to a mailing list. The exception is feedback sent under the newer terms: I may also use it to improve the app and quote it, as described under Feedback below. I don&#8217;t keep beta emails: they are deleted when the beta ends (a log you didn&#8217;t opt out of may be kept as a test recording, as described under Diagnostic log). Email to support@bellsobd.com is kept in my iCloud Mail account, which only I can sign in to and read; Apple's privacy policy applies to it. Other support emails and the logs attached to them are kept until you ask me to delete them.</li>
       <li id="feedback"><strong>Feedback from newer versions.</strong> In the Windows app from the Microsoft Store, the iPhone beta (from build 52) and the Android beta (from 3.2.63), the <strong>Send feedback to the developer</strong> screen writes an email to support@bellsobd.com for you to send from your own email app. As my <a href="terms.html#feedback">Terms of Use</a> (Your feedback) describe, I may use what you send to improve the app, and quote it on this site or in posts without your name or anything that identifies you. I add your first name and last initial only if you choose that on that screen for that message. You can opt out any time by writing &#8220;don&#8217;t quote me&#8221; in your feedback, or by emailing support@bellsobd.com. This applies only to feedback you send after you accept those terms in the app.</li>
       <li><strong>Giveaway.</strong> If you enter the <a href="giveaway.html">iCar Pro giveaway</a>, I log your first name, last initial, email address, car and adapter, and use them only to run it and improve the app. If you win, I use your mailing address only to ship the prize and give it only to the carrier. I delete the entry log and the address once the prize is delivered.</li>
-      <li><strong>iPhone private beta.</strong> If you email me asking for the iPhone app, I use your address only to send you the instructions and new builds and to answer you. It isn&#8217;t added to any other list or shared.</li>
+      <li><strong>iPhone test versions.</strong> I&#8217;ve stopped sending the iPhone app by email. If you emailed me asking for it, I use your address only to answer you and to help you with the copy you have. It isn&#8217;t added to any other list or shared. New versions will come through TestFlight, Apple&#8217;s app for test versions.</li>
+      <li><strong>Unlock codes.</strong> If you email me for an unlock code, I use your address only to send it and to answer you. It isn&#8217;t added to any other list or shared.</li>
       <li><strong>Amazon links.</strong> The adapter and parts links on this site go to Amazon with Bell's OBD's Associate tag, except the Search Amazon button on the parts page the apps open, which has no tag. If you follow one, Amazon and its partners may set or read cookies in your browser to credit qualifying purchases to Bell's OBD and to show you content and ads. Nothing from Amazon loads on bellsobd.com itself. Amazon's privacy notice applies.</li>
       <li><strong>Beta status.</strong> When the beta is full (judged from the public count of real testers, see <a href="#usage">Anonymous usage counts</a>), the home, download and beta pages are updated to say so. Your browser doesn&#8217;t contact anyone to check. The beta downloads themselves are hosted on GitHub.</li>
       <li><strong>Visit count.</strong> The home page loads a tiny image from GitHub so I can count how many times the page is opened. I only see the total number. It sets no cookies and tells me nothing about you. As with any website, GitHub sees your browser&#8217;s IP address when it sends the file.</li>
@@ -186,38 +104,69 @@
       <li><strong>Turning the counts off.</strong> To stop this browser from being counted, open <a href="/?nocount">bellsobd.com/?nocount</a> once. That turns off the visit, demo, video and Microsoft Store button counts in this browser.</li>
       <li><strong>Saved in your browser.</strong> Your browser remembers the car you picked in the demo, the gauge and color choices you made there, and, if you turned it on, not to count your visits. This stays in your browser and is never sent anywhere; clearing your browsing data removes it.</li>
       <li><strong>Links to other sites.</strong> Other links may open sites such as NHTSA. Those sites' privacy policies apply.</li>
-    </ul>
+</ul>
 
-    <h2>Children</h2>
-    <p>Bell's OBD is a tool for vehicle owners and is not directed at children under 13. I do not knowingly collect information from them; if a child has emailed me, tell me and I will delete it.</p>
+<h2>Children</h2>
+<p>Bell's OBD is a tool for vehicle owners and is not directed at children under 13. I do not knowingly collect information from them; if a child has emailed me, tell me and I will delete it.</p>
 
-    <h2>Do Not Track</h2>
-    <p>This site and the apps don't follow you across other websites, so they work the same whether or not your browser sends a Do Not Track signal.</p>
+<h2>Do Not Track</h2>
+<p>This site and the apps don't follow you across other websites, so they work the same whether or not your browser sends a Do Not Track signal.</p>
 
-    <h2>Deleting what you sent me</h2>
-    <p>Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a> and I will delete any email, giveaway entry, diagnostic log or test recording you sent me.</p>
+<h2>Deleting what you sent me</h2>
+<p>Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a> and I will delete any email, giveaway entry, diagnostic log or test recording you sent me.</p>
 
-    <h2>Changes to this policy</h2>
-    <p>When this policy changes, the date at the top of this page changes. If it changes materially, the app also asks you to review and accept the updated terms again before continuing.</p>
+<h2>Changes to this policy</h2>
+<p>When this policy changes, the date at the top of this page changes. If it changes materially, the app also asks you to review and accept the updated terms again before continuing.</p>
 
-    <div class="note">
-      <strong>Questions?</strong> Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>. See also my <a href="terms.html">Terms of Use</a>.
-    </div>
-  </div>
+<p><strong>Questions?</strong> Email <a href="mailto:support@bellsobd.com">support@bellsobd.com</a>. See also my <a href="terms.html">Terms of Use</a>.</p>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Christopher A Bell</span>
-    <nav>
-      <a href="guides.html">Guides</a>
-      <a href="iphone.html">iPhone app</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone app</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More about the app</h2>
+      <ul>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html" aria-current="page">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

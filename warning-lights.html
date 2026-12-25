@@ -27,12 +27,14 @@
 <link rel="stylesheet" href="new-look.css">
 <script src="site.js" defer></script>
 <style>
-.pick{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.35em 16px}
+.pick{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,8.3em),1fr));gap:.35em 16px}
 .pick li{margin:0}
 .pick a{display:flex;align-items:center;gap:10px;padding:5px 0;line-height:1.25}
 .pick svg,.light h2 svg{flex:none;background:#16181d;padding:4px}
+.caution+h2{margin-top:1.3em}
 nav h3{margin-top:1.2em}
 .light h2{display:flex;align-items:center;gap:12px}
+@container (max-width:13em){.light h2{display:block}}
 </style>
 </head>
 <body>
@@ -40,7 +42,7 @@ nav h3{margin-top:1.2em}
 
 <div class="page">
 <header class="top">
-  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell&#8217;s OBD</a>
   <nav aria-label="Main">
     <a href="inspection.html">Used-car check</a>
     <a class="more" href="sellers.html">Selling a car?</a>
@@ -70,13 +72,8 @@ nav h3{margin-top:1.2em}
   <p>When in doubt, stop somewhere safe and ask a qualified mechanic.</p>
 </div>
 
-<div class="by">
-  <img src="img/chris.jpg" width="640" height="860" alt="Chris Bell">
-  <p>I&#8217;m Chris Bell. I make Bell&#8217;s OBD, a car scanner app, in Jonesville, Virginia. <a href="about.html">About me</a></p>
-</div>
-
 <h2>Find your light</h2>
-<p>Tap the symbol you see. Symbols and colors vary a little between makes, so your owner&#8217;s manual has the final word for your car. Most warning lights also come on for a moment when you switch the car on. That&#8217;s a self-check, and it&#8217;s normal.</p>
+<p>Tap the symbol you see.</p>
 <nav aria-label="Pick a light">
 <h3>Stop safely soon</h3>
 <ul class="pick">
@@ -108,6 +105,13 @@ nav h3{margin-top:1.2em}
   <li><a href="#high_beam"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="#1565c0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 Q3 5.5 3 12 Q3 18.5 11 18.5 Z"/><path d="M14 7 L21 7 M14 10.3 L21 10.3 M14 13.7 L21 13.7 M14 17 L21 17"/></svg><span>High beam</span></a></li>
 </ul>
 </nav>
+
+<p>Symbols and colors vary a little between makes, so your owner&#8217;s manual has the final word for your car. Most warning lights also come on for a moment when you switch the car on. That&#8217;s a self-check, and it&#8217;s normal.</p>
+
+<div class="by">
+  <img src="img/chris.jpg" width="640" height="860" alt="Chris Bell">
+  <p>I&#8217;m Chris Bell. I make Bell&#8217;s OBD, a car scanner app, in Jonesville, Virginia. <a href="about.html">About me</a></p>
+</div>
 
 <section class="light" id="check_engine_flashing">
 <h2><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="#e69500" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 L7 9 L7 7 L13 7 L13 9 L16 9 L18 11 L20 11 L20 17 L18 17 L16 19 L8 19 L6 17 L4 17 Z"/><path d="M1.5 11 L1.5 15 M1.5 13 L4 13 M8 5 L12 5 M10 5 L10 7"/><path d="M21 3 L23 1 M21.5 6 L23.5 5.5 M3 3 L1 1"/></svg>Check engine (flashing)</h2>
