@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Why I built Bell's OBD</title>
 <meta name="description" content="Bell's OBD was built after watching friends and family get ripped off buying used cars whose trouble codes had been cleared before the sale.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,184 +24,144 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
-<style>
-.me{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center}
-.me video{flex:none;width:min(220px,100%);height:auto;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#000}
-.me figcaption{flex:1 1 260px;min-width:0;font-size:.95rem;color:var(--muted)}
-.me figcaption strong{color:var(--fg)}
-</style>
+<link rel="stylesheet" href="new-look.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html" aria-current="page">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
-<section id="why" class="why">
-  <div class="wrap">
-    <div class="sec-head" style="max-width:48ch">
-      <span class="eyebrow">Why I built this</span>
-      <h1>Tired of good people ending up with junk cars.</h1>
-    </div>
-    <div class="story">
-      <p class="lead">I&#8217;m a disabled US Army veteran, and I built Bell's OBD because I got tired of watching friends and family get ripped off buying used cars.</p>
-      <p>The trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back, with problems that were there all along.</p>
-      <p>So I made the tool I wished they&#8217;d had. Plug in at the lot. See signs that the codes were recently cleared, and what the car is really telling you.</p>
-      <p>The goal is still that simple: a check any ordinary buyer can run before they pay, with a low-cost adapter and a free app. Then have a mechanic you choose inspect the car you want. The app also has tools for people who work on their own cars.</p>
-    </div>
-    <p class="sig">Christopher A Bell<span>Founder &amp; developer, Bell's OBD</span><span>US Army veteran</span><span>Jonesville, Virginia</span></p>
-    <figure class="me">
-      <video controls playsinline preload="none" poster="img/vgate-thanks-poster.webp" width="540" height="960" aria-label="Christopher Bell thanking Vgate for two iCar Pro adapters">
-        <source src="video/vgate-thanks.mp4" type="video/mp4">
-        <track kind="captions" src="video/vgate-thanks.vtt" srclang="en" label="English" default>
-        Your browser can&#8217;t play this video.
-      </video>
-      <figcaption><strong>That&#8217;s me,</strong> thanking Vgate for two free iCar Pro adapters. 40 seconds, with captions. I say &#8220;raffled&#8221;: it&#8217;s a free drawing with nothing to buy, and <a href="giveaway.html">the written rules</a> are what count. The sticker carrying one box&#8217;s own codes is blurred.<br><br>To see the app on a real car, watch <a href="/#video">the video on the home page</a>.</figcaption>
-    </figure>
-  </div>
+<section id="why">
+<h1>Why I built Bell&#8217;s OBD</h1>
+
+<figure class="me">
+  <img src="img/chris.jpg" width="640" height="860" alt="Chris Bell smiling at the camera, in a white T-shirt.">
+  <figcaption>Chris Bell</figcaption>
+</figure>
+
+<p>I&#8217;m Christopher A Bell, a disabled US Army veteran in Jonesville, Virginia. I&#8217;m the founder and developer of Bell&#8217;s OBD.</p>
+<p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. I originally just wanted it to be a plain English OBDII scanner, and it&#8217;s developed into so much more.</p>
+<p>On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back, with problems that were there all along.</p>
+<p>So I made the tool I wished they&#8217;d had. You plug in at the lot, and you see signs that the codes were recently cleared, and what the car is really telling you.</p>
+<p>The goal is still that simple: a check any ordinary buyer can run before they pay, with a low-cost adapter and a free app. Then have a mechanic you choose inspect the car you want. The app also has tools for people who work on their own cars.</p>
+
+<figure class="side clip">
+  <video controls playsinline preload="none" poster="img/vgate-thanks-poster.webp" width="540" height="960" aria-label="Christopher Bell thanking Vgate for two iCar Pro adapters">
+    <source src="video/vgate-thanks.mp4" type="video/mp4">
+    <track kind="captions" src="video/vgate-thanks.vtt" srclang="en" label="English" default>
+    Your browser can&#8217;t play this video.
+  </video>
+  <figcaption>That&#8217;s me, thanking Vgate for two free iCar Pro adapters. 40 seconds, with captions. I say &#8220;raffled&#8221;: it&#8217;s a free drawing with nothing to buy, and <a href="giveaway.html">the written rules</a> are what count. The sticker carrying one box&#8217;s own codes is blurred.</figcaption>
+</figure>
+
+<p>To see the app on a real car, watch <a href="/#video">the video on the home page</a>.</p>
 </section>
 
-<section id="how-its-built" class="why alt">
-  <div class="wrap">
-    <div class="sec-head" style="max-width:48ch">
-      <span class="eyebrow">How it's built</span>
-      <h2>Built with AI help. Checked before every release.</h2>
-    </div>
-    <div class="story">
-      <p>I design, direct and test Bell's OBD myself, and it's built with the help of Claude (Anthropic), an AI coding assistant.</p>
-      <p>No build is posted on trust. Before an Android build goes up, it runs more than 2,500 automated tests. Every outside package is checked against a public list of known security flaws, and the finished file gets a virus scan. The Android app installs an update only if it exactly matches the list of releases I&#8217;ve digitally signed.</p>
-      <p>The Windows app runs the same tests before it goes to the Microsoft Store. Microsoft checks it again, and the Store installs its updates. <a href="download.html#build-checks">How each build is checked →</a></p>
-      <p>The code meanings come from my own research and from the open-source <a href="https://github.com/Wal33D/dtc-database" rel="noopener">dtc-database</a> project (MIT license). I&#8217;m re-checking every imported meaning against published service information, make by make.</p>
-      <p>I decide what the plain-English urgency and what-to-check advice says, for groups of related codes, with AI help drafting and correcting it. It hasn&#8217;t been reviewed by a professional mechanic yet. When in doubt, stop and have the car looked at.</p>
-    </div>
-  </div>
+<section id="how-its-built" aria-labelledby="built-h">
+<h2 id="built-h">How it&#8217;s built and checked</h2>
+<p>I design, direct and test Bell&#8217;s OBD myself, and it&#8217;s built with the help of Claude (Anthropic), an AI coding assistant.</p>
+<p>No build is posted on trust. Before an Android build goes up, it runs more than 2,500 automated tests. Every outside package is checked against a public list of known security flaws, and the finished file gets a virus scan. The Android app installs an update only if it exactly matches the list of releases I&#8217;ve digitally signed.</p>
+<p>The Windows app runs the same tests before it goes to the Microsoft Store. Microsoft checks it again, and the Store installs its updates. <a href="download.html#build-checks">How each build is checked</a></p>
+<p>The code meanings come from my own research and from the open-source <a href="https://github.com/Wal33D/dtc-database" rel="noopener">dtc-database</a> project (MIT license). I&#8217;m re-checking every imported meaning against published service information, make by make.</p>
+<p>I decide what the plain-English urgency and what-to-check advice says, for groups of related codes, with AI help drafting and correcting it. It hasn&#8217;t been reviewed by a professional mechanic yet. When in doubt, stop and have the car looked at.</p>
 </section>
 
-<section id="thanks" class="why">
-  <div class="wrap">
-    <div class="sec-head" style="max-width:48ch">
-      <span class="eyebrow">Thank you</span>
-      <h2>The people who&#8217;ve helped so far.</h2>
-    </div>
-    <div class="story">
-      <p>I work alone, and Bell&#8217;s OBD is better because other people gave their time or their work. Some of the answers were &#8220;no&#8221;, and I&#8217;m grateful for those too. A straight answer saves weeks.</p>
-      <p><strong>Vgate</strong> sent two iCar Pro adapters at no charge: one I test with, and one is the prize in my giveaway.</p>
-      <p><strong>CSS Electronics</strong> answered question after question about their CANsub, which is how support for it got written, and offered a trial unit. I still have to test it on a real one.</p>
-      <p><strong>Grid Connect</strong> told me which PEAK adapter and cable the Windows app needs and offered to look for a demo unit.</p>
-      <p><strong>AutoPi</strong> explained in detail how their device could work with the app.</p>
-      <p><strong>IOSiX</strong> took a call and talked through what they offer, after the <strong>Equipment and Tool Institute</strong> passed my question along to them.</p>
-      <p><strong>OBDLink (OBD Solutions)</strong> answered technical questions about their adapters and how they work on an iPhone.</p>
-      <p><strong>Veepeak</strong> answered questions and offered a sample adapter to try. I still have to test it on a real car.</p>
-      <p><strong>DG Technologies</strong>, <strong>PEAK-System</strong>, <strong>SK Pang Electronics</strong> and <strong>NEXAS Tech</strong> each took the time to explain what their adapters and tools can and cannot do.</p>
-      <p>Thank you as well to the other adapter and tool makers who wrote back with a clear answer.</p>
-      <p><strong>Open projects and public data.</strong> Many code meanings started with the <a href="https://github.com/Wal33D/dtc-database" rel="noopener">dtc-database</a> project. The OBDb and openRS_ projects helped me cross-check Ford readings. NHTSA&#8217;s free public data supplies the recall and complaint lookups.</p>
-      <p><strong>Beta testers and people on Reddit</strong> sent logs, files and plain-spoken feedback. All of it gets read.</p>
-      <p style="font-size:.95rem;color:var(--muted)">Nobody paid to be named here, and a thank-you isn&#8217;t an endorsement by them or a recommendation of their products. The adapter advice comes from my own testing where I&#8217;ve had the adapter, and from makers&#8217; specifications where I haven&#8217;t; <a href="adapter.html#tested">the adapter page says which</a>.</p>
-    </div>
-  </div>
+<section id="thanks" aria-labelledby="thanks-h">
+<h2 id="thanks-h">Thank you to the people who&#8217;ve helped so far</h2>
+<p>I work alone, and Bell&#8217;s OBD is better because other people gave their time or their work. Some of the answers were &#8220;no&#8221;, and I&#8217;m grateful for those too. A straight answer saves weeks.</p>
+<ul>
+  <li><strong>Vgate</strong> sent two iCar Pro adapters at no charge: one I test with, and one is the prize in my giveaway.</li>
+  <li><strong>CSS Electronics</strong> answered question after question about their CANsub, which is how support for it got written, and offered a trial unit. I still have to test it on a real one.</li>
+  <li><strong>Grid Connect</strong> told me which PEAK adapter and cable the Windows app needs and offered to look for a demo unit.</li>
+  <li><strong>AutoPi</strong> explained in detail how their device could work with the app.</li>
+  <li><strong>IOSiX</strong> took a call and talked through what they offer, after the <strong>Equipment and Tool Institute</strong> passed my question along to them.</li>
+  <li><strong>OBDLink (OBD Solutions)</strong> answered technical questions about their adapters and how they work on an iPhone.</li>
+  <li><strong>Veepeak</strong> answered questions and offered a sample adapter to try. I still have to test it on a real car.</li>
+  <li><strong>DG Technologies</strong>, <strong>PEAK-System</strong>, <strong>SK Pang Electronics</strong> and <strong>NEXAS Tech</strong> each took the time to explain what their adapters and tools can and cannot do.</li>
+</ul>
+<p>Thank you as well to the other adapter and tool makers who wrote back with a clear answer.</p>
+<p><strong>Open projects and public data.</strong> Many code meanings started with the <a href="https://github.com/Wal33D/dtc-database" rel="noopener">dtc-database</a> project. The OBDb and openRS_ projects helped me cross-check Ford readings. NHTSA&#8217;s free public data supplies the recall and complaint lookups.</p>
+<p><strong>Beta testers and people on Reddit</strong> sent logs, files and plain-spoken feedback. All of it gets read.</p>
+<p>Nobody paid to be named here, and a thank-you isn&#8217;t an endorsement by them or a recommendation of their products. The adapter advice comes from my own testing where I&#8217;ve had the adapter, and from makers&#8217; specifications where I haven&#8217;t; <a href="adapter.html#tested">the adapter page says which</a>.</p>
 </section>
 
-<section id="help-build" class="why alt">
-  <div class="wrap">
-    <div class="sec-head" style="max-width:48ch">
-      <span class="eyebrow">Help build it</span>
-      <h2>Want to help make Bell's OBD better?</h2>
-    </div>
-    <div class="story">
-      <p>Help of any size is welcome. Right now, the most useful is:</p>
-      <ul>
-        <li><strong>Testing on a real car:</strong> scan a car the beta hasn&#8217;t seen yet and send the diagnostic log from the app (tap <strong>Send feedback</strong>).</li>
-        <li><strong>Checking code meanings:</strong> if you&#8217;re a mechanic or technician, tell me when a code&#8217;s meaning, likely cause or fix doesn&#8217;t match the service information.</li>
-        <li><strong>Trying adapters:</strong> tell me how an adapter I haven&#8217;t tested works with the app.</li>
-        <li><strong>Writing code:</strong> if you develop in Swift or Flutter and want to help, tell me what you&#8217;d like to work on.</li>
-      </ul>
-      <p>Email <a href="mailto:support@bellsobd.com?subject=Help%20develop">support@bellsobd.com</a> with the subject &#8220;Help develop&#8221;. Testing, code meanings and adapter reports need no access to the code.</p>
-      <p><strong>Access to the app&#8217;s code</strong> is by invitation, after a short introduction and a signed contributor agreement. Email me to ask. Helping is volunteer work unless we agree on pay in writing first.</p>
-    </div>
-  </div>
+<section id="help-build" aria-labelledby="help-h">
+<h2 id="help-h">Want to help make Bell&#8217;s OBD better?</h2>
+<p>Help of any size is welcome. Right now, the most useful is:</p>
+<ul>
+  <li><strong>Testing on a real car:</strong> scan a car the beta hasn&#8217;t seen yet and send the diagnostic log from the app (tap <strong>Send feedback</strong>).</li>
+  <li><strong>Checking code meanings:</strong> if you&#8217;re a mechanic or technician, tell me when a code&#8217;s meaning, likely cause or fix doesn&#8217;t match the service information.</li>
+  <li><strong>Trying adapters:</strong> tell me how an adapter I haven&#8217;t tested works with the app.</li>
+  <li><strong>Writing code:</strong> if you develop in Swift or Flutter and want to help, tell me what you&#8217;d like to work on.</li>
+</ul>
+<p>Email <a href="mailto:support@bellsobd.com?subject=Help%20develop">support@bellsobd.com</a> with the subject &#8220;Help develop&#8221;. Testing, code meanings and adapter reports need no access to the code.</p>
+<p><strong>Access to the app&#8217;s code</strong> is by invitation, after a short introduction and a signed contributor agreement. Email me to ask. Helping is volunteer work unless we agree on pay in writing first.</p>
 </section>
 
-<section class="next" aria-label="Where to go next">
-  <div class="wrap">
-    <div class="more-grid">
-      <a class="more" href="inspection.html"><strong>See the used-car check</strong><span>What it checks, what it can&#8217;t, and a sample report.</span></a>
-      <a class="more" href="download.html"><strong>Get the free app</strong><span>Install during the beta and keep every feature free forever. Android beta, Windows from the Microsoft Store, iPhone by email.</span></a>
-    </div>
-  </div>
-</section>
+<h2>Try it</h2>
+<p class="get"><a class="button" href="download.html">Get the free app</a> <a href="inspection.html">See the used-car check</a></p>
+<p>Install during the beta and keep every feature free forever. Android beta, Windows from the Microsoft Store, iPhone by email. The used-car check page has what it checks, what it can&#8217;t, and a sample report.</p>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html" aria-current="page">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone beta</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>How it works</h2>
+      <ul>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html" aria-current="page">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
 </footer>
+</div>
 </body>
 </html>

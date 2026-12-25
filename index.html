@@ -8,7 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Check a used car before you buy | Bell&#39;s OBD</title>
 <meta name="description" content="Scan a used car before you buy: signs of cleared codes, what the codes mean and questions for the seller. Free during the beta on Android and Windows; adapter needed.">
-<meta name="theme-color" content="#cf7718">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,261 +24,249 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Check a used car before you buy. Sample Bell's OBD Pre-Purchase Report for a 2025 Ford F-150: 34 of 100, serious concerns.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
-<style>
-/* Home page only: a shorter first screen and the two lists. */
-.hero-home{padding-block:0}
-.hero-home .lede{max-width:36ch}
-.hero-home .hp-note{margin-top:16px;font-size:.92rem}
-.hero-iph{margin-top:14px;font-size:.92rem;max-width:62ch}
-@media (max-width:800px){.hero-home .wrap{padding-block:26px 40px;gap:28px}.hero-home .cta-row{margin-top:20px}.hero-home .lede{margin-top:14px}}
-.weekend{max-width:62ch;margin:4px 0 14px}
-.fold{max-width:62ch;margin-top:6px}
-.fold ul{margin:0 0 16px;padding-left:1.2em;display:grid;gap:7px;font-size:.95rem;color:var(--muted)}
-.fold li strong{color:var(--fg)}
-.fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.reads{margin-top:22px}
-.reads .col h3{font-size:1.1rem}
-.reads .col:last-child ul.ticks svg{color:var(--muted)}
-.reads-note{margin-top:14px;font-size:.95rem;color:var(--muted)}
-#video .quote{max-width:34rem}
-@media (min-width:761px){#video .video-row{align-items:start}#video .video-clip{grid-column:2;grid-row:1/span 2}#video .quote{grid-column:1;grid-row:2;align-self:start}}
-#video .fine{margin-top:14px}
-.need-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.need-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
-@media (max-width:820px){.need-grid,.need-grid.two{grid-template-columns:1fr}}
-.need{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
-.need strong{display:block;font-family:var(--display);font-size:1.02rem}
-.need p{margin-top:5px;font-size:.93rem;color:var(--muted)}
-#owners{padding-block:clamp(28px,5vw,44px)}
-</style>
+<link rel="stylesheet" href="new-look.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bell's OBD","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 7 or newer, Windows 10 and 11","description":"A used-car check and plain-English OBD-II scanner app: scan a used car before you buy for signs the codes were cleared, mileage that doesn't add up (mostly 2019 and newer cars, and some Fords), and questions for the seller; and find out what a check engine light means. Free beta; needs an OBD-II adapter.","url":"https://bellsobd.com/","downloadUrl":"https://bellsobd.com/download.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Bell's OBD next to an Innova 5310 scanner","description":"A 2012 Ford, an inexpensive Vgate Wi-Fi adapter and a Windows laptop: the Pre-Purchase Report, the score and how it was worked out, and the same car on an Innova 5310.","thumbnailUrl":"https://bellsobd.com/img/video-innova-poster.webp","uploadDate":"2026-12-13","duration":"PT1M52S","contentUrl":"https://bellsobd.com/video/bellsobd-vs-innova-5310-small.mp4"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <script>(function(){var m={'demo':'demo.html','inspection':'inspection.html','adapter':'adapter.html','split':'pricing.html','pricing':'pricing.html','compare':'compare.html','why':'about.html','download':'download.html','iphone':'download.html#iphone','faq':'faq.html'},h=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</script>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" style="text-decoration:none;color:inherit">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/>
-        <path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--bg)"/>
-        <circle cx="22.5" cy="20.5" r="2.3" fill="var(--bg)"/>
-      </svg>
-      Bell's OBD
-    </a>
-    <nav class="top" aria-label="Main">
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="download.html">Download</a>
-    </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="All pages">
-      <a href="/" aria-current="page">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="features.html">Features</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      </nav>
-    </details>
-  </div>
+<div class="page">
+<header class="top">
+  <a class="name" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--logo)"/><path d="M9 22V10h5.6c2.3 0 3.7 1.1 3.7 3 0 1.3-.7 2.2-1.9 2.6 1.5.3 2.4 1.4 2.4 2.9 0 2.1-1.5 3.5-4 3.5H9Z" fill="var(--paper)"/><circle cx="22.5" cy="20.5" r="2.3" fill="var(--paper)"/></svg>Bell's OBD</a>
+  <nav aria-label="Main">
+    <a href="inspection.html">Used-car check</a>
+    <a href="sample-report.html">Sample report</a>
+    <a href="demo.html">Demo</a>
+    <a href="adapter.html">Adapter</a>
+    <a class="more" href="guides.html">Guides</a>
+    <a class="more" href="pricing.html">Pricing</a>
+    <a href="download.html">Download</a>
+    <a href="#pages">All pages</a>
+  </nav>
 </header>
-
 <main id="main">
-<section class="hero hero-home">
-  <div class="wrap">
-    <div>
-      <h1>Found a used car you like? Let&#8217;s check it.</h1>
-      <p class="lede">Plug a small adapter in under the dashboard and run the app on your phone or laptop. In a minute or two you have a report in plain English: what the car&#8217;s computers say, what it couldn&#8217;t read, and what to ask the seller.</p>
-      <div class="cta-row hero-lanes">
-        <a class="btn-primary" id="heroDemo" href="demo.html">Try the demo <span class="cta-sub">no car needed</span></a>
-        <a class="btn-second" id="heroGet" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
-      </div>
-      <p class="hero-iph" id="heroIph" hidden><strong>On an iPhone?</strong> The <a href="demo.html">demo</a> and the <a href="sample-report.html">sample report</a> work in your browser now. The app is a private beta: <a href="iphone.html">email me to join</a>.</p>
-      <p class="hp-note">Free during the beta, with no card. Install now and you keep every feature free forever. The adapter is sold separately. On Windows, it&#8217;s in the Microsoft Store (U.S. only). <a href="pricing.html">What&#8217;s free</a></p>
-    </div>
-    <figure class="rep" aria-label="Sample Pre-Purchase Report">
-      <div class="rep-head"><span>Pre-Purchase Report</span><span>Example</span></div>
-      <div class="rep-verdict">
-        <div class="rep-score"><b>76</b><span>of 100</span></div>
-        <div><strong>Some things to ask about</strong><p>Ask the seller about the items below, and have a mechanic check them before you agree on a price.</p></div>
-      </div>
-      <div class="rep-flag"><span class="rep-badge">Concern</span><div><strong>Codes were cleared recently</strong><p>Driven 12 miles since codes were last cleared. Until the car has been driven more, a problem can stay hidden.</p><p class="rep-ask">Ask: Why were the codes cleared recently? Was the battery disconnected or the car repaired?</p></div></div>
-      <div class="rep-flag"><span class="rep-badge">Concern</span><div><strong>4 of 7 emissions self-checks not complete</strong><p>Until they finish, some faults stay hidden and the car may not pass an emissions test.</p></div></div>
-      <div class="rep-flag"><span class="rep-badge miss">Not checked</span><div><strong>Airbag faults</strong><p>No airbag computer answered. Missing information, not a pass: it doesn&#8217;t change the score.</p></div></div>
-      <div class="rep-math">How the score was worked out: 100 &#8722; 12 &#8722; 12 = 76</div>
-      <figcaption class="example-tag">A SHORTENED EXAMPLE. <a href="sample-report.html">See a full sample report</a></figcaption>
-    </figure>
-  </div>
-</section>
+<h1>Check a used car before you pay for it</h1>
 
-<section id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <span class="eyebrow">At the lot or the driveway</span>
-    <h2 id="how-h">Here&#8217;s how it goes.</h2>
-    <ol class="hsteps">
-      <li><strong>Get set at home.</strong> Get <a href="download.html">the app</a> and <a href="adapter.html">an adapter</a>, then scan your own car once so you know how it works. On Android, open the app once with a signal before you go, because some car lots have none. <a href="faq.html#internet">Why</a></li>
-      <li><strong>At the car, ask to plug in.</strong> Most sellers will say yes. If they say no, that tells you something too. Test drive it until the engine is warm, leave it running, then tap &#8220;Buying this car? Check it&#8221; and &#8220;Check this car&#8221;. It takes a minute or two.</li>
-      <li><strong>Read it, ask, then see a mechanic.</strong> The report gives you the questions to ask. If you still like the car, take the report to a mechanic you choose. <a href="guide-check-used-car.html">Full guide</a></li>
-    </ol>
-    <p class="callout weekend" id="weekend"><strong>Looking at a car this weekend?</strong> The scan needs the adapter, so check the delivery date before you order. No adapter in time? Take my <a href="guide-check-used-car.html#checklist">checklist</a>, and have a mechanic you choose scan and inspect the car before you pay.</p>
-    <details class="fold" id="next">
-      <summary>What to do with the answers</summary>
-      <ul>
-        <li><strong>Ask the seller.</strong> Get the answers in writing.</li>
-        <li><strong>Get a mechanic&#8217;s inspection,</strong> and ask for a written estimate for any repairs.</li>
-        <li><strong>Talk price.</strong> Use the mechanic&#8217;s estimate when you negotiate.</li>
-        <li><strong>Ask for repairs before the sale.</strong> Get any promise in writing, in the sales contract.</li>
-        <li><strong>Or keep looking.</strong> If the answers don&#8217;t add up, there are other cars.</li>
-        <li><strong>Coming back to buy?</strong> Scan it again with the same phone or PC. On cars that report it, the app can tell you if the codes were cleared in between.</li>
-      </ul>
-    </details>
-  </div>
-</section>
+<figure class="me">
+  <img src="img/chris.jpg" width="640" height="860" alt="Chris Bell smiling at the camera, in a white T-shirt.">
+  <figcaption>That&#8217;s me.</figcaption>
+</figure>
 
-<section id="report" class="alt" aria-labelledby="report-h">
-  <div class="wrap">
-    <span class="eyebrow">What it covers</span>
-    <h2 id="report-h">It reads the car&#8217;s computers. You and a mechanic check the rest.</h2>
-    <div class="split reads">
-      <div class="col">
-        <h3>The scan reads</h3>
-        <ul class="ticks">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span>Trouble codes from the computers your adapter can reach, each explained in plain English</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span>Signs the codes were cleared recently</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span>Mileage that doesn&#8217;t add up (mostly 2019 and newer cars, and some Fords)</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span>The VIN (vehicle ID number) from each computer that stores one, to check against the title</span></li>
-        </ul>
-      </div>
-      <div class="col" id="limits">
-        <h3>You and a mechanic look at</h3>
-        <ul class="ticks">
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 10s3-5.4 8.2-5.4S18.2 10 18.2 10s-3 5.4-8.2 5.4S1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.3"/></svg> <span>Brakes and tires</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 10s3-5.4 8.2-5.4S18.2 10 18.2 10s-3 5.4-8.2 5.4S1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.3"/></svg> <span>Rust</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 10s3-5.4 8.2-5.4S18.2 10 18.2 10s-3 5.4-8.2 5.4S1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.3"/></svg> <span>Frame damage</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 10s3-5.4 8.2-5.4S18.2 10 18.2 10s-3 5.4-8.2 5.4S1.8 10 1.8 10z"/><circle cx="10" cy="10" r="2.3"/></svg> <span>Flood damage</span></li>
-        </ul>
-        <p class="reads-note">A scan can&#8217;t see these. The app walks you through them by eye, in the order you walk around the car.</p>
-      </div>
-    </div>
-    <p class="hp-wide">What the app knows it couldn&#8217;t read goes on its own list, not in the score. Don&#8217;t go by the headline alone, above all on Windows: <a href="download.html#win-headline">here&#8217;s why</a>. The score counts the problems found. It isn&#8217;t a guarantee, and it never tells you to buy. That&#8217;s your call. <a href="inspection.html">More about the used-car check →</a></p>
-  </div>
-</section>
+<p>I&#8217;m Chris Bell, and I make a car scanner app called Bell&#8217;s OBD by myself in Jonesville, Virginia. You plug a small adapter in under the dashboard and run the app on your phone or laptop. In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app couldn&#8217;t read, and what to ask the seller.</p>
+
+<p class="get"><a class="button" id="heroGet" href="download.html">Get the free app</a> <a id="heroDemo" href="demo.html">Try the demo</a></p>
+<p id="heroIph" hidden>If you&#8217;re on an iPhone, the demo and the sample report work in your browser now. The app itself is a private beta, so <a href="iphone.html">email me to join</a>.</p>
+
+<p>You don&#8217;t need a car for the demo. The app itself runs on Android and Windows. It&#8217;s free during the beta, with no card. Install now and you keep every feature free forever. The adapter is sold separately. On Windows, it&#8217;s in the Microsoft Store (U.S. only). <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
+
+<h2>Where to start</h2>
+<table class="starts">
+  <thead><tr><th scope="col">If this is you</th><th scope="col">Go here</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">You found a used car you like</th><td><a href="#how">The steps</a>, further down this page</td></tr>
+    <tr><th scope="row">You&#8217;re seeing one this weekend and have no adapter yet</th><td><a href="guide-check-used-car.html#checklist">My checklist</a>, and a mechanic. <a href="#weekend">Read this first</a></td></tr>
+    <tr><th scope="row">The check engine light is on in your own car</th><td><a href="warning-lights.html">What a warning light means</a></td></tr>
+    <tr><th scope="row">You already have a code number</th><td><a href="code-p0128.html">P0128</a>, <a href="code-p0171.html">P0171</a>, <a href="code-p0300.html">P0300</a>, <a href="code-p0420.html">P0420</a> or <a href="code-p0442.html">P0442</a></td></tr>
+    <tr><th scope="row">You&#8217;re selling a car</th><td><a href="sellers.html">The page for sellers</a></td></tr>
+  </tbody>
+</table>
 
 <section id="video" aria-labelledby="video-h">
-  <div class="wrap video-row">
-    <div class="video-text">
-      <span class="eyebrow">1 minute 52 seconds, with captions</span>
-      <h2 id="video-h">Watch it on a real car.</h2>
-      <p>A 2012 Ford, an inexpensive Vgate Wi-Fi adapter and a Windows laptop, next to an Innova 5310 scanner.</p>
-      <p>Testers and I have also run it on a 2016 Ford Escape, a 2010 Honda Civic, a Chevy box truck and a Toyota diesel: <a href="adapter.html#tested">see what happened on each</a>.</p>
-      <p class="fine">The car's VIN has been removed. Innova and 5310 are trademarks of their owner; Bell's OBD is not affiliated with Innova.</p>
-    </div>
-    <video class="video-clip" controls playsinline preload="none" poster="img/video-innova-poster.webp" width="720" height="1280">
-      <source src="video/bellsobd-vs-innova-5310-small.mp4" type="video/mp4">
-      Your browser can't play this video.
-    </video>
-    <figure class="quote" id="testers">
-      <blockquote><p>The app overall is great - seems very useful. Great for a novice who wants a second opinion. The scans worked. The charts are clean, The plain english explanations are easy to understand. Much better than a scan tool that returns codes that are hard to understand.</p></blockquote>
-      <figcaption><span class="qname">Kenan P., Android beta tester</span><span class="qtag">By email, December 2026. Quoted with permission.</span></figcaption>
-    </figure>
-  </div>
+<h2 id="video-h">What it found on a 2012 Ford</h2>
+
+<p>I ran it on a 2012 Ford with an inexpensive Vgate Wi-Fi adapter and my Windows laptop, next to an Innova 5310 scanner.</p>
+
+<figure class="side clip">
+  <video controls playsinline preload="none" poster="img/video-innova-poster-2.webp" width="720" height="1280" aria-label="Bell's OBD next to an Innova 5310 scanner on a 2012 Ford">
+    <source src="video/bellsobd-vs-innova-5310-small.mp4" type="video/mp4">
+    Your browser can't play this video.
+  </video>
+  <figcaption>1 minute 52 seconds, with captions. The car&#8217;s VIN has been removed. I call the button &#8220;Inspect it&#8221; in the video; in the app it now says &#8220;Check it&#8221;.</figcaption>
+</figure>
+
+<p>This is what the app found:</p>
+<ul>
+  <li>the codes had been cleared recently</li>
+  <li>one engine code, P1000</li>
+  <li>the engine had been counting misfires</li>
+  <li>the battery was low, 12.1 volts with the engine off</li>
+</ul>
+<p>It was right about the codes. They had been cleared because of an exhaust issue. As I write this in December 2026 the car still isn&#8217;t fixed. It&#8217;s waiting until after the holidays for an exhaust shop.</p>
+<p>If that car had been for sale, you&#8217;d have had a question for the seller, and the report writes it out for you: &#8220;Why were the codes cleared recently? Was the battery disconnected or the car repaired?&#8221; Until a car like that has been driven more, a problem can stay hidden, and it may not pass an emissions test.</p>
+<p>The engine was off when I did this one. When you check a car, do it warm and running.</p>
+<p>Testers and I have also run the app on a 2016 Ford Escape, a 2010 Honda Civic, a Chevy box truck and a Toyota diesel, and you can <a href="adapter.html#tested">see what happened on each</a>.</p>
+<p class="small">Innova and 5310 are trademarks of their owner; Bell&#8217;s OBD is not affiliated with Innova.</p>
 </section>
 
-<section id="need" class="alt" aria-labelledby="need-h">
-  <div class="wrap">
-    <h2 id="need-h">Ready when you are.</h2>
-    <div class="need-grid">
-      <div class="need"><strong>A phone or a laptop</strong><p>Android 7 or newer, or Windows 10 or 11. The iPhone app is a private beta: <a href="iphone.html">email me to join</a>.</p></div>
-      <div class="need"><strong>The app</strong><p>Windows: the Microsoft Store, in the United States only. Android: a beta from this site. It isn&#8217;t in Google Play yet, so Android shows 1 to 3 warning screens the first time. <a href="download.html#dl-android">The download page shows what to tap</a>.</p></div>
-      <div class="need"><strong>An adapter</strong><p>Sold separately. In the makers&#8217; own shops, the ones I list ran from about $34 to $140 on December 25, 2026. Have one already? Try it first. A budget one reads engine codes. How far it reaches into brakes and airbags depends on the car and the adapter, and the app tells you what it can&#8217;t reach. <a href="adapter.html">Which one to get</a></p></div>
-    </div>
-    <div class="cta-row">
-      <a class="btn-primary" id="endGet" href="download.html">Get the free app</a>
-      <a class="btn-second" href="demo.html">Try the demo first</a>
-    </div>
-  </div>
+<h2>Why I made it</h2>
+
+<p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. I originally just wanted it to be a plain English OBDII scanner, and it&#8217;s developed into so much more.</p>
+
+<figure class="side cap">
+  <img src="img/vgate-thanks-poster.webp" loading="lazy" decoding="async" width="540" height="960" alt="Chris Bell in an Operation Iraqi Freedom cap, holding up two white Vgate iCar Pro boxes.">
+  <figcaption>Me with the two iCar Pro adapters Vgate sent me for free. I test with one. The other is the prize in <a href="#win">the giveaway</a>.</figcaption>
+</figure>
+
+<p>On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back, with problems that were there all along.</p>
+<p>I&#8217;m a U.S. Army veteran. I design, direct and test Bell&#8217;s OBD myself, and it&#8217;s built with the help of Claude (Anthropic), an AI coding assistant. It isn&#8217;t connected to any other company named Bell. There&#8217;s <a href="about.html">more about me and why I built it</a>, and <a href="about.html#how-its-built">how each version gets checked</a> before it goes out.</p>
+
+<section id="how" aria-labelledby="how-h">
+<h2 id="how-h">How to check a car with it</h2>
+
+<ol>
+  <li>Get <a href="download.html">the app</a> and <a href="adapter.html">an adapter</a>, then scan your own car once so you know how it works.</li>
+  <li>On Android, open the app once with a signal before you go, because some car lots have none. <a href="faq.html#internet">Why</a></li>
+  <li>At the car, ask to plug in. Most sellers will say yes. If they say no, that tells you something too.</li>
+  <li>Test drive it until the engine is warm, and leave it running.</li>
+  <li>Tap &#8220;Buying this car? Check it&#8221; and then &#8220;Check this car&#8221;. It takes a minute or two.</li>
+  <li>Read the report and ask the seller the questions it gives you. Get the answers in writing.</li>
+  <li>If you still like the car, take the report to a mechanic you choose. Have the car inspected, and ask for a written estimate for any repairs.</li>
+</ol>
+
+<figure class="side screen report">
+  <a href="img/app-report.webp"><img src="img/app-report.webp" loading="lazy" decoding="async" width="800" height="1678" alt="Screenshot of the top of a Pre-Purchase Report in the Android app, in Demo mode: a 2025 Ford F-150, 34 of 100, Serious concerns, with 3 trouble codes and 5 past codes."></a>
+  <figcaption>The top of a report. This is Demo mode in the Android app, version 3.1.2, so the 2025 Ford <span class="nb">F-150</span> and its codes are simulated. There&#8217;s <a href="sample-report.html">a full sample report</a> too.</figcaption>
+</figure>
+
+<p id="next">Use the mechanic&#8217;s estimate when you talk price. If the seller offers to fix something before the sale, get that promise in writing, in the sales contract. And if the answers don&#8217;t add up, there are other cars.</p>
+<p>Coming back to buy? Scan it again with the same phone or PC. On cars that report it, the app can tell you if the codes were cleared in between. The <a href="guide-check-used-car.html">full guide</a> goes through all of this.</p>
+
+<h3 id="weekend">Looking at a car this weekend?</h3>
+<p>The scan needs the adapter, so check the delivery date before you order. If it won&#8217;t get there in time, take <a href="guide-check-used-car.html#checklist">my checklist</a>, and have a mechanic you choose scan and inspect the car before you pay.</p>
 </section>
 
-<section id="owners" aria-label="Your own car, and who makes this">
-  <div class="wrap">
-    <div class="need-grid two">
-      <div class="need"><strong>Check engine light on your own car?</strong><p>The same app tells you what the code means, how urgent it is and the most likely cause, in plain English. <a href="warning-lights.html">What a warning light means →</a></p></div>
-      <div class="need"><strong>Who makes this?</strong><p>I&#8217;m Christopher A Bell, a U.S. Army veteran, and I build Bell&#8217;s OBD by myself in Jonesville, Virginia. It isn&#8217;t connected to any other company named Bell. <a href="about.html">Why I built it →</a></p></div>
-    </div>
-  </div>
+<section id="report" aria-labelledby="report-h">
+<h2 id="report-h">What the scan can tell you, and what it can&#8217;t</h2>
+
+<table class="half" id="limits">
+  <thead><tr><th scope="col">The scan can tell you</th><th scope="col">You and a mechanic must check</th></tr></thead>
+  <tbody><tr>
+    <td><ul>
+      <li>Trouble codes from the computers your adapter can reach, each explained in plain English</li>
+      <li>Signs the codes were cleared recently</li>
+      <li>Mileage that doesn&#8217;t add up (mostly 2019 and newer cars, and some Fords)</li>
+      <li>The VIN (vehicle ID number) from each computer that stores one, to check against the title</li>
+    </ul></td>
+    <td><ul>
+      <li>Brakes and tires</li>
+      <li>Rust</li>
+      <li>Frame damage</li>
+      <li>Flood damage</li>
+    </ul>
+    <p>A scan can&#8217;t see these. The app walks you through them by eye, in the order you walk around the car.</p></td>
+  </tr></tbody>
+</table>
+
+<figure class="side screen">
+  <a href="img/pc-not-cleared.webp"><img src="img/pc-not-cleared.webp" loading="lazy" decoding="async" width="900" height="282" alt="Photo of the Windows app: No sign of cleared codes. The car has been driven normally since its codes were last cleared: 491 miles, 21 engine warm-ups, and all 8 emissions self-checks finished."></a>
+  <figcaption>A real car this time: a 2010 Honda Civic with no sign of cleared codes. It&#8217;s a photo of my laptop&#8217;s screen, December 21, 2026.</figcaption>
+</figure>
+
+<p>What the app knows it couldn&#8217;t read goes on its own list, not in the score. If no airbag computer answers, for example, the report says the airbags weren&#8217;t checked. That&#8217;s missing information, not a pass. So don&#8217;t go by the headline alone, above all on Windows: <a href="download.html#win-headline">here&#8217;s why</a>.</p>
+<p>The score counts the problems found. It isn&#8217;t a guarantee, and it never tells you to buy. That&#8217;s your call. <a href="inspection.html">More about the used-car check</a></p>
 </section>
 
-<div class="vg-strip" role="note">
-  <div class="wrap">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
-    <p><strong>Win a new Vgate iCar Pro adapter.</strong> Try the free beta or the demo, then email me what you think. No purchase necessary. U.S. only, 18+ (19+ AL/NE, 21+ MS). Void where prohibited. Ends January 31, 2027.</p>
-    <a href="giveaway.html">How to enter</a>
-  </div>
-</div>
+<section id="testers" aria-labelledby="testers-h">
+<h2 id="testers-h">What a tester told me</h2>
+<p>Kenan P., an Android beta tester, sent me this by email in December 2026. It&#8217;s quoted with permission.</p>
+<blockquote><p>The app overall is great - seems very useful. Great for a novice who wants a second opinion. The scans worked. The charts are clean, The plain english explanations are easy to understand. Much better than a scan tool that returns codes that are hard to understand.</p></blockquote>
+</section>
+
+<section id="need" aria-labelledby="need-h">
+<h2 id="need-h">What you need</h2>
+
+<p>A phone or a laptop, the app, and an adapter.</p>
+
+<figure class="side">
+  <img src="img/vgate-wifi-front.webp" loading="lazy" decoding="async" width="720" height="540" alt="Front of a black Vgate OBD-II adapter with an orange band.">
+  <figcaption>My Vgate Wi-Fi adapter.</figcaption>
+</figure>
+
+<p>The app runs on Android 7 or newer, and on Windows 10 or 11. On Windows you get it from the Microsoft Store, in the United States only. The Android beta downloads from this site. It isn&#8217;t in Google Play yet, so Android shows 1 to 3 warning screens the first time, and <a href="download.html#dl-android">the download page shows what to tap</a>. The iPhone app is a private beta: <a href="iphone.html">email me to join</a>.</p>
+<p>The adapter is sold separately. In the makers&#8217; own shops, the ones I list ran from about $34 to $140 on December 25, 2026. Have one already? Try it first. A budget one reads engine codes. How far it reaches into brakes and airbags depends on the car and the adapter, and the app tells you what it can&#8217;t reach. <a href="adapter.html">Which one to get</a></p>
+<p><a id="endGet" href="download.html">Get the free app</a> or <a href="demo.html">try the demo first</a></p>
+</section>
+
+<section id="owners" class="short" aria-labelledby="owners-h">
+<h2 id="owners-h">If the check engine light is on in your own car</h2>
+
+<p>The same app tells you what the code means, how urgent it is and the most likely cause, in plain English. Start with <a href="warning-lights.html">what a warning light means</a>.</p>
+
+<figure class="side screen code">
+  <a href="img/app-code.webp"><img src="img/app-code.webp" loading="lazy" decoding="async" width="800" height="1777" alt="Screenshot of one trouble code explained in the Android app, in Demo mode: C0035-13, left front wheel speed sensor circuit, with what it means, what it affects, whether you can drive and the most likely cause."></a>
+  <figcaption>How the app explains one code. Demo mode again: the fault is simulated.</figcaption>
+</figure>
+</section>
+
+<h2>Tell me how it went</h2>
+<p>If you try it, <a href="mailto:support@bellsobd.com">email me</a> what you think, good or bad. All of it gets read.</p>
+<p id="win">You can also win a new Vgate iCar Pro adapter. Try the free beta or the demo, then email me what you think. No purchase necessary. U.S. only, 18+ (19+ AL/NE, 21+ MS). Void where prohibited. Ends January 31, 2027. <a href="giveaway.html">How to enter</a></p>
+<p>Christopher A Bell<br>Jonesville, Virginia<br><a href="mailto:support@bellsobd.com">support@bellsobd.com</a></p>
 </main>
+<footer id="pages">
+  <p>The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
+  <nav aria-label="All pages">
+    <div>
+      <h2>Buying or selling a car</h2>
+      <ul>
+        <li><a href="inspection.html">Used-car check</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a></li>
+        <li><a href="sellers.html">For sellers</a></li>
+        <li><a href="guides.html">Guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="/" aria-current="page">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="iphone.html">iPhone beta</a></li>
+        <li><a href="adapter.html">Adapter</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="beta.html">Help test the beta</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>How it works</h2>
+      <ul>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="compare.html">How it compares</a></li>
+        <li><a href="older-cars.html">1981 to 1995 cars</a></li>
+        <li><a href="updates.html">What's new</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About and contact</h2>
+      <ul>
+        <li><a href="about.html">Why I built this</a></li>
+        <li><a href="mailto:support@bellsobd.com">Support</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+      </ul>
+    </div>
+  </nav>
+  <p class="small">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
+</footer>
+</div>
 <script>
-// Names the "get the app" buttons for this kind of device, and on an iPhone shows the iPhone line.
+// Names the "get the app" links for this kind of device, and on an iPhone shows the iPhone line.
 // Reads only the browser's user agent and touch support. Nothing is sent or stored.
 (function(){
   var a=document.getElementById('heroGet'),e=document.getElementById('endGet'),ua=navigator.userAgent||'';
-  function set(el,t,s,h){if(!el)return;el.textContent=t;if(s){el.appendChild(document.createTextNode(' '));var x=document.createElement('span');x.className='cta-sub';x.textContent=s;el.appendChild(x);}el.href=h;}
-  if(/Android/i.test(ua)){set(a,'Get it for Android','free beta','download.html#dl-android');set(e,'Get it for Android','','download.html#dl-android');}
+  function set(el,t,h){if(el){el.textContent=t;el.href=h;}}
+  if(/Android/i.test(ua)){set(a,'Get it for Android','download.html#dl-android');set(e,'Get it for Android','download.html#dl-android');}
   else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){
-    set(a,'See a sample report','in your browser','sample-report.html');set(e,'Ask for the iPhone beta','','iphone.html');
+    set(a,'See a sample report','sample-report.html');set(e,'Ask for the iPhone beta','iphone.html');
     var p=document.getElementById('heroIph');if(p)p.hidden=false;
   }
-  else if(/Windows/i.test(ua)){set(a,'Get it for Windows','Microsoft Store','download.html#dl-windows');set(e,'Get it for Windows','','download.html#dl-windows');}
+  else if(/Windows/i.test(ua)){set(a,'Get it for Windows','download.html#dl-windows');set(e,'Get it for Windows','download.html#dl-windows');}
 })();
 </script>
-
-<footer>
-  <div class="wrap">
-    <div class="fcol">
-      <div class="brand">Bell's OBD</div>
-      <p class="legal">The plain-English used-car check you run yourself, and a scanner for your own car. An OBD-II adapter is required and sold separately.</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="/" aria-current="page">Home</a>
-      <a href="inspection.html">Used-car check</a>
-      <a href="sample-report.html">Sample report</a>
-      <a href="demo.html">Demo</a>
-      <a href="adapter.html">Adapter</a>
-      <a href="guides.html">Guides</a>
-      <a href="scan-vs-history-vs-mechanic.html">Scan, history report or mechanic?</a>
-      <a href="download.html">Download</a>
-      <a href="iphone.html">iPhone beta</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="features.html">Features</a>
-      <a href="compare.html">How it compares</a>
-      <a href="updates.html">What's new</a>
-      <a href="beta.html">Help test the beta</a>
-      <a href="older-cars.html">1981 to 1995 cars</a>
-      <a href="faq.html">Questions</a>
-      <a href="about.html">Why I built this</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:support@bellsobd.com">Support</a>
-    </nav>
-    <p class="built">© 2026 Christopher A Bell. Bell's OBD is built by an independent developer. Your VIN, codes and readings stay on your device unless you share them, except for the lookups the <a href="privacy.html#leaves">privacy policy</a> lists. <a href="about.html#how-its-built">How it's built</a>. iPhone and App Store are trademarks of Apple Inc.; Android and Google Play of Google LLC; Windows of Microsoft; Amazon of Amazon.com, Inc. Carfax, vehicle makes, adapter and pass-thru tool brands, ELM327, SAE J2534 and Bluetooth are trademarks of their owners, named only to show compatibility. Bell's OBD is an Amazon Associate: it earns from qualifying purchases made through the Amazon links on this website, and Amazon doesn't endorse it. Bell's OBD isn't affiliated with or endorsed by Apple, Google, Microsoft, NHTSA, Carfax or any vehicle or adapter maker; Vgate has given me free adapters (see the <a href="adapter.html">adapter page</a>).</p>
-  </div>
-</footer>
 
 <!-- Visit counter: GitHub counts each download of this 1x1 image (see privacy.html).
      Skipped in browsers that once opened the site with ?nocount. -->
