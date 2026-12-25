@@ -91,15 +91,15 @@
     </div>
     <ul class="vers">
       <li><strong>Android:</strong> <span id="latestBeta">3.2.67 beta (build 67)</span><span id="latestDate">, December 25</span>. <a href="#whats-new">What changed</a></li>
-      <li><strong>Windows:</strong> 3.2.63, December 22. From the Microsoft Store, United States only.</li>
+      <li><strong>Windows:</strong> 3.2.67, December 25. From the Microsoft Store, United States only. <a href="#whats-new-windows">What changed</a></li>
       <li><strong>iPhone:</strong> <a href="iphone.html">Coming to TestFlight</a>, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. The changes in 3.2.67 aren&#8217;t out on iPhone yet.</li>
     </ul>
     <div class="callout know">
       <h2>If you&#8217;re buying a car, know this.</h2>
       <ul>
-        <li><strong>Used an older version?</strong> If you checked a car with the Windows app before 3.2.63, or the Android app before 3.2.65, check it again before you buy.</li>
-        <li><strong>Corrected code answers.</strong> 3.2.65 for Android corrected more than 100 plain-English answers, including brake, steering and airbag codes. The Windows app doesn&#8217;t have those corrections yet.</li>
-        <li><strong>&#8220;No red flags found&#8221;.</strong> The Windows app can still say this when the airbag or ABS computer was never read. <a href="download.html#win-headline">What to look for in the report</a>. On Android, since 3.2.67, the headline itself says so when neither one was read.</li>
+        <li><strong>Used an older version?</strong> If you checked a car with the Windows app before 3.2.67, or the Android app before 3.2.65, check it again before you buy.</li>
+        <li><strong>Corrected code answers.</strong> 3.2.65 for Android corrected more than 100 plain-English answers, including brake, steering and airbag codes. The Windows app has them from 3.2.67.</li>
+        <li><strong>&#8220;No red flags found&#8221;.</strong> The report can say this even when the airbag or ABS computer was never read, above all in versions before 3.2.67. <a href="download.html#win-headline">What to look for in the report</a>. Since 3.2.67, on Windows and Android, the headline itself says so when neither one was read.</li>
       </ul>
     </div>
     <div class="prereq prereq-sm beta-fresh" id="update" role="note">
@@ -134,9 +134,26 @@
       </ul>
       <p><strong>Terms and privacy:</strong> the <a href="privacy.html#usage">anonymous usage counts</a> now also count the brand and the model of a car you scan, as names from a fixed list, never the VIN. The app&#8217;s first screen comes back once, and nothing is counted until you accept it again. The counts are on unless you turn them off, there or any time in Settings. The app also saves, for each car, the gears the shift light has learned and your fuel sender check results.</p>
     </details>
+    <details class="rel" id="whats-new-windows">
+      <summary>New features in 3.2.67 (Windows from the Microsoft Store, version 3.2.67.0, released Friday, December 25)</summary>
+      <p>The first Windows update since 3.2.63, so it also brings what Android got in 3.2.65 and 3.2.66. The Store installs it by itself, but your PC may take a while. To get it sooner, open Bell&#8217;s OBD in the Microsoft Store and choose <strong>Update</strong>.</p>
+      <ul>
+          <li><strong>Clearer Pre-Purchase Report headlines:</strong> when only the engine was read, or when neither the airbag nor the ABS computer was, the headline says so in grey instead of &#8220;No red flags found&#8221;.</li>
+          <li><strong>No score when codes are missing:</strong> when the car counts more trouble codes than the app could read, the report says &#8220;Not enough data&#8221; with no score, unless it already found something worse.</li>
+          <li><strong>Corrected code answers:</strong> the more than 100 plain-English answers I corrected for Android in 3.2.65, including brake, steering and airbag codes. If a code worried you before, look at it again.</li>
+          <li><strong>Older cars:</strong> if the older single-wire connection (K-line) is busy, the scan stops and says so. It keeps the engine codes it read and never calls the car clean.</li>
+          <li><strong>More computers on some models:</strong> on the same models as in the <a href="#whats-new">Android notes</a>, every scan also asks the computers on that older wire by itself. It only reads. Through a J2534 pass-thru tool, it can&#8217;t ask the ones on the Volvo, Toyota, Lexus and Scion models. I have not tried most of these cars myself.</li>
+          <li><strong>A shift light that sets itself:</strong> it learns the car&#8217;s gears and picks its own shift point.</li>
+          <li><strong>Electrical clues</strong> after a scan, a calmer fuel level and a parked fuel sender check.</li>
+          <li><strong>Unplugging the adapter</strong> forgets the last car.</li>
+          <li><strong>A more private diagnostic log,</strong> more accurate battery voltage and clearer Ford answers.</li>
+      </ul>
+      <p><strong>If you checked a car with an older version, check it again before you buy.</strong></p>
+      <p><strong>Terms and privacy:</strong> the <a href="privacy.html#usage">anonymous usage counts</a> now also count the brand and model of a car you scan, as names from a fixed list, never the VIN. The first screen comes back once, and nothing is counted until you accept it again. You can turn the counts off there or in Settings. The app also saves, for each car, the gears the shift light has learned and your fuel sender check results.</p>
+    </details>
     <details class="rel">
       <summary>New features in 3.2.66 beta (Android build 66, released Thursday, December 24)</summary>
-      <p>Fixes and clearer answers for the Android app. The iPhone and Windows apps are not affected.</p>
+      <p>Fixes and clearer answers for the Android app. The iPhone app is not affected. Windows got these changes in 3.2.67.</p>
       <ul>
           <li><strong>A second try for engine codes:</strong> if the car has a brief hiccup when the app asks for engine codes, the app asks once more. If they still can&#8217;t be read, it says so and never calls the car clean.</li>
           <li><strong>Extra Ford tires are gone:</strong> the tire pressure page no longer shows two &#8220;inner&#8221; rear tires on Fords that can&#8217;t have dual rear wheels.</li>
