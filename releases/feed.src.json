@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "3.2.66+66",
+      "latest": "3.2.67+67",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-66/BellsOBD-Beta-Update.apk",
-      "sha256": "9f15498aaab38e12382d13ee214429d9c6c1dc673e321faa6c2fa830e50c901a",
-      "notes": "please update. 3.2.66 asks once more when the car has a brief hiccup during the engine code check, and says so if the codes still can't be read. The two extra rear tires some Fords showed are gone, older codes that aren't active now are listed with explanations, and battery voltage is more accurate. If your version is older than 3.2.65, you'll be asked once to accept the terms again, and please check again any car you checked with it before you buy."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-67/BellsOBD-Beta-Update.apk",
+      "sha256": "2f0fab748d64311c2cb0bc5b27279acc8177a422d5ad270482aa75db0d9d9de0",
+      "notes": "please update. 3.2.67 is a fix for older cars that use the single-wire connection (K-line): if that wire is busy, the scan stops there and says so. On some Honda, Acura, Nissan, Infiniti, Suzuki, Hyundai, Volvo, Toyota, Lexus and Scion models, every scan now also asks more computers by itself, and it only reads. The shift light sets itself, and the fuel level is calmer. The anonymous usage counts now include the brand and model of a car you scan, never the VIN, so the app's first screen comes back once."
     },
     "windows": {
       "latest": "1.0.0",

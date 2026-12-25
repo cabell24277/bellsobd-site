@@ -81,6 +81,32 @@
     </div>
     <div class="rels">
     <details class="rel" id="whats-new" open>
+      <summary>New features in 3.2.67 beta (Android build 67, released Friday, December 25)</summary>
+      <p>A fix for older cars, more computers read on some models, and clearer answers. The iPhone test build has the same changes and is sent by email, not posted here.</p>
+      <ul>
+          <li><strong>A fix for older cars:</strong> on cars that use the older single-wire connection (K-line), the app no longer tries to wake computers it has no checked address for. If that wire is busy, the scan stops there and says so. It keeps the engine codes it read and never calls the car clean.</li>
+          <li><strong>More computers on some models, by itself:</strong> on the models below, every scan and report now also asks the computers on that older wire, last, after the rest of the scan. It only reads, takes up to 45 seconds, and says which computers it couldn&#8217;t reach. It asks the ABS computer only when the car is standing still.
+            <ul>
+              <li>Honda and Acura, 2005 to 2014: Civic, Accord, Crosstour, CR-V, Odyssey, Pilot, Ridgeline, Fit, TL, TSX, RL, MDX and RDX (body, gauges, climate and similar computers; not the airbag or ABS). Years vary by model.</li>
+              <li>Nissan Pathfinder, Frontier and Xterra (2005 to 2007), Nissan 350Z (2003 to 2007) and Infiniti FX35 and FX45 (2003 to 2008).</li>
+              <li>Suzuki SX4 (2007 to 2013) and Grand Vitara (2006 to 2013), and the 2003 and 2004 Hyundai Tiburon.</li>
+              <li>Volvo 850 (1996 and 1997) and the 1998 S70, V70 and C70. Their codes are counted but not yet named.</li>
+              <li>Many Toyota, Lexus and Scion models from 1998 to 2012: the ABS computer only.</li>
+            </ul>
+            I built this from published sources and have not tried most of these cars myself. If you have one, please send feedback with the log.</li>
+          <li><strong>An honest headline when only the engine was read:</strong> if no computer but the engine&#8217;s gave its codes, the Pre-Purchase Report now says &#8220;No engine trouble found, other computers not checked&#8221; in grey instead of &#8220;No red flags found&#8221;. The Full Health Report no longer turns green on those cars.</li>
+          <li><strong>A shift light that sets itself:</strong> the shift light learns the car&#8217;s gears as you drive and picks its own shift point. You can still set your own.</li>
+          <li><strong>Electrical clues:</strong> after a scan, the app lists what the car&#8217;s computers noticed about their own wiring and power, in plain words. These are notes only and never change the result.</li>
+          <li><strong>A calmer fuel level:</strong> the fuel level no longer jumps as fuel sloshes while you drive, and the app says when it is showing a steadied reading.</li>
+          <li><strong>Fuel sender check:</strong> a new parked check on the Fuel page watches the fuel level reading for a short while, and you can note what the dash gauge shows to compare.</li>
+          <li><strong>Unplugging forgets the last car:</strong> when the adapter disconnects, the app forgets what it read, so one car&#8217;s readings are never shown as the next car&#8217;s. The diagnostic log marks the spot with a line.</li>
+          <li><strong>Cleared codes, said more carefully:</strong> where the app can&#8217;t be sure, it now says codes &#8220;may have been cleared&#8221; instead of stating it as fact.</li>
+          <li><strong>Feedback and its log travel together:</strong> when you send feedback with the log, your answers are also written at the top of the copy you send.</li>
+          <li><strong>A more private diagnostic log:</strong> the log now also hides pieces of the VIN when the car sends it a few characters at a time.</li>
+      </ul>
+      <p><strong>Terms and privacy:</strong> the <a href="privacy.html#usage">anonymous usage counts</a> now also count the brand and the model of a car you scan, as names from a fixed list, never the VIN. The app&#8217;s first screen comes back once, and nothing is counted until you accept it again. The counts are on unless you turn them off, there or any time in Settings. The app also saves, for each car, the gears the shift light has learned and your fuel sender check results.</p>
+    </details>
+    <details class="rel">
       <summary>New features in 3.2.66 beta (Android build 66, released Thursday, December 24)</summary>
       <p>Fixes and clearer answers for the Android app. The iPhone and Windows apps are not affected.</p>
       <ul>
