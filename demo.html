@@ -25,6 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +54,7 @@
       <nav aria-label="All pages">
       <a href="/">Home</a>
       <a href="inspection.html">Used-car check</a>
+      <a href="sellers.html">Selling a car?</a>
       <a href="sample-report.html">Sample report</a>
       <a href="demo.html" aria-current="page">Demo</a>
       <a href="adapter.html">Adapter</a>
@@ -73,8 +75,9 @@
   <div class="wrap">
     <div class="sec-head" style="max-width:52ch">
       <span class="eyebrow">See it in action</span>
-      <h1>Try the scanner, right here.</h1>
-      <p>The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code. To see the used-car report, tap <b>Buying this car? Check it</b>.</p>
+      <h1 id="dcHead">Try the scanner, right here.</h1>
+      <p id="dcLead">The app's Demo Mode, in your browser. Pick a car like yours, tap <b>Simulate my&nbsp;…</b>, and open a code. Buying a car? <a href="#check" id="dcToCheck">Go straight to the used-car check</a>. Selling one? <a href="#sell" id="dcToSell">See the seller's report</a>.</p>
+      <p id="dcGoRow" style="margin-top:14px" hidden><button type="button" class="btn-primary" id="dcGo" style="border:0;font-family:inherit;cursor:pointer">Check this car</button></p>
     </div>
     <form class="carpick" id="carPick" aria-label="Choose the demo car" onsubmit="return false">
       <div class="cp-head"><span class="cp-t">Simulated car</span><button type="button" class="cp-reset" id="dcReset">Reset to F-150</button></div>
@@ -91,44 +94,15 @@
         <div class="demo-screen" id="demoScreen"></div>
       </div>
     </div>
+    <div id="demoStatus" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></div>
+    <p class="cp-note" style="max-width:56ch;margin:16px auto 0;text-align:center">In the used-car check for buyers, every car starts at 100 and loses points for each problem found. A 100 would mean the app found no problems in what it could read, not that the car is perfect.</p>
     <p class="cp-note" style="max-width:56ch;margin:16px auto 0;text-align:center">The problems are made up, and the same car always shows the same ones. Pick another car to see others, or <button type="button" class="cp-reset" id="dcClean" style="padding:0;text-align:inherit">see this car with nothing wrong</button>. Fully electric cars aren't in the demo: many answer few standard OBD-II requests. Pick a heavy-duty pickup to see the diesel checks (the app's own Demo Mode is a gas engine; on a real diesel the app runs them for real).</p>
     <div id="dcNext" hidden style="max-width:56ch;margin:18px auto 0;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:center">
       <p style="margin:0 0 6px;font-weight:600">Try it on your own car</p>
       <p class="cp-note" id="dcNextFit" style="margin:0 0 12px"></p>
-      <a class="btn-primary" href="download.html">Get the free beta</a>
+      <a class="btn-primary" href="download.html" data-iph="beta">Get the free beta</a>
     </div>
     <p class="cp-fit" id="dcFit" style="max-width:56ch;margin:18px auto 0"></p>
-  </div>
-</section>
-
-<section id="in-the-app" class="alt">
-  <div class="wrap">
-    <div class="sec-head" style="max-width:56ch">
-      <span class="eyebrow">Before you buy an adapter</span>
-      <h2>See which adapter to buy, in the app.</h2>
-      <p>The app's Demo Mode also names an adapter for the car you pick: the one that should reach the most, not the low-cost one to start with.</p>
-    </div>
-    <div class="howto-grid">
-      <div class="howto-card">
-        <h3>On iPhone</h3>
-        <ol>
-          <li>Open Bell's OBD. On <b>Let's check your car</b>, tap <b>Just looking? See a simulation of your car</b>.</li>
-          <li>Choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>, then tap <b>Simulate my&nbsp;…</b></li>
-          <li>Under <b>Adapter for your&nbsp;…</b>, see which adapter to buy.</li>
-          <li>Tap <b>Try a different car</b> to compare another one.</li>
-        </ol>
-        <p class="fine-print">Closed that screen? Use <b>No adapter yet?</b> on the <b>My Car</b> tab.</p>
-      </div>
-      <div class="howto-card">
-        <h3>On Android and Windows</h3>
-        <ol>
-          <li>Open Bell's OBD and go to <b>My Car</b>.</li>
-          <li>Under <b>No adapter yet?</b>, choose your car's <b>Year</b>, <b>Make</b> and <b>Model</b>.</li>
-          <li>Tap <b>Simulate my&nbsp;…</b></li>
-          <li>Under <b>Best adapter for your&nbsp;…</b>, see which adapter to buy.</li>
-        </ol>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -161,7 +135,6 @@
       <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
       <a href="compare.html">How it compares</a>
       <a href="updates.html">What's new</a>
@@ -492,7 +465,7 @@
             {id:'tools',label:'Tools',icon:'wrench',go:tools}];
   function tabbar(){
     return '<div class="dtabs">'+TABS.map(function(t){
-      return '<button class="dtabb'+(t.id===tab?' on':'')+'" data-tab="'+t.id+'">'+ic(t.icon,23)+'<span class="tl">'+esc(t.label)+'</span></button>';
+      return '<button class="dtabb'+(t.id===tab?' on':'')+'" data-tab="'+t.id+'"'+(t.id===tab?' aria-current="page"':'')+'>'+ic(t.icon,23)+'<span class="tl">'+esc(t.label)+'</span></button>';
     }).join('')+'</div>';
   }
   var TICK=null;
@@ -529,11 +502,22 @@
     return SHOWN;
   }
   function scanDone(id,show){if(id!==SHOWN)return;show();toPhoneTop(true,true);}
+  // Every tap redraws the phone, which would drop keyboard focus back to the top of the page. The same
+  // screen gives it back to the matching control; a new screen gives it to its title.
+  function focusKey(e){
+    if(e.id)return '#'+e.id;
+    var k='',i,a=e.attributes;
+    for(i=0;i<a.length;i++)if(a[i].name.indexOf('data-')===0)k+='['+a[i].name+'="'+a[i].value.replace(/["\\]/g,'\\$&')+'"]';
+    return k&&e.parentNode.id?'#'+e.parentNode.id+' '+k:k;
+  }
+  // Scan progress and results, said by a screen reader (the hidden line under the phone).
+  function say(t){var e=document.getElementById('demoStatus');if(e&&e.textContent!==t)e.textContent=t;}
   function render(o){
+    var was=document.activeElement,held=!!was&&was!==screen&&screen.contains(was),key=held?focusKey(was):'';
     stopTick();SHOWN++;screen.style.minHeight='';
     var h='<div class="dnav">'+
       (o.back?'<button class="dback" id="dBack">‹ '+esc(o.back)+'</button>':'')+
-      '<div class="dttl'+(o.lg?' lg':'')+'">'+esc(o.title)+'</div>'+
+      '<div class="dttl'+(o.lg?' lg':'')+'" id="dTtl" role="heading" aria-level="2" tabindex="-1">'+esc(o.title)+'</div>'+
       (o.back?'<div class="dsp"></div>':'')+'</div>';
     if(LINKED)h='<div class="dsim">'+ic('car',15)+'<span>SIMULATION – not your car. An adapter is needed to read a real car.</span><button id="dSimExit">Exit</button></div>'+h;
     screen.innerHTML=h+'<div class="dwrap">'+o.body+'</div>'+tabbar();
@@ -544,10 +528,15 @@
     var view=o.view||o.title,fresh=LAST_VIEW!==null&&view!==LAST_VIEW;LAST_VIEW=view;
     if(fresh)toPhoneTop();
     if(o.after)o.after();
+    if(held){
+      var to=!fresh&&key?screen.querySelector(key):null;
+      if(to)to.focus({preventScroll:true});
+      if(!to||document.activeElement!==to)document.getElementById('dTtl').focus({preventScroll:true});
+    }
   }
   // The first screen, as in the apps: the 1996 link comes before any adapter steps.
   function start(){
-    LINKED=false;
+    LINKED=false;ENTRY='';
     render({title:'My Car',view:'start',lg:true,body:
       '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
       '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'+
@@ -582,7 +571,7 @@
         '<div class="dssub" style="margin:8px 0 0">Unplug a wireless adapter when you’ve finished. Most can’t lock their Bluetooth or Wi-Fi, so anyone close to the car could connect to one that’s left plugged in.</div></details></div>';
   }
   function home(){
-    LINKED=true;
+    LINKED=true;ENTRY='';
     render({title:'My Car',view:'home',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
         '<div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
@@ -619,6 +608,7 @@
       '</div>'
     });
     var deep=DEEP;DEEP=false;
+    say('Scanning. This takes a few seconds.');
     var steps=erase?['Reading the engine computer…','Reading distance since codes were cleared…','Counting warm-ups…','Checking readiness monitors…']:['Reading VIN…','Reading codes from the engine computer…','Reading codes from the transmission…','Reading codes from ABS / brakes…','Reading codes from the airbags…','Reading check-engine codes…','Checking for code resets…'];
     if(deep)steps.splice(1,0,'Deep Scan: asking every address on the car’s network…','Deep Scan: looking for computers the usual list misses…');
     var arc=document.getElementById('dArc'),pc=document.getElementById('dPc'),sc=document.getElementById('dSc'),i=0,n=steps.length;
@@ -662,6 +652,7 @@
         '<div class="snm">'+esc(s.name)+'</div><div class="sst'+(faults?' bad':'')+'"'+(perm?' style="color:var(--iorg)"':'')+'>'+st+'</div></button>';
     }).join('');
     var perms=allPerm();
+    say(totalFaults?(totalFaults+perms.length)+' problem'+(totalFaults+perms.length===1?'':'s')+' found.':perms.length?perms.length+' permanent code'+(perms.length===1?'':'s')+'.':'No problems found.');
     render({title:'My Car',view:'results',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
         (totalFaults?'<div style="color:var(--ired)">'+ic('tri',40)+'</div>':perms.length?'<div style="color:var(--iorg)">'+ic('info',40)+'</div>':'<div style="color:var(--igrn)">'+ic('ok',40)+'</div>')+
@@ -765,7 +756,7 @@
       s:['With the engine idling, listen for a hiss around the intake.','Check the intake hoses and the PCV valve hose for cracks or loose fittings.','A shop can smoke-test the intake to find a leak in minutes.'],
       mech:(both?'P0171 and P0174':'P0171')+' system too lean, with total fuel trim about +11% at idle. Please smoke-test the intake.',urg:'Get it checked soon'};}
   var FF_TURBO={code:'P0299',rows:[['Vehicle speed','47 mph'],['Engine RPM','2,860'],['Engine load','78%'],['Boost (manifold)','9.1 psi'],['Throttle','64%'],['Coolant temp','196°F'],['Intake air temp','91°F'],['Short-term fuel trim','+12%'],['Long-term fuel trim','+7%'],['Fuel system','Closed loop']],
-    text:'It happened while accelerating hard at highway speed. Boost was low and the engine ran rich under boost, which points to a leak between the turbo and the engine rather than a worn turbo.'};
+    text:'It happened while accelerating hard at about 47 mph. Boost was low and the computer was adding extra fuel. That can point to an air leak between the turbo and the engine, so check the hoses and clamps before blaming the turbo.'};
   var FF_LEAN={code:'P0171',rows:[['Vehicle speed','0 mph'],['Engine RPM','742'],['Engine load','21%'],['Manifold pressure','4.6 psi'],['Throttle','12%'],['Coolant temp','195°F'],['Intake air temp','84°F'],['Short-term fuel trim','+9%'],['Long-term fuel trim','+17%'],['Fuel system','Closed loop']],
     text:'It happened at idle, fully warmed up, with both fuel trims high. Extra air that shows up most at idle points to a vacuum leak rather than a weak fuel pump.'};
   function story(id,car){
@@ -1023,6 +1014,7 @@
     if(CLEARED&&CAR.pid[0x31]&&RLOG[0])f.push(['info','You cleared codes with this app on '+RLOG[0].t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' at '+RLOG[0].t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'.']);
     f.push(open.length?[open.length>=2?'watch':'info',open.length+' of '+m.n+' emissions self-checks haven’t finished: '+open.join(', ')+'. They start over whenever codes are cleared or the battery is disconnected.']
       :['info','All '+m.n+' emissions self-checks have finished.']);
+    say(v.t+'.');
     render({title:'Code Reset Check',back:'My Car',onBack:home,body:
       '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,'+LV[v.lv].col+' 15%,transparent);color:'+LV[v.lv].col+'">'+ic(LV[v.lv].icon,24)+'</div>'+
         '<div><div style="font-weight:700;font-size:1.05rem">'+esc(v.t)+'</div><div class="dssub">'+esc(v.d)+'</div></div></div></div>'+
@@ -1039,9 +1031,14 @@
   var ISECT=[['hidden','Signs of hidden or recently cleared problems'],['mileage','Mileage'],['identity','Identity (VIN and software)'],['codes','Trouble codes'],
              ['health','Engine and emissions health'],['diesel','Diesel systems'],['electrical','Battery and charging'],['own','Your own walk-through'],['history','Vehicle history report'],['recalls','Safety recalls']];
   var IWHAT='This report is an electronic scan of what the car’s computers reported on the date shown, plus the checks the person using the app marked. It is not a state safety inspection, a mechanic’s inspection, a certification, a warranty or a vehicle history report.';
-  var ISELLNOTE='Made by the seller with Bell’s OBD. The scan results came from the car’s computers; the walk-through answers and history details are the seller’s own. A buyer can run the same check with Bell’s OBD to confirm it.';
-  function regrade(){INSP=inspect();inspectView();}
-  function pill(attr,id,a,label,on,col){return '<button class="dpick'+(on?' on':'')+'" '+attr+'="'+id+'" data-a="'+a+'" style="'+(on?'color:'+col+';background:color-mix(in srgb,'+col+' 18%,transparent)':'')+'">'+label+'</button>';}
+  var ISELLNOTE='Made by the seller with Bell’s OBD. The scan results came from the car’s computers; the walk-through answers and history details are the seller’s own. A buyer can run the same check with Bell’s OBD (bellsobd.com) to confirm it.';
+  // Every answer redraws the report, so the two typed numbers are kept first.
+  function keepTyped(){
+    var o=document.getElementById('dHOwn'),m=document.getElementById('dHMi');
+    if(o)IST.owners=o.value.trim();if(m)IST.miles=m.value.replace(/[^0-9.]/g,'');
+  }
+  function regrade(){keepTyped();INSP=inspect();inspectView();}
+  function pill(attr,id,a,label,on,col){return '<button class="dpick'+(on?' on':'')+'" '+attr+'="'+id+'" data-a="'+a+'" aria-pressed="'+!!on+'" style="'+(on?'color:'+col+';background:color-mix(in srgb,'+col+' 18%,transparent)':'')+'">'+label+'</button>';}
   function ownCard(r){
     var h='<div class="dcard"><div style="font-weight:700">Your own walk-through</div><div class="dssub" style="margin:4px 0 0">A walk-through of what a scan can’t see, in the order you would walk around the car. Mark each check OK or Problem; a problem goes on the report with '+(IST.sell?'the question a buyer is likely to ask':'a question for the seller')+'. Tap again to clear it.</div>';
     WALK.areas.forEach(function(a){
@@ -1050,37 +1047,32 @@
       h+='<div class="dwalka"><b>'+esc(a[1])+'</b><span>'+done+' of '+items.length+'</span></div><div class="dssub" style="margin:0">'+esc(a[2])+'</div>';
       items.forEach(function(c){var v=IST.checks[c[0]];
         h+='<div class="dwalk"><div style="font-weight:600">'+esc(c[2])+'</div><div class="dtxt">'+esc(c[3])+'</div>'+
-          '<div class="dpicks">'+pill('data-walk',c[0],'ok','✓ OK',v==='ok','var(--igrn)')+pill('data-walk',c[0],'problem','✕ Problem',v==='problem','var(--ired)')+'</div>'+
-          (v==='problem'?'<div class="dtxt" style="color:'+LV[c[4]].col+'">'+esc(c[6])+'</div>':'')+'</div>';});
+          '<div class="dpicks" role="group" aria-label="'+esc(c[2])+'">'+pill('data-walk',c[0],'ok','✓ OK',v==='ok',IST.sell?'var(--ia)':'var(--igrn)')+pill('data-walk',c[0],'problem','✕ Problem',v==='problem',IST.sell?'var(--ia)':'var(--ired)')+'</div>'+
+          (v==='problem'&&!IST.sell?'<div class="dtxt" style="color:'+LV[c[4]].col+'">'+esc(c[6])+'</div>':'')+'</div>';});
     });
-    var l=inspSorted('own');
+    var l=IST.sell?[]:inspSorted('own'); // the seller's report lists the answers as plain facts instead
     return h+(l.length?'<div style="margin-top:10px">'+l.map(function(f){return inspRow(f.lv,f.t,f.d);}).join('')+'</div>':'')+'</div>';
   }
   function histCard(){
     var h='<div class="dcard"><div style="font-weight:700">Vehicle history report</div><div class="dtxt" style="margin-top:4px">'+
-      (IST.sell?'Have a Carfax or other history report for your car? Mark what it says. It is checked against the scan, counted in the score and shown to buyers on the report.'
+      (IST.sell?'Have a Carfax or other history report for your car? Mark what it says. It goes on the report as your own notes, for buyers to see.'
         :'Have a Carfax or other history report for this car? Mark what it says. It is checked against the scan (a rolled-back odometer, a crash the report missed) and counted in the score.')+'</div>'+
       '<div class="dssub" style="margin:4px 0 8px">The app can’t read the report itself, so it uses what you mark here. Nothing you mark is sent anywhere.</div>'+
       seg('dHSrc',WALK.sources.map(function(x){return [x,x==='Another report'?'Other':x];}),IST.src);
     WALK.hist.forEach(function(i){var v=IST.hist[i[0]];
-      h+='<div class="dwalk"><div style="font-weight:600">'+esc(i[1])+'</div><div class="dpicks">'+pill('data-hist',i[0],'1','On the report',v===true,'var(--ia)')+pill('data-hist',i[0],'0','Not on it',v===false,'var(--ia)')+'</div></div>';});
-    h+='<input class="dinp" id="dHOwn" inputmode="numeric" placeholder="Owners on the report" value="'+esc(IST.owners)+'">'+
-      '<input class="dinp" id="dHMi" inputmode="decimal" placeholder="Last mileage on the report" value="'+esc(IST.miles)+'">'+
+      h+='<div class="dwalk"><div style="font-weight:600">'+esc(i[1])+'</div><div class="dpicks" role="group" aria-label="'+esc(i[1])+'">'+pill('data-hist',i[0],'1','On the report',v===true,'var(--ia)')+pill('data-hist',i[0],'0','Not on it',v===false,'var(--ia)')+'</div></div>';});
+    h+='<label class="dinl" for="dHOwn">Owners on the report</label><input class="dinp" id="dHOwn" inputmode="numeric" value="'+esc(IST.owners)+'">'+
+      '<label class="dinl" for="dHMi">Last mileage on the report</label><input class="dinp" id="dHMi" inputmode="decimal" value="'+esc(IST.miles)+'">'+
       '<button class="dbtn soft sm" id="dHUpd">Update the Report</button>';
-    var l=inspSorted('history');
+    var l=IST.sell?[]:inspSorted('history');
     return h+(l.length?'<div style="margin-top:10px">'+l.map(function(f){return inspRow(f.lv,f.t,f.d);}).join('')+'</div>':'')+'</div>';
   }
-  var IVERD={good:['No red flags found','Nothing the car reported is a reason to walk away. Still have a mechanic look it over.','var(--igrn)'],
+  var IVERD={good:['No red flags found','Nothing the car reported points to a serious problem. Still have a mechanic look it over.','var(--igrn)'],
              some:['Some things to ask about','Ask the seller about the items below, and have a mechanic check them before you agree on a price.','var(--iorg)'],
              serious:['Serious concerns','Something here could be expensive or hidden. Get answers in writing and a mechanic’s inspection, or walk away.','var(--ired)']};
-  // The same verdicts, said to an owner who is selling the car.
-  var ISELL={'No red flags found':'Nothing the car reported is a red flag. A buyer should still have their own mechanic look it over.',
-    'Some things to ask about':'A buyer will ask about the items below. Fix them, or be ready to explain them, before you agree on a price.',
-    'Serious concerns':'Something here could be expensive. Fix it, or tell buyers about it in writing, before you sell.'};
-  function vsum(v){return IST.sell?ISELL[v[0]]:v[1];}
   var ILIMITS='A scan only sees what the car’s computers report. It can’t see worn brakes, tires, suspension, rust, leaks, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.';
-  // The same test-drive advice as the apps (the driving figures come from state emissions programs).
-  var IDRIVEMORE='They usually finish after a few days of normal city and highway driving, with the car turned off and started cold between trips: within 20 to 40 miles (30 to 65 km) on a car that is working. If they still aren’t done after about 100 miles (160 km), something is likely wrong.';
+  // The same test-drive advice as the apps.
+  var IDRIVEMORE='Most finish after a few days of normal city and highway driving, with the car turned off and started cold between trips. Some, like the fuel vapor (EVAP) and catalytic converter checks, also need the right fuel level, outside temperature and kind of driving, and can take weeks on a car that is working. One unfinished self-check proves nothing by itself. If several still aren’t finished after a few hundred miles, have a mechanic find out why.';
   var ITDT='Test drive the car before you trust this report';
   var ITD='Drive it with some city and some highway driving until the temperature gauge reads normal, then run the check with the engine still running. Many sensors and self-checks only report once the engine is warm and the car has been driven. If any emissions self-checks are not complete, the car needs more driving. '+IDRIVEMORE;
   var INSP=null,INSP_BACK=null;
@@ -1093,6 +1085,20 @@
   function histName(){return IST.src==='Another report'?'history report':IST.src+' report';}
   function hasHist(){return Object.keys(IST.hist).length>0||+IST.owners>0||+IST.miles>0;}
   function lowerSys(s){return s.split(' ').map(function(w){var l=w.replace(/[^A-Za-z0-9]/g,'');return l.length>1&&/[A-Z]/.test(l)&&l===l.toUpperCase()?w:w.toLowerCase();}).join(' ');}
+  // The groups of the engine's own self-tests (Mode 06) that failed, how many results there are, and the
+  // cylinder with counted misfires, to agree with this scan's codes.
+  function selfFails(){
+    var eng=SYS[0].codes,f=[];
+    if(eng.indexOf('P0420')>=0)f.push('Catalytic converter');
+    if(eng.some(function(c){return c==='P0455'||c==='P0456'||c==='P0442';}))f.push('Fuel vapor (EVAP) leak tests');
+    if(eng.indexOf('P0135')>=0)f.push('Oxygen sensor heaters');
+    return f;
+  }
+  function M06N(){return M06.reduce(function(a,g){return a+g[1].length;},0);}
+  function misCyl(codes){var n=0;codes.forEach(function(c){var m=/^P030([0-8])$/.exec(c);if(m)n=+m[1]||3;});return n;}
+  // Which computers keep the mileage, as the real app: the engine computer (mostly 2019 and newer) and the
+  // Ford/Mazda body computer.
+  function odoFrom(){return CAR.can?(CAR.year>=2019?['engine computer']:[]).concat(/^(Ford|Mazda)$/.test(CAR.make)?['body module']:[]):[];}
   function inspect(){
     var out=[],notChecked=[];
     function add(sec,lv,t,detail,ask,lines){out.push({sec:sec,lv:lv,t:t,d:detail||'',ask:ask||'',lines:lines||[]});}
@@ -1100,7 +1106,7 @@
     var rv=resetVerdict();
     // On a seller's report the clear is the seller's own, said with its date.
     if(IST.sell&&CLEARED&&CAR.pid[0x31]&&rv.lv==='info'&&RLOG[0])add('hidden','concern','The seller cleared codes with Bell’s OBD on '+RLOG[0].t.getDate()+' '+RLOG[0].t.toLocaleString('en-US',{month:'short'})+' '+RLOG[0].t.getFullYear()+', 0 miles ago.',
-      'Until the car has been driven more, a problem can stay hidden.','Why were the codes cleared recently? Was the battery disconnected or the car repaired?');
+      'Until the car has been driven more, a problem can stay hidden.','Why were the codes cleared recently? Was the battery disconnected or the car repaired?'),out[out.length-1].own=true;
     else if(!rv.unknown)add('hidden',rv.lv,rv.t,rv.d,rv.ask,rv.lines);
     var mons=MONS.filter(function(m){return m[1]!=='na';}),n=mons.filter(function(m){return m[1]==='no';}).length;
     add('hidden',n>=3?'concern':n===2?'watch':n===1?'info':'good',
@@ -1113,8 +1119,7 @@
       n?[IDRIVEMORE+' Then check it again.']:[]);
     // Mileage and identity: only newer cars keep the mileage and VIN in several computers.
     if(CAR.can){
-      // As the real app: the engine computer's odometer (mostly 2019 and newer) and the Ford/Mazda body computer.
-      var odoEng=CAR.year>=2019,odoBody=/^(Ford|Mazda)$/.test(CAR.make);
+      var odoEng=odoFrom().indexOf('engine computer')>=0,odoBody=odoFrom().indexOf('body module')>=0;
       if(odoEng&&odoBody)add('mileage','good','The odometers in 2 computers agree');
       else if(odoEng||odoBody)add('mileage','good','The mileage the '+(odoEng?'engine':'body')+' computer remembers matches the dashboard');
       else notChecked.push('mileage: this car doesn\u2019t keep it in a computer the app can read (type in the mileage from a history report to compare)');
@@ -1157,17 +1162,14 @@
       else add('codes','concern','The check engine light is on','','Why is the check engine light on, and what would the repair cost?');
     }
     // The engine's own self-test results (Mode 06)
-    var eng=SYS[0].codes,failed=[];
-    if(eng.indexOf('P0420')>=0)failed.push('Catalytic converter');
-    if(eng.some(function(c){return c==='P0455'||c==='P0456'||c==='P0442';}))failed.push('Fuel vapor (EVAP) leak tests');
-    if(eng.indexOf('P0135')>=0)failed.push('Oxygen sensor heaters');
+    var failed=selfFails();
     if(CLEARED)notChecked.push('the engine’s self-test results (they reset when codes are cleared)');
     else if(failed.length){
       var cat=failed[0]==='Catalytic converter',g=failed.join(', ');
       add('health',cat?'serious':'concern',failed.length+' of the engine’s own self-tests failed: '+lowerSys(g),
         cat?'The catalytic converter test failed. A new converter is one of the most expensive emissions repairs.':'The engine computer ran these tests itself and they did not pass.',
-        'Has the car passed its last emissions test? Any work on the '+lowerSys(g)+'?');
-    }else if(CAR.proto==='can'&&!CAR.diesel)add('health','good','All '+M06.reduce(function(a,g){return a+g[1].length;},0)+' engine self-tests passed');
+        (IST.sell?'When was its last emissions test, and what was the result?':'Has the car passed its last emissions test?')+' Any work on the '+lowerSys(g)+'?');
+    }else if(CAR.proto==='can'&&!CAR.diesel)add('health','good','All '+M06N()+' engine self-tests passed');
     // Diesel systems
     if(CAR.diesel){
       if(ENG.def<10)add('diesel','watch','The DEF tank is nearly empty ('+ENG.def+'%)','If diesel exhaust fluid runs out, the truck limits its speed until the tank is filled. Fill it with fresh DEF (the blue cap).');
@@ -1183,9 +1185,10 @@
     // Your own checks (the walk-through), then the history report as typed in.
     var todo=[];
     WALK.walk.forEach(function(c){var a=IST.checks[c[0]];if(a==='problem')add('own',c[4],c[5],c[6],c[7]);else if(a==='ok')add('own','good',c[2]);else todo.push(c);});
-    if(todo.length===WALK.walk.length)notChecked.push('your own walk-through (title, body, tires, brakes, frame, test drive and more)');
-    else if(todo.length)notChecked.push(todo.length<=6?'your own checks: '+todo.map(function(c){return c[2].toLowerCase();}).join(', ')
-      :'your own checks: '+todo.length+' of '+WALK.walk.length+' not done ('+WALK.areas.filter(function(a){return todo.some(function(c){return c[1]===a[0];});}).map(function(a){return a[1].toLowerCase();}).join(', ')+')');
+    var whose=IST.sell?'the seller’s':'your own';
+    if(todo.length===WALK.walk.length)notChecked.push(whose+' walk-through (title, body, tires, brakes, frame, test drive and more)');
+    else if(todo.length)notChecked.push(todo.length<=6?whose+' checks: '+todo.map(function(c){return c[2].toLowerCase();}).join(', ')
+      :whose+' checks: '+todo.length+' of '+WALK.walk.length+' not done ('+WALK.areas.filter(function(a){return todo.some(function(c){return c[1]===a[0];});}).map(function(a){return a[1].toLowerCase();}).join(', ')+')');
     if(hasHist()){
       WALK.hist.forEach(function(i){var sh=IST.hist[i[0]];if(sh===true)add('history',i[2],i[3],i[4],i[2]==='good'?'':i[5]);else if(sh===false)add('history',i[7],i[6],i[8]);});
       var ow=Math.floor(+IST.owners);if(ow>0)add('history','info',ow+' owner'+(ow===1?'':'s')+' on the history report');
@@ -1228,7 +1231,7 @@
     return '<div class="dfnd"><span style="color:'+LV[lv].col+'">'+ic(LV[lv].icon,19)+'</span><div>'+esc(t)+(d?'<small>'+esc(d)+'</small>':'')+
       (lines||[]).map(function(x){return '<small>'+esc(x)+'</small>';}).join('')+'</div></div>';
   }
-  function seg(id,opts,cur){return '<div class="dseg" id="'+id+'">'+opts.map(function(o){return '<button data-v="'+esc(o[0])+'"'+(o[0]===cur?' class="on"':'')+'>'+esc(o[1])+'</button>';}).join('')+'</div>';}
+  function seg(id,opts,cur){return '<div class="dseg" id="'+id+'">'+opts.map(function(o){return '<button data-v="'+esc(o[0])+'"'+(o[0]===cur?' class="on"':'')+' aria-pressed="'+(o[0]===cur)+'">'+esc(o[1])+'</button>';}).join('')+'</div>';}
   function onSeg(id,f){var b=document.querySelectorAll('#'+id+' button'),k;for(k=0;k<b.length;k++)b[k].onclick=function(){f(this.getAttribute('data-v'));};}
   function inspectStart(back,onBack){
     INSP_BACK={label:back,fn:onBack};
@@ -1236,7 +1239,7 @@
     render({title:iname(),back:back,onBack:onBack,body:
       seg('dMode',[['buy','I’m buying'],['sell','I’m selling']],IST.sell?'sell':'buy')+
       '<div class="dcard"><div class="drowh" style="margin-bottom:11px"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('shield',24)+'</div>'+
-        '<div style="font-weight:700;font-size:1.02rem">'+(IST.sell?'Show buyers what shape your car is in':'Check a used car before you buy')+'</div></div>'+
+        '<div style="font-weight:700;font-size:1.02rem">'+(IST.sell?'Show buyers what your car’s computers report':'Check a used car before you buy')+'</div></div>'+
         ['Compares the mileage stored in the car’s computers','Spots trouble codes that were cleared recently to hide a problem','Checks the VIN stored in each computer',
          'Finds past airbag, crash and transmission faults, and failing self-tests','Checks fuel trims, misfires by cylinder, and the battery and charging system',
          'Looks for a tuned or replaced engine computer: software versions, engine starts counted, and a missing catalytic converter self-check',
@@ -1246,14 +1249,17 @@
         '<div class="dssub">'+(IST.sell?'Drive it first':'Test drive it first')+', with some city and some highway driving, until the temperature gauge reads normal. Then check it with the engine still running, so the sensors and self-checks have a chance to report. It takes a minute or two. '+
           (IST.sell?'When it’s done you can add your own checks and a history report, and save a PDF for buyers.':'When it’s done you can save a PDF to show the seller.')+'</div></div>'+
       '<button class="dbtn" id="dInspGo" style="background:var(--igrn)">Check this car</button>',
-      after:function(){on('dInspGo',runInspection);onSeg('dMode',function(v){IST.sell=v==='sell';inspectStart(back,onBack);});}
+      after:function(){on('dInspGo',checkNow);onSeg('dMode',function(v){IST.sell=v==='sell';inspectStart(back,onBack);});}
     });
   }
+  function checkNow(){count('web-demo-start');LINKED=true;tab='car';runInspection();}
+  var SCANNED=new Date(); // when the check ran: the date on the report
   function runInspection(){
+    keepTyped();
     if(!CLEARED)rollFaults(CAR);
     var steps=['Checking when codes were last cleared…','Reading the odometer and engine readings…','Reading the engine’s self-test results…'];
     SYS.forEach(function(s){if(!s.na)steps.push('Checking '+(s.name==='Body & Electrical'?'body modules':lowerSys(s.name))+'…');});
-    busy(iname(),INSP_BACK.label,INSP_BACK.fn,steps,function(){INSP=inspect();inspectView();});
+    busy(iname(),INSP_BACK.label,INSP_BACK.fn,steps,function(){count('web-demo-done');SCANNED=new Date();INSP=inspect();inspectView();});
   }
   // What the score counts, and what is still missing from it (InspectionReport.scoreBasis).
   function scoreBasis(r){
@@ -1267,7 +1273,8 @@
     var todo=andList(missing);
     return 'Score so far: it counts '+andList(counted)+'. '+todo.charAt(0).toUpperCase()+todo.slice(1)+' for the full score.';
   }
-  // The same explanation the app gives under the score (InspectionReport.scoreMath).
+  // The same explanation the app gives under the score (InspectionReport.scoreMath), open as it is there.
+  var MATH=true;
   function scoreMath(r){
     var ded=r.f.filter(function(f){return LV[f.lv].pts>0;}),good=r.f.filter(function(f){return f.lv==='good';}).length,tot=0;
     var L=['Start: 100'];
@@ -1275,7 +1282,7 @@
     if(!ded.length)L.push('Nothing took points off.');
     if(good)L.push('− 0  '+good+' good result'+(good===1?'':'s'));
     L.push(tot>100?'Score: 0 of 100 (the findings add up to '+tot+' points, and the score stops at 0)':!ded.length?'Score: 100 of 100':'Score: 100 − '+tot+' = '+r.score+' of 100');
-    return '<details class="dcard"><summary style="font-weight:700;cursor:pointer">How the score of '+r.score+' was worked out</summary>'+
+    return '<details class="dcard" id="dMath"'+(MATH?' open':'')+'><summary style="font-weight:700;cursor:pointer">How the score of '+r.score+' was worked out</summary>'+
       '<div class="dtxt" style="margin-top:8px">'+L.map(esc).join('<br>')+'</div>'+
       '<div class="dssub" style="margin:8px 0 0">'+esc(scoreBasis(r))+'</div>'+
       '<div class="dssub" style="margin:8px 0 0">Every car starts at 100. Each serious finding takes off 30 points, each concern 12 and each item to watch 4. Good results and notes take nothing off. Checks that couldn’t run don’t change the score either way: they are listed under “'+IMISS+'”, not counted as good.</div>'+
@@ -1288,49 +1295,171 @@
     IMISSNOTE='These couldn’t be read on this car or haven’t been entered yet. Missing information is neither good nor bad, and it doesn’t change the score. A computer that didn’t answer may still have faults: it just couldn’t be read.';
   function icap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
   function icover(r){var n=r.notChecked.length;return n?n+' item'+(n===1?'':'s')+' couldn’t be checked (see “'+IMISS+'”).':'Nothing it covers was missed.';}
-  function inspectView(){
-    var r=INSP,qs=r.f.filter(function(f){return f.ask;});
+  // ---- The seller's report (SellerReport in the apps): dated facts only, with no score, verdict, ratings or colours ----
+  var SREAD='Read from this car',SOBD='Engine and emissions computers (standard OBD-II read)';
+  function longDate(d){return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}
+  function longDateTime(d){return longDate(d)+' at '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+  function sval(p){return SENSORS.filter(function(x){return x.p===p;})[0].v;}
+  function engineOnly(){return CAR.modules===1;}
+  function snap(){return ENG.ff&&SYS[0].codes.indexOf(ENG.ff.code)>=0?ENG.ff:null;}
+  // Every code as a fact: the code, the computer, its status and what it means.
+  function sellerCodes(){
+    var o=[];
+    SYS.forEach(function(s){
+      var by=s.name==='Engine'?SOBD:s.name+' computer';
+      function put(c,st,note){o.push({st:st,t:c+' · '+by+' · '+st,l:[C[c].h].concat(note||[])});}
+      s.codes.forEach(function(c){C[c].kind==='Pending'?put(c,'pending','Pending means the car saw this once and hasn’t confirmed it yet.'):put(c,'stored');});
+      permOnly(s).forEach(function(c){put(c,'permanent','Permanent means the car keeps this code until it has re-tested the problem itself. A scan tool can’t clear it.');});
+    });
+    return o;
+  }
+  function sellerFacts(){
+    var cs=sellerCodes(),m=monsReady();
+    function n(st){return cs.filter(function(c){return c.st===st;}).length;}
+    return 'Scanned '+longDateTime(SCANNED)+': '+plural(n('stored'),'trouble code')+' stored, '+n('pending')+' pending'+(n('permanent')?', '+n('permanent')+' permanent':'')+
+      '. Check engine light '+(milOn()?'on':'off')+'. '+m.r+' of '+m.n+' emissions self-checks finished.';
+  }
+  function sellerAbout(){return 'This report lists what the car’s computers reported on '+longDateTime(SCANNED)+', plus the seller’s own notes. It is not a rating of the car and doesn’t change the Buyers Guide or any warranty.';}
+  // What was read, one entry for each kind of information.
+  function readKinds(){
+    var k=['trouble codes in '+(engineOnly()?'the engine computer':CAR.modules+' computers')],o=odoFrom();
+    if(!resetVerdict().unknown)k.push('whether codes were cleared recently');
+    k.push('the car’s emissions self-checks');
+    if(CAR.can&&!CAR.diesel&&!CLEARED)k.push(M06N()+' results from the engine’s own self-tests');
+    if(o.length)k.push('the mileage stored in the '+o.join(' and '));
+    if(CAR.can)k.push('the VIN stored in '+Math.max(2,CAR.modules-2)+' computers','the software version of 1 computer');
+    if(snap())k.push('the snapshot saved with a fault');
+    if(!CAR.diesel)k.push('fuel control on the warm engine');
+    k.push('engine temperature','charging voltage');
+    if(CAR.pid[0x7F])k.push('engine hours');
+    if(CAR.diesel)k.push('the DEF tank level');
+    return k;
+  }
+  function sellerCover(r){var n=r.notChecked.length;return 'Read '+readKinds().length+' kinds of information from the car'+(n?'; '+plural(n,'item')+' couldn’t be checked or weren’t entered.':'.');}
+  function sellerWalk(){
+    var a=WALK.walk.filter(function(c){return IST.checks[c[0]];}),bad=a.filter(function(c){return IST.checks[c[0]]==='problem';}).length;
+    return a.length?a.length+' of '+WALK.walk.length+' answered by the seller, '+bad+' marked as a problem':'Not filled in by the seller';
+  }
+  // The facts, section by section, for the screen and the saved copy: [title, [[fact, lines]]].
+  function sellerSections(r){
+    var codes=[],reset=[],odo=odoFrom(),read=[],walk=[['Marked by the seller. These are not readings from the car.']],hist=[],qs=[],cs=sellerCodes(),ff=snap(),out;
+    codes.push([engineOnly()?'Read from the '+SOBD.charAt(0).toLowerCase()+SOBD.slice(1):'Computers read: '+CAR.modules]);
+    cs.forEach(function(c){codes.push([c.t,c.l]);});
+    if(!cs.length)codes.push(engineOnly()?['No trouble codes reported by the engine computer']:['No trouble codes reported',['None of the computers that answered reported a code.']]);
+    if(engineOnly())codes.push(['The car’s other computers didn’t answer or weren’t read, so this report says nothing about them.']);
+    codes.push(['Check engine light: '+(milOn()?'on':'off')+' (as the engine computer reports it)']);
+    if(ff)codes.push(['Snapshot the car saved when '+ff.code+' was recorded',ff.rows.map(function(x){return x[0]+': '+x[1];})]);
+    // The seller's own code clear, with its date, then what the car's counters say.
+    r.f.forEach(function(f){if(f.own)reset.push([f.t]);});
+    resetLines().forEach(function(l){reset.push([l]);});
+    var mons=MONS.filter(function(m){return m[1]!=='na';}),mr=monsReady();
+    var checks=[[mr.r+' of '+mr.n+' emissions self-checks finished',mons.map(function(m){return m[0]+': '+(m[1]==='ok'?'finished':'not finished');})],
+      ['The car runs these checks on itself as it is driven. They start over when codes are cleared or the battery is disconnected.']];
+    var miles=odo.length?odo.map(function(o){return [icap(o)+': '+CAR.miles.toLocaleString('en-US')+' miles'];}):[['Odometer stored in the computers: '+INOTREP]];
+    if(CAR.pid[0x7F])miles.push(['Engine running hours counted by the engine computer: '+CAR.hours]);
+    var ids=[['VIN reported by the engine computer: '+V.vin],[CAR.can?'VIN stored in '+Math.max(2,CAR.modules-2)+' computers: '+V.vin:'VINs stored in other computers: '+INOTREP]];
+    if(CAR.can)ids.push(['Software versions (calibration IDs)',['ECM-EngineControl: '+calId()+' (verification number 1A2B3C4D)']]);
+    read.push(['Engine: running ('+sval(0x0C)+' rpm)']);
+    if(CAR.pid[0x1F])read.push(['Time since the engine was started: 14 minutes']);
+    read.push(['Engine coolant temperature: '+sval(0x05)]);
+    if(CAR.pid[0x46])read.push(['Outside air temperature: '+sval(0x46)]);
+    read.push(['Voltage at the OBD port: '+V.volts+' with the engine running']);
+    if(!CAR.diesel)read.push(['Fuel control: closed loop (using its oxygen sensors)'],['Long-term fuel trim, bank 1: '+sval(0x07)]);
+    if(CAR.can&&!CAR.diesel&&!CLEARED){
+      var bad=selfFails(),cyl=misCyl(SYS[0].codes);
+      read.push(['Engine self-test results read: '+M06N(),['Outside the limits the car sets: '+(bad.length?bad.length+' ('+lowerSys(bad.join(', '))+')':'none')]
+        .concat(cyl?['Misfires counted:','Cylinder '+cyl+': 3 on average over the last 10 drives, 12 on the last or current drive']:[])]);
+    }
+    if(CAR.diesel)read.push(['Diesel exhaust fluid (DEF) tank level: '+ENG.def+'%']);
+    WALK.walk.forEach(function(c){var a=IST.checks[c[0]];if(a)walk.push([c[2],a==='ok'?['The seller marked: OK']:['The seller marked: Problem',c[5]]]);});
+    if(walk.length===1)walk.push(['The seller didn’t fill in the walk-through.']);
+    if(hasHist()){
+      hist.push(['Typed in by the seller from a '+histName(),['Bell’s OBD didn’t read or check the report itself. Carfax and AutoCheck are trademarks of their owners, who aren’t affiliated with Bell’s OBD.']]);
+      WALK.hist.forEach(function(i){var v=IST.hist[i[0]];if(v!==undefined)hist.push([v?i[3]:i[6]]);});
+      var ow=Math.floor(+IST.owners),mi=Math.round(+IST.miles);
+      if(ow>0)hist.push([plural(ow,'owner')+' on the history report']);
+      if(mi>0)hist.push(['Last mileage on the history report: '+mi.toLocaleString('en-US')+' miles']);
+    }
+    r.f.forEach(function(f){if(f.ask&&!qs.some(function(q){return q[0]===f.ask;}))qs.push([f.ask]);});
+    out=[['Trouble codes',codes],[IRESET,reset],['Emissions self-checks',checks],['Odometer readings',miles],['VINs and software',ids],['Other readings',read],['The seller’s own walk-through answers',walk]];
+    if(hist.length)out.push(['The seller’s notes from a vehicle history report',hist]);
+    if(qs.length)out.push(['Questions a buyer is likely to ask',qs]);
+    out.push(['Safety recalls',inspSorted('recalls').map(function(f){return [f.t,[f.d]];})]);
+    if(r.notChecked.length)out.push([IMISS,[['These couldn’t be read on this car or haven’t been entered yet. A computer that didn’t answer may still have faults: it just couldn’t be read.']].concat(r.notChecked.map(function(x){return [icap(x)];}))]);
+    return out;
+  }
+  // ---- Both reports on screen ----
+  var RECALLBTN='<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">This is a made-up VIN for the demo, so look up your own.</div>';
+  // Where to go next on this website (the apps don't have this row).
+  function siteLinks(){
+    var first=PHONE!=='iphone'?'<a href="download.html">Get the app</a>':IST.sell?'<a href="iphone.html">Ask for the iPhone beta</a>':'<a href="sample-report.html">Read a sample report</a>';
+    return '<div class="dlinks"><span>On this website:</span>'+first+'<a href="'+adapterUrl()+'">Which adapter to get</a><button id="dInspClean">'+(CLEAN?'See it with its problems again':'See it with nothing wrong')+'</button></div>';
+  }
+  function inspActions(){
+    return '<button class="dbtn" id="dInspPdf">'+(IST.sell?'Save PDF for Buyers':'Save PDF for the Seller')+'</button>'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Check Again</button></div>'+
+      '<div class="dacthint">'+esc(NOCODE)+' <a href="faq.html#check-report">How the code works</a></div>'+
+      '<div class="dtoast" id="dInspMsg"></div>';
+  }
+  function driveCard(){return '<div class="dcard"><div class="drowh" style="margin-bottom:6px"><span style="color:var(--ia)">'+ic('car',20)+'</span><div style="font-weight:700">'+esc(ITDT)+'</div></div><div class="dtxt">'+esc(ITD)+'</div></div>';}
+  function cantSee(){
+    return '<div class="dcard"><div class="dslbl">What this check can’t see</div><div class="dssub" style="margin:0">'+esc(ILIMITS)+'<br><br>'+esc(IWHAT)+(IST.sell?'<br><br>'+esc(ISELLNOTE):'')+'</div>'+
+        '<div style="font-weight:700;margin-top:12px">Accident and ownership history</div><div class="dtxt">A scan can’t see reported accidents, earlier owners or service records. A vehicle history report covers those.</div>'+
+        '<a class="dbtn soft sm" href="https://secure.carfax.com/creditCard.cfx?vin='+encodeURIComponent(V.vin)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:8px">Get a Carfax report for this VIN</a>'+
+        '<div class="dacthint" style="margin-top:6px">Opens Carfax’s order page with this VIN filled in, so the VIN goes to Carfax. Carfax charges for its reports. Bell’s OBD isn’t affiliated with Carfax and earns nothing from this. This is a made-up VIN for the demo, so Carfax may not find it, or may find a different car.</div>'+
+        (IST.sell?'<div class="dssub" style="margin:10px 0 0">'+SREAD+': '+esc(readKinds().join('; '))+'.</div>':'')+
+        '</div>'+
+      '<div class="dacthint">Simulated results for a '+esc(CAR.name)+', not your car.'+(CLEAN?'':' The same car always shows the same made-up problems.')+'</div>';
+  }
+  function sellerBody(r){
+    return '<div class="dcard"><div class="dssub" style="margin:0 0 2px">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div>'+
+        '<div style="font-weight:700;line-height:1.4">'+esc(sellerFacts())+'</div><div class="dtxt" style="margin-top:8px">'+esc(sellerAbout())+'</div>'+
+        '<div class="dssub" style="margin:6px 0 0">'+esc(sellerCover(r))+'</div></div>'+
+      siteLinks()+inspActions()+
+      '<div class="dacthint">In the Android and Windows apps, this screen also has your own “Ready to list?” checklist and a lot list. They never go on the report.</div>'+
+      sellerSections(r).map(function(s){
+        return '<div class="dcard"><div class="dslbl">'+esc(s[0])+'</div>'+s[1].map(function(i){
+          return '<div class="dfnd"><div>'+esc(i[0])+(i[1]||[]).map(function(x){return '<small>'+esc(x)+'</small>';}).join('')+'</div></div>';}).join('')+
+          (s[0]==='Safety recalls'?RECALLBTN:'')+'</div>';}).join('')+
+      driveCard()+ownCard(r)+histCard()+cantSee();
+  }
+  function buyerBody(r){
+    var qs=r.f.filter(function(f){return f.ask;});
     var secs=ISECT.map(function(s){
       if(s[0]==='own')return ownCard(r);
       if(s[0]==='history')return histCard();
       var l=inspSorted(s[0]);if(!l.length)return '';
       return '<div class="dcard"><div class="dslbl">'+esc(s[1])+'</div>'+l.map(function(f){return inspRow(f.lv,f.t,f.d,f.lines);}).join('')+
-        (s[0]==='recalls'?'<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">This is a made-up VIN for the demo, so look up your own.</div>':'')+'</div>';
+        (s[0]==='recalls'?RECALLBTN:'')+'</div>';
     }).join('');
-    var y0=screen.scrollTop;
     var top=r.f.map(function(f,i){return [f,i];}).filter(function(x){return LV[x[0].lv].n>=3;}).sort(function(a,b){return LV[b[0].lv].n-LV[a[0].lv].n||a[1]-b[1];}).slice(0,3).map(function(x){return x[0];});
-    render({title:iname(),back:INSP_BACK.label,onBack:INSP_BACK.fn,body:
-      '<div class="dcard" style="border:1.5px solid '+r.v[2]+'"><div class="dverdc"><div class="sc"><b style="color:'+r.v[2]+'">'+r.score+'</b><span style="display:block">of 100</span><span style="display:block;font-weight:600">'+(r.full?'Full score':'Score so far')+'</span></div>'+
+    return '<div class="dcard" style="border:1.5px solid '+r.v[2]+'"><div class="dverdc"><div class="sc"><b style="color:'+r.v[2]+'">'+r.score+'</b><span style="display:block">of 100</span><span style="display:block;font-weight:600">'+(r.full?'Full score':'Score so far')+'</span></div>'+
         '<div style="min-width:0"><div class="dssub" style="margin:0 0 2px">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div>'+
-        '<div style="font-weight:700;font-size:1.12rem;color:'+r.v[2]+'">'+esc(r.v[0])+'</div><div class="dtxt" style="margin-top:4px">'+esc(vsum(r.v))+'</div>'+
+        '<div style="font-weight:700;font-size:1.12rem;color:'+r.v[2]+'">'+esc(r.v[0])+'</div><div class="dtxt" style="margin-top:4px">'+esc(r.v[1])+'</div>'+
         '<div class="dssub" style="margin:6px 0 0;font-weight:600">Trouble codes: '+esc(r.codes)+'</div>'+
         '<div class="dssub" style="margin:6px 0 0">'+esc(icover(r))+' '+esc(IMEAN)+'</div></div></div></div>'+
-      scoreMath(r)+
-      '<button class="dbtn" id="dInspPdf">'+(IST.sell?'Save PDF for Buyers':'Save PDF for the Seller')+'</button>'+
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button class="dbtn soft sm" id="dInspTxt">Share as Text</button><button class="dbtn soft sm" id="dInspAgain">Check Again</button></div>'+
-      '<div class="dacthint">'+esc(NOCODE)+' <a href="faq.html#check-report">How the code works</a></div>'+
-      '<div class="dtoast" id="dInspMsg"></div>'+
+      scoreMath(r)+siteLinks()+inspActions()+
       (top.length?'<div class="dcard"><div style="font-weight:700;margin-bottom:4px">What matters most</div>'+top.map(function(f){return inspRow(f.lv,f.t);}).join('')+'</div>':'')+
       (r.notChecked.length?'<div class="dcard"><div style="font-weight:700;margin-bottom:4px">'+esc(IMISS)+'</div><div class="dssub" style="margin:0 0 6px">'+esc(IMISSNOTE)+'</div>'+r.notChecked.map(function(x){return '<div class="dtxt" style="margin-top:4px">– '+esc(icap(x))+'</div>';}).join('')+'</div>':'')+
-      '<div class="dcard"><div class="drowh" style="margin-bottom:6px"><span style="color:var(--ia)">'+ic('car',20)+'</span><div style="font-weight:700">'+esc(ITDT)+'</div></div><div class="dtxt">'+esc(ITD)+'</div></div>'+
-      (qs.length?'<div class="dcard"><div class="dslbl">'+(IST.sell?'Questions a buyer is likely to ask':'Questions to ask the seller')+'</div>'+qs.map(function(f){return inspRow(f.lv,f.ask);}).join('')+'</div>':'')+
+      driveCard()+
+      (qs.length?'<div class="dcard"><div class="dslbl">Questions to ask the seller</div>'+qs.map(function(f){return inspRow(f.lv,f.ask);}).join('')+'</div>':'')+
       '<div class="dcard"><div class="dslbl">'+esc(IRESET)+'</div>'+resetLines().map(function(l){return inspRow('info',l);}).join('')+'</div>'+
-      secs+
-      (IST.sell?'<div class="dcard"><div class="dtxt">'+esc(ISELLNOTE)+'</div></div>':'')+
-      '<div class="dcard"><div class="dslbl">What this check can’t see</div><div class="dssub" style="margin:0">'+esc(ILIMITS)+'<br><br>'+esc(IWHAT)+'</div>'+
-        '<div style="font-weight:700;margin-top:12px">Accident and ownership history</div><div class="dtxt">A scan can’t see reported accidents, earlier owners or service records. A vehicle history report covers those.</div>'+
-        '<a class="dbtn soft sm" href="https://secure.carfax.com/creditCard.cfx?vin='+encodeURIComponent(V.vin)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:8px">Get a Carfax report for this VIN</a>'+
-        '<div class="dacthint" style="margin-top:6px">Opens Carfax’s order page with this VIN filled in, so the VIN goes to Carfax. Carfax charges for its reports. Bell’s OBD isn’t affiliated with Carfax and earns nothing from this. This is a made-up VIN for the demo, so Carfax may not find it, or may find a different car.</div>'+
-        '</div>'+
-      '<div class="dacthint">Simulated results for a '+esc(CAR.name)+', not your car.'+(CLEAN?'':' The same car always shows the same made-up problems.')+'</div>',
+      secs+cantSee();
+  }
+  function inspectView(){
+    var r=INSP,y0=screen.scrollTop;
+    say(IST.sell?'Report ready.':'Report ready. '+r.score+' of 100. '+r.v[0]+'.');
+    render({title:iname(),back:INSP_BACK.label,onBack:INSP_BACK.fn,body:IST.sell?sellerBody(r):buyerBody(r),
       after:function(){
         try{screen.scrollTop=y0;}catch(e){}
-        var q=screen.querySelectorAll('[data-walk]'),k;
+        var q=screen.querySelectorAll('[data-walk]'),k,d=document.getElementById('dMath');
         for(k=0;k<q.length;k++)q[k].onclick=function(){var id=this.getAttribute('data-walk'),a=this.getAttribute('data-a');IST.checks[id]=IST.checks[id]===a?undefined:a;if(!IST.checks[id])delete IST.checks[id];regrade();};
         q=screen.querySelectorAll('[data-hist]');
         for(k=0;k<q.length;k++)q[k].onclick=function(){var id=this.getAttribute('data-hist'),a=this.getAttribute('data-a')==='1';IST.hist[id]=IST.hist[id]===a?undefined:a;if(IST.hist[id]===undefined)delete IST.hist[id];regrade();};
+        if(d)d.ontoggle=function(){MATH=d.open;};
         onSeg('dHSrc',function(v){IST.src=v;regrade();});
-        on('dHUpd',function(){IST.owners=document.getElementById('dHOwn').value.trim();IST.miles=document.getElementById('dHMi').value.replace(/[^0-9.]/g,'');regrade();});
+        on('dHUpd',regrade);
+        on('dInspClean',flipClean);
         on('dInspAgain',runInspection);
         on('dInspTxt',function(){if(saveFile(iname()+' (demo).txt',inspText(),'text/plain'))document.getElementById('dInspMsg').textContent='Saved “'+iname()+' (demo).txt”.';});
         on('dInspPdf',function(){
@@ -1353,20 +1482,29 @@
       open.length?'Monitors not finished: '+open.join(', '):'All supported self-checks have finished.'];
   }
   function inspText(){
-    var r=INSP,L=[iname()+': '+CAR.name+' (demo)','VIN (from the car): '+V.vin].concat(IST.sell?['Made by: The seller']:[]).concat(['Result: '+r.v[0]+' (score '+r.score+' of 100'+(r.full?'':' so far')+')','What the score covers: '+icover(r),'Trouble codes: '+r.codes,'',r.v[0]+'. '+vsum(r.v)]);
-    if(r.notChecked.length){L.push('',IMISS.toUpperCase(),IMISSNOTE);r.notChecked.forEach(function(x){L.push('  • '+icap(x));});}
-    var qs=r.f.filter(function(f){return f.ask;});
-    L.push('',ITDT.toUpperCase(),ITD);
-    if(qs.length){L.push('',IST.sell?'QUESTIONS A BUYER IS LIKELY TO ASK':'QUESTIONS TO ASK THE SELLER');qs.forEach(function(f){L.push('  • '+f.ask);});}
-    L.push('',IRESET.toUpperCase());resetLines().forEach(function(l){L.push('  '+l);});
-    ISECT.forEach(function(s){
-      var l=inspSorted(s[0]);if(!l.length)return;
-      L.push('',s[1].toUpperCase());
-      l.forEach(function(f){L.push('  ['+ILBL[f.lv]+'] '+f.t+(f.d?' '+f.d:''));f.lines.forEach(function(x){L.push('      '+x);});});
-    });
-    if(IST.sell)L.push('',ISELLNOTE);
-    L.push('','WHAT THIS CHECK CAN’T SEE',ILIMITS,IWHAT);
-    L.push('',IMEAN);
+    var r=INSP,L=[iname()+': '+CAR.name+' (demo)','Made on '+longDate(SCANNED)+' (website demo, not a real scan)','VIN (from the car): '+V.vin];
+    if(IST.sell){
+      L.push('Made by: The seller','What was read: '+sellerCover(r),'The seller’s walk-through: '+sellerWalk(),
+        'History report: '+(hasHist()?IST.src+', typed in by the seller':'Not added'),'',sellerFacts(),sellerAbout());
+      sellerSections(r).forEach(function(s){
+        L.push('',s[0].toUpperCase());
+        s[1].forEach(function(i){L.push('  • '+i[0]);(i[1]||[]).forEach(function(x){L.push('      '+x);});});
+      });
+      L.push('',ITDT.toUpperCase(),ITD,'','WHAT THIS CHECK CAN’T SEE',ILIMITS,IWHAT,ISELLNOTE,SREAD+': '+readKinds().join('; ')+'.');
+    }else{
+      L.push('Result: '+r.v[0]+' (score '+r.score+' of 100'+(r.full?'':' so far')+')','What the score covers: '+icover(r),'Trouble codes: '+r.codes,'',r.v[0]+'. '+r.v[1]);
+      if(r.notChecked.length){L.push('',IMISS.toUpperCase(),IMISSNOTE);r.notChecked.forEach(function(x){L.push('  • '+icap(x));});}
+      var qs=r.f.filter(function(f){return f.ask;});
+      L.push('',ITDT.toUpperCase(),ITD);
+      if(qs.length){L.push('','QUESTIONS TO ASK THE SELLER');qs.forEach(function(f){L.push('  • '+f.ask);});}
+      L.push('',IRESET.toUpperCase());resetLines().forEach(function(l){L.push('  '+l);});
+      ISECT.forEach(function(s){
+        var l=inspSorted(s[0]);if(!l.length)return;
+        L.push('',s[1].toUpperCase());
+        l.forEach(function(f){L.push('  ['+ILBL[f.lv]+'] '+f.t+(f.d?' '+f.d:''));f.lines.forEach(function(x){L.push('      '+x);});});
+      });
+      L.push('','WHAT THIS CHECK CAN’T SEE',ILIMITS,IWHAT,'',IMEAN);
+    }
     L.push('','Simulated demo results, not a real car.','Made with Bell’s OBD · bellsobd.com');
     return L.join('\n')+'\n';
   }
@@ -1932,6 +2070,7 @@
   }
   function kv(k,v,col){return '<div class="dkv"><span>'+esc(k)+'</span><b'+(col?' style="color:'+col+'"':'')+'>'+esc(v)+'</b></div>';}
   function busy(title,back,onBack,steps,done){
+    say(steps[0]);
     var id=scanScreen({view:'busy',title:title,back:back,onBack:onBack,body:
       '<div class="dctr"><div class="dring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,var(--ia) 16%,transparent)" stroke-width="10"/><circle id="dArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ia)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/></svg><div class="pc" id="dPc">0%</div></div>'+
       '<div class="dscan" id="dSc">'+esc(steps[0])+'</div></div>',
@@ -2033,7 +2172,7 @@
     if(notR)why.push(notR+' monitor'+(notR===1?' isn’t':'s aren’t')+' ready');
     var sub=pass?(notR?'1 monitor isn’t ready yet, which most states allow.':'The check engine light is off and every monitor is ready.'):'Because '+why.join(' and ')+'.';
     var steps=pass?['Keep driving normally. Nothing needs fixing for the test.','Check here again just before the test.']
-      :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive normally for a few days (usually 20 to 40 miles), with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 unfinished check on 2001 and newer cars, and 2 on 1996–2000 cars.'];
+      :[mil?ENG.fix:'Nothing to repair: the monitors just need more driving.','Then drive normally for a few days, with some steady highway speed and an overnight cold start.','Check here again before the test. Most states allow 1 unfinished check on 2001 and newer cars, and 2 on 1996–2000 cars.'];
     render({title:'Smog Check',back:'Tools',onBack:tools,body:
       '<div class="dcard"><div class="drowh"><div style="color:'+(pass?'var(--igrn)':'var(--ired)')+'">'+ic(pass?'ok':'tri',36)+'</div>'+
         '<div><div class="dstitle">'+(pass?'Likely to pass':'Not ready')+'</div><div class="dssub">'+esc(sub)+'</div></div></div></div>'+
@@ -2111,7 +2250,7 @@
   // The app's Demo Mode results (Mode 06), fitted to this scan's engine story so they agree with the codes.
   function selfTests(){
     if(CAR.proto!=='can'||CAR.diesel){toolScreen('Emissions Self-Tests','<div class="dcard"><div class="dtxt">This car doesn’t share its self-test results with scan tools.</div></div>');return;}
-    var codes=(SYS[0]&&SYS[0].codes)||[],cyl=0;codes.forEach(function(c){var m=/^P030([0-8])$/.exec(c);if(m)cyl=+m[1]||3;});
+    var codes=(SYS[0]&&SYS[0].codes)||[],cyl=misCyl(codes);
     var G=JSON.parse(JSON.stringify(M06));
     G.forEach(function(g){g[1].forEach(function(t){
       if(g[0]==='Catalytic converter'){if(codes.indexOf('P0420')<0){t[1]='0.412';t[3]='pass';}}
@@ -2137,9 +2276,11 @@
       '<div class="dcard"><div class="dtxt">No cars yet. In the inspection, choose “I’m selling”, then Save to lot list.</div></div>'+
       '<div class="dacthint">The demo doesn’t keep a lot list. In the app, every report you save for a car is kept by its VIN: compare a car’s two latest reports, see what’s left on the Ready to list? checklist, and export the list as a spreadsheet (CSV).</div>');
   }
+  // Made-up part numbers, as in the apps' demo: Ford's style for Ford and Mazda, plain otherwise.
+  function calId(){return (CAR.group==='ford'||CAR.group==='mazda'?'RL3A-':'DEMO-')+'14C204-DM';}
   function softInfo(read){
     toolScreen('Vehicle Software Info',
-      (read?'<div class="dcard"><div class="dslbl">Computer 7E8</div>'+kv('Name',"ECM-EngineControl")+kv('Calibration ID',"RL3A-14C204-DM")+kv('Verification number (CVN)',"1A2B3C4D")+'</div>':'')+
+      (read?'<div class="dcard"><div class="dslbl">Computer 7E8</div>'+kv('Name',"ECM-EngineControl")+kv('Calibration ID',calId())+kv('Verification number (CVN)',"1A2B3C4D")+'</div>':'')+
       '<button class="dbtn'+(read?' soft':'')+'" id="dSwGo">'+(read?'Read Again':'Read Software Info')+'</button>'+
       '<div class="dacthint">A dealer can compare the calibration ID with the latest one to see if a software update (reflash) is available. Part and software numbers for ABS, airbag and other modules are on each module’s page in All Modules.</div>',
       function(){on('dSwGo',function(){busy('Vehicle Software Info','Tools',tools,['Reading calibration IDs…'],function(){softInfo(true);});});});
@@ -2242,9 +2383,26 @@
     CLEAN=v;var b=document.getElementById('dcClean');
     if(b)b.textContent=v?'see it with its problems again':'see this car with nothing wrong';
   }
+  // Shows the same car with nothing wrong, or with its problems again: the used-car check if that is open.
+  function flipClean(){
+    count('web-demo-start');setClean(!CLEAN);LINKED=true;tab='car';CLEARED=false;
+    if(LAST_VIEW===iname())runInspection();else rescan();
+  }
+  // demo.html#check and demo.html#sell open the used-car check itself, for a buyer or a seller. Picking
+  // another car then stays on the check, until the visitor goes to My Car.
+  var ENTRY='';
+  function enter(mode){
+    LINKED=true;tab='car';IST.sell=mode==='sell';inspectStart('My Car',home);ENTRY=mode;
+    var h=document.getElementById('dcHead'),p=document.getElementById('dcLead');
+    if(h)h.textContent=IST.sell?'Try the seller’s report, right here.':'Try the used-car check, right here.';
+    if(p)p.innerHTML='This is the app’s demo, with made-up results. Tap <b>Check this car</b> to see '+(IST.sell?'the report your buyers would get':'the report')+
+      '. To try another make and model, pick it below first. For the everyday scan, tap <b>My Car</b> on the phone below.';
+    document.getElementById('dcGoRow').hidden=false;
+  }
   function pickCar(y,make,model){
     var car=buildCar(y,make,model);setClean(false);
-    applyCar(car);fillPicker();tab='car';LINKED?home():start();
+    applyCar(car);fillPicker();tab='car';
+    if(ENTRY)enter(IST.sell?'sell':'check');else LINKED?home():start();
     try{localStorage.setItem('bellsobd.demoCar',JSON.stringify({y:car.year,mk:car.make,md:car.model}));}catch(e){}
   }
   var saved=null;
@@ -2257,11 +2415,22 @@
     selMd.onchange=function(){pickCar(CAR.year,CAR.make,selMd.value);};
     var rs=document.getElementById('dcReset');
     if(rs)rs.onclick=function(){pickCar(2025,'Ford','F-150');};
-    on('dcClean',function(){count('web-demo-start');setClean(!CLEAN);LINKED=true;tab='car';CLEARED=false;rescan();});
+    on('dcClean',flipClean);
   }
   start();
-  // demo.html#blink (the link on the older-cars page) opens the blink-code screen.
-  if(location.hash==='#blink'){tab='car';blink('My Car',start);}
+  // demo.html#blink (the link on the older-cars page) opens the blink-code screen; #check and #sell open the
+  // used-car check on the demo truck (without replacing the car this browser remembers).
+  function openHash(){
+    var h=location.hash;
+    if(h==='#blink'){tab='car';blink('My Car',start);}
+    else if(h==='#check'||h==='#sell'){setClean(false);applyCar(buildCar(2025,'Ford','F-150'));fillPicker();enter(h.slice(1));}
+  }
+  openHash();
+  window.addEventListener('hashchange',openHash);
+  // The same two from the text above: these keep the car that is picked.
+  ['Check','Sell'].forEach(function(x){on('dcTo'+x,function(e){e.preventDefault();enter(x.toLowerCase());document.getElementById('dcGo').focus();});});
+  // The button sits above the phone, so the keyboard is moved into the phone, where the result appears.
+  on('dcGo',function(){checkNow();document.getElementById('dTtl').focus({preventScroll:true});});
 })();
 </script>
 </body>

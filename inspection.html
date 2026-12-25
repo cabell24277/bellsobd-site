@@ -31,9 +31,13 @@
 .fold ul{margin:0 0 16px;padding-left:1.2em;display:grid;gap:7px;font-size:.95rem;color:var(--muted)}
 .fold li strong{color:var(--fg)}
 .fold summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.rep-bad .rep-verdict{border-color:#b3261e}
+.rep-bad .rep-score b{color:#b3261e}
+.rep-badge.bad{color:#9b1c15;background:#fbe3e1}
 .checks-two{align-items:start}
 .checks-two .col p{margin-top:12px;font-size:.96rem}
 </style>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,6 +66,7 @@
       <nav aria-label="All pages">
       <a href="/">Home</a>
       <a href="inspection.html" aria-current="page">Used-car check</a>
+      <a href="sellers.html">Selling a car?</a>
       <a href="sample-report.html">Sample report</a>
       <a href="demo.html">Demo</a>
       <a href="adapter.html">Adapter</a>
@@ -83,32 +88,34 @@
     <div class="sec-head" style="max-width:56ch">
       <span class="eyebrow">Pre-Purchase Report · used car check app</span>
       <h1>Check a used car before you buy it.</h1>
-      <p>Plug in and tap <strong>&#8220;Check this car&#8221;</strong>. The app reads the car&#8217;s computers for what a walk-around can&#8217;t show: cleared codes, swapped computers, past faults and, mostly on 2019 and newer cars, mileage that doesn&#8217;t match. Then it tells you what it found, and what it couldn&#8217;t check.</p>
+      <p>Plug in and tap <strong>&#8220;Check this car&#8221;</strong>. The app reads the car&#8217;s computers for what a walk-around can&#8217;t show: cleared codes, swapped computers, past faults and, mostly on 2019 and newer cars, mileage that doesn&#8217;t match. Then it tells you what it found, and what it knows it couldn&#8217;t check.</p>
       <div class="cta-row" style="margin:18px 0 6px">
         <a class="btn-primary" href="download.html">Get the free app</a>
-        <a class="btn-second" href="demo.html">Try the demo first</a>
+        <a class="btn-second" href="demo.html#check">Try the demo first</a>
       </div>
       <p class="ins-note">Free during the beta, with no card. Install now and you keep every feature free forever. The adapter is sold separately.</p>
+      <p class="ins-note" id="iphLine" hidden><strong>On an iPhone?</strong> The app is a private beta: <a href="iphone.html">email me to join</a>. The demo, the sample report and the <a href="guide-check-used-car.html#checklist">free checklist</a> work in your browser now.</p>
+      <p class="ins-note">Selling a car? <a href="sellers.html">Run the same check and give buyers a dated report</a>.</p>
     </div>
     <div class="rep-grid">
-      <figure class="rep" aria-label="Sample Pre-Purchase Report">
-        <div class="rep-head"><span>Pre-Purchase Report</span><span>Bell's OBD</span></div>
+      <figure class="rep rep-bad" aria-label="This website&#8217;s summary of the sample report">
+        <div class="rep-head"><span>Summary of a sample report</span><span>Made-up truck</span></div>
         <div class="rep-verdict">
-          <div class="rep-score"><b>76</b><span>of 100</span></div>
-          <div><strong>Some things to ask about</strong><p>Ask the seller about the items below, and have a mechanic check them before you agree on a price.</p></div>
+          <div class="rep-score"><b>34</b><span>of 100</span></div>
+          <div><strong>Serious concerns</strong><p>For a 2025 Ford F-150 with made-up faults. The score isn&#8217;t a guarantee: have a mechanic look the car over before you buy.</p></div>
         </div>
-        <div class="rep-flag"><span class="rep-badge">Concern</span><div><strong>Codes were cleared recently</strong><p>Driven 12 miles since codes were last cleared. Until the car has been driven more, a problem can stay hidden.</p><p class="rep-ask">Ask: Why were the codes cleared recently? Was the battery disconnected or the car repaired?</p></div></div>
-        <div class="rep-flag"><span class="rep-badge">Concern</span><div><strong>4 of 7 emissions self-checks not complete</strong><p>Until they finish, some faults stay hidden and the car may not pass an emissions test.</p></div></div>
-        <div class="rep-flag"><span class="rep-badge miss">Not checked</span><div><strong>Airbag faults</strong><p>No airbag computer answered. Missing information, not a pass: it doesn't change the score.</p></div></div>
-        <div class="rep-math">How the score was worked out: 100 − 12 − 12 = 76<br>Based on 8 kinds of information read from the car. 1 item couldn't be checked.</div>
-        <figcaption>A shortened sample. Yours shows what your car reports; <a href="sample-report.html">see a full report</a>.</figcaption>
+        <div class="rep-flag"><span class="rep-badge bad">Serious</span><div><strong>Catalytic converter</strong><p>It failed the engine&#8217;s own test. 30 points off.</p></div></div>
+        <div class="rep-flag"><span class="rep-badge">Concern</span><div><strong>Brakes: 1 code. Engine: 2 codes.</strong><p>12 points off for the brakes, and 12 for the engine.</p></div></div>
+        <div class="rep-flag"><span class="rep-badge">Watch</span><div><strong>Three smaller items</strong><p>4 points off each.</p></div></div>
+        <div class="rep-flag"><span class="rep-badge miss">Not checked</span><div><strong>3 items</strong><p>Missing information, not a pass: it doesn&#8217;t change the score.</p></div></div>
+        <figcaption>I wrote this summary for the website. Yours shows what your car reports; <a href="sample-report.html">read the full report</a>.</figcaption>
       </figure>
       <div class="col">
-        <h2 class="h3-size">What you walk away with</h2>
+        <h2 class="h3-size">What you get</h2>
         <ul class="ticks">
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A verdict and a score.</strong> What matters most is at the top, and each finding is in plain English.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>Questions to ask the seller</strong> about what it found.</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A PDF to negotiate with.</strong> It shows the dash mileage, the VIN (vehicle ID number) on the title and the asking price.</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A PDF to have with you when you talk price.</strong> It shows the dash mileage, the VIN (vehicle ID number) on the title and the asking price.</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg> <span><strong>A Carfax link with the VIN filled in</strong>, for the accident and ownership history a scan can't see. Carfax charges for its reports; I'm not affiliated.</span></li>
         </ul>
       </div>
@@ -120,19 +127,16 @@
   <div class="wrap">
     <span class="eyebrow">Before you go, and at the car</span>
     <h2 id="steps-h">Here&#8217;s how to run it.</h2>
-    <ol class="hsteps">
-      <li><strong>Get set at home.</strong> Get the app and <a href="adapter.html">an adapter</a>. How far it reaches into ABS and airbags depends on the car and the adapter. Practice on your own car first. <a href="download.html#no-adapter">The full plan</a></li>
-      <li><strong>No signal at the lot?</strong> On Android, open the app once with a signal before you go. The beta from this site checks for updates at least once every 20 uses. The Windows app from the Microsoft Store doesn&#8217;t need this. <a href="faq.html#internet">Why</a></li>
-      <li><strong>Test drive, then check.</strong> Leave the engine warm and running. Tap &#8220;Buying this car? Check it&#8221; and &#8220;Check this car&#8221;. It takes a minute or two.</li>
-      <li><strong>Read it, ask, then see a mechanic.</strong> The report gives you the questions. Have a mechanic you choose inspect the car before you buy.</li>
-    </ol>
+    <p class="hp-wide">Practice on your own car first. When you go to look at one, test drive it until the engine is warm and leave it running. Then tap &#8220;Buying this car? Check it&#8221; and &#8220;Check this car&#8221;. It takes a minute or two. After that, have a mechanic you choose inspect the car before you buy. <a href="guide-check-used-car.html">The full steps</a></p>
+    <p class="hp-wide"><strong>Before you go,</strong> get the app and <a href="adapter.html">an adapter</a>. How far it reaches into ABS and airbags depends on the car and the adapter. <a href="download.html#no-adapter">What to buy, and what to do while you wait</a></p>
+    <p class="hp-wide"><strong>No signal at the lot?</strong> On Android, open the app once with a signal before you go. The beta from this site checks for updates at least once every 20 uses. The Windows app from the Microsoft Store doesn&#8217;t need this. <a href="faq.html#internet">Why</a></p>
   </div>
 </section>
 
 <section id="checks" aria-labelledby="checks-h">
   <div class="wrap">
     <span class="eyebrow">What it checks</span>
-    <h2 id="checks-h">It reads the car&#8217;s computers. You and a mechanic check the rest.</h2>
+    <h2 id="checks-h">What it looks for, and what it can&#8217;t see.</h2>
     <div class="split checks-two">
       <div class="col">
         <h3>The scan reads</h3>
@@ -181,12 +185,12 @@
 
 <section id="ready" aria-labelledby="ready-h">
   <div class="wrap">
-    <h2 id="ready-h">Ready when you are.</h2>
+    <h2 id="ready-h">Get the app, or try it first.</h2>
     <p class="hp-wide">It runs on Android 7 or newer, or Windows 10 or 11. The iPhone app is a private beta: <a href="iphone.html">email me to join</a>.</p>
     <p class="hp-wide">A paid version, Pro, comes with the final release. After the final release, running and reading the Pre-Purchase Report stays free. Saving the PDF, clearing codes, live data and repair guides are Pro features: 6 free uses in total, then Pro Yearly ($14.99 a year, renews until you cancel), Lifetime Pro ($29.99 once) or the 30-day Car Shopper Pass ($6.99, never renews). <a href="pricing.html">Pricing</a></p>
     <div class="cta-row">
       <a class="btn-primary" href="download.html">Get the free app</a>
-      <a class="btn-second" href="demo.html">Try the demo first</a>
+      <a class="btn-second" href="demo.html#check">Try the demo first</a>
     </div>
   </div>
 </section>
@@ -220,7 +224,6 @@
       <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
       <a href="compare.html">How it compares</a>
       <a href="updates.html">What's new</a>

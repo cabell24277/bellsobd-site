@@ -25,6 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +54,7 @@
       <nav aria-label="All pages">
       <a href="/">Home</a>
       <a href="inspection.html">Used-car check</a>
+      <a href="sellers.html">Selling a car?</a>
       <a href="sample-report.html">Sample report</a>
       <a href="demo.html">Demo</a>
       <a href="adapter.html">Adapter</a>
@@ -125,10 +127,15 @@
       <li><strong>Codes were cleared recently</strong>. When only unfinished self-checks point to it, newer versions (the Android beta from 3.2.67) say <strong>Codes may have been cleared recently</strong>.</li>
       <li><strong>Codes were cleared recently, and a problem is coming back</strong>.</li>
       <li><strong>Codes were cleared before the car confirmed a fault was fixed</strong>, when a permanent code is left behind with the light off.</li>
-      <li>On a car that reports no counters, it may say it can't tell.</li>
+      <li>On a car that reports no counters, the report lists each one as <strong>not reported by this car</strong>. That isn't a good sign or a bad one. After an ordinary scan, the app may say it can't tell.</li>
     </ul>
-    <p>It counts a clear as recent if any one of the car's counters is low: under about 100 miles, under 10 warm-ups, or under 72 hours of engine running time.</p>
-    <p>Two things to know when you read the result:</p>
+    <p>What counts as recent depends on which version you have:</p>
+    <ul>
+      <li><strong>The Android beta, from 3.2.67,</strong> goes by miles and warm-ups. Under about 100 miles, or under 10 warm-ups, is recent. If the car reports both and only one is low, the app calls it recent only when two or more self-checks are unfinished. (If the car doesn't report its self-checks, the miles decide.) Engine running time counts only when the car reports neither miles nor warm-ups, and then under 4 hours is recent.</li>
+      <li><strong>The Windows app (3.2.63) and older versions</strong> call it recent if any one counter is low: under about 100 miles, under 10 warm-ups, or under 72 hours of engine running time.</li>
+    </ul>
+    <p>Whatever the app says, look at the miles and warm-ups yourself.</p>
+    <p>Two things to know when you read a result from the Windows app (3.2.63) or an older version:</p>
     <ul>
       <li><strong>72 hours of engine running is a lot of driving</strong>, often well over 1,000 miles. On a car that reports it, "Codes were cleared recently" can show up long after the clear, so look at the miles and warm-ups listed with it.</li>
       <li><strong>The "Estimated date" is the latest possible date.</strong> On those cars the app also counts the engine hours back from the time of the scan, as if the engine had never been switched off. The real clear was at that time or earlier, often days or weeks earlier.</li>
@@ -141,7 +148,7 @@
 
     <div class="cta-row">
       <a class="btn-primary" href="download.html">Get the free app <span class="cta-sub">Android or Windows</span></a>
-      <a class="btn-second" href="demo.html">Try the demo first <span class="cta-sub">no car needed</span></a>
+      <a class="btn-second" href="demo.html#check">Try the demo first <span class="cta-sub">no car needed</span></a>
     </div>
 
     <div class="sources">
@@ -187,7 +194,6 @@
       <a href="iphone.html">iPhone beta</a>
       <a href="pricing.html">Pricing</a>
       <a href="sellers.html">For sellers</a>
-      <a href="how-it-works.html">How it works</a>
       <a href="features.html">Features</a>
       <a href="compare.html">How it compares</a>
       <a href="updates.html">What's new</a>
