@@ -109,7 +109,7 @@
 <section class="next" aria-label="Where to go next">
   <div class="wrap">
     <div class="more-grid">
-      <a class="more" href="download.html"><strong>Get the free app</strong><span>Free during the beta. Windows from the Microsoft Store, Android beta, iPhone by email.</span></a>
+      <a class="more" href="download.html"><strong>Get the free app</strong><span>Free during the beta. Windows from the Microsoft Store, Android beta. iPhone: coming to TestFlight.</span></a>
       <a class="more" href="adapter.html"><strong>Which adapter to buy</strong><span>The right one for your make.</span></a>
       <a class="more" href="inspection.html"><strong>Buying a used car?</strong><span>See the one-tap report and a sample report.</span></a>
     </div>
@@ -635,9 +635,9 @@
     var box=document.getElementById('dcNext'),t=document.getElementById('dcNextFit');
     if(!box||!t)return;
     var get='No adapter yet? For a '+esc(CAR.year+' '+CAR.make)+', start with the low-cost <a href="'+adapterUrl()+'">Vgate iCar Pro BLE</a>. ';
-    t.innerHTML=PHONE==='iphone'?'The iPhone app is in private beta: <a href="download.html#iphone">email me</a> for it before you buy an adapter. Already have an OBD2 adapter? On iPhone, it must be Bluetooth LE or Wi-Fi. '+get:
+    t.innerHTML=PHONE==='iphone'?'The iPhone app is <a href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. I’m waiting on Apple and don’t have a date yet. Wait for it before you buy an adapter. On iPhone, the adapter must be Bluetooth LE or Wi-Fi: <a href="'+adapterUrl()+'">which one to get</a>.':
       'Already have an OBD2 adapter? Most work: install the free Android beta'+(PHONE?'':' or the Windows app from the Microsoft Store')+', plug in and tap Connect &amp; scan. '+get+
-      (PHONE?'':'iPhone is in private beta, and needs a Bluetooth LE or Wi-Fi adapter: <a href="download.html#iphone">email me</a>.');
+      (PHONE?'':'The iPhone app is <a href="iphone.html">coming to TestFlight</a>, with no date yet, and needs a Bluetooth LE or Wi-Fi adapter.');
     box.hidden=false;
   }
   function results(){
@@ -1069,7 +1069,7 @@
   }
   var IVERD={good:['No red flags found','Nothing the car reported points to a serious problem. Still have a mechanic look it over.','var(--igrn)'],
              some:['Some things to ask about','Ask the seller about the items below, and have a mechanic check them before you agree on a price.','var(--iorg)'],
-             serious:['Serious concerns','Something here could be expensive or hidden. Get answers in writing and a mechanic’s inspection, or walk away.','var(--ired)']};
+             serious:['Serious concerns','Something here could be expensive or hidden. Get answers in writing and a mechanic’s inspection before you agree to buy.','var(--ired)']};
   var ILIMITS='A scan only sees what the car’s computers report. It can’t see worn brakes, tires, suspension, rust, leaks, frame damage or flood damage. Have a mechanic you choose inspect the car before you buy.';
   // The same test-drive advice as the apps.
   var IDRIVEMORE='Most finish after a few days of normal city and highway driving, with the car turned off and started cold between trips. Some, like the fuel vapor (EVAP) and catalytic converter checks, also need the right fuel level, outside temperature and kind of driving, and can take weeks on a car that is working. One unfinished self-check proves nothing by itself. If several still aren’t finished after a few hundred miles, have a mechanic find out why.';
@@ -1392,7 +1392,7 @@
   var RECALLBTN='<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">This is a made-up VIN for the demo, so look up your own.</div>';
   // Where to go next on this website (the apps don't have this row).
   function siteLinks(){
-    var first=PHONE!=='iphone'?'<a href="download.html">Get the app</a>':IST.sell?'<a href="iphone.html">Ask for the iPhone beta</a>':'<a href="sample-report.html">Read a sample report</a>';
+    var first=PHONE!=='iphone'?'<a href="download.html">Get the app</a>':IST.sell?'<a href="iphone.html">About the iPhone app</a>':'<a href="sample-report.html">Read a sample report</a>';
     return '<div class="dlinks"><span>On this website:</span>'+first+'<a href="'+adapterUrl()+'">Which adapter to get</a><button id="dInspClean">'+(CLEAN?'See it with its problems again':'See it with nothing wrong')+'</button></div>';
   }
   function inspActions(){

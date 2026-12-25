@@ -548,8 +548,8 @@ table.devtbl{width:100%;border-collapse:collapse;font-size:.92rem}
     }[k]||(k?'By the makers’ specifications, a pricier one reads the same systems on '+(s==='Isuzu'?'an ':'a ')+s+'.':'');
     return '<p class="short">'+(dev()==='android'?'Start with the low-cost Vgate iCar Pro. I haven’t checked it on Android yet.':'Start with the low-cost Vgate iCar Pro: it’s the one I’ve tested.')+(more?' '+esc(more):'')+'</p>';
   }
-  // An iPhone visitor needs the app from me first, so an adapter isn't bought for nothing.
-  function betaNote(){return dev()==='iphone'?'<p><strong>Get the app before the adapter.</strong> The iPhone app is a private beta. <a href="download.html#iphone">Ask me for it by email</a> first.</p>':'';}
+  // An iPhone visitor can't get the app yet, so an adapter isn't bought for nothing.
+  function betaNote(){return dev()==='iphone'?'<p><strong>Wait for the app before you buy an adapter.</strong> The iPhone app is <a href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. I’m waiting on Apple and don’t have a date yet.</p>':'';}
   function first(k){
     var g=gear('vgate-ble');
     return '<section class="rec"><div class="rec-for">'+(dev()==='android'?'Where I’d start':'Tested by me')+'</div>'+

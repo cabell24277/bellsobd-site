@@ -12,7 +12,7 @@
   }
 
   // On an iPhone or iPad there is no app to download, so the "get the app" buttons lead to something that works
-  // today: the sample report, or the iPhone beta page where the button says data-iph="beta". The home page and
+  // today: the sample report, or the iPhone page where the button says data-iph="beta". The home page and
   // the download page do this themselves.
   var ua=navigator.userAgent||'';
   if(!(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)))return;
@@ -20,21 +20,21 @@
   var row=null;
   document.querySelectorAll('#main .cta-row a[href="download.html"],#main a[data-iph="beta"]').forEach(function(b){
     var beta=b.getAttribute('data-iph')==='beta';
-    b.textContent=beta?'Ask for the iPhone beta':'Read a sample report';
+    b.textContent=beta?'About the iPhone app':'Read a sample report';
     b.href=beta?'iphone.html':'sample-report.html';
     row=row||b.closest('.cta-row');
   });
   document.querySelectorAll('#main a.more[href="download.html"]').forEach(function(c){
     var t=c.querySelector('strong'),s=c.querySelector('span');
     if(!t||!s||t.textContent!=='Get the free app')return;
-    t.textContent='Ask for the iPhone beta';s.textContent='The iPhone app is a private beta. You join by email.';
+    t.textContent='About the iPhone app';s.textContent='Coming to TestFlight, Apple’s app for test versions. No date yet.';
     c.href='iphone.html';
   });
   var line=document.getElementById('iphLine');
   if(line)line.hidden=false;
   else if(row){
     line=document.createElement('p');line.className='hp-note iph-line';line.style.marginTop='14px';
-    line.innerHTML='<strong>On an iPhone?</strong> The app is a private beta: <a href="iphone.html">email me to join</a>. The demo, the sample report and the <a href="guide-check-used-car.html#checklist">free checklist</a> work in your browser now.';
+    line.innerHTML='<strong>On an iPhone?</strong> The app is <a href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. I’m waiting on Apple and don’t have a date yet. The demo, the sample report and the <a href="guide-check-used-car.html#checklist">free checklist</a> work in your browser now.';
     row.insertAdjacentElement('afterend',line);
   }
 })();
