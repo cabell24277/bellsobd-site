@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Get the free app — Bell's OBD</title>
+<title>Get the free app | Bell's OBD</title>
 <meta name="description" content="Get Bell's OBD free: Windows from the Microsoft Store, the Android beta and a first-scan guide. The iPhone app is coming to TestFlight. Builds are tested and virus-scanned.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://bellsobd.com/download.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Get the free app — Bell's OBD">
+<meta property="og:title" content="Get the free app | Bell's OBD">
 <meta property="og:description" content="Get Bell's OBD free: Windows from the Microsoft Store, the Android beta and a first-scan guide. The iPhone app is coming to TestFlight. Builds are tested and virus-scanned.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/download.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
+<meta property="og:image:alt" content="Your car's trouble codes, in plain English. Example: P0420, the catalytic converter isn't cleaning the exhaust as well as it should.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="new-look.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bell's OBD","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 7 or newer, Windows 10 and 11","description":"A plain-English OBD-II scanner app: what the check engine light means, and a check of a used car before you buy. Free beta; needs an OBD-II adapter.","url":"https://bellsobd.com/","downloadUrl":"https://bellsobd.com/download.html"}</script>
@@ -81,7 +81,6 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;overflow-w
 <section id="dl-windows" aria-labelledby="dl-windows-h">
 <h2 id="dl-windows-h">Windows, from the Microsoft Store</h2>
 <p>Windows 10 and 11 (64-bit), in the United States only. The Store installs the app and keeps it up to date. The version there now is 3.2.67 (December 25, 2026).</p>
-<!-- When the Store version changes: update the version above, and recheck the note below. -->
 <p class="get"><a class="button btn-primary" href="https://apps.microsoft.com/detail/9NQHCLK5XWJB?mode=full" data-dl="Windows" target="_blank" rel="noopener">Get it from the Microsoft Store</a></p>
 <div class="caution" id="win-headline" role="note">
   <p><strong>Don&#8217;t go by the headline alone, above all in a report from an older version.</strong> A used-car report made by a version before 3.2.67, on Windows or Android, can say &#8220;No red flags found&#8221; in green even when the airbag or ABS (anti-lock brake) computer was never read. The small print at the end of the report gives the app version, and so does the &#9432; button in the app. If yours is older, update it. On Windows, open the Microsoft Store and check for updates: your PC may not have done it by itself yet. On Android, here&#8217;s <a href="updates.html#update">how to update</a>.</p>
@@ -106,7 +105,6 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;overflow-w
 </figure>
 <h3>Android shows 1 to 3 warning screens the first time. Here&#8217;s what to tap</h3>
 <p>They show because Bell&#8217;s OBD is new and not in Google Play yet, not because of anything in the file. <a href="#build-checks">How each build is checked</a>.</p>
-<!-- Screenshot goes here: the owner's own cropped "Allow from this source" screen, WebP under 60 KB, captioned with the phone model. -->
 <ol>
   <li>If your browser says this type of file can harm your device, choose to download it anyway.</li>
   <li>When Android asks, tap <strong>Settings</strong> and turn on <strong>Allow from this source</strong>. (On Android 7, turn on <strong>Settings › Security › Unknown sources</strong> instead.) Go back and tap <strong>Install</strong>.</li>
@@ -282,27 +280,16 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;overflow-w
 </footer>
 </div>
 <script>
-// The invitation to test closes once 75 real testers have used the beta:
-// installs that finished a scan of a real car through a real adapter. The public
-// download count the beta apps add to (privacy.html) can be raised by anyone, so it
-// doesn't close anything here: once the owner has confirmed the count, a job on
-// GitHub writes data-beta="closed" into this page.
+// Once 75 real testers have used the beta (installs used on a real car through a real adapter) and the
+// owner has confirmed the count, a job on GitHub writes data-beta="closed" into this page. Until then
+// this does nothing.
 (function(){
-  var root = document.documentElement;
-  // Only one message is ever in the page: the invitation while the beta is open, and these words once it's full.
-  function words(){
-    var h = document.getElementById('betaHead'), l = document.getElementById('betaLine');
-    function link(to, text){ var a = document.createElement('a'); a.href = to; a.textContent = text; return a; }
-    if (h && h.querySelector('h1')) {
-      h.querySelector('.eyebrow').textContent = 'Early access';
-      h.querySelector('h1').textContent = 'The beta is full. Thank you!';
-      h.querySelector('p').replaceChildren('I’ve reached the testers I was looking for. You can still ', link('download.html', 'download the app'), '. Scanning, the code meanings and the Pre-Purchase Report stay free, and new users get 6 free uses of the Pro features. Pro goes on sale with the final release.');
-    }
-    if (l) l.replaceChildren('The beta is full, and the downloads are still here. ', link('pricing.html', 'What’s free and what’s Pro'));
-  }
-  function close(){ root.setAttribute('data-beta', 'closed'); words(); }
-  try { localStorage.removeItem('betaClosed'); localStorage.removeItem('betaClosed19'); localStorage.removeItem('betaClosed75'); } catch (e) {}
-  if (root.getAttribute('data-beta') === 'closed') words();
+  var line = document.getElementById('betaLine');
+  if (!line || document.documentElement.getAttribute('data-beta') !== 'closed') return;
+  var a = document.createElement('a');
+  a.href = 'pricing.html';
+  a.textContent = 'What’s free and what’s Pro';
+  line.replaceChildren('The beta is full, and the downloads are still here. ', a);
 })();
 </script>
 <script>

@@ -1,4 +1,4 @@
-// Shared by every page. Works with both looks: site.css (menu, .cta-row, a.more cards) and new-look.css (.get lines). Reads only the browser's user agent and touch support.
+// Shared by every page. Reads only the browser's user agent and touch support.
 // Nothing is sent or stored.
 (function(){
   // The older look's menu closes with Escape (focus goes back to its button) and on a tap or click outside it.

@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Help test the beta — Bell's OBD</title>
+<title>Help test the beta | Bell's OBD</title>
 <meta name="description" content="Help test Bell's OBD on real vehicles: what testers get, what I ask, and how your tester email is used.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://bellsobd.com/beta.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Help test the beta — Bell's OBD">
+<meta property="og:title" content="Help test the beta | Bell's OBD">
 <meta property="og:description" content="Help test Bell's OBD on real vehicles: what testers get, what I ask, and how your tester email is used.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/beta.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
+<meta property="og:image:alt" content="Your car's trouble codes, in plain English. Example: P0420, the catalytic converter isn't cleaning the exhaust as well as it should.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="new-look.css">
 <script src="site.js" defer></script>
@@ -89,6 +89,8 @@
 <p>Separately, beta builds anonymously count how the app is used, and one switch in the app turns that off (<a href="privacy.html#usage">what is counted</a>). <a href="privacy.html">Privacy Policy</a></p>
 </div>
 <p class="beta-recruit"><strong>Keep your app up to date.</strong> I work on Bell&#8217;s OBD every day, so new builds come out often. The Android beta tells you when there&#8217;s a new one. The Microsoft Store updates the Windows app. On iPhone, new versions will come through TestFlight.</p>
+
+<p id="beta-giveaway"><strong>There&#8217;s a giveaway too.</strong> I&#8217;m giving one person a new Vgate iCar Pro adapter, provided by Vgate. Email me what you think of the app or the free web demo to enter, good or bad. What you say doesn&#8217;t change your chances. No purchase necessary. 50 U.S. states and D.C. only, 18+ (19+ AL/NE, 21+ MS). Void where prohibited. Ends January 31, 2027. <a href="giveaway.html">How to enter</a></p>
 
 <h2>What testers said</h2>
 <figure>
@@ -164,28 +166,17 @@
 </footer>
 </div>
 <script>
-// The invitation to test closes once 75 real testers have used the beta:
-// installs that finished a scan of a real car through a real adapter. The public
-// download count the beta apps add to (privacy.html) can be raised by anyone, so it
-// doesn't close anything here: once the owner has confirmed the count, a job on
-// GitHub writes data-beta="closed" into this page.
+// Once 75 real testers have used the beta (installs used on a real car through a real adapter) and the
+// owner has confirmed the count, a job on GitHub writes data-beta="closed" into this page. Until then
+// this does nothing.
 (function(){
-  var root = document.documentElement;
-  // Only one message is ever in the page: the invitation while the beta is open, and these words once it's full.
-  function words(){
-    var h = document.getElementById('betaHead'), l = document.getElementById('betaLine');
-    function link(to, text){ var a = document.createElement('a'); a.href = to; a.textContent = text; return a; }
-    if (h && h.querySelector('h1')) {
-      var e = h.querySelector('.eyebrow');
-      if (e) e.textContent = 'Early access';
-      h.querySelector('h1').textContent = 'The beta is full. Thank you!';
-      h.querySelector('p').replaceChildren('I’ve reached the testers I was looking for. You can still ', link('download.html', 'download the app'), '. Scanning, the code meanings and the Pre-Purchase Report stay free, and new users get 6 free uses of the Pro features. Pro goes on sale with the final release.');
-    }
-    if (l) l.replaceChildren('The beta is full, and the downloads are still here. ', link('updates.html', 'What’s new'));
-  }
-  function close(){ root.setAttribute('data-beta', 'closed'); words(); }
-  try { localStorage.removeItem('betaClosed'); localStorage.removeItem('betaClosed19'); localStorage.removeItem('betaClosed75'); } catch (e) {}
-  if (root.getAttribute('data-beta') === 'closed') words();
+  var head = document.getElementById('betaHead');
+  if (!head || document.documentElement.getAttribute('data-beta') !== 'closed') return;
+  var a = document.createElement('a');
+  a.href = 'download.html';
+  a.textContent = 'download the app';
+  head.querySelector('h1').textContent = 'The beta is full. Thank you!';
+  head.querySelector('p').replaceChildren('I’ve reached the testers I was looking for. You can still ', a, '. Scanning, the code meanings and the Pre-Purchase Report stay free, and new users get 6 free uses of the Pro features. Pro goes on sale with the final release.');
 })();
 </script>
 </body>

@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Manufacturer readings and their sources — Bell's OBD</title>
+<title>Manufacturer readings and their sources | Bell's OBD</title>
 <meta name="description" content="Every manufacturer-specific reading Bell's OBD asks a car for, with the public sources each one comes from. Shared under CC BY-SA 4.0.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://bellsobd.com/maker-readings.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Manufacturer readings and their sources — Bell's OBD">
+<meta property="og:title" content="Manufacturer readings and their sources | Bell's OBD">
 <meta property="og:description" content="Every manufacturer-specific reading Bell's OBD asks a car for, with the public sources each one comes from. Shared under CC BY-SA 4.0.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/maker-readings.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Example Bell's OBD result: code P0420 explained in plain English as a catalytic converter that isn't working well enough.">
+<meta property="og:image:alt" content="Your car's trouble codes, in plain English. Example: P0420, the catalytic converter isn't cleaning the exhaust as well as it should.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="new-look.css">
 <script src="site.js" defer></script>
@@ -60,7 +60,7 @@ table.makes td p{margin-bottom:.5em}
   <li>These requests are read-only. None of them changes anything in the car.</li>
   <li><strong>Confirmed</strong> means at least two independent public sources agree on it. Entries marked <strong>not yet confirmed</strong> are shown in the app with &#8220;(unconfirmed)&#8221; after the name.</li>
   <li>The app shows a value only when the car answers and the result is believable. It uses the units you chose. The raw reply goes to the diagnostic log, so it can be checked against the dashboard.</li>
-  <li>The Ford values and the tire pressures are in every current version. The values for other makes are new in 3.2, in the Android beta (from 3.2.63) and the Windows app from the Microsoft Store.</li>
+  <li>The Ford values and the tire pressures are in every current version. The values for other makes are in the Android beta (from 3.2.65) and the Windows app from the Microsoft Store.</li>
 </ul>
 
 <h2 id="ford">Ford, Lincoln and Mercury: extra values</h2>
@@ -101,7 +101,7 @@ table.makes td p{margin-bottom:.5em}
 </table>
 <p>Sources: <a href="https://github.com/OBDb" target="_blank" rel="noopener">OBDb</a> (several models per make), <a href="https://github.com/donour/racepi/blob/master/docs/ford_pids.txt" target="_blank" rel="noopener">racepi</a> and <a href="https://github.com/klexical/openRS_/blob/main/android/docs/pid-reference.md" target="_blank" rel="noopener">openRS_</a> (Ford), <a href="https://github.com/meatpiHQ/wican-fw/tree/main/vehicle_profiles" target="_blank" rel="noopener">WiCAN vehicle profiles</a> (Ford, GM, Hyundai and Kia, Subaru), <a href="https://github.com/jtn0123/VoltTracker/blob/main/mobile/android/app/src/main/kotlin/com/volttracker/obdpoc/BcmTirePressure.kt" target="_blank" rel="noopener">VoltTracker</a> (GM), <a href="https://github.com/huhwhatbruh/HondaDiagnosticSuite" target="_blank" rel="noopener">HondaDiagnosticSuite</a> (Honda), <a href="https://github.com/nickn17/evDash/blob/master/src/CarKiaEniro.cpp" target="_blank" rel="noopener">evDash</a> (Kia) and <a href="https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3" target="_blank" rel="noopener">OVMS</a> (Hyundai and Kia, Jaguar and Land Rover). Where the sources disagree which rear tire is which, the app doesn&#8217;t name the side.</p>
 
-<h2 id="other-makes">Other makes: extra values (new in 3.2)</h2>
+<h2 id="other-makes">Other makes: extra values</h2>
 <p>Two independent sources confirm each one. They&#8217;re named under the readings, and each reading has its unit after it.</p>
 <table class="makes stack">
   <thead><tr><th scope="col">Make</th><th scope="col">Readings and sources</th></tr></thead>
