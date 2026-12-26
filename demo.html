@@ -885,7 +885,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     return codes.join(', ')+(n===1?' is a permanent code':' are permanent codes')+'. A scan tool can’t erase '+(n===1?'a permanent code':'permanent codes')+
       '; the car removes '+(n===1?'it':'them')+' by itself once it re-tests that problem and it passes, which takes some normal driving. If the problem isn’t fixed, the code comes back as a stored code and the check engine light turns on again.';
   }
-  // After a finished scan, a panel under the phone leads to a real scan of the visitor's own car.
+  // After a finished scan or used-car check, a panel under the phone leads to a real scan of the visitor's own car.
   function showNext(){
     var box=document.getElementById('dcNext'),t=document.getElementById('dcNextFit');
     if(!box||!t)return;
@@ -1514,7 +1514,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     if(!CLEARED)rollFaults(CAR);
     var steps=['Checking when codes were last cleared…','Reading the odometer and engine readings…','Reading the engine’s self-test results…'];
     SYS.forEach(function(s){if(!s.na)steps.push('Checking '+(s.name==='Body & Electrical'?'body modules':lowerSys(s.name))+'…');});
-    busy(iname(),INSP_BACK.label,INSP_BACK.fn,steps,function(){count('web-demo-done');SCANNED=new Date();INSP=inspect();inspectView();});
+    busy(iname(),INSP_BACK.label,INSP_BACK.fn,steps,function(){count('web-demo-done');showNext();SCANNED=new Date();INSP=inspect();inspectView();});
   }
   // What the score counts, and what is still missing from it (InspectionReport.scoreBasis).
   function scoreBasis(r){

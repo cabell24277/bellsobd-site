@@ -67,6 +67,7 @@
 <p class="get"><a class="button" id="heroGet" href="download.html">Get the free app</a> <a id="heroDemo" href="demo.html#check">Try the demo</a></p>
 <p id="heroIph" hidden>If you&#8217;re on an iPhone, you can&#8217;t download the app yet. It&#8217;s <a href="iphone.html">coming to TestFlight</a>, Apple&#8217;s app for test versions. I&#8217;m waiting on Apple and don&#8217;t have a date yet. Seeing a car soon? Take my <a href="guide-check-used-car.html#checklist">free checklist</a>, and have a mechanic you choose inspect the car before you pay. The <a href="demo.html#check">demo</a> and the <a href="sample-report.html">sample report</a> work in your browser now.</p>
 
+<p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back.</p>
 <p>In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app knows it couldn&#8217;t read, and what to ask the seller. You don&#8217;t need a car to try the demo.</p>
 <p>The app runs on Android and Windows, and the adapter is sold separately. It&#8217;s free during the beta, with no card. Install now and you keep every feature free forever. That includes everything in Pro. If the app ever asks you to pay, such as on a new phone or PC or after a reinstall, <a href="mailto:support@bellsobd.com">email me</a> for an unlock code. <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
 
@@ -115,7 +116,7 @@
 <figure class="side clip">
   <video controls playsinline preload="none" poster="img/video-innova-poster-2.webp" width="720" height="1280" aria-label="Bell's OBD next to an Innova 5310 scanner on a 2012 Ford">
     <source src="video/bellsobd-vs-innova-5310-small.mp4" type="video/mp4">
-    Your browser can&#8217;t play this video.
+    If the video doesn&#8217;t play here, <a href="video/bellsobd-vs-innova-5310-small.mp4" download>download it</a> (MP4, 6 MB).
   </video>
   <figcaption>1 minute 52 seconds, with captions. The car&#8217;s VIN has been removed. I call the button &#8220;Inspect it&#8221; in the video; in the app it now says &#8220;Check it&#8221;.</figcaption>
 </figure>
@@ -278,7 +279,8 @@
   function set(el,t,h){if(el){el.textContent=t;el.href=h;}}
   if(/Android/i.test(ua)){set(a,'Get it for Android','download.html#dl-android');set(e,'Get it for Android','download.html#dl-android');}
   else if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)){
-    set(a,'See a sample report','sample-report.html');set(e,'About the iPhone app','iphone.html');
+    set(a,'Try the demo','demo.html#check');set(document.getElementById('heroDemo'),'See a sample report','sample-report.html');
+    set(e,'About the iPhone app','iphone.html');
     var p=document.getElementById('heroIph');if(p)p.hidden=false;
   }
   else if(/Windows/i.test(ua)){set(a,'Get it for Windows','download.html#dl-windows');set(e,'Get it for Windows','download.html#dl-windows');}
