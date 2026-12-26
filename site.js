@@ -36,7 +36,7 @@
     var plain=row.classList.contains('get');
     line=document.createElement('p');
     if(!plain){line.className='hp-note iph-line';line.style.marginTop='14px';}
-    line.innerHTML=(plain?'If you’re on an iPhone, the app is <a':'<strong>On an iPhone?</strong> The app is <a')+' href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. I’m waiting on Apple and don’t have a date yet. The demo, the sample report and the <a href="guide-check-used-car.html#checklist">free checklist</a> work in your browser now.';
+    line.innerHTML=(plain?'If you’re on an iPhone, the app is <a':'<strong>On an iPhone?</strong> The app is <a')+' href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. Apple has to review it first, so I don’t have a date yet. The demo, the sample report and the <a href="guide-check-used-car.html#checklist">free checklist</a> work in your browser now.';
     row.insertAdjacentElement('afterend',line);
   }
 })();

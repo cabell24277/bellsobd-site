@@ -890,7 +890,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     var box=document.getElementById('dcNext'),t=document.getElementById('dcNextFit');
     if(!box||!t)return;
     var get='No adapter yet? For a '+esc(CAR.year+' '+CAR.make)+', start with the low-cost <a href="'+adapterUrl()+'">Vgate iCar Pro BLE</a>. ';
-    t.innerHTML=PHONE==='iphone'?'The iPhone app is <a href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. I’m waiting on Apple and don’t have a date yet. Wait for it before you buy an adapter. On iPhone, the adapter must be Bluetooth LE or Wi-Fi: <a href="'+adapterUrl()+'">which one to get</a>.':
+    t.innerHTML=PHONE==='iphone'?'The iPhone app is <a href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. Apple has to review it first, so I don’t have a date yet. Wait for it before you buy an adapter. On iPhone, the adapter must be Bluetooth LE or Wi-Fi: <a href="'+adapterUrl()+'">which one to get</a>.':
       'Already have an OBD2 adapter? Most work: install the free Android beta'+(PHONE?'':' or the Windows app from the Microsoft Store')+', plug in and tap Connect &amp; scan. '+get+
       (PHONE?'':'The iPhone app is <a href="iphone.html">coming to TestFlight</a>, with no date yet, and needs a Bluetooth LE or Wi-Fi adapter.');
     box.hidden=false;
