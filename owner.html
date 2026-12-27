@@ -133,6 +133,20 @@
     tbody th{min-width:8.5em}
   }
   .notes p{color:var(--muted);font-size:1rem;margin-top:10px}
+  .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 16px;align-items:start}
+  .changes.few li{grid-template-columns:3.2em 1fr}
+  .folds{margin-top:30px}
+  .folds>h2{font-size:1.15rem;margin-bottom:10px}
+  details.fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-top:8px;padding:0 16px;min-width:0}
+  details.fold>summary{cursor:pointer;min-height:44px;padding:11px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary::after{content:"+";font-size:1.3rem;color:var(--accent);flex:none}
+  details.fold[open]>summary::after{content:"\2212"}
+  details.fold>summary b{font-weight:600}
+  details.fold>summary .s{display:block;color:var(--muted);font-size:1rem}
+  details.fold[open]{padding-bottom:16px}
+  details.fold .sec{margin-top:22px}
+  details.fold>summary + .sec{margin-top:6px}
   .device{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
   .device span{color:var(--muted);font-size:1rem}
   @media (prefers-reduced-motion:reduce){.data{transition:none}}
@@ -640,7 +654,7 @@
     Object.keys(seen.n).forEach(function(k){ keys[k] = 1; });
     Object.keys(keys).forEach(function(k){
       var diff = (has(now, k) ? now[k] : 0) - (has(seen.n, k) ? seen.n[k] : 0);
-      if (diff) { var x = describe(k, order); out.push({d: diff, text: plural(diff, x.w), r: x.r}); }
+      if (diff) { var x = describe(k, order); out.push({k: k, d: diff, text: plural(diff, x.w), r: x.r}); }
     });
     return out.sort(function(a, b){ return before(a.r, b.r); });
   }
@@ -688,6 +702,41 @@
   // A share in the 3.2.63 tables, as a right-aligned cell: "n/a" when there is nothing to divide by.
   function rate(a, b){ return {text: b ? pct(a, b) : 'n/a', cls: 'num'}; }
 
+  function counted(r){ return r.slice(1).some(function(n){ return n > 0; }); }
+  function shortRow(ul, n, text){ var li = el('li'); li.appendChild(el('span', 'd', n)); li.appendChild(el('span', 't', text)); ul.appendChild(li); }
+  // The first few rows of a list, most first.
+  var FEW = 5;
+  function shortList(id, title, rows, empty, note){
+    var box = el('section', 'card'), h = el('h2', null, title); box.id = id; h.id = id + '-h'; box.setAttribute('aria-labelledby', id + '-h'); box.appendChild(h);
+    if (!rows.length) { box.appendChild(el('p', 'note', empty)); return box; }
+    var ul = el('ul', 'changes few');
+    rows.slice(0, FEW).forEach(function(r){ shortRow(ul, fmt(r[1]), r[0]); });
+    box.appendChild(ul); box.appendChild(el('p', 'note', note));
+    return box;
+  }
+  // Problems counted since the numbers last marked as seen. Before anything is marked, the biggest so far.
+  var TROUBLE = /^use:(?:cfail|sfail|slow|fail|prob)-/;
+  function attention(d, now){
+    var box = el('section', 'card'), h = el('h2', null, 'Needs a look'), seen = readSeen(), rows = [], total = 0;
+    box.id = 'attention'; h.id = 'attention-h'; box.setAttribute('aria-labelledby', 'attention-h'); box.appendChild(h);
+    if (!d.c) { box.appendChild(el('p', 'note', 'No usage counters yet.')); return box; }
+    Object.keys(now).forEach(function(k){
+      if (!TROUBLE.test(k) || !now[k]) return;
+      total += now[k];
+      var n = seen ? now[k] - (has(seen.n, k) ? seen.n[k] : 0) : now[k];
+      if (n > 0) { var x = describe(k, map()); rows.push({n: n, text: plural(n, x.w), r: x.r}); }
+    });
+    rows.sort(function(a, b){ return b.n - a.n || before(a.r, b.r); });
+    if (!rows.length) box.appendChild(el('p', 'note', total ? 'No new problems since ' + since(seen.t) + '.' : 'No problems counted.'));
+    else {
+      var ul = el('ul', 'changes few');
+      rows.slice(0, FEW).forEach(function(r){ shortRow(ul, (seen ? '+' : '') + fmt(r.n), r.text); });
+      box.appendChild(ul);
+      box.appendChild(el('p', 'note', (seen ? 'New since ' + since(seen.t) + '.' : 'Since counting began.') + (rows.length > FEW ? ' ' + (rows.length - FEW) + ' more kinds are under Scans and problems.' : '')));
+    }
+    return box;
+  }
+
   // at: when these numbers were loaded.
   function render(d, at){
     var frag = document.createDocumentFragment(), u = use(d.c), tt = testers(d.c), now = facts(d);
@@ -710,16 +759,7 @@
       meter.setAttribute('role', 'progressbar'); meter.setAttribute('aria-label', 'Outside testers');
       meter.setAttribute('aria-valuemin', '0'); meter.setAttribute('aria-valuemax', String(LIMIT)); meter.setAttribute('aria-valuenow', String(Math.min(tt.outside, LIMIT)));
       meter.appendChild(fill); beta.appendChild(meter);
-      // Each platform's count as GitHub has it (less our own tests' counts), then your own devices
-      // taken off, so the chips always add up to the number above (beta-status.yml takes it off the total the same way).
-      var chips = el('div', 'chips');
-      function chip(label, value, after){ var c = el('span', 'chip', label + ' '); c.appendChild(el('b', null, value)); if (after) c.appendChild(document.createTextNode(after)); chips.appendChild(c); }
-      BETA_PLATS.forEach(function(p){ chip(platName(p), fmt(u.n('tester-' + p))); });
-      var own = Math.min(OWN_TESTERS, tt.total);
-      if (own) chip('Your own devices', '−' + fmt(own));
-      beta.appendChild(chips);
-      beta.appendChild(el('p', 'note', 'Your own iPhone, your Android phone, and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that was used on a real car through a real adapter: the first live reading, single read, scan or report counts it, once. Builds up to 3.2.66 count it only when a scan finishes. Connecting alone and Demo Mode never count. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
-      if (OURS) beta.appendChild(el('p', 'note', 'Counts sent by our own automated tests on December 24 are left out of every number on this page.'));
+      if (OWN_TESTERS) beta.appendChild(el('p', 'note', 'Your own ' + OWN_TESTERS + ' installs are left out. The beta closes only when you say so.'));
     }
     frag.appendChild(beta);
 
@@ -728,50 +768,78 @@
     frag.appendChild(sinceBox);
     drawSince(sinceBox, d, now, at);
 
-    // At a glance
-    var tiles = el('div', 'tiles'); tiles.id = 'tiles';
-    var tries = d.c ? u.all('connect-ok') + u.all('cfail-none') + u.all('cfail-bluetooth') + u.all('cfail-silent') + u.all('cfail-dropped') + u.all('cfail-other') : 0;
-    var ups = [], downs = [];
-    Object.keys(d.rated).sort(function(a, b){ return platRank(a) - platRank(b) || (a < b ? -1 : 1); }).forEach(function(p){
-      if (d.rated[p].up) ups.push(platName(p) + ' ' + fmt(d.rated[p].up));
-      if (d.rated[p].down) downs.push(platName(p) + ' ' + fmt(d.rated[p].down));
-    });
-    tiles.appendChild(tile(d.c ? fmt(tt.outside) : '–', 'Outside testers', 'of ' + LIMIT + ' to close the beta', true));
-    tiles.appendChild(tile(d.c ? fmt(u.all('install')) : '–', 'App installs', 'counted by the apps'));
-    tiles.appendChild(tile(d.c ? pct(u.all('connect-ok'), tries) : '–', 'Connections that worked', d.c ? fmt(u.all('connect-ok')) + ' of ' + fmt(tries) + ' tries' : null));
-    tiles.appendChild(tile(d.c ? pct(u.all('scan-done'), u.all('scan-start')) : '–', 'Scans that finished', d.c ? fmt(u.all('scan-done')) + ' of ' + fmt(u.all('scan-start')) + ' started' : null));
-    tiles.appendChild(tile(fmt(d.visits), 'Home page visits'));
-    tiles.appendChild(tile(d.c ? fmt(u.n('web-demo-start')) + ' / ' + fmt(u.n('web-demo-done')) : '–', 'Website demo started / finished'));
-    tiles.appendChild(tile(fmt(d.fresh), 'Website installs since beta ' + FIRST));
-    tiles.appendChild(tile(fmt(d.up) + ' / ' + fmt(d.down), 'Thumbs up / down', [ups.length ? 'Up: ' + ups.join(', ') : '', downs.length ? 'Down: ' + downs.join(', ') : ''].filter(Boolean).join(' · ') || null));
-    frag.appendChild(tiles);
+    // What went wrong lately, then four numbers, then the cars and the features used most.
+    frag.appendChild(attention(d, now));
 
-    // Jump links to the detailed sections
-    var jump = el('nav', 'jump'); jump.setAttribute('aria-label', 'Sections');
-    [['sec-platform', 'By platform'], ['sec-features', 'What testers did'], ['sec-report', 'Pre-Purchase Report'], ['sec-adapters', 'Adapters'],
-     ['sec-chips', 'Adapter chip version'], ['sec-links', 'How adapters connect'], ['sec-makes', 'Makes'], ['sec-brands', 'Brands'], ['sec-models', 'Models'], ['sec-years', 'Model years'],
-     ['sec-modules', 'Computers that answered'], ['sec-website', 'Website'], ['sec-thumbs', 'Thumbs'], ['sec-downloads', 'Downloads'],
-     ['sec-other', 'Everything else'], ['sec-notes', 'Notes']].forEach(function(j){ var a = el('a', null, j[1]); a.href = '#' + j[0]; jump.appendChild(a); });
-    frag.appendChild(jump);
+    var tiles = el('div', 'tiles'); tiles.id = 'tiles';
+    var fails = d.c ? u.all('cfail-none') + u.all('cfail-bluetooth') + u.all('cfail-silent') + u.all('cfail-dropped') + u.all('cfail-other') : 0;
+    var tries = d.c ? u.all('connect-ok') + fails : 0;
+    var badScans = d.c ? u.all('sfail-nocar') + u.all('sfail-dropped') + u.all('sfail-adapter') + u.all('sfail-other') : 0;
+    var newest = newestBuild(d);
+    tiles.appendChild(tile(d.c ? pct(u.all('connect-ok'), tries) : '–', 'Connections that worked', d.c ? fmt(u.all('connect-ok')) + ' of ' + fmt(tries) + ' tries' : null));
+    // Not a share of the scans started: some earlier builds counted a finish without its start.
+    tiles.appendChild(tile(d.c ? fmt(u.all('scan-done')) : '–', 'Scans finished', d.c ? fmt(badScans) + ' failed, ' + fmt(u.all('scan-cancel')) + ' cancelled' : null));
+    tiles.appendChild(tile(newest ? fmt(newest.r.w + newest.r.a) : '–', newest ? 'Downloads of build ' + newest.b : 'Downloads of the newest build', newest ? 'on the website since ' + newest.r.date : null));
+    tiles.appendChild(tile(fmt(d.visits), 'Home page visits', d.c ? fmt(u.n('web-demo-done')) + ' website demos finished' : null));
+    frag.appendChild(tiles);
+    frag.appendChild(el('p', 'note', 'Totals since counting began, with your own testing in them.'));
+
+    if (d.c) {
+      var pair = el('div', 'pair'), cars = [], did = [];
+      if (d.m) Object.keys(d.m).forEach(function(k){ if (/^model-/.test(k) && d.m[k]) cars.push([carName(k), d.m[k]]); });
+      FEATURES.forEach(function(f){ var n = PLATS.reduce(function(t, p){ return t + u.n('use-' + f[0] + '-' + p[0]); }, 0); if (n) did.push([f[1], n]); });
+      function most(x, y){ return y[1] - x[1] || (x[0] < y[0] ? -1 : 1); }
+      pair.appendChild(shortList('top-cars', 'Cars scanned most', cars.sort(most), 'No car named yet.', 'Installs that scanned one. The rest are under Cars.'));
+      pair.appendChild(shortList('top-features', 'Features used most', did.sort(most), 'Nothing used yet.', 'Times used on a real car. The rest are under What testers did.'));
+      frag.appendChild(pair);
+    }
+
+    // Everything else is folded: tap a row to open it.
+    var folds = el('section', 'folds'), fh = el('h2', null, 'All the details'); folds.id = 'details'; fh.id = 'details-h'; folds.setAttribute('aria-labelledby', 'details-h'); folds.appendChild(fh);
+    function fold(id, title, what){
+      var f = el('details', 'fold'), m = el('summary'), t = el('span'); f.id = id;
+      t.appendChild(el('b', null, title)); t.appendChild(el('span', 's', what)); m.appendChild(t); f.appendChild(m); folds.appendChild(f);
+      return f;
+    }
+    var fScans = fold('fold-scans', 'Scans and problems', 'Every count, app by app'),
+        fDid = fold('fold-did', 'What testers did', 'Features and the Pre-Purchase Report'),
+        fAdapt = fold('fold-adapters', 'Adapters', 'Brands, chips and connections'),
+        fCars = fold('fold-cars', 'Cars', 'Makes, models, years and computers'),
+        fWeb = fold('fold-web', 'Website and downloads', 'Visits, thumbs and every release'),
+        fNotes = fold('fold-notes', 'Notes and settings', 'How it’s counted, and not counting yourself');
 
     var platHeads = PLATS.map(function(p){ return p[1]; });
     if (!d.c) {
-      var s0 = section('sec-platform', 'How the beta is used'); s0.appendChild(el('p', 'note', 'The usage counters haven’t been set up yet (the “Set up usage counters” action creates them).')); frag.appendChild(s0);
+      var s0 = section('sec-platform', 'How the beta is used'); s0.appendChild(el('p', 'note', 'The usage counters haven’t been set up yet (the “Set up usage counters” action creates them).')); fScans.appendChild(s0);
     } else {
+      var sb = section('sec-testers', 'Outside testers, app by app');
+      // Each platform's count as GitHub has it (less our own tests' counts), then your own devices
+      // taken off, so the chips always add up to the number above (beta-status.yml takes it off the total the same way).
+      var chips = el('div', 'chips');
+      function chip(label, value, after){ var c = el('span', 'chip', label + ' '); c.appendChild(el('b', null, value)); if (after) c.appendChild(document.createTextNode(after)); chips.appendChild(c); }
+      BETA_PLATS.forEach(function(p){ chip(platName(p), fmt(u.n('tester-' + p))); });
+      var own = Math.min(OWN_TESTERS, tt.total);
+      if (own) chip('Your own devices', '−' + fmt(own));
+      sb.appendChild(chips);
+      sb.appendChild(el('p', 'note', 'Your own iPhone, your Android phone, and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that was used on a real car through a real adapter: the first live reading, single read, scan or report counts it, once. Builds up to 3.2.66 count it only when a scan finishes. Connecting alone and Demo Mode never count. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
+      if (OURS) sb.appendChild(el('p', 'note', 'Counts sent by our own automated tests on December 24 are left out of every number on this page.'));
+      fScans.appendChild(sb);
       var s1 = section('sec-platform', 'By platform', 'Anonymous counts from beta builds 2.9 and newer, plus the Windows Store app. Testers who turn the counts off aren’t in them. Problems are the “failed” rows.');
       s1.appendChild(table(['What was counted'].concat(platHeads).concat(['Total']),
-        EVENTS.map(function(e){ return [e[1]].concat(PLATS.map(function(p){ return u.per(e[0], p[0]); })).concat([u.all(e[0])]); })));
+        EVENTS.map(function(e){ return [e[1]].concat(PLATS.map(function(p){ return u.per(e[0], p[0]); })).concat([u.all(e[0])]); }).filter(counted)));
+      s1.appendChild(el('p', 'note', 'Rows with nothing counted are left out.'));
       s1.appendChild(el('h3', 'h3', 'Problems and slow steps (from 3.2)'));
       s1.appendChild(el('p', 'note', '“Slow” means a step took longer than the app expects. The “Trouble” rows say what kind of trouble a failure was, so one failure can be in two rows. Only rows with a count are shown.'));
       s1.appendChild(table(['What went wrong'].concat(platHeads).concat(['Total']),
         PROBLEMS.map(function(q){ return [q[1]].concat(PLATS.map(function(p){ return u.n(q[0] + '-' + p[0]); })).concat([PLATS.reduce(function(s, p){ return s + u.n(q[0] + '-' + p[0]); }, 0)]); })
           .filter(function(r){ return r[r.length - 1] > 0; })));
-      frag.appendChild(s1);
+      fScans.appendChild(s1);
 
       var s2 = section('sec-features', 'What testers did (from 3.0 beta)');
       s2.appendChild(table(['Feature'].concat(platHeads).concat(['Total uses', 'Installs that used it', 'Uses in Demo Mode']),
-        FEATURES.map(function(f){ return [f[1]].concat(PLATS.map(function(p){ return u.n('use-' + f[0] + '-' + p[0]); })).concat([PLATS.reduce(function(s, p){ return s + u.n('use-' + f[0] + '-' + p[0]); }, 0), u.n('did-' + f[0]), u.n('demo-' + f[0])]); })));
-      frag.appendChild(s2);
+        FEATURES.map(function(f){ return [f[1]].concat(PLATS.map(function(p){ return u.n('use-' + f[0] + '-' + p[0]); })).concat([PLATS.reduce(function(s, p){ return s + u.n('use-' + f[0] + '-' + p[0]); }, 0), u.n('did-' + f[0]), u.n('demo-' + f[0])]); }).filter(counted)));
+      s2.appendChild(el('p', 'note', 'Rows with nothing counted are left out.'));
+      fDid.appendChild(s2);
 
       var s2r = section('sec-report', 'Pre-Purchase Report', 'Reports on a real car (not Demo Mode), seller reports included. A report can also stop at its scan or be cancelled, so finished and failed don’t always add up to started.');
       s2r.appendChild(table(['What was counted'].concat(platHeads).concat(['Total']),
@@ -779,25 +847,25 @@
           .concat([['Finished, of those started'].concat(PLATS.map(function(p){ return rate(u.per('use-inspect', p[0]), u.per('inspect-start', p[0])); }))
             .concat([rate(u.all('use-inspect'), u.all('inspect-start'))])])));
       s2r.appendChild(el('p', 'note', 'Reports from builds before 3.2.63 have no start count, so early percentages read high.'));
-      frag.appendChild(s2r);
+      fDid.appendChild(s2r);
 
       var by = function(names, a, b){ return Object.keys(names).map(function(k){ return [names[k], u.n(a + k), u.n(b + k)]; }).filter(function(r){ return r[1] || r[2]; }).sort(function(x, y){ return y[2] - x[2] || y[1] - x[1]; }); };
       var s3 = section('sec-adapters', 'Adapters');
       s3.appendChild(table(['Brand', 'Installs that used one', 'Connections'], by(BRANDS, 'adapter-', 'conn-')));
-      frag.appendChild(s3);
+      fAdapt.appendChild(s3);
 
       var s3v = section('sec-chips', 'Adapter chip version', 'The version number the adapter’s chip reports, counted once per install for each version, from 3.2.63. Adapters with an STN chip (such as OBDLink) and pass-through tools aren’t counted.');
       s3v.appendChild(table(['Chip version', 'Installs that used one'], VERSIONS.map(function(v){ return [v[1], u.n('ver-' + v[0])]; }).filter(function(r){ return r[1]; })));
       s3v.appendChild(el('p', 'note', 'v1.5 was never made by Elm Electronics, so a chip that reports v1.5 is a copy.'));
-      frag.appendChild(s3v);
+      fAdapt.appendChild(s3v);
 
       var s4 = section('sec-links', 'How adapters connect');
       s4.appendChild(table(['Connection', 'Connections'], Object.keys(LINKS).map(function(k){ return [LINKS[k], u.n('link-' + k)]; }).filter(function(r){ return r[1]; })));
-      frag.appendChild(s4);
+      fAdapt.appendChild(s4);
 
       var s5 = section('sec-makes', 'Vehicle makes', 'Other is every car whose maker the app can’t name from its VIN. Builds up to 3.2.66 also count Saab and Isuzu in Other; later builds give them their own rows. The Isuzu row includes cars Isuzu built for another brand. Porsche counts with VW/Audi, and Fiat and Alfa Romeo with Chrysler/Dodge/Jeep/Ram.');
       s5.appendChild(table(['Make', 'Installs that scanned one', 'Scans'], by(MAKES, 'make-', 'scans-')));
-      frag.appendChild(s5);
+      fCars.appendChild(s5);
 
       // Brands and models: named by NHTSA's decoder and counted only from the apps' fixed list, once per install.
       // Most first; rows with no count are left out. The model year is its own table and is never joined to these.
@@ -810,17 +878,17 @@
       var s5b = section('sec-brands', 'Vehicle brands', 'What NHTSA’s VIN decoder called the cars it could name, from a fixed list of brands; any other name is Other brand. This is separate from the makes table above, which comes from the VIN alone: a car in Other there can have its brand here (Rivian, Lucid, Polestar), and the groups are split (Chevrolet apart from GMC). A car the decoder never named has no brand here. Counted only by builds where brand and model counting is switched on.');
       if (!d.m) s5b.appendChild(el('p', 'note', notYet));
       else s5b.appendChild(table(['Brand', 'Installs that scanned one'], named('brand-'), 'No brand counted yet'));
-      frag.appendChild(s5b);
+      fCars.appendChild(s5b);
       var s5c = section('sec-models', 'Vehicle models', 'Installs that scanned each model, from the apps’ fixed list of about 540 models; a named model that isn’t on the list is Other model, and a car the decoder never named has no model here. Trucks sold in several weights are one row (Silverado, Sierra, Ram, Super Duty) and BMWs are by series. The model is never joined to the model year or the make: each is its own count. With few testers, a row showing 1 is one tester’s car.');
       if (!d.m) s5c.appendChild(el('p', 'note', notYet));
       else s5c.appendChild(table(['Model', 'Installs that scanned one'], named('model-'), 'No model counted yet'));
-      frag.appendChild(s5c);
+      fCars.appendChild(s5c);
 
       var years = [];
       for (var y = YEAR_TO; y >= YEAR_FROM; y--) if (u.n('year-' + y)) years.push([String(y), u.n('year-' + y)]);
       var s6 = section('sec-years', 'Model years');
       s6.appendChild(table(['Model year', 'Installs that scanned one'], years));
-      frag.appendChild(s6);
+      fCars.appendChild(s6);
 
       // Each kind of computer: how many scans it answered, and that as a share of the platform's scans counted.
       var share = function(n, of){ return {text: fmt(n) + ' (' + rate(n, of).text + ')', cls: 'num'}; };
@@ -828,17 +896,17 @@
       s6m.appendChild(table(['Kind of computer'].concat(platHeads).concat(['Total']),
         [['Scans counted'].concat(PLATS.map(function(p){ return u.per('mods', p[0]); })).concat([u.all('mods')])]
           .concat(GROUPS.map(function(g){ return [g[1]].concat(PLATS.map(function(p){ return share(u.per('mod-' + g[0], p[0]), u.per('mods', p[0])); })).concat([share(u.all('mod-' + g[0]), u.all('mods'))]); }))));
-      frag.appendChild(s6m);
+      fCars.appendChild(s6m);
     }
 
     var s7 = section('sec-website', 'Website');
     s7.appendChild(table(['What was counted', 'Count'], [['Home page visits', d.visits]].concat(WEB.map(function(w){ return [w[1], d.c ? u.n(w[0]) : 0]; }))));
-    frag.appendChild(s7);
+    fWeb.appendChild(s7);
 
     var s8 = section('sec-thumbs', 'Thumbs up and down');
     var rated = Object.keys(d.rated).sort(function(a, b){ return platRank(a) - platRank(b) || (a < b ? -1 : 1); });
     s8.appendChild(table(['App', 'Thumbs up', 'Thumbs down'], rated.map(function(p){ return [platName(p), d.rated[p].up, d.rated[p].down]; }).concat(rated.length ? [['Total', d.up, d.down]] : []), 'No ratings counter yet'));
-    frag.appendChild(s8);
+    fWeb.appendChild(s8);
 
     var s9 = section('sec-downloads', 'Downloads');
     s9.appendChild(table(['Downloads from the website', 'Count'], [['Website installs since beta ' + FIRST, d.fresh]].concat(DL.map(function(x){ return [x[1], d.totals[x[0]]]; }))));
@@ -847,12 +915,12 @@
     s9.appendChild(el('p', 'note', 'Published dates are Eastern time. The Actions summary uses UTC, so a release published in the evening can show the next day there.'));
     s9.appendChild(table([{text: 'Release', num: false}, {text: 'Published', num: false}, 'Windows', 'Android', 'iPhone', 'Windows updates', 'Android updates', {text: 'Left out (developer)', num: false}],
       d.rows.map(function(r){ return [r.tag, {text: r.date}, r.w, r.a, r.i, r.uw, r.ua, {text: r.mine, cls: 'mine'}]; }), 'No public downloads have been published yet.', 'tight'));
-    frag.appendChild(s9);
+    fWeb.appendChild(s9);
 
     var other = d.c ? Object.keys(d.c).filter(function(k){ return d.c[k] > 0 && !has(SHOWN, k); }).sort().map(function(k){ return [k, d.c[k]]; }) : [];
     var s10 = section('sec-other', 'Everything else counted', 'Usage counters this page has no row for yet, by their names in GitHub.');
     s10.appendChild(table(['Counter', 'Count'], other, 'Nothing else yet'));
-    frag.appendChild(s10);
+    fNotes.appendChild(s10);
 
     var notes = section('sec-notes', 'Notes'); notes.classList.add('notes');
     ['Each download number is how many times a file was downloaded from GitHub. From beta ' + FIRST + ' on, the apps’ updater downloads its own “-Update” copies, so the Windows and Android counts there are people installing from the website (someone downloading again counts twice). Earlier releases mixed updates into the same counts.',
@@ -862,7 +930,7 @@
      'Thumbs up and down count the apps’ one-tap “How’s Bell’s OBD working for you?” (asked once per install). The setup check and your own iPhone thumbs up are left out.',
      'App counts: each number is how many times a tiny image was downloaded, so the counts can’t be tied to a person or to each other. Only the outside-tester number leaves out your own devices. A car’s make group and model year come from its VIN. Its brand and model are counted only by builds where that is switched on (after the notice in the app and the privacy page say so), only when NHTSA’s decoder named the car, only as a name from the apps’ fixed list, and once per install. Brand, model and model year are separate counts and are never joined.',
      'Totals only: GitHub keeps no history, so these are since the counts began. “Since you last looked” compares them with the numbers you last marked as seen on this device.'].forEach(function(t){ notes.appendChild(el('p', null, t)); });
-    frag.appendChild(notes);
+    fNotes.appendChild(notes);
 
     // This device: the home page's "don't count me" setting (the same one the private stats page had).
     var dev = section('sec-device', 'This device'), row = el('div', 'device'), nc = el('button', 'quiet'), ncState = el('span');
@@ -878,12 +946,22 @@
       ncShow();
     });
     ncShow(); row.appendChild(nc); row.appendChild(ncState); dev.appendChild(row);
-    frag.appendChild(dev);
+    fNotes.appendChild(dev);
+    if (!d.c) { fDid.remove(); fAdapt.remove(); fCars.remove(); }
+    frag.appendChild(folds);
 
     dataBox.replaceChildren(frag);
   }
 
-  var SHOW_FIRST = 12;
+  function newestBuild(d){
+    var newest = null;
+    d.rows.forEach(function(r){ var m = /^beta-(\d+)$/.exec(r.tag); if (m && (!newest || +m[1] > newest.b)) newest = {b: +m[1], r: r}; });
+    return newest;
+  }
+  // The changes shown first: testers, installs, scans, reports, feedback, cars, thumbs, downloads and the website.
+  // Problems have their own card. The rest open with the button.
+  var SHOW_FIRST = 8;
+  var MAIN = /^(?:visits|rate:.*|dl:.*:(?:w|a)|use:(?:(?:tester|install|scan-done|use-inspect|use-feedback)-.*|model-.*|web-(?:demo-done|store-windows|video-play)))$/;
   // at: when the numbers on the screen were loaded ("Mark as seen" saves that time with them).
   function drawSince(box, d, now, at){
     box.replaceChildren();
@@ -898,19 +976,28 @@
       box.appendChild(el('p', 'note', 'Tap “Mark as seen” to remember today’s numbers on this device. Next time, what changed since then shows here.'));
     } else {
       sub.textContent = 'since ' + since(seen.t) + (seen.visit ? ' (this visit only)' : '');
-      var list = changes(seen, now, d);
+      var list = changes(seen, now, d), newest = newestBuild(d), older = 0, olderAt = -1;
       if (!list.length) box.appendChild(el('p', 'note', 'No changes since ' + since(seen.t) + '.'));
       else {
-        var ul = el('ul', 'changes');
+        var ul = el('ul', 'changes'), shown = 0;
+        // Downloads of older builds are one line here; "Show all" lists them build by build.
+        function isOld(c){ return MAIN.test(c.k) && /^dl:/.test(c.k) && !(newest && c.k.indexOf('dl:' + newest.r.tag + ':') === 0); }
+        list.forEach(function(c, i){ if (isOld(c)) { older += c.d; if (olderAt < 0) olderAt = i; } });
         list.forEach(function(c, i){
-          var li = el('li'); if (i >= SHOW_FIRST) li.hidden = true;
+          if (i === olderAt && older && shown < SHOW_FIRST) {
+            var one = el('li', 'sum'); shown++;
+            one.appendChild(el('span', 'd', (older > 0 ? '+' : '−') + fmt(Math.abs(older)))); one.appendChild(el('span', 't', plural(older, ['website download of an older build', 'website downloads of older builds'])));
+            ul.appendChild(one);
+          }
+          var li = el('li'); if (!MAIN.test(c.k) || isOld(c) || shown >= SHOW_FIRST) li.hidden = true; else shown++;
           li.appendChild(el('span', 'd', (c.d > 0 ? '+' : '−') + fmt(Math.abs(c.d)))); li.appendChild(el('span', 't', c.text));
           ul.appendChild(li);
         });
+        if (!shown) box.appendChild(el('p', 'note', 'Only small changes.'));
         box.appendChild(ul);
-        if (list.length > SHOW_FIRST) {
+        if (list.length > shown) {
           var more = el('button', 'quiet more', 'Show all ' + list.length + ' changes'); more.type = 'button';
-          more.addEventListener('click', function(){ Array.prototype.forEach.call(ul.children, function(li){ li.hidden = false; }); more.remove(); });
+          more.addEventListener('click', function(){ Array.prototype.forEach.call(ul.children, function(li){ li.hidden = li.className === 'sum'; }); more.remove(); });
           box.appendChild(more);
         }
       }
@@ -918,6 +1005,7 @@
     mark.addEventListener('click', function(){
       markSeen(now, at);
       drawSince(box, d, now, at);
+      var look = $('attention'); if (look) look.replaceWith(attention(d, now));
       var b = box.querySelector('button'); if (b) b.focus();   // the button was redrawn: keep the place
     });
   }
