@@ -353,7 +353,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
 <section aria-labelledby="next-h">
 <h2 id="next-h">Where to go next</h2>
 <p class="get"><a href="download.html" data-iph="beta">Get the free app</a></p>
-<p>It&#8217;s free during the beta. Windows from the Microsoft Store, Android beta. iPhone: coming to TestFlight.</p>
+<p>It&#8217;s free during the beta. Windows from the Microsoft Store, Android beta, iPhone through TestFlight.</p>
 <p>Not sure <a href="adapter.html">which adapter to buy</a>? That page has the right one for your make. Buying a used car? <a href="inspection.html">See the one-tap report and a sample report</a>.</p>
 </section>
 </main>
@@ -890,9 +890,9 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     var box=document.getElementById('dcNext'),t=document.getElementById('dcNextFit');
     if(!box||!t)return;
     var get='No adapter yet? For a '+esc(CAR.year+' '+CAR.make)+', start with the low-cost <a href="'+adapterUrl()+'">Vgate iCar Pro BLE</a>. ';
-    t.innerHTML=PHONE==='iphone'?'The iPhone app is <a href="iphone.html">coming to TestFlight</a>, Apple’s app for test versions. Apple has to review it first, so I don’t have a date yet. Wait for it before you buy an adapter. On iPhone, the adapter must be Bluetooth LE or Wi-Fi: <a href="'+adapterUrl()+'">which one to get</a>.':
+    t.innerHTML=PHONE==='iphone'?'The iPhone app is <a href="iphone.html">in TestFlight</a>, Apple’s app for test versions. On iPhone, the adapter must be Bluetooth LE or Wi-Fi: <a href="'+adapterUrl()+'">which one to get</a>.':
       'Already have an OBD2 adapter? Most work: install the free Android beta'+(PHONE?'':' or the Windows app from the Microsoft Store')+', plug in and tap Connect &amp; scan. '+get+
-      (PHONE?'':'The iPhone app is <a href="iphone.html">coming to TestFlight</a>, with no date yet, and needs a Bluetooth LE or Wi-Fi adapter.');
+      (PHONE?'':'The iPhone app is <a href="iphone.html">in TestFlight</a> and needs a Bluetooth LE or Wi-Fi adapter.');
     box.hidden=false;
   }
   function results(){
@@ -1544,7 +1544,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
       '<div class="dssub" style="margin:8px 0 0">'+esc(IMEAN)+'</div></details>';
   }
   // The website can't seal a report the way the apps do, so it says so instead of showing a code.
-  var NOCODE='This is a website demo, so its PDF has no “Check this report” code. PDF reports made by the Android and Windows apps have one.';
+  var NOCODE='This is a website demo, so its PDF has no “Check this report” code. PDF reports made by the app have one.';
   var IMISS='Not checked: missing information',
     IMEAN='The score counts only the problems found in what the app could read and what you entered. It is not a guarantee that the car is mechanically sound.',
     IMISSNOTE='These couldn’t be read on this car or haven’t been entered yet. Missing information is neither good nor bad, and it doesn’t change the score. A computer that didn’t answer may still have faults: it just couldn’t be read.';
@@ -1647,7 +1647,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   var RECALLBTN='<a class="dbtn soft sm" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:10px">Check Open Recalls at NHTSA.gov</a><div class="dacthint" style="margin-top:6px">This is a made-up VIN for the demo, so look up your own.</div>';
   // Where to go next on this website (the apps don't have this row).
   function siteLinks(){
-    var first=PHONE!=='iphone'?'<a href="download.html">Get the app</a>':IST.sell?'<a href="iphone.html">About the iPhone app</a>':'<a href="sample-report.html">Read a sample report</a>';
+    var first=PHONE!=='iphone'?'<a href="download.html">Get the app</a>':'<a href="iphone.html">Get the iPhone app</a>';
     return '<div class="dlinks"><span>On this website:</span>'+first+'<a href="'+adapterUrl()+'">Which adapter to get</a><button id="dInspClean">'+(CLEAN?'See it with its problems again':'See it with nothing wrong')+'</button></div>';
   }
   function inspActions(){

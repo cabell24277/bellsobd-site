@@ -7,7 +7,7 @@
 <script>try{if(top!==self&&top.location.host!==location.host)throw 0}catch(e){try{top.location=self.location}catch(e2){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What's new in each build | Bell's OBD</title>
-<meta name="description" content="Release notes for Bell's OBD on Android and Windows, newest first, and how to update. The iPhone app is coming to TestFlight.">
+<meta name="description" content="Release notes for Bell's OBD on Android, iPhone and Windows, newest first, and how to update.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17191b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://bellsobd.com/updates.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="What's new in each build | Bell's OBD">
-<meta property="og:description" content="Release notes for Bell's OBD on Android and Windows, newest first, and how to update. The iPhone app is coming to TestFlight.">
+<meta property="og:description" content="Release notes for Bell's OBD on Android, iPhone and Windows, newest first, and how to update.">
 <meta property="og:site_name" content="Bell's OBD">
 <meta property="og:url" content="https://bellsobd.com/updates.html">
 <meta property="og:image" content="https://bellsobd.com/img/og-home.png">
@@ -64,7 +64,7 @@
   <tbody>
     <tr><th scope="row">Android</th><td><span id="latestBeta">3.2.69 beta (build 69)</span><span id="latestDate">, December 27</span>. <a href="#whats-new">What changed</a></td></tr>
     <tr><th scope="row">Windows</th><td>3.2.69, December 27. From the Microsoft Store, United States only. <a href="#whats-new-windows">What changed</a></td></tr>
-    <tr><th scope="row">iPhone</th><td><a href="iphone.html">Coming to TestFlight</a>, Apple&#8217;s app for test versions. Apple has to review it first, so I don&#8217;t have a date yet.</td></tr>
+    <tr><th scope="row">iPhone</th><td><a href="iphone.html">In TestFlight</a>, Apple&#8217;s app for test versions, which tells you when there&#8217;s a new one. <a href="#whats-new-iphone">What changed in 3.2.68</a></td></tr>
   </tbody>
 </table>
 <div class="caution" role="note">
@@ -79,10 +79,26 @@
 <h2 id="update-h">Beta testers: please update to the newest build</h2>
 <p>Builds older than 2.8 don&#8217;t have the protection against a look-alike adapter that 2.8 added. Open the app and tap <strong>Update now</strong> at the bottom (on Android, then <strong>Install update</strong> once it has downloaded), or tap <strong>&#9432;</strong>, then <strong>Check for updates</strong>.</p>
 <p><strong>Windows beta:</strong> the Windows app now comes from the Microsoft Store, so <strong>Update now</strong> opens Bell&#8217;s OBD there. Install it from the Store, then remove the beta in Control Panel &#8250; Programs and Features (<a href="download.html#dl-windows">more on the download page</a>).</p>
-<p>I post a new build when it&#8217;s ready. <strong>Already have the iPhone app?</strong> New versions will come through TestFlight, and I don&#8217;t have a date yet (<a href="iphone.html#getting-new-versions">more on the iPhone page</a>).</p>
+<p>I post a new build when it&#8217;s ready. <strong>Already have the iPhone app?</strong> New versions come through TestFlight (<a href="iphone.html#getting-new-versions">more on the iPhone page</a>).</p>
 </section>
 <h2>What changed, newest first</h2>
 <div class="rels">
+<details class="rel" id="whats-new-iphone">
+  <summary>New features in 3.2.68 (iPhone, build 68, in TestFlight since Monday, December 28)</summary>
+  <p>The first iPhone version you can get from this site through TestFlight.</p>
+  <ul>
+    <li><strong>Easier on your battery:</strong> Live Data and Fuel &amp; Health go dark after 45 seconds without a touch while they run. Tap once to brighten.</li>
+    <li><strong>Live data keeps going:</strong> open another tab and live data carries on, with the shift light and the speed alert, until you tap Stop. A bar at the top says it&#8217;s running. That uses some battery.</li>
+    <li><strong>Live data asks your car a little less often:</strong> up to 5 times a second. With the shift light, the speed alert or a recording on, it runs at full speed.</li>
+    <li><strong>It finds its way back:</strong> if the link to your adapter drops, the app reconnects by itself and checks that it&#8217;s the same car.</li>
+    <li><strong>Another device on the port:</strong> if something else is asking your car questions at the same time, the app now says so, because some results may be missing. It checks which answers are its own, and asks again when they don&#8217;t agree.</li>
+    <li><strong>Oil pressure and a misfire together:</strong> the app now says not to drive until the oil level and the oil pressure have been checked.</li>
+    <li><strong>Remembered airbag codes:</strong> they now say that the airbags may not work as they should while the fault is there.</li>
+    <li><strong>Only old codes stored:</strong> with the check engine light off, the headline says &#8220;remembered codes&#8221; instead of &#8220;problems found&#8221;.</li>
+    <li><strong>A shorter first page:</strong> the full text is one tap away. Anonymous usage counts are off until you tap Share.</li>
+    <li><strong>No code to type:</strong> scan a real car during the beta and every feature stays free on your iPhone. <a href="iphone.html#keep-it-free">How it works</a>.</li>
+  </ul>
+</details>
 <details class="rel" id="whats-new">
   <summary>New features in 3.2.69 beta (Android build 69, released Sunday, December 27)</summary>
   <p>The first Android update since 3.2.67, and a big one.</p>
@@ -347,7 +363,7 @@
 </details>
 </div>
 <p><strong>Built from published specifications, and still being confirmed on real cars.</strong> Reading the newest cars, the published tests and the two battery resets were built from the published standard or from commands others have published, and checked on a simulated car. Testers are confirming them on real cars. Have one? <a href="mailto:support@bellsobd.com?subject=Real-car%20result">Tell me how it goes</a>.</p>
-<p>If you don&#8217;t have the app yet, <a href="download.html">the download page</a> has Windows from the Microsoft Store and the Android beta. The iPhone app is coming to TestFlight. To help test, read <a href="beta.html">what testers get, and what I ask</a>.</p>
+<p>If you don&#8217;t have the app yet, <a href="download.html">the download page</a> has Windows from the Microsoft Store and the Android beta. The iPhone app is <a href="iphone.html">in TestFlight</a>. To help test, read <a href="beta.html">what testers get, and what I ask</a>.</p>
 </section>
 </main>
 <footer id="pages">
