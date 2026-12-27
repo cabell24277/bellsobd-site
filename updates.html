@@ -62,7 +62,7 @@
 <p><strong>Changed on December 26, 2026:</strong> the used-car check won&#8217;t stay free once Pro goes on sale. <a href="pricing.html#used-car-check-change">What changed, and how to keep it free</a></p>
 <table class="answers">
   <tbody>
-    <tr><th scope="row">Android</th><td><span id="latestBeta">3.2.67 beta (build 67)</span><span id="latestDate">, December 25</span>. <a href="#whats-new">What changed</a></td></tr>
+    <tr><th scope="row">Android</th><td><span id="latestBeta">3.2.69 beta (build 69)</span><span id="latestDate">, December 27</span>. <a href="#whats-new">What changed</a></td></tr>
     <tr><th scope="row">Windows</th><td>3.2.67, December 25. From the Microsoft Store, United States only. <a href="#whats-new-windows">What changed</a></td></tr>
     <tr><th scope="row">iPhone</th><td><a href="iphone.html">Coming to TestFlight</a>, Apple&#8217;s app for test versions. Apple has to review it first, so I don&#8217;t have a date yet.</td></tr>
   </tbody>
@@ -84,6 +84,28 @@
 <h2>What changed, newest first</h2>
 <div class="rels">
 <details class="rel" id="whats-new">
+  <summary>New features in 3.2.69 beta (Android build 69, released Sunday, December 27)</summary>
+  <p>The first Android update since 3.2.67, and a big one. The Windows app in the Microsoft Store is still 3.2.67.</p>
+  <ul>
+    <li><strong>A new icon:</strong> the app now has its own Bell&#8217;s OBD icon on your phone.</li>
+    <li><strong>The used-car check comes first:</strong> it&#8217;s at the top of the start screen, with a demo report if you don&#8217;t have an adapter yet.</li>
+    <li><strong>A report that starts with the answer:</strong> then what to settle before you agree on a price, what can wait, what wasn&#8217;t checked and what to do next. If the codes were cleared recently and the car hasn&#8217;t finished checking itself, there&#8217;s no score.</li>
+    <li><strong>No green result while the check engine light is on.</strong></li>
+    <li><strong>It finds its way back:</strong> if the Bluetooth link to your adapter drops, the app reconnects by itself and checks that it&#8217;s the same car. It never starts a scan again by itself.</li>
+    <li><strong>Another device on the port:</strong> if something else is asking your car questions at the same time, the app now says so, because some results may be missing. It checks which answers are its own, and asks again when they don&#8217;t agree.</li>
+    <li><strong>Oil pressure and a misfire together:</strong> the app now says not to drive until the oil level and the oil pressure have been checked.</li>
+    <li><strong>Remembered airbag codes:</strong> they now say that the airbags may not work as they should while the fault is there.</li>
+    <li><strong>Only old codes stored:</strong> with the check engine light off, the headline says &#8220;remembered codes&#8221; instead of &#8220;problems found&#8221;.</li>
+    <li><strong>Plainer code titles:</strong> thousands of car makers&#8217; own trouble codes have a new, clearer title.</li>
+    <li><strong>What the app couldn&#8217;t read:</strong> on cars with a second set of wires, the app says what it couldn&#8217;t reach, and why. It also tries more computers on some older Nissan and Infiniti models and on some of the newest GM models. None of that is proven on these models yet, and the app says so. If you have one, please send feedback with the log.</li>
+    <li><strong>A shift arrow you can&#8217;t miss:</strong> the shift light can fill the screen with a big arrow, and its sounds go on with another app in front and with the screen off, for as long as Android lets the app run. Android 17 and newer may silence them.</li>
+    <li><strong>Easier on your battery:</strong> Live Data and the fuel monitor dim after 45 seconds without a touch while they run. Tap once to brighten. In Settings, you can let the screen turn off instead.</li>
+    <li><strong>Save log:</strong> you can save a copy of the diagnostic log yourself and send it your own way. A copy is made only when you tap Save log, and it goes only where you put it.</li>
+    <li><strong>A shorter first page:</strong> the full text is one tap away.</li>
+  </ul>
+  <p><strong>Terms and privacy:</strong> the first page comes back once, because the <a href="terms.html">Terms of Use</a> changed on December 26. Nothing is counted until you accept it, and nothing new is counted. New to the beta? Scan a real car while the beta is open and every feature stays free (<a href="pricing.html#used-car-check-change">how it works</a>).</p>
+</details>
+<details class="rel" id="whats-new-3267">
   <summary>New features in 3.2.67 beta (Android build 67, released Friday, December 25)</summary>
   <p>A fix for older cars, more computers read on some models, and clearer answers.</p>
   <ul>
@@ -117,7 +139,7 @@
     <li><strong>No score when codes are missing:</strong> when the car counts more trouble codes than the app could read, the report says &#8220;Not enough data&#8221; with no score, unless it already found something worse.</li>
     <li><strong>Corrected code answers:</strong> the more than 100 plain-English answers I corrected for Android in 3.2.65, including brake, steering and airbag codes. If a code worried you before, look at it again.</li>
     <li><strong>Older cars:</strong> if the older single-wire connection (K-line) is busy, the scan stops and says so. It keeps the engine codes it read and never calls the car clean.</li>
-    <li><strong>More computers on some models:</strong> on the same models as in the <a href="#whats-new">Android notes</a>, every scan also asks the computers on that older wire by itself. It only reads. Through a J2534 pass-thru tool, it can&#8217;t ask the ones on the Volvo, Toyota, Lexus and Scion models. I have not tried most of these cars myself.</li>
+    <li><strong>More computers on some models:</strong> on the same models as in the <a href="#whats-new-3267">Android notes for 3.2.67</a>, every scan also asks the computers on that older wire by itself. It only reads. Through a J2534 pass-thru tool, it can&#8217;t ask the ones on the Volvo, Toyota, Lexus and Scion models. I have not tried most of these cars myself.</li>
     <li><strong>A shift light that sets itself:</strong> it learns the car&#8217;s gears and picks its own shift point.</li>
     <li><strong>Electrical clues</strong> after a scan, a calmer fuel level and a parked fuel sender check.</li>
     <li><strong>Unplugging the adapter</strong> forgets the last car.</li>

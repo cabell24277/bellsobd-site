@@ -8,11 +8,11 @@
       "notes": ""
     },
     "android-beta": {
-      "latest": "3.2.67+67",
+      "latest": "3.2.69+69",
       "minSupported": "1.0.0",
-      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-67/BellsOBD-Beta-Update.apk",
-      "sha256": "2f0fab748d64311c2cb0bc5b27279acc8177a422d5ad270482aa75db0d9d9de0",
-      "notes": "please update. 3.2.67 is a fix for older cars that use the single-wire connection (K-line): if that wire is busy, the scan stops there and says so. On some Honda, Acura, Nissan, Infiniti, Suzuki, Hyundai, Volvo, Toyota, Lexus and Scion models, every scan now also asks more computers by itself, and it only reads. The shift light sets itself, and the fuel level is calmer. The anonymous usage counts now include the brand and model of a car you scan, never the VIN, so the app's first screen comes back once."
+      "url": "https://github.com/cabell24277/bellsobd-downloads/releases/download/beta-69/BellsOBD-Beta-Update.apk",
+      "sha256": "f299dc753aaa9020773bfd1018c7e9a86531295b00e2a4223ad900ebde4286ae",
+      "notes": "please update. 3.2.69 brings a used-car report that starts with the answer, a Bluetooth connection that comes back by itself when it drops, a big shift arrow, Live Data that dims to save battery, clearer titles for thousands of trouble codes, and the new app icon. The Terms of Use changed, so the app's first screen comes back once."
     },
     "windows": {
       "latest": "1.0.0",
