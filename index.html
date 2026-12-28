@@ -34,6 +34,10 @@
   #limits td::before{display:block;font-weight:700;margin-bottom:.4em;color:inherit;content:attr(data-l)}
   #limits td+td{padding-top:.7em}
 }
+/* The report picture: under the button on a phone, beside the text on a wide screen. */
+#shot{max-width:380px}
+.screen#shot img{aspect-ratio:800/1132}
+@media (min-width:1040px){#shot{position:absolute;top:500px;left:676px;width:320px;margin:0} section.short figure.cap{top:28px}}
 </style>
 </head>
 <body>
@@ -62,92 +66,35 @@
   <figcaption>That&#8217;s me.</figcaption>
 </figure>
 
-<p>I&#8217;m Christopher Bell, and I make a car scanner app called Bell&#8217;s OBD by myself in Jonesville, Virginia. You plug a small adapter in under the dashboard and run the app on your phone or laptop.</p>
+<p>I&#8217;m Christopher Bell, and I make a car scanner app called Bell&#8217;s OBD by myself in Jonesville, Virginia. Plug a small adapter (sold separately) in under the dashboard and run the app on your phone or laptop. In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app knows it couldn&#8217;t read, and what to ask the seller.</p>
 
 <p class="get"><a class="button" id="heroGet" href="download.html">Get the free app</a> <a id="heroDemo" href="demo.html#check">Try the demo</a></p>
+
+<figure class="screen report" id="shot">
+  <a href="img/app-report-2.webp"><img src="img/app-report-2.webp" decoding="async" width="800" height="1132" alt="Screenshot of the top of a Pre-Purchase Report in the Android app, in Demo mode, on a made-up 2025 Ford F-150. It says: Not settled yet. Get the serious problem checked or explained in writing before you pay or leave a deposit. 3 things were not checked. It isn&#8217;t a guarantee or a safety inspection, so have a mechanic look the car over. Result: Serious concerns. Score so far: 38 of 100. Not a grade."></a>
+  <figcaption>The top of a report. This is Demo mode in the Android app, version 3.2.69, so the truck and its problems are made up. There&#8217;s <a href="sample-report.html">a full sample report</a> too.</figcaption>
+</figure>
 <p id="heroIph" hidden>If you&#8217;re on an iPhone, the app comes <a href="iphone.html">through TestFlight</a>, Apple&#8217;s app for test versions. Seeing a car soon? Take my <a href="guide-check-used-car.html#checklist">free checklist</a>, and have a mechanic you choose inspect the car before you pay. The <a href="demo.html#check">demo</a> and the <a href="sample-report.html">sample report</a> work in your browser now.</p>
 
-<p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back.</p>
-<p>In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app knows it couldn&#8217;t read, and what to ask the seller. You don&#8217;t need a car to try the demo.</p>
-<p>The app runs on Android, iPhone and Windows, and the adapter is sold separately. The app is free during the beta, with no card. Scan a real car with it during the beta and you keep every feature free forever. That includes everything in Pro. If the app ever asks you to pay, such as on a new phone or PC or after a reinstall, <a href="mailto:support@bellsobd.com">email me</a> for an unlock code. On iPhone, <a href="iphone.html#keep-it-free">there&#8217;s no code to ask for</a>. <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
+<p><strong>Already have an OBD-II adapter?</strong> Try it first. I never wanted to force anyone to buy special hardware, so the app isn&#8217;t tied to one brand of adapter. On iPhone, it must be Bluetooth LE or Wi-Fi.</p>
+<p><strong>Don&#8217;t have one?</strong> The ones I list ran from about $34 to $140 in the makers&#8217; own shops on December 25, 2026. See <a href="adapter.html">which one to get</a>. I earn from some of the links on that page.</p>
+<p><strong>What does the app cost?</strong> The app is free during the beta, with no card. Scan a real car with it during the beta and you keep every feature free forever. That includes everything in Pro. <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
 
-<h2>Where to start</h2>
-<table class="starts">
-  <thead><tr><th scope="col">If this is you</th><th scope="col">Go here</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">You found a used car you like</th><td><a href="#how">The steps</a>, just below</td></tr>
-    <tr><th scope="row">You&#8217;re seeing one this weekend and have no adapter yet</th><td><a href="guide-check-used-car.html#checklist">My checklist</a>, and a mechanic. <a href="#weekend">Read this first</a></td></tr>
-    <tr><th scope="row">The check engine light is on in your own car</th><td><a href="warning-lights.html">What a warning light means</a></td></tr>
-    <tr><th scope="row">You already have a code number</th><td><a href="code-p0128.html">P0128</a>, <a href="code-p0171.html">P0171</a>, <a href="code-p0300.html">P0300</a>, <a href="code-p0420.html">P0420</a> or <a href="code-p0442.html">P0442</a></td></tr>
-    <tr><th scope="row">You&#8217;re selling a car</th><td><a href="sellers.html">The page for sellers</a></td></tr>
-  </tbody>
-</table>
-
-<section id="how" class="short" aria-labelledby="how-h">
+<section id="how" aria-labelledby="how-h">
 <h2 id="how-h">How to check a car with it</h2>
 
 <ol>
-  <li>Get <a href="download.html">the app</a> and <a href="adapter.html">an adapter</a>, then scan your own car once so you know how it works. On iPhone, the adapter must be Bluetooth LE or Wi-Fi.</li>
-  <li>On Android, open the app once with a signal before you go, because some car lots have none. <a href="faq.html#internet">Why</a></li>
+  <li>Get <a href="download.html">the app</a> and <a href="adapter.html">an adapter</a>, then scan your own car once so you know how it works. On Android, also open the app once with a signal before you go. <a href="faq.html#internet">Why</a></li>
   <li>At the car, ask to plug in. Most sellers will say yes. If they say no, that tells you something too.</li>
   <li>Test drive it until the engine is warm, and leave it running.</li>
-  <li>Tap &#8220;Buying this car? Check it&#8221; and then &#8220;Check this car&#8221;. It takes a minute or two.</li>
-  <li>Read the report and ask the seller the questions it gives you. Get the answers in writing.</li>
+  <li>Open the app and tap &#8220;Start the used-car check&#8221;, then &#8220;Connect and check this car&#8221;. If it&#8217;s already connected, tap &#8220;Buying this car? Check it&#8221;.</li>
+  <li>Ask the seller the questions in the report. Get the answers in writing.</li>
   <li>If you still like the car, take the report to a mechanic you choose. Have the car inspected, and ask for a written estimate for any repairs.</li>
 </ol>
-
-<figure class="side screen report">
-  <a href="img/app-report.webp"><img src="img/app-report.webp" loading="lazy" decoding="async" width="800" height="1678" alt="Screenshot of the top of a Pre-Purchase Report in the Android app, in Demo mode: a 2025 Ford F-150, 34 of 100, Serious concerns, with 3 trouble codes and 5 past codes."></a>
-  <figcaption>The top of a report. This is Demo mode in the Android app, version 3.1.2, so the 2025 Ford <span class="nb">F-150</span> and its codes are simulated. There&#8217;s <a href="sample-report.html">a full sample report</a> too.</figcaption>
-</figure>
-
-<p id="next">Use the mechanic&#8217;s estimate when you talk price. If the seller offers to fix something before the sale, get that promise in writing, in the sales contract. And if the answers don&#8217;t add up, there are other cars.</p>
-<p>Coming back to buy? Scan it again with the same phone or PC. On cars that report it, the app can tell you if the codes were cleared in between. The <a href="guide-check-used-car.html">full guide</a> goes through all of this.</p>
+<p id="next">Use the mechanic&#8217;s estimate when you talk price. If the seller offers to fix something before the sale, get that promise in writing, in the sales contract. If the answers don&#8217;t add up, there are other cars. Coming back to buy? Scan it again with the same phone or PC. On cars that report it, the app can tell you if the codes were cleared in between. <a href="guide-check-used-car.html">The full guide</a></p>
 
 <h3 id="weekend">Looking at a car this weekend?</h3>
 <p>The scan needs the adapter, so check the delivery date before you order. If it won&#8217;t get there in time, take <a href="guide-check-used-car.html#checklist">my checklist</a>, and have a mechanic you choose scan and inspect the car before you pay.</p>
-</section>
-
-<section id="video" aria-labelledby="video-h">
-<h2 id="video-h">What it found on a 2012 Ford</h2>
-
-<p>I ran it on a 2012 Ford with an inexpensive Vgate Wi-Fi adapter and my Windows laptop, next to an Innova 5310 scanner.</p>
-
-<figure class="side clip">
-  <video controls playsinline preload="none" poster="img/video-innova-poster-2.webp" width="720" height="1280" aria-label="Bell's OBD next to an Innova 5310 scanner on a 2012 Ford">
-    <source src="video/bellsobd-vs-innova-5310-small.mp4" type="video/mp4">
-    If the video doesn&#8217;t play here, <a href="video/bellsobd-vs-innova-5310-small.mp4" download>download it</a> (MP4, 6 MB).
-  </video>
-  <figcaption>1 minute 52 seconds, with captions. The car&#8217;s VIN has been removed. I call the button &#8220;Inspect it&#8221; in the video; in the app it now says &#8220;Check it&#8221;.</figcaption>
-</figure>
-
-<p>This is what the app found:</p>
-<ul>
-  <li>the codes had been cleared recently</li>
-  <li>one engine code, P1000</li>
-  <li>the engine had been counting misfires</li>
-  <li>the battery was low, 12.1 volts with the engine off</li>
-</ul>
-<p>It was right about the codes. They had been cleared because of an exhaust issue. As I write this in December 2026 the car still isn&#8217;t fixed. It&#8217;s waiting until after the holidays for an exhaust shop.</p>
-<p>If that car had been for sale, you&#8217;d have had a question for the seller, and the report writes it out for you: &#8220;Why were the codes cleared recently? Was the battery disconnected or the car repaired?&#8221; Until a car like that has been driven more, a problem can stay hidden, and it may not pass an emissions test.</p>
-<p>The engine was off when I did this one. When you check a car, do it warm and running.</p>
-<p>Testers and I have also run the app on a 2016 Ford Escape, a 2010 Honda Civic, a Chevy box truck and a Toyota diesel, and you can <a href="adapter.html#tested">see what happened on each</a>.</p>
-<p class="small">Innova and 5310 are trademarks of their owner; Bell&#8217;s OBD is not affiliated with Innova.</p>
-</section>
-
-<section class="short" aria-labelledby="made-h">
-<h2 id="made-h">Why I made it</h2>
-
-<p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. I originally just wanted it to be a plain English OBDII scanner, and it&#8217;s developed into so much more.</p>
-
-<p>On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back, with problems that were there all along.</p>
-
-<figure class="side cap">
-  <img src="img/vgate-thanks-poster.webp" loading="lazy" decoding="async" width="540" height="960" alt="Christopher Bell in an Operation Iraqi Freedom cap, holding up two white Vgate iCar Pro boxes.">
-  <figcaption>Me with the two iCar Pro adapters Vgate sent me for free. I test with one. The other is the prize in <a href="#win">the giveaway</a>.</figcaption>
-</figure>
-
-<p>I&#8217;m a U.S. Army veteran. I design, direct and test Bell&#8217;s OBD myself, and it&#8217;s built with the help of Claude (Anthropic), an AI coding assistant. It isn&#8217;t connected to any other company named Bell. There&#8217;s <a href="about.html">more about me and why I built it</a>, and <a href="about.html#how-its-built">how each version gets checked</a> before it goes out.</p>
 </section>
 
 <section id="report" aria-labelledby="report-h">
@@ -178,7 +125,23 @@
 </figure>
 
 <p><strong>The report can say &#8220;No red flags found&#8221; even when the airbag or ABS (anti-lock brake) computer was never read, above all in versions before 3.2.67.</strong> Check which computers it read: <a href="download.html#win-headline">how to tell</a>. What the app knows it couldn&#8217;t read goes on its own list, not in the score. That&#8217;s missing information, not a pass.</p>
-<p>The score counts the problems found. It isn&#8217;t a guarantee, and it never tells you to buy. That&#8217;s your call. <a href="inspection.html">More about the used-car check</a></p>
+<p>The score starts at 100 and drops for each problem found. It isn&#8217;t a guarantee, and it never tells you to buy. That&#8217;s your call. <a href="inspection.html">More about the used-car check</a></p>
+</section>
+
+<section id="video" aria-labelledby="video-h">
+<h2 id="video-h">What it found on a 2012 Ford</h2>
+
+<figure class="side clip">
+  <video controls playsinline preload="none" poster="img/video-innova-poster-2.webp" width="720" height="1280" aria-label="Bell's OBD next to an Innova 5310 scanner on a 2012 Ford">
+    <source src="video/bellsobd-vs-innova-5310-small.mp4" type="video/mp4">
+    If the video doesn&#8217;t play here, <a href="video/bellsobd-vs-innova-5310-small.mp4" download>download it</a> (MP4, 6 MB).
+  </video>
+  <figcaption>1 minute 52 seconds, with captions. The car&#8217;s VIN has been removed. I call the button &#8220;Inspect it&#8221; in the video; in the app it now says &#8220;Check it&#8221;.</figcaption>
+</figure>
+
+<p>I ran it with an inexpensive Vgate Wi-Fi adapter and my Windows laptop, next to an Innova 5310 scanner. The app said the codes had been cleared recently, and it was right. They had been cleared because of an exhaust issue. Until a car like that has been driven more, a problem can stay hidden, and it may not pass an emissions test.</p>
+<p>The engine was off when I did this one. When you check a car, do it warm and running. <a href="adapter.html#tested">Other cars, and what happened</a></p>
+<p class="small">Innova and 5310 are trademarks of their owner; Bell&#8217;s OBD is not affiliated with Innova.</p>
 </section>
 
 <section id="testers" aria-labelledby="testers-h">
@@ -188,35 +151,38 @@
 <p>Kenan gets the app&#8217;s features free and has an entry in <a href="#win">the adapter giveaway</a>.</p>
 </section>
 
-<section id="need" aria-labelledby="need-h">
-<h2 id="need-h">What you need</h2>
+<section class="short" aria-labelledby="made-h">
+<h2 id="made-h">Why I made it</h2>
 
-<p>A phone or a laptop, the app, and an adapter.</p>
+<p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back, with problems that were there all along.</p>
 
-<figure class="side">
-  <img src="img/vgate-wifi-front.webp" loading="lazy" decoding="async" width="720" height="540" alt="Front of a black Vgate OBD-II adapter with an orange band.">
-  <figcaption>My Vgate Wi-Fi adapter.</figcaption>
+<figure class="side cap">
+  <img src="img/vgate-thanks-poster.webp" loading="lazy" decoding="async" width="540" height="960" alt="Christopher Bell in an Operation Iraqi Freedom cap, holding up two white Vgate iCar Pro boxes.">
+  <figcaption>Me with the two iCar Pro adapters Vgate sent me for free. I test with one. The other is the prize in <a href="#win">the giveaway</a>.</figcaption>
 </figure>
 
-<p>The app runs on Android 7 or newer, and on Windows 10 or 11. On Windows you get it from the Microsoft Store, in the United States only. The Android beta downloads from this site. It isn&#8217;t in Google Play yet, so Android shows 1 to 3 warning screens the first time, and <a href="download.html#dl-android">the download page shows what to tap</a>. The iPhone app, for iOS 16 or newer, is <a href="iphone.html">in TestFlight</a>, Apple&#8217;s app for test versions. iPhone testers keep every feature free forever too: <a href="iphone.html#keep-it-free">how it works on iPhone</a>.</p>
-<p>The adapter is sold separately. In the makers&#8217; own shops, the ones I list ran from about $34 to $140 on December 25, 2026. Have one already? Try it first. A budget one reads engine codes. How far it reaches into brakes and airbags depends on the car and the adapter. The app tells you what it knows it couldn&#8217;t reach. If airbags or ABS aren&#8217;t named in the results, treat them as unchecked. <a href="adapter.html">Which one to get</a></p>
+<p>I&#8217;m a U.S. Army veteran. I design, direct and test Bell&#8217;s OBD myself, and it&#8217;s built with the help of Claude (Anthropic), an AI coding assistant. It isn&#8217;t connected to any other company named Bell. <a href="about.html">More about me</a>, and <a href="about.html#how-its-built">how each version gets checked</a>.</p>
+</section>
+
+<section id="need" aria-labelledby="need-h">
+<h2 id="need-h">Getting the app</h2>
+
+<ul>
+  <li><strong>iPhone</strong> (iOS 16 or newer): <a href="iphone.html">through TestFlight</a>, Apple&#8217;s app for test versions. iPhone testers keep every feature free forever too: <a href="iphone.html#keep-it-free">how it works on iPhone</a>.</li>
+  <li><strong>Android</strong> (7 or newer): from this site. It isn&#8217;t in Google Play yet, so Android shows 1 to 3 warning screens the first time. <a href="download.html#dl-android">What to tap</a></li>
+  <li><strong>Windows</strong> (10 or 11): from the Microsoft Store, in the United States only.</li>
+</ul>
+<p>A budget adapter reads engine codes. How far it reaches into brakes and airbags depends on the car and the adapter. If airbags or ABS aren&#8217;t named in the results, treat them as unchecked.</p>
 <p><a id="endGet" href="download.html">Get the free app</a> or <a href="demo.html#check">try the demo first</a></p>
 </section>
 
-<section id="owners" class="short" aria-labelledby="owners-h">
-<h2 id="owners-h">If the check engine light is on, or you&#8217;re working on your own car</h2>
+<section id="owners" aria-labelledby="owners-h">
+<h2 id="owners-h">Not shopping for a car?</h2>
 
-<p>The same app tells you what each code means, how urgent it is and the most likely cause, in plain English. It also shows live data with graphs, and clears codes. All of that is free during the beta.</p>
-<p>Start with <a href="warning-lights.html">what a warning light means</a>, or see <a href="features.html">everything it does</a>.</p>
-
-<figure class="side screen code">
-  <a href="img/app-code.webp"><img src="img/app-code.webp" loading="lazy" decoding="async" width="800" height="1777" alt="Screenshot of one trouble code explained in the Android app, in Demo mode: C0035-13, left front wheel speed sensor circuit, with what it means, what it affects, whether you can drive and the most likely cause."></a>
-  <figcaption>How the app explains one code. Demo mode again: the fault is simulated.</figcaption>
-</figure>
+<p><strong>The check engine light is on in your own car.</strong> The same app explains each code in plain English. Start with <a href="warning-lights.html">what a warning light means</a>, or see <a href="features.html">everything it does</a>.</p>
+<p><strong>You have a code number.</strong> <a href="code-p0128.html">P0128</a>, <a href="code-p0171.html">P0171</a>, <a href="code-p0300.html">P0300</a>, <a href="code-p0420.html">P0420</a> or <a href="code-p0442.html">P0442</a>.</p>
+<p><strong>You&#8217;re selling a car.</strong> Give buyers a dated report of what its computers say. <a href="sellers.html">How it works for sellers</a></p>
 </section>
-
-<h2>If you&#8217;re selling your own car</h2>
-<p>Run the check and give buyers a dated report of what the car&#8217;s computers say. It has no score, and it says it came from you. <a href="sellers.html">How it works for sellers</a></p>
 
 <h2>Tell me how it went</h2>
 <p>If you try it, <a href="mailto:support@bellsobd.com">email me</a> what you think, good or bad. All of it gets read.</p>
