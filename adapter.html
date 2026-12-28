@@ -390,7 +390,7 @@ If the video doesn&#8217;t play here, <a href="video/vgate-unboxing.mp4" downloa
   }
   function tags(g,best,k){var b=best?(k==='mazda'&&g.bm||g.best):'';var r=[g.tier,g.conn].filter(function(t){return !has(b,t);});return '<p class="tags">'+testTag(g)+'.'+(b?' '+esc(b)+'.':'')+(r.length?' '+esc(r.join(', '))+'.':'')+'</p>';}
   function works(g){
-    if(g.w)return esc(g.tested&&dev()==='android'?'Tested by me on Android with one car so far, a 2016 Ford Escape. I’ve used it on more cars with the iPhone app.':g.w);
+    if(g.w)return esc(g.tested&&dev()==='android'?'Tested by me on Android with one car so far, a 2016 Ford Escape: it connected and scanned, but some of the app’s requests came back as errors, and I’m still finding out why. I’ve used it on more cars with the iPhone app.':g.w);
     return 'Should work with Bell’s OBD on <b>'+esc(g.on)+'</b>. Not yet tested by me: from the maker’s specifications.';
   }
   function worksOn(g){return ' '+esc(g.w||('Should work on '+g.on+' (from the maker’s specifications).'));}
