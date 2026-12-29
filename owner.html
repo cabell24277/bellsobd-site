@@ -207,12 +207,13 @@
           <li>On github.com, go to Settings, Developer settings, Personal access tokens, Fine-grained tokens, then Generate new token. (Or open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a>.)</li>
           <li>Name it “Bell's OBD dashboard”.</li>
           <li>Expiration: choose No expiration if it’s offered. Otherwise choose Custom and the latest date it allows.</li>
+          <li>Resource owner: your own account (cabell24277).</li>
           <li>Repository access: Only select repositories. Pick bellsobd-numbers and nothing else.</li>
-          <li>Permissions, Repositories: add Contents and set it to Read-only. GitHub adds Metadata (read-only) by itself. Add nothing else.</li>
+          <li>Permissions, Repositories: add Contents and set it to Read-only. GitHub adds Metadata (read-only) by itself. Add nothing else. If you chose Read and write by mistake, delete the key and make a new one.</li>
           <li>Tap Generate token, copy it, and paste it here.</li>
           <li>Also save it in your Passwords app, in case this device forgets it.</li>
         </ol>
-        <p>If bellsobd-numbers isn’t in the list, it hasn’t been set up yet: choose Public repositories instead and skip the Permissions step. Everything but the YouTube, TestFlight and Google Search numbers works with that key too.</p>
+        <p>If bellsobd-numbers isn’t in the list, check the resource owner first. If that’s right, it hasn’t been set up yet: choose Public repositories instead and skip the Permissions step. Everything but the YouTube, TestFlight and Google Search numbers works with that key too.</p>
         <p>This key can read that one private repository of counts, and what is public on GitHub anyway. It can’t change anything, and it can’t open the apps’ private code. Other kinds of GitHub key aren’t accepted here. GitHub shows the key only once. Safari can forget it if you don’t open this page for about a week; then paste it again from your Passwords app. When it expires, make a new one the same way.</p>
       </details>
     </section>
@@ -1083,6 +1084,8 @@
   function outLink(text, url){ var a = el('a', null, text); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
   // YouTube's rules for its counts: shown as YouTube gives them (never added up or turned into another
   // number), marked as YouTube's, with its terms linked, and not kept or shown past 30 days.
+  // Views from ads: support.google.com/google-ads/answer/2375431 says they are in a video's public
+  // count. "Can be", because it depends on which video the ad plays.
   function youTube(box, s){
     var before = weekBefore(s), items = el('div', 'items');
     list(s.data.videos).forEach(function(v){
@@ -1091,7 +1094,7 @@
         was === null ? '' : 'On ' + dateWords(before.day) + ' it had ' + fmt(was) + plural(was, [' view.', ' views.'])));
     });
     box.appendChild(items);
-    var p = el('p', 'note', 'From YouTube, ad views included. The rest of this page isn’t from YouTube. ');
+    var p = el('p', 'note', 'From YouTube. Views from your ad can be in these counts. The rest of this page isn’t from YouTube. ');
     p.appendChild(outLink('YouTube terms', 'https://www.youtube.com/t/terms')); p.appendChild(document.createTextNode(' · ')); p.appendChild(outLink('Google privacy', 'https://policies.google.com/privacy'));
     box.appendChild(p);
   }
@@ -1102,9 +1105,10 @@
       items.appendChild(item('Joined with the public link', [[most ? 'of ' + fmt(most) + ' places' : 'testers', shown(k.testers)]], was === null ? '' : 'On ' + dateWords(before.day) + ' it was ' + fmt(was) + '.'));
     }
     var older = el('div', 'items');
+    // Sessions has no "7 days" beside it: Apple's page for this request doesn't say how long it covers.
     list(s.data.builds).forEach(function(b, i){
       var v = plain(b.version, 20), n = plain(b.build, 20), up = dateWords(plain(b.uploaded, 10));
-      (i ? older : items).appendChild(item('Version ' + (v || '–') + (n ? ', build ' + n : '') + (up ? ', ' + up : ''), [['Installs', shown(b.installs)], ['Sessions, 7 days', shown(b.sessions)], ['Crashes', shown(b.crashes)]]));
+      (i ? older : items).appendChild(item('Version ' + (v || '–') + (n ? ', build ' + n : '') + (up ? ', ' + up : ''), [['Installs', shown(b.installs)], ['Sessions', shown(b.sessions)], ['Crashes', shown(b.crashes)]]));
     });
     box.appendChild(items);
     if (older.children.length) box.appendChild(inside('Earlier builds', older));
