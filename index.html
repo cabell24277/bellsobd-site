@@ -34,10 +34,22 @@
   #limits td::before{display:block;font-weight:700;margin-bottom:.4em;color:inherit;content:attr(data-l)}
   #limits td+td{padding-top:.7em}
 }
-/* The report picture: under the button on a phone, beside the text on a wide screen. */
+/* The report picture comes first and is the big one: under the button on a phone, at the top of the side
+   column on a wide screen. My photo is small, under it. */
 #shot{max-width:380px}
 .screen#shot img{aspect-ratio:800/1132}
-@media (min-width:1040px){#shot{position:absolute;top:500px;left:676px;width:320px;margin:0} section.short figure.cap{top:28px}}
+.pics .by{margin-bottom:1.05em}
+.pics .by p{margin:0}
+@media (min-width:1040px){
+  .pics{position:absolute;top:0;left:676px;width:320px}
+  #shot{max-width:none}
+  .pics .by{position:static;display:flex;width:auto;margin:0}
+  .pics .by img{width:96px;height:120px;margin:0}
+  section.short{min-height:0}
+  section.short figure.side{position:static;margin:.35em -376px 1.8em 0}
+  figure.cap img{width:200px}
+}
+@media (max-width:1039px){figure.side.cap{max-width:210px}}
 </style>
 </head>
 <body>
@@ -61,55 +73,64 @@
 <main id="main">
 <h1>Check a used car before you pay for it</h1>
 
-<figure class="me">
-  <img src="img/chris.jpg" width="640" height="860" alt="Christopher Bell smiling at the camera, in a white T-shirt.">
-  <figcaption>That&#8217;s me.</figcaption>
-</figure>
-
-<p>I&#8217;m Christopher Bell, and I make a car scanner app called Bell&#8217;s OBD by myself in Jonesville, Virginia. Plug a small adapter (sold separately) in under the dashboard and run the app on your phone or laptop. In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app knows it couldn&#8217;t read, and what to ask the seller.</p>
+<p>I make a car scanner app called Bell&#8217;s OBD. Plug a small adapter (sold separately) in under the dashboard and run the app on your phone or laptop. In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app knows it couldn&#8217;t read, and what to ask the seller.</p>
 
 <p class="get"><a class="button" id="heroGet" href="download.html">Get the free app</a> <a id="heroDemo" href="demo.html#check">Try the demo</a></p>
 
+<div class="pics">
 <figure class="screen report" id="shot">
   <a href="img/app-report-2.webp"><img src="img/app-report-2.webp" decoding="async" width="800" height="1132" alt="Screenshot of the top of a Pre-Purchase Report in the Android app, in Demo mode, on a made-up 2025 Ford F-150. It says: Not settled yet. Get the serious problem checked or explained in writing before you pay or leave a deposit. 3 things were not checked. It isn&#8217;t a guarantee or a safety inspection, so have a mechanic look the car over. Result: Serious concerns. Score so far: 38 of 100. Not a grade."></a>
-  <figcaption>The top of a report. This is Demo mode in the Android app, version 3.2.69, so the truck and its problems are made up. There&#8217;s <a href="sample-report.html">a full sample report</a> too.</figcaption>
+  <figcaption>The Android app, version 3.2.69, in Demo mode. The truck and its problems are made up. <a href="sample-report.html">See a full report</a></figcaption>
 </figure>
-<p id="heroIph" hidden>If you&#8217;re on an iPhone, the app comes <a href="iphone.html">through TestFlight</a>, Apple&#8217;s app for test versions. Seeing a car soon? Take my <a href="guide-check-used-car.html#checklist">free checklist</a>, and have a mechanic you choose inspect the car before you pay. The <a href="demo.html#check">demo</a> and the <a href="sample-report.html">sample report</a> work in your browser now.</p>
+<div class="by">
+  <img src="img/chris.jpg" width="640" height="860" alt="Christopher Bell smiling at the camera, in a white T-shirt.">
+  <p>I&#8217;m Christopher Bell. I make the app by myself in Jonesville, Virginia. <a href="about.html">About me</a></p>
+</div>
+</div>
+<p id="heroIph" hidden>On an iPhone, the app comes <a href="iphone.html">through TestFlight</a>, Apple&#8217;s app for test versions.</p>
 
-<p><strong>Already have an OBD-II adapter?</strong> Try it first. I never wanted to force anyone to buy special hardware, so the app isn&#8217;t tied to one brand of adapter. On iPhone, it must be Bluetooth LE or Wi-Fi.</p>
-<p><strong>Don&#8217;t have one?</strong> Start with the low-cost Vgate iCar Pro: it&#8217;s the one I&#8217;ve tested. On Android, that&#8217;s one car so far. It doesn&#8217;t reach every computer on every car, so see <a href="adapter.html">which one to get for yours</a>. The ones I list ran from about $34 to $140 in the makers&#8217; own shops on December 25, 2026.</p>
+<p><strong>Already have an OBD-II adapter?</strong> Try it first. The app isn&#8217;t tied to one brand. On iPhone, it must be Bluetooth LE or Wi-Fi.</p>
+<p><strong>Don&#8217;t have one?</strong> Start with the low-cost Vgate iCar Pro: it&#8217;s the one I&#8217;ve tested. On Android, that&#8217;s one car so far. It doesn&#8217;t reach every computer on every car: see <a href="adapter.html">which one to get for yours</a>, and what they cost.</p>
 <p>Vgate sent me two iCar Pros for free, and as an Amazon Associate I earn from qualifying purchases. On the Amazon page, pick the BLE 4.0 version. The Bluetooth 3.0 one doesn&#8217;t work with iPhone.</p>
 <p><a class="buy" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View the iCar Pro on Amazon</a></p>
-<p><strong>What does the app cost?</strong> The app is free during the beta, with no card. Scan a real car with it during the beta and you keep every feature free forever. That includes everything in Pro. <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
+<p><strong>What does the app cost?</strong> It&#8217;s free during the beta, with no card. Scan a real car with it during the beta and you keep every feature free forever, everything in Pro included. <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
+
+<section id="ten-cars" aria-labelledby="ten-cars-h">
+<h2 id="ten-cars-h">Ten cars with the iCar Pro, on iPhone</h2>
+<p>The Vgate iCar Pro read the engine codes on all ten, from a 2005 Nissan Pathfinder to a 2022 Chevrolet Silverado. What went wrong:</p>
+<ul>
+  <li><strong>2016 Ford Escape:</strong> it dropped some readings on the highway and got them back within about five seconds. I&#8217;m still finding out why.</li>
+  <li><strong>2012 Dodge Grand Caravan:</strong> the full scan missed some answers. Something else was sharing the port through a splitter.</li>
+  <li><strong>2022 Chevrolet Silverado 1500:</strong> the full scan read no codes beyond the engine&#8217;s.</li>
+</ul>
+<p>On Android it&#8217;s one car so far, with some errors I&#8217;m still looking into. On a Windows laptop, it couldn&#8217;t read a 2010 Honda Civic&#8217;s tire pressures. <a href="adapter.html#tested">Every car, and what happened</a></p>
+</section>
 
 <section id="how" aria-labelledby="how-h">
 <h2 id="how-h">How to check a car with it</h2>
 
 <ol>
-  <li>Get <a href="download.html">the app</a> and <a href="adapter.html">an adapter</a>, then scan your own car once so you know how it works. On Android, also open the app once with a signal before you go. <a href="faq.html#internet">Why</a></li>
-  <li>At the car, ask to plug in. Most sellers will say yes. If they say no, that tells you something too.</li>
+  <li>Get <a href="download.html">the app</a> and <a href="adapter.html">an adapter</a>, and practice on your own car. On Android, open the app once with a signal before you go. <a href="faq.html#internet">Why</a></li>
+  <li>Ask the seller if you can plug in. If they say no, that tells you something too.</li>
   <li>Test drive it until the engine is warm, and leave it running.</li>
-  <li>Open the app and tap &#8220;Start the used-car check&#8221;, then &#8220;Connect and check this car&#8221;. If it&#8217;s already connected, tap &#8220;Buying this car? Check it&#8221;.</li>
-  <li>Ask the seller the questions in the report. Get the answers in writing.</li>
-  <li>If you still like the car, take the report to a mechanic you choose. Have the car inspected, and ask for a written estimate for any repairs.</li>
+  <li>Tap &#8220;Start the used-car check&#8221;, then &#8220;Connect and check this car&#8221;.</li>
+  <li>Ask the seller the questions in the report. Get the answers, and any promised repair, in writing.</li>
+  <li id="next">Have a mechanic you choose inspect the car before you pay. Use the written estimate when you talk price. <a href="guide-check-used-car.html">The full guide</a></li>
 </ol>
-<p id="next">Use the mechanic&#8217;s estimate when you talk price. If the seller offers to fix something before the sale, get that promise in writing, in the sales contract. If the answers don&#8217;t add up, there are other cars. Coming back to buy? Scan it again with the same phone or PC. On cars that report it, the app can tell you if the codes were cleared in between. <a href="guide-check-used-car.html">The full guide</a></p>
-
-<h3 id="weekend">Looking at a car this weekend?</h3>
-<p>The scan needs the adapter, so check the delivery date before you order. If it won&#8217;t get there in time, take <a href="guide-check-used-car.html#checklist">my checklist</a>, and have a mechanic you choose scan and inspect the car before you pay.</p>
+<p id="weekend"><strong>Looking at a car this weekend?</strong> If an adapter won&#8217;t get there in time, take <a href="guide-check-used-car.html#checklist">my checklist</a>, and have a mechanic you choose scan and inspect the car.</p>
 </section>
 
 <section id="report" aria-labelledby="report-h">
-<h2 id="report-h">What the scan can tell you, and what it can&#8217;t</h2>
+<h2 id="report-h">What a scan can and can&#8217;t tell you</h2>
 
 <table class="half stack" id="limits">
   <thead><tr><th scope="col">The scan can tell you</th><th scope="col">You and a mechanic must check</th></tr></thead>
   <tbody><tr>
     <td data-l="The scan can tell you"><ul>
-      <li>Trouble codes from the computers your adapter can reach, each explained in plain English</li>
+      <li>Trouble codes from the computers your adapter can reach, in plain English</li>
       <li>Signs the codes were cleared recently</li>
       <li>Mileage that doesn&#8217;t add up (mostly 2019 and newer cars, and some Fords)</li>
-      <li>The VIN (vehicle ID number) from each computer that stores one, to check against the title</li>
+      <li>The VIN (vehicle ID number) from each computer that stores one</li>
     </ul></td>
     <td data-l="You and a mechanic must check"><ul>
       <li>Brakes and tires</li>
@@ -117,17 +138,12 @@
       <li>Frame damage</li>
       <li>Flood damage</li>
     </ul>
-    <p>A scan can&#8217;t see these. The app walks you through them by eye, in the order you walk around the car.</p></td>
+    <p>A scan can&#8217;t see these.</p></td>
   </tr></tbody>
 </table>
 
-<figure class="side screen">
-  <a href="img/pc-not-cleared.webp"><img src="img/pc-not-cleared.webp" loading="lazy" decoding="async" width="900" height="282" alt="Photo of the Windows app: No sign of cleared codes. The car has been driven normally since its codes were last cleared: 491 miles, 21 engine warm-ups, and all 8 emissions self-checks finished."></a>
-  <figcaption>A real car this time: a 2010 Honda Civic with no sign of cleared codes. It&#8217;s a photo of my laptop&#8217;s screen, December 21, 2026.</figcaption>
-</figure>
-
-<p><strong>The report can say &#8220;No red flags found&#8221; even when the airbag or ABS (anti-lock brake) computer was never read, above all in versions before 3.2.67.</strong> Check which computers it read: <a href="download.html#win-headline">how to tell</a>. What the app knows it couldn&#8217;t read goes on its own list, not in the score. That&#8217;s missing information, not a pass.</p>
-<p>The score starts at 100 and drops for each problem found. It isn&#8217;t a guarantee, and it never tells you to buy. That&#8217;s your call. <a href="inspection.html">More about the used-car check</a></p>
+<p><strong>The report can say &#8220;No red flags found&#8221; even when the airbag or ABS (anti-lock brake) computer was never read.</strong> Check which computers it read: <a href="download.html#win-headline">how to tell</a>. If one isn&#8217;t named, treat it as unchecked.</p>
+<p>The score isn&#8217;t a guarantee, and it never tells you to buy. <a href="inspection.html">More about the used-car check</a></p>
 </section>
 
 <section id="video" aria-labelledby="video-h">
@@ -138,11 +154,10 @@
     <source src="video/bellsobd-vs-innova-5310-small.mp4" type="video/mp4">
     If the video doesn&#8217;t play here, <a href="video/bellsobd-vs-innova-5310-small.mp4" download>download it</a> (MP4, 6 MB).
   </video>
-  <figcaption>1 minute 52 seconds, with captions. The car&#8217;s VIN has been removed. I call the button &#8220;Inspect it&#8221; in the video; in the app it now says &#8220;Check it&#8221;.</figcaption>
+  <figcaption>1 minute 52 seconds, with captions. The car&#8217;s VIN has been removed. The &#8220;Inspect it&#8221; button now says &#8220;Check it&#8221;.</figcaption>
 </figure>
 
-<p>I ran it with an inexpensive Vgate Wi-Fi adapter and my Windows laptop, next to an Innova 5310 scanner. The app said the codes had been cleared recently, and it was right. They had been cleared because of an exhaust issue. Until a car like that has been driven more, a problem can stay hidden, and it may not pass an emissions test.</p>
-<p>The engine was off when I did this one. When you check a car, do it warm and running. <a href="adapter.html#tested">Other cars, and what happened</a></p>
+<p>I ran it on my Windows laptop with an inexpensive Vgate Wi-Fi adapter, next to an Innova 5310 scanner. The app said the codes had been cleared recently, and it was right: they had been cleared because of an exhaust issue. The engine was off for this one. Do yours warm and running.</p>
 <p class="small">Innova and 5310 are trademarks of their owner; Bell&#8217;s OBD is not affiliated with Innova.</p>
 </section>
 
@@ -156,34 +171,27 @@
 <section class="short" aria-labelledby="made-h">
 <h2 id="made-h">Why I made it</h2>
 
-<p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. On those cars the trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back, with problems that were there all along.</p>
+<p>I honestly started this because I got tired of watching friends and family get ripped off by used cars. The trouble codes had been cleared, so the warning lights stayed off. A week later the check engine light was back.</p>
 
 <figure class="side cap">
   <img src="img/vgate-thanks-poster.webp" loading="lazy" decoding="async" width="540" height="960" alt="Christopher Bell in an Operation Iraqi Freedom cap, holding up two white Vgate iCar Pro boxes.">
-  <figcaption>Me with the two iCar Pro adapters Vgate sent me for free. I test with one. The other is the prize in <a href="#win">the giveaway</a>.</figcaption>
+  <figcaption>Me with the two iCar Pros Vgate sent me for free. I test with one. The other is <a href="#win">the giveaway</a> prize.</figcaption>
 </figure>
 
-<p>I&#8217;m a U.S. Army veteran. I design, direct and test Bell&#8217;s OBD myself, and it&#8217;s built with the help of Claude (Anthropic), an AI coding assistant. It isn&#8217;t connected to any other company named Bell. <a href="about.html">More about me</a>, and <a href="about.html#how-its-built">how each version gets checked</a>.</p>
+<p>I&#8217;m a U.S. Army veteran. I design, direct and test Bell&#8217;s OBD myself, and it&#8217;s built with the help of Claude (Anthropic), an AI coding assistant. It isn&#8217;t connected to any other company named Bell. <a href="about.html#how-its-built">How each version gets checked</a></p>
 </section>
 
 <section id="need" aria-labelledby="need-h">
 <h2 id="need-h">Getting the app</h2>
-
-<ul>
-  <li><strong>iPhone</strong> (iOS 16 or newer): <a href="iphone.html">through TestFlight</a>, Apple&#8217;s app for test versions. iPhone testers keep every feature free forever too: <a href="iphone.html#keep-it-free">how it works on iPhone</a>.</li>
-  <li><strong>Android</strong> (7 or newer): from this site. It isn&#8217;t in Google Play yet, so Android shows 1 to 3 warning screens the first time. <a href="download.html#dl-android">What to tap</a></li>
-  <li><strong>Windows</strong> (10 or 11): from the Microsoft Store, in the United States only.</li>
-</ul>
-<p>A budget adapter reads engine codes. How far it reaches into brakes and airbags depends on the car and the adapter. If airbags or ABS aren&#8217;t named in the results, treat them as unchecked.</p>
-<p><a id="endGet" href="download.html">Get the free app</a> or <a href="demo.html#check">try the demo first</a></p>
+<p>iPhone through TestFlight, Android from this site, Windows from the Microsoft Store in the United States only. <a id="endGet" href="download.html">Get the free app</a> or <a href="demo.html#check">try the demo first</a></p>
 </section>
 
 <section id="owners" aria-labelledby="owners-h">
 <h2 id="owners-h">Not shopping for a car?</h2>
 
-<p><strong>The check engine light is on in your own car.</strong> The same app explains each code in plain English. Start with <a href="warning-lights.html">what a warning light means</a>, or see <a href="features.html">everything it does</a>.</p>
-<p><strong>You have a code number.</strong> <a href="code-p0128.html">P0128</a>, <a href="code-p0171.html">P0171</a>, <a href="code-p0300.html">P0300</a>, <a href="code-p0420.html">P0420</a> or <a href="code-p0442.html">P0442</a>.</p>
-<p><strong>You&#8217;re selling a car.</strong> Give buyers a dated report of what its computers say. <a href="sellers.html">How it works for sellers</a></p>
+<p><strong>Check engine light on?</strong> See <a href="warning-lights.html">what a warning light means</a>, and <a href="features.html">everything the app does</a>.</p>
+<p><strong>Have a code number?</strong> <a href="code-p0128.html">P0128</a>, <a href="code-p0171.html">P0171</a>, <a href="code-p0300.html">P0300</a>, <a href="code-p0420.html">P0420</a> or <a href="code-p0442.html">P0442</a>.</p>
+<p><strong>Selling a car?</strong> <a href="sellers.html">Give buyers a dated report</a> of what its computers say.</p>
 </section>
 
 <h2>Tell me how it went</h2>
