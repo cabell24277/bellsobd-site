@@ -823,7 +823,7 @@
       if (own) chip('Your own devices', '−' + fmt(own));
       sb.appendChild(chips);
       sb.appendChild(el('p', 'note', 'Your own iPhone (counted twice: the older copy and the TestFlight copy), your Android phone, and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that was used on a real car through a real adapter: the first live reading, single read, scan or report counts it, once. Builds up to 3.2.66 count it only when a scan finishes. Connecting alone and Demo Mode never count. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
-      if (OURS) sb.appendChild(el('p', 'note', 'Counts sent by our own automated tests on December 24 are left out of every number on this page.'));
+      if (OURS) sb.appendChild(el('p', 'note', 'Counts sent by our own automated tests on December 24, and one iPhone scan cut off on December 29 because the adapter was unplugged, are left out of every number on this page.'));
       fScans.appendChild(sb);
       var s1 = section('sec-platform', 'By platform', 'Anonymous counts from beta builds 2.9 and newer, plus the Windows Store app. Testers who turn the counts off aren’t in them. Problems are the “failed” rows.');
       s1.appendChild(table(['What was counted'].concat(platHeads).concat(['Total']),

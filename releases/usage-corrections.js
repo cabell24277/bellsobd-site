@@ -2,6 +2,8 @@
 // The counter files keep them (replacing a file would wipe its real count), so they are taken off
 // where the counts are read: owner.html loads this file, and .github/workflows/beta-status.yml
 // reads the lines from { to } as JSON. Keep that shape: one counter a line, { and } on lines of their own.
+// Also taken off: one iPhone scan of mine on December 29, 2026, cut off because I unplugged the adapter
+// (1 in sfail-dropped-iphone).
 var TEST_COUNTS =
 {
   "adapter-stn": 68,
@@ -34,6 +36,7 @@ var TEST_COUNTS =
   "scans-chrysler": 2,
   "scans-ford": 2,
   "scans-gm": 94,
+  "sfail-dropped-iphone": 1,
   "tester-android": 64,
   "use-inspect-android": 2,
   "use-live-android": 6,
