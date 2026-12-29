@@ -46,8 +46,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CLOSE_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.close == 'yes' }}
           # The owner's own installs scanned a real car, so they aren't testers:
-          # his iPhone, his Android phone, and the Windows beta and Windows Store installs on his PC.
-          OWN_TESTERS: '4'
+          # his iPhone (counted twice: the older copy and the TestFlight copy), his Android phone, and the Windows beta and Windows Store installs on his PC.
+          OWN_TESTERS: '5'
           # Counts our own automated tests sent by mistake on December 24, 2026 (counter name to
           # how many), taken off each counter. owner.html reads the same file.
           TEST_COUNTS: releases/usage-corrections.js

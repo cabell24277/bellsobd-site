@@ -244,10 +244,11 @@
   var OWN_RATED = {'up-iphone': 2}; // setup check + the developer's own iPhone thumbs up (2026-12-17)
   // The owner's own installs scanned a real car, so they aren't testers: his iPhone (confirmed Dec 18),
   // the Windows beta and Windows Store installs on his PC (confirmed Dec 24), and his Android phone
-  // (confirmed Dec 27).
+  // (confirmed Dec 27). His iPhone counts twice: the TestFlight copy is a new install
+  // beside the older one, so it was counted as a second tester (confirmed Dec 28).
   // Left out of the outside-tester number only. Keep in step with OWN_TESTERS in this
   // site's .github/workflows/beta-status.yml.
-  var OWN_TESTERS = 4;
+  var OWN_TESTERS = 5;
   // The platforms whose tester-<platform>.gif counts toward closing the beta (as beta-status.yml counts them).
   var BETA_PLATS = ['android', 'windows', 'iphone', 'msstore'];
   function less(n, m){ return Math.max(0, n - (m || 0)); }
@@ -821,7 +822,7 @@
       var own = Math.min(OWN_TESTERS, tt.total);
       if (own) chip('Your own devices', '−' + fmt(own));
       sb.appendChild(chips);
-      sb.appendChild(el('p', 'note', 'Your own iPhone, your Android phone, and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that was used on a real car through a real adapter: the first live reading, single read, scan or report counts it, once. Builds up to 3.2.66 count it only when a scan finishes. Connecting alone and Demo Mode never count. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
+      sb.appendChild(el('p', 'note', 'Your own iPhone (counted twice: the older copy and the TestFlight copy), your Android phone, and the Windows beta and Windows Store installs on your PC are left out of this number but still appear in their columns of the tables. An outside tester is an install that was used on a real car through a real adapter: the first live reading, single read, scan or report counts it, once. Builds up to 3.2.66 count it only when a scan finishes. Connecting alone and Demo Mode never count. At ' + LIMIT + ', GitHub opens an issue asking you to check the testers are real before the beta closes.'));
       if (OURS) sb.appendChild(el('p', 'note', 'Counts sent by our own automated tests on December 24 are left out of every number on this page.'));
       fScans.appendChild(sb);
       var s1 = section('sec-platform', 'By platform', 'Anonymous counts from beta builds 2.9 and newer, plus the Windows Store app. Testers who turn the counts off aren’t in them. Problems are the “failed” rows.');
