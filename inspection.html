@@ -64,22 +64,23 @@
   <li>On Android and Windows, a Carfax link with the VIN filled in, for the accident and ownership history a scan can&#8217;t see. Carfax charges for its reports; I&#8217;m not affiliated.</li>
 </ul>
 <figure class="side screen">
-  <a href="img/report-demo-p1.webp"><img src="img/report-demo-p1.webp" loading="lazy" decoding="async" width="1080" height="956" alt="Page 1 of the Pre-Purchase Report PDF for a simulated 2025 Ford F-150: Serious concerns, score 34 of 100 so far. The VIN is covered."></a>
-  <figcaption>Page 1 of the sample report as a PDF. The truck&#8217;s faults are made up, and I covered the VIN.</figcaption>
+  <a href="img/report-demo-p1-3269.webp"><img src="img/report-demo-p1-3269.webp" loading="lazy" decoding="async" width="1136" height="1241" alt="Page 1 of the Pre-Purchase Report PDF for the demo truck, a 2025 Ford F-150: Not settled yet. Serious concerns, score so far 38 of 100. Then five things to settle before you agree on a price, three not checked, and what to do next. The VIN is covered."></a>
+  <figcaption>Page 1 of the sample report as a PDF, from version 3.2.69. The truck&#8217;s faults are made up, and I covered the VIN.</figcaption>
 </figure>
-<p>Here&#8217;s how one came out. It&#8217;s for a 2025 Ford <span class="nb">F-150</span> with made-up faults, and the result was &#8220;Serious concerns&#8221;, 34 of 100.</p>
+<p>Here&#8217;s how one came out. It&#8217;s for a 2025 Ford <span class="nb">F-150</span> with made-up faults, and the result was &#8220;Serious concerns&#8221;, 38 of 100.</p>
 <table>
   <caption>My summary of a sample report on a made-up truck</caption>
   <thead><tr><th scope="col">What it found</th><th scope="col">Rated</th><th scope="col">Points off</th></tr></thead>
   <tbody>
     <tr><td>The catalytic converter failed the engine&#8217;s own test</td><td>Serious</td><td>30</td></tr>
+    <tr><td>Engine: 3 codes, one for the same converter</td><td>Concern</td><td>None: counted once, with the converter</td></tr>
     <tr><td>Brakes: 1 code</td><td>Concern</td><td>12</td></tr>
-    <tr><td>Engine: 2 codes</td><td>Concern</td><td>12</td></tr>
-    <tr><td>Three smaller items</td><td>Watch</td><td>4 each</td></tr>
-    <tr><td>3 items it couldn&#8217;t check</td><td>Not checked</td><td>None</td></tr>
+    <tr><td>Two past transmission codes</td><td>Concern</td><td>12 for the two together</td></tr>
+    <tr><td>Two smaller items</td><td>Watch</td><td>4 each</td></tr>
+    <tr><td>3 things it couldn&#8217;t check</td><td>Not checked</td><td>None</td></tr>
   </tbody>
 </table>
-<p>The items it couldn&#8217;t check are missing information, not a pass, so they don&#8217;t change the score. The score isn&#8217;t a guarantee: have a mechanic look the car over before you buy.</p>
+<p>The things it couldn&#8217;t check are missing information, not a pass, so they don&#8217;t change the score. The score isn&#8217;t a guarantee: have a mechanic look the car over before you buy.</p>
 <p>I wrote this summary for the website. Yours shows what your car reports; <a href="sample-report.html">read the full report</a>.</p>
 </section>
 </section>
@@ -120,8 +121,8 @@
 <div class="caution" role="note">
   <p><strong>Don&#8217;t go by the headline alone, above all in versions before 3.2.67.</strong> The report can say &#8220;No red flags found&#8221; in green when the airbag or ABS computer was never read. <a href="download.html#win-headline">What to look for in the report</a></p>
 </div>
-<p>Every car starts at 100. A serious finding takes off 30, a concern 12, an item to watch 4. The points are Bell&#8217;s OBD&#8217;s own, not an industry standard. They haven&#8217;t been tested against real repair bills. The report prints the math. The worst finding sets the verdict: one serious finding means &#8220;Serious concerns&#8221;, whatever the number.</p>
-<p>Missing isn&#8217;t a pass. What the app knows it couldn&#8217;t read goes under &#8220;Not checked: missing information&#8221; and doesn&#8217;t change the score. The report says how many checks the score rests on. If the app couldn&#8217;t read trouble codes from any of the car&#8217;s computers, there&#8217;s no score at all.</p>
+<p>Every car starts at 100. A serious finding takes off 30, a concern 12, an item to watch 4. One fault is counted once, even when a code, the warning light and a self-test all show it. The points are Bell&#8217;s OBD&#8217;s own, not an industry standard. They haven&#8217;t been tested against real repair bills. The report prints the math. The worst finding sets the verdict: one serious finding means &#8220;Serious concerns&#8221;, whatever the number.</p>
+<p>Missing isn&#8217;t a pass. What the app knows it couldn&#8217;t read goes under &#8220;Not checked&#8221; and doesn&#8217;t change the score. The report says how many checks the score rests on. If the app couldn&#8217;t read trouble codes from any of the car&#8217;s computers, there&#8217;s no score at all.</p>
 <p><a href="sample-report.html">See a full sample report, explained line by line</a></p>
 </section>
 
