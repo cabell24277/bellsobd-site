@@ -27,6 +27,20 @@
 <link rel="stylesheet" href="new-look.css">
 <script src="site.js" defer></script>
 <style>
+/* Text sizes inside the drawn phone. Every rule below uses these five, so change a size here and nowhere else.
+   They are in rem, so they grow with the text size a visitor sets in the browser. Nothing is under 12 px. */
+.demo-phone{
+  --t-num:2rem;     /* 32: a live number to read at a glance (gauges, gas mileage, battery) */
+  --t-big:1.375rem; /* 22: the result, or the name of a tab */
+  --t-head:1rem;    /* 16: a section heading, a main button, what you type */
+  --t-body:.875rem; /* 14: everything you read, and the headings inside a section (those are bold) */
+  --t-note:.75rem;  /* 12: hints, counts, tags and tab names */
+}
+/* The two heading styles: a section heading, and a heading inside a section */
+.dh,.dslbl,.dseclbl,.dflbl,.dhl,.dwalka b,details.dcard>summary{font-size:var(--t-head);font-weight:700;line-height:1.3}
+.dh2,.dinl,.dcard details summary,.dsq .snm,.dtool .tn,.dchk .ct{font-size:var(--t-body);font-weight:700;line-height:1.4}
+.dh,.dslbl{margin:0 0 6px}
+.demo-phone :is(.dpick,.dchip,.dinp,.dseg button,.dback){line-height:1.6} /* as tall as before, for a finger */
 /* The words around the phone */
 #demo>h1,#demo>p,#carPick,main>section+section{max-width:620px}
 #dcGo{background:var(--link);color:var(--paper);font-weight:700;border:0;padding:.6em 1.05em;cursor:pointer}
@@ -60,7 +74,7 @@ button.plain:hover{text-decoration-thickness:2px}
 /* The phone is a copy of the app's own screen. It keeps the app's typeface, sizes and colors, so what follows
    first undoes the site's basic rules (text, links, lists, form controls) inside it. */
 .demo-phone{font-family:"Inter",system-ui,-apple-system,sans-serif;--surface:#fff;--line:#e4e3dd;--accent:#cf7718;--fg:#191b1e;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  font-size:1rem;line-height:1.6;font-variant-numeric:normal;font-variant-ligatures:normal;color:var(--fg);-webkit-font-smoothing:antialiased}
+  font-size:var(--t-body);line-height:1.4;font-variant-numeric:normal;font-variant-ligatures:normal;color:var(--fg);-webkit-font-smoothing:antialiased}
 @media (prefers-color-scheme:dark){.demo-phone{--surface:#1a1d22;--line:#2b2f36;--accent:#eea648;--fg:#eceef1}}
 :where(.demo-phone) p{margin:0;text-wrap:wrap}
 :where(.demo-phone) :is(ul,ol){margin:revert;padding:revert}
@@ -74,141 +88,145 @@ button.plain:hover{text-decoration-thickness:2px}
 .demo-phone [id]{scroll-margin:0}
 :where(.demo-phone) details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px}
 :where(.demo-phone) summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.demo-phone summary b{font-weight:inherit}
+.demo-phone summary .dssub{font-weight:600}
 .demo-phone summary::-webkit-details-marker{display:none}
-.demo-phone summary::after{content:"+";font-family:var(--mono);font-size:1.3rem;color:var(--accent);flex:none}
+.demo-phone summary::after{content:"+";font-family:var(--mono);font-size:var(--t-big);line-height:1;color:var(--accent);flex:none}
 .demo-phone details[open] summary::after{content:"\2212"}
 .demo-phone{--ibtn:#fff;--ia:#165cbe;--ibg:#f1f1f6;--icard:#fff;--ifg:#11131a;--imut:#70707a;--iln:#e3e3ea;--ired:#e5402f;--igrn:#28a745;--iorg:#f08a16;
-  width:min(332px,92vw);background:#0b0c0f;border:10px solid #0b0c0f;border-radius:44px;overflow:hidden}
+  width:min(max(332px,20.75rem),92vw);background:#0b0c0f;border:10px solid #0b0c0f;border-radius:44px;overflow:hidden}
 @media (prefers-color-scheme:dark){.demo-phone{--ibtn:#11131a;--ia:#5a97ff;--ibg:#000;--icard:#1c1c1e;--ifg:#f2f2f6;--imut:#9999a1;--iln:#2c2c2e;--ired:#ff6a5a;--igrn:#43cf82;--iorg:#ffb340}}
-.demo-screen{background:var(--ibg);color:var(--ifg);min-height:560px;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;text-align:left}
+.demo-screen{container:phone/inline-size;background:var(--ibg);color:var(--ifg);min-height:560px;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;text-align:left}
 .ic{display:inline-flex;flex:none;line-height:0}
 .ic svg{width:100%;height:100%;display:block}
-.dnav{display:flex;align-items:center;gap:6px;padding:16px 16px 4px;min-height:30px}
-.dsim{display:flex;align-items:center;gap:6px;background:#9a5200;color:#fff;font-size:.8rem;font-weight:600;padding:6px 12px;line-height:1.25}
+.dnav{display:flex;align-items:center;gap:6px;padding:16px 13px 4px;min-height:30px}
+.dsim{display:flex;align-items:center;gap:6px;background:#9a5200;color:#fff;font-size:var(--t-note);font-weight:600;padding:6px 12px;line-height:1.3}
 .dsim>span:not(.ic){flex:1;text-align:left}
 .dsim button{appearance:none;border:none;background:none;color:#fff;font:inherit;font-weight:800;cursor:pointer;padding:2px 4px}
-.dnav .dback{background:none;border:none;color:var(--ia);font-size:.95rem;cursor:pointer;padding:0;font-family:inherit;white-space:nowrap;min-width:52px;text-align:left}
-.dnav .dttl{font-weight:700;font-size:1rem;flex:1;text-align:center}
+.dnav .dback{background:none;border:none;color:var(--ia);font-size:var(--t-body);cursor:pointer;padding:0;font-family:inherit;white-space:nowrap;min-width:52px;flex:none;text-align:left}
+.dnav .dttl{font-weight:700;font-size:var(--t-head);line-height:1.3;flex:1 1 auto;text-align:center}
 .dnav .dttl:focus{outline:none} /* focused by script on a new screen; it isn't a control */
-.dnav .dttl.lg{font-size:1.6rem;text-align:left;letter-spacing:-.01em;padding-top:2px}
-.dnav .dsp{width:52px;flex:none}
-.dwrap{flex:1;padding:8px 15px 16px;display:flex;flex-direction:column;gap:12px}
-.dcard{background:var(--icard);border-radius:16px;padding:15px}
+.dnav .dttl.lg{font-size:var(--t-big);text-align:left;letter-spacing:-.01em;padding-top:2px}
+.dnav .dsp{flex:0 1000 52px} /* gives way first, so a longer title stays on one line */
+.dwrap{flex:1;padding:8px 12px 16px;display:flex;flex-direction:column;gap:12px}
+.dcard{background:var(--icard);border-radius:16px;padding:15px 13px}
 .drowh{display:flex;align-items:center;gap:13px}
 .dtile{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
-.dsub{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--imut);margin-top:4px}
+.dsub{display:flex;align-items:center;gap:6px;font-size:var(--t-note);line-height:1.4;color:var(--imut);margin-top:4px}
 .ddot{width:8px;height:8px;border-radius:50%;flex:none}
-.dstitle{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
-.dssub{font-size:.8rem;color:var(--imut);margin-top:3px;line-height:1.35}
-.dbtn{appearance:none;border:none;cursor:pointer;width:100%;min-height:52px;border-radius:15px;background:var(--ia);color:var(--ibtn);font-weight:600;font-size:1.02rem;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.dstitle{font-size:var(--t-big);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.dssub{font-size:var(--t-note);color:var(--imut);margin-top:3px;line-height:1.4}
+/* A whole paragraph, right under a section heading or under another paragraph, is something to read, not a hint */
+.dcard>:is(.dh,.dslbl,.dtxt)+.dssub,details.dcard>.dtxt~.dssub{font-size:var(--t-body);line-height:1.4}
+.dbtn{appearance:none;border:none;cursor:pointer;width:100%;min-height:52px;border-radius:15px;background:var(--ia);color:var(--ibtn);font-weight:600;font-size:var(--t-head);line-height:1.3;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:9px}
 .dbtn.soft{background:color-mix(in srgb,var(--ia) 13%,transparent);color:var(--ia)}
 .dbtn:active{opacity:.82}
-.dseclbl{font-size:1.12rem;font-weight:700;margin:4px 2px -2px}
+.dseclbl{margin:4px 2px -2px}
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .dsq{background:var(--icard);border-radius:16px;padding:13px;text-align:left;cursor:pointer;border:none;font-family:inherit;color:var(--ifg);min-height:102px;display:flex;flex-direction:column;gap:8px}
 .dsq .sr{display:flex;align-items:center;justify-content:space-between}
 .dsq .stile{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
-.dsq .snm{font-weight:600;font-size:.95rem}
-.dsq .sst{font-size:.82rem;color:var(--imut)}
+.dsq .sst{font-size:var(--t-note);color:var(--imut)}
 .dsq .sst.bad{color:var(--ired);font-weight:600}
 .dcc{background:var(--icard);border-radius:16px;padding:14px;text-align:left;cursor:pointer;border:none;font-family:inherit;color:var(--ifg);display:flex;gap:10px;align-items:center;width:100%}
-.dcc .ccode{font-family:var(--mono);font-weight:700;font-size:1rem}
-.dcc .cpl{font-size:.88rem;margin-top:5px;line-height:1.35;color:var(--ifg)}
-.dcc .curg{font-size:.76rem;font-weight:700;margin-top:7px;display:inline-flex;align-items:center;gap:5px}
-.dchev{margin-left:auto;color:var(--imut);flex:none;font-size:1.4rem;line-height:1}
-.dpill{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;margin-left:7px;vertical-align:middle}
-.dbig{font-family:var(--mono);font-weight:700;font-size:1.85rem;letter-spacing:-.01em}
-.dhl{font-size:1.06rem;font-weight:600;margin-top:5px;line-height:1.3}
-.dcap{display:inline-block;color:var(--ibtn);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;margin-top:12px}
-.dslbl{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--imut);margin:0 0 9px}
-.dln{display:flex;gap:9px;align-items:flex-start;font-size:.89rem;margin-bottom:9px;line-height:1.35}
+.dcc .ccode{font-family:var(--mono);font-weight:700;font-size:var(--t-head)}
+.dcc .cpl{font-size:var(--t-body);margin-top:5px;line-height:1.4;color:var(--ifg)}
+.dcc .curg{font-size:var(--t-note);font-weight:700;margin-top:7px;display:inline-flex;align-items:center;gap:5px}
+.dchev{margin-left:auto;color:var(--imut);flex:none;font-size:var(--t-big);line-height:1}
+.dpill{display:inline-block;font-size:var(--t-note);font-weight:700;letter-spacing:.02em;line-height:1.3;padding:1px 7px;border-radius:999px;margin-left:7px;vertical-align:middle}
+.dbig{font-family:var(--mono);font-weight:700;font-size:var(--t-big);line-height:1.25;letter-spacing:-.01em}
+.dhl{margin-top:5px}
+.dcap{display:inline-block;color:var(--ibtn);font-size:var(--t-note);font-weight:700;padding:5px 12px;border-radius:999px;margin-top:12px}
+.dslbl{color:var(--imut)}
+.dln{display:flex;gap:9px;align-items:flex-start;font-size:var(--t-body);margin-bottom:9px;line-height:1.4}
 .dln:last-child{margin-bottom:0}
 .dln .ic{width:17px;height:17px;color:var(--ia);margin-top:2px}
-.dtxt{font-size:.89rem;line-height:1.45}
-.dmeta{display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
+.dtxt{font-size:var(--t-body);line-height:1.4}
+.dmeta{display:flex;justify-content:space-between;align-items:center;gap:0 10px;font-size:var(--t-body)}
 .dmeta b{font-variant-numeric:tabular-nums}
 .dlock{border:1px solid var(--ia);border-radius:16px;padding:15px;background:color-mix(in srgb,var(--ia) 8%,transparent)}
-.dlock .lkt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}
+.dlock .lkt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:var(--t-body)}
 .dlock .lkt .ic{width:18px;height:18px;color:var(--ia)}
 .dlock .lkz{margin-top:10px;filter:blur(4px);user-select:none;pointer-events:none}
 .dlock .lkz .ic{color:var(--ia)}
-.dlock .lkn{font-size:.82rem;color:var(--ia);font-weight:600;margin-top:12px}
+.dlock .lkn{font-size:var(--t-note);color:var(--ia);font-weight:600;margin-top:12px}
 .dctr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:30px 6px}
-.dring{width:120px;height:120px;position:relative}
-.dring .pc{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:1.3rem;font-variant-numeric:tabular-nums}
-.dscan{font-size:.9rem;color:var(--imut);min-height:1.2em}
-.dvin{font-family:var(--mono);font-size:.68rem;color:var(--imut);margin-top:3px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dring{width:7.5rem;height:7.5rem;position:relative}
+:is(.dring,.dring2) svg{display:block;width:100%;height:100%}
+.dring .pc{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:var(--t-big);font-variant-numeric:tabular-nums}
+.dscan{font-size:var(--t-body);color:var(--imut);min-height:1.2em}
+.dvin{font-family:var(--mono);font-size:var(--t-note);color:var(--imut);margin-top:3px;letter-spacing:-.01em;overflow-wrap:anywhere}
 .dacts{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.dact{min-height:96px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:.92rem;line-height:1.2;text-align:center;cursor:pointer;border:none;font-family:inherit;padding:10px 8px}
+.dact{min-height:96px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:var(--t-body);line-height:1.3;text-align:center;cursor:pointer;border:none;font-family:inherit;padding:10px 8px}
 .dact .ic{width:25px;height:25px}
 .dact.fill{background:var(--ia);color:var(--ibtn)}
 .dact.ghost{background:color-mix(in srgb,var(--ia) 12%,transparent);color:var(--ia)}
 .dact:active{opacity:.82}
-.dinsp{appearance:none;cursor:pointer;width:100%;min-height:50px;border-radius:15px;background:transparent;border:1.5px solid var(--igrn);color:var(--igrn);font-weight:600;font-size:.98rem;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 12px}
+.dinsp{appearance:none;cursor:pointer;width:100%;min-height:50px;border-radius:15px;background:transparent;border:1.5px solid var(--igrn);color:var(--igrn);font-weight:600;font-size:var(--t-head);font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 12px}
 .dinsp .ic{width:21px;height:21px}
 .dinsp:active{opacity:.82}
 .dverdc{display:flex;gap:15px;align-items:flex-start}
 .dverdc .sc{text-align:center;flex:none}
-.dverdc .sc b{display:block;font-size:2.3rem;line-height:1;font-weight:700}
-.dverdc .sc span{font-size:.72rem;color:var(--imut)}
+.dverdc .sc b{display:block;font-size:var(--t-num);line-height:1;font-weight:700}
+.dverdc .sc span{font-size:var(--t-note);color:var(--imut)}
 .dseg{display:flex;gap:2px;padding:2px;border-radius:10px;background:color-mix(in srgb,var(--imut) 16%,transparent)}
-.dseg button{flex:1;appearance:none;border:none;background:none;font:inherit;font-size:.86rem;font-weight:600;padding:7px 4px;border-radius:8px;color:var(--ifg);cursor:pointer}
+.dseg button{flex:1;appearance:none;border:none;background:none;font:inherit;font-size:var(--t-body);font-weight:600;padding:7px 4px;border-radius:8px;color:var(--ifg);cursor:pointer}
 .dseg button.on{background:var(--icard);box-shadow:inset 0 0 0 1.5px var(--ia)}
-.dwalka{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
-.dwalka span{font-size:.82rem;color:var(--imut)}
+.dwalka{display:flex;justify-content:space-between;align-items:baseline;gap:0 10px;margin-top:18px}
+.dwalka span{font-size:var(--t-note);color:var(--imut);flex:none}
 .dwalk{margin-top:10px;display:flex;flex-direction:column;gap:5px}
 .dpicks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.dpick{appearance:none;border:none;font:inherit;font-size:.88rem;font-weight:600;padding:8px 10px;border-radius:999px;cursor:pointer;color:var(--ifg);background:color-mix(in srgb,var(--imut) 14%,transparent)}
+.dpick{appearance:none;border:none;font:inherit;font-size:var(--t-body);font-weight:600;padding:8px 10px;border-radius:999px;cursor:pointer;color:var(--ifg);background:color-mix(in srgb,var(--imut) 14%,transparent)}
 .dpick.on{box-shadow:inset 0 0 0 2px currentColor}
-.dinl{display:block;font-size:.86rem;font-weight:600;margin-top:12px}
+.dinl{display:block;margin-top:12px}
 .dinl + .dinp{margin-top:4px}
 .dinp + .dbtn{margin-top:12px}
-.dinp{width:100%;box-sizing:border-box;font:inherit;padding:9px 11px;margin-top:9px;border-radius:10px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg)}
-.dfnd{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--iln);font-size:.87rem;line-height:1.38}
+.dinp{width:100%;box-sizing:border-box;font:inherit;font-size:var(--t-head);padding:9px 11px;margin-top:9px;border-radius:10px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg)}
+.dfnd{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--iln);font-size:var(--t-body);line-height:1.4}
 .dfnd:last-child{border-bottom:none;padding-bottom:0}
 .dfnd .ic{width:19px;height:19px;flex:none;margin-top:1px}
-.dfnd small{display:block;color:var(--imut);font-size:.79rem;margin-top:2px}
-.dq{flex:none;width:19px;text-align:center;color:var(--imut);font-weight:700}
-.dq.dn{width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--ia) 16%,transparent);color:var(--ia);font-size:.72rem;line-height:20px}
-.dtag{display:inline-block;margin-top:5px;padding:1px 8px;border:1px solid var(--imut);border-radius:6px;font-size:.74rem;font-weight:700}
+.dfnd small{display:block;color:var(--imut);font-size:var(--t-body);line-height:1.35;margin-top:2px}
+.dln>div{min-width:0;overflow-wrap:break-word}
+.dq{flex:none;width:1.1875rem;text-align:center;color:var(--imut);font-weight:700}
+.dq.dn{width:1.25rem;height:1.25rem;border-radius:50%;background:color-mix(in srgb,var(--ia) 16%,transparent);color:var(--ia);font-size:var(--t-note);line-height:1.25rem}
+.dtag{display:inline-block;margin-top:5px;padding:1px 8px;border:1px solid var(--imut);border-radius:6px;font-size:var(--t-note);font-weight:700}
 .dtag.dear{background:var(--ifg);border-color:var(--ifg);color:var(--icard)}
-.dacthint{font-size:.74rem;color:var(--imut);line-height:1.35}
+.dacthint{font-size:var(--t-note);color:var(--imut);line-height:1.4}
 /* bottom tab bar: the app's 4 tabs */
 .dtabs{display:flex;background:var(--icard);border-top:1px solid var(--iln);padding:7px 2px 10px}
 .dtabb{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--imut);padding:2px 0}
 .dtabb .ic{width:23px;height:23px}
-.dtabb .tl{font-size:.75rem;font-weight:600;letter-spacing:0;white-space:nowrap}
+.dtabb .tl{font-size:var(--t-note);font-weight:600;letter-spacing:0;white-space:nowrap}
 .dtabb.on{color:var(--ia)}
 .dtabb.on .tl{text-decoration:underline;text-underline-offset:3px}
-.dlinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:.84rem;line-height:1.5}
+.dlinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:var(--t-body);line-height:1.4}
 .dlinks span{color:var(--imut)}
 .dlinks a,.dlinks button{appearance:none;border:none;background:none;padding:4px 0;font:inherit;font-weight:600;color:var(--ia);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* fuel & health + live data */
-.dfnum{font-family:var(--mono);font-weight:700;font-size:2.7rem;letter-spacing:-.02em;line-height:1}
-.dfu{font-size:1rem;color:var(--imut);font-weight:600}
-.dflbl{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem}
+.dfnum{font-family:var(--mono);font-weight:700;font-size:var(--t-num);letter-spacing:-.02em;line-height:1}
+.dfu{font-size:var(--t-head);color:var(--imut);font-weight:600}
+.dflbl{display:flex;align-items:center;gap:8px}
 .dflbl .ic{width:19px;height:19px;color:var(--ia)}
-.dfrt{margin-left:auto;font-size:.76rem;color:var(--imut);font-weight:600}
+.dfrt{margin-left:auto;font-size:var(--t-note);color:var(--imut);font-weight:600}
 .ddiv{height:1px;background:var(--iln);margin:12px 0}
 .dsrow{display:flex;justify-content:space-between;gap:6px}
-.dst .k{font-size:.63rem;color:var(--imut)}
-.dst .v{font-size:.9rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.dst .k{font-size:var(--t-note);line-height:1.3;color:var(--imut)}
+.dst .v{font-size:var(--t-body);font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
 .dbar{height:8px;border-radius:5px;background:var(--iln);overflow:hidden;margin:6px 0 6px}
 .dbar > i{display:block;height:100%;border-radius:5px}
-.def{display:flex;justify-content:space-between;font-size:.72rem;color:var(--imut);font-weight:600}
-.dnote{font-size:.76rem;color:var(--imut);line-height:1.4;margin-top:6px}
-.dring2{width:66px;height:66px;position:relative;flex:none}
-.dring2 .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;line-height:1}
-.dring2 .pc small{font-size:.52rem;color:var(--imut);font-weight:600;margin-top:1px}
+.def{display:flex;justify-content:space-between;font-size:var(--t-note);color:var(--imut);font-weight:600}
+.dnote{font-size:var(--t-note);color:var(--imut);line-height:1.4;margin-top:6px}
+.dring2{width:4.125rem;height:4.125rem;position:relative;flex:none}
+.dring2 .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:var(--t-head);line-height:1}
+.dring2 .pc small{font-size:var(--t-note);color:var(--imut);font-weight:600;margin-top:1px}
 .dchk{display:flex;gap:11px;align-items:flex-start;padding:11px 0}
 .dchk .ic{width:21px;height:21px;margin-top:1px;flex:none}
-.dchk .ct{font-size:.9rem;font-weight:600}
-.dchk .cd{font-size:.76rem;color:var(--imut);line-height:1.35;margin-top:2px}
-.dchk .cv{margin-left:auto;font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums;flex:none;color:var(--igrn)}
+.dchk .cd{margin-top:2px}
+.dchk .cv{margin-left:auto;font-size:var(--t-body);font-weight:700;font-variant-numeric:tabular-nums;flex:none;color:var(--igrn)}
 .dgg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dgc{background:var(--icard);border-radius:14px;padding:12px}
-.dgc .gn{font-size:.72rem;color:var(--imut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dgc .gv{font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:3px}
+.dgc .gn{font-size:var(--t-note);color:var(--imut);font-weight:600;line-height:1.3}
+.dgc .gv{font-size:var(--t-big);font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;margin-top:3px}
 .dgc svg{display:block;margin-top:7px;width:100%;height:28px}
 button.dgc{appearance:none;border:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;min-width:0}
 button.dgc:active{opacity:.82}
@@ -217,63 +235,61 @@ button.dgc:active{opacity:.82}
 .dpk .bx{width:24px;height:24px;border-radius:50%;border:2px solid var(--iln);flex:none;display:grid;place-items:center;color:var(--ibtn)}
 .dpk .bx .ic{width:14px;height:14px}
 .dpk.on .bx{background:var(--ia);border-color:var(--ia)}
-.dpk .pn{font-weight:600;font-size:.9rem}
-.dpk .pv{margin-left:auto;font-size:.82rem;color:var(--imut);font-variant-numeric:tabular-nums;flex:none}
-.dpkh{display:flex;align-items:baseline;justify-content:space-between;font-size:.8rem;color:var(--imut);margin:0 2px}
-.dbig2{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dpk .pn{font-weight:600;font-size:var(--t-body)}
+.dpk .pv{margin-left:auto;font-size:var(--t-note);color:var(--imut);font-variant-numeric:tabular-nums;flex:none}
+.dpkh{display:flex;align-items:baseline;justify-content:space-between;font-size:var(--t-note);color:var(--imut);margin:0 2px}
+.dbig2{font-size:var(--t-num);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .dgraph{display:block;width:100%;height:170px;margin-top:12px}
-.dlive{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--igrn)}
+.dlive{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-note);font-weight:700;color:var(--igrn)}
 .dlive .ld{width:8px;height:8px;border-radius:50%;background:var(--igrn);flex:none}
 button.dtool,button.dchk,button.dkvb,button.dcardb{appearance:none;border:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 button.dchk{background:none}
 button.dkvb{background:none;padding:7px 0}
 button.dcardb{background:var(--icard);display:block}
 button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{opacity:.75}
-.dchk .dchev{align-self:center;margin-left:2px;font-size:1.2rem}
+.dchk .dchev{align-self:center;margin-left:2px}
 .dchk > div{flex:1}
-.demo-screen .cd{font-size:.76rem;color:var(--imut);line-height:1.35}
-.dflbl .dchev{font-size:1.3rem}
+.demo-screen .cd{font-size:var(--t-note);color:var(--imut);line-height:1.4}
+.dflbl .dchev{font-weight:400}
 .drow2{display:flex;gap:10px}
 .drow2 > *{flex:1;min-width:0}
-.dbtn.sm{min-height:42px;font-size:.86rem;border-radius:12px;padding:0 8px}
+.dbtn.sm{min-height:42px;font-size:var(--t-body);border-radius:12px;padding:0 8px}
 .dbtn.red{background:var(--ired)}
 .dbtn.softred{background:color-mix(in srgb,var(--ired) 12%,transparent);color:var(--ired)}
-.dkv{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;padding:7px 0;border-bottom:1px solid var(--iln)}
+.dkv{display:flex;justify-content:space-between;gap:10px;font-size:var(--t-body);padding:7px 0;border-bottom:1px solid var(--iln)}
 .dkv:last-child{border-bottom:0}
 .dkv b{font-variant-numeric:tabular-nums;text-align:right}
-.dinput{width:100%;font:inherit;font-size:1.6rem;font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);font-variant-numeric:tabular-nums;box-sizing:border-box}
-.dnotebox{width:100%;font:inherit;font-size:.95rem;line-height:1.4;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);box-sizing:border-box;resize:vertical;min-height:64px;display:block;margin:6px 0 12px}
+.dinput{width:100%;font:inherit;font-size:var(--t-big);font-weight:700;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);font-variant-numeric:tabular-nums;box-sizing:border-box}
+.dnotebox{width:100%;font:inherit;font-size:var(--t-head);line-height:1.4;padding:10px 12px;border-radius:12px;border:1px solid var(--iln);background:var(--ibg);color:var(--ifg);box-sizing:border-box;resize:vertical;min-height:64px;display:block;margin:6px 0 12px}
 .dchips{display:flex;flex-wrap:wrap;gap:7px}
-.dchip{appearance:none;border:1px solid var(--iln);background:transparent;color:var(--ifg);font:inherit;font-size:.86rem;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer}
+.dchip{appearance:none;border:1px solid var(--iln);background:transparent;color:var(--ifg);font:inherit;font-size:var(--t-body);font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer}
 .dchip.on{background:var(--ia);border-color:var(--ia);color:var(--ibtn)}
-.dol{margin:0;padding-left:20px;font-size:.89rem;line-height:1.45}
+.dol{margin:0;padding-left:1.43em;font-size:var(--t-body);line-height:1.45}
 .dol li{margin-bottom:6px}
-.dbrow{display:flex;gap:10px;font-size:.84rem;line-height:1.4;padding:7px 0;border-bottom:1px solid var(--iln)}
-.dbrow b{flex:none;min-width:34px}
-.dcard details summary{cursor:pointer;font-weight:600;font-size:.92rem}
+.dbrow{display:flex;gap:10px;font-size:var(--t-body);line-height:1.4;padding:7px 0;border-bottom:1px solid var(--iln)}
+.dbrow b{flex:none;min-width:2.125rem}
 .dnotebox:focus{outline:2px solid var(--ia);outline-offset:0;border-color:transparent}
-.drec{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--ired)}
+.drec{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-note);font-weight:700;color:var(--ired)}
 .drec .ld{width:8px;height:8px;border-radius:50%;background:var(--ired);animation:dblink 1s steps(2) infinite}
 @keyframes dblink{50%{opacity:.2}}
 .dlive.paused{color:var(--imut)}
 .dlive.paused .ld{background:var(--imut)}
-.dtoast{font-size:.8rem;font-weight:600;color:var(--igrn);text-align:center;line-height:1.35}
+.dtoast{font-size:var(--t-note);font-weight:600;color:var(--igrn);text-align:center;line-height:1.4}
 .dtoast:empty{display:none}
-.dnum{width:22px;height:22px;border-radius:50%;background:var(--ia);color:var(--ibtn);font-size:.74rem;font-weight:700;display:grid;place-items:center;flex:none}
+.dnum{width:1.375rem;height:1.375rem;border-radius:50%;background:var(--ia);color:var(--ibtn);font-size:var(--t-note);font-weight:700;display:grid;place-items:center;flex:none}
 .dhud{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dhg{background:var(--icard);border-radius:16px;padding:16px 8px;text-align:center}
-.dhg .hv{font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
-.dhg .hu{font-size:.72rem;color:var(--imut);font-weight:600;margin-top:4px}
+.dhg .hv{font-size:var(--t-num);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
+.dhg .hu{font-size:var(--t-note);color:var(--imut);font-weight:600;margin-top:4px}
 .dhud.on{transform:scaleX(-1)}
 .dhud.on .dhg{background:#000;color:#00e676}
 .dhud.on .dhg .hu{color:#00e676;opacity:.8}
 .dgc.g-dial{text-align:center}
 .dgc svg.gdial{display:block;width:84%;max-width:170px;height:auto;margin:4px auto 0}
-.dgc .gdv{margin-top:-1.7em;font-size:1.05rem}
-.dgg.gsm .gv{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dgg.gsm .gbig{font-size:1.15rem}
-.dgg.gsm .gdv{font-size:.85rem}
-.dgc .gbig{font-size:1.9rem;line-height:1.1;margin-top:6px}
+.dgc .gdv{margin-top:-1.7em;font-size:var(--t-head)}
+.dgc .gbig{font-size:var(--t-num);line-height:1.1;margin-top:6px}
+.dgg.gsm .gv{font-size:var(--t-head)}
+.dgg.gsm .gdv{font-size:var(--t-body)}
 .gbar{height:8px;border-radius:4px;background:var(--iln);margin-top:9px;overflow:hidden}
 .gbar i{display:block;height:100%;border-radius:4px;transition:width .4s}
 .dsw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -281,21 +297,46 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
 .dswb span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
 .dswb.on{border-color:var(--ifg)}
 .dslider{width:100%;accent-color:var(--ia);margin-top:6px}
-.dck{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:.88rem;line-height:1.35}
+.dck{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:var(--t-body);line-height:1.4}
 .dck input{margin-top:3px;flex:none;accent-color:var(--ia)}
-.dmon{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--iln);font-size:.86rem}
+.dmon{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--iln);font-size:var(--t-body)}
 .dmon:last-child{border-bottom:0}
-.dmon .ms{margin-left:auto;font-weight:700;font-size:.78rem;text-align:right}
+.dmon .ms{margin-left:auto;font-weight:700;font-size:var(--t-note);text-align:right}
 .dtool{display:flex;gap:13px;align-items:center;background:var(--icard);border-radius:15px;padding:12px 13px}
 .dtool .tt{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none}
 .dtool .tt .ic{width:21px;height:21px}
-.dtool .tn{font-weight:700;font-size:.95rem}
-.dtool .ts{font-size:.76rem;color:var(--imut);margin-top:2px;line-height:1.3}
-.dtool .tc{margin-left:auto;color:var(--imut);font-size:1.3rem;flex:none}
+.dtool .ts{font-size:var(--t-note);color:var(--imut);margin-top:2px;line-height:1.4}
+.dtool .tc{margin-left:auto;color:var(--imut);font-size:var(--t-big);flex:none}
 /* Links in the phone that look like buttons keep the button's color after they've been opened */
 .demo-phone a.dbtn:visited{color:var(--ibtn)}
 .demo-phone a.dbtn.soft:visited,.demo-phone .dlinks a:visited{color:var(--ia)}
 .demo-phone .dlinks a,.demo-phone .dlinks a:hover{text-underline-offset:3px}
+/* Wide screens: the phone keeps its width, because the words beside it need theirs */
+@media (min-width:1040px){.demo-phone{width:332px}}
+/* The smallest phones: slimmer margins in cards and gauges; the gauge number is one size down, to stay on one line */
+@container phone (max-width:18rem){.dcard{padding-left:10px;padding-right:10px}.dcard details{padding:4px 9px}.dgc{padding:12px 8px}.dgc .gbig{font-size:var(--t-big)}}
+/* Large text set in the browser: what sits side by side in the phone goes one under the other, so nothing is cut off */
+@container phone (max-width:15rem){
+  .dnav,.dwrap,.dtabs{overflow-wrap:anywhere}
+  .dnav,.dwrap{--t-num:min(2rem,20cqi);--t-big:min(1.375rem,12cqi)} /* the two biggest stop growing when a long word would no longer fit */
+  .dnav{flex-wrap:wrap;padding:12px 10px 4px}
+  .dnav .dttl{flex-basis:100%;text-align:left}
+  .dnav .dsp{display:none}
+  .dwrap{padding:8px 10px 16px}
+  .dcard{padding:12px}
+  .dgrid,.dacts,.dhud,.dpicks,.drow2,.dgg{display:grid;grid-template-columns:minmax(0,1fr)!important}
+  .dtabs,.dseg,.dkv,.dmeta,.dwalka,.dmon,.dpk,.dpkh,.dsrow,.dflbl,.dchk .ct{flex-wrap:wrap}
+  .dtabb{flex:1 1 40%}
+  .dseg button{flex:1 1 auto}
+  .drowh,.dcardb>div:has(>.dring2),details.dcard>summary{flex-wrap:wrap}
+  .dchk .cv{flex:0 1 auto}
+  .dtabb .tl{white-space:normal}
+  .dbrow{flex-wrap:wrap;gap:0 10px}
+  .dtool{gap:7px;padding:12px 7px}
+  .dtool .tt{width:32px;height:32px}
+  .dtool .tc{font-size:var(--t-body)}
+}
+@container phone (max-width:8.5rem){.dtool{gap:4px;padding:12px 5px}.dtool .tt{width:24px;height:24px}.dtool .tt .ic{width:15px;height:15px}}
 </style>
 </head>
 <body>
@@ -832,9 +873,9 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   function start(){
     LINKED=false;ENTRY='';
     render({title:'My Car',view:'start',lg:true,body:
-      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
+      '<div class="dcard"><div class="dh">No adapter yet?</div><div class="dtxt">See a simulation of how the app works on a car like yours. It doesn’t connect to your car.</div></div>'+
       '<button class="dbtn" id="dSim">'+ic('car',20)+' Simulate my '+esc(CAR.name)+'</button>'+
-      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
+      '<div class="dcard"><div class="dh">Connect your adapter</div><div class="dtxt">Plug the adapter into the port under the dashboard, turn the key to ON, then connect. This web demo can’t reach a real adapter.</div></div>'+
       '<button class="dbtn soft" id="dBlinkStart" style="height:auto;padding:10px 14px;text-align:left">'+ic('bulb',20)+'<span>Car from before 1996 with no 16-pin plug under the dash? Read its check engine light instead</span></button>'
     });
     on('dBlinkStart',function(){blink('My Car',start);});
@@ -857,11 +898,11 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     var yes=F.filter(function(f){return f[1]==='yes';}),no=F.filter(function(f){return f[1]!=='yes';}),ready=!no.length;
     function row(f){var c=f[1]==='yes'?'var(--igrn)':f[1]==='no'?'var(--ired)':'var(--iorg)';return '<div class="dln"><span style="color:'+c+'">'+ic(f[1]==='yes'?'ok':'tri',16)+'</span><div>'+esc(f[0])+(f[2]?'<div class="dssub" style="margin:1px 0 0">'+esc(f[2])+'</div>':'')+'</div></div>';}
     return '<div class="dcard"><div class="drowh"><span style="color:'+(ready?'var(--igrn)':'var(--iorg)')+'">'+ic(ready?'ok':'circ',22)+'</span><div style="min-width:0">'+
-      '<div style="font-weight:700">Adapter check: '+(ready?'Adapter ready':'Adapter works, with some limits')+'</div><div class="dssub" style="margin:0">Demo adapter (STN2255 chip, firmware v5.10.3)</div></div></div>'+
-      '<details style="margin-top:8px"><summary style="font-weight:600;cursor:pointer">What this adapter can and can’t do on this car</summary>'+
+      '<div class="dh" style="margin:0">Adapter check: '+(ready?'Adapter ready':'Adapter works, with some limits')+'</div><div class="dssub" style="margin:0">Demo adapter (STN2255 chip, firmware v5.10.3)</div></div></div>'+
+      '<details style="margin-top:8px"><summary>What this adapter can and can’t do on this car</summary>'+
         '<div class="dssub" style="margin:6px 0">Connected to: Demo: '+esc(CAR.name)+' + Demo adapter<br>Car network: '+esc(PROTO_NAME[CAR.proto]||CAR.proto)+'<br>Battery: 14.1 V</div>'+
-        (yes.length?'<div style="font-weight:600;margin-top:6px">What it can do</div>'+yes.map(row).join(''):'')+
-        (no.length?'<div style="font-weight:600;margin-top:6px">What it can’t do, or only partly</div>'+no.map(row).join(''):'')+
+        (yes.length?'<div class="dh2" style="margin-top:6px">What it can do</div>'+yes.map(row).join(''):'')+
+        (no.length?'<div class="dh2" style="margin-top:6px">What it can’t do, or only partly</div>'+no.map(row).join(''):'')+
         '<div class="dssub" style="margin:8px 0 0">Unplug a wireless adapter when you’ve finished. Most can’t lock their Bluetooth or Wi-Fi, so anyone close to the car could connect to one that’s left plugged in.</div></details></div>';
   }
   function home(){
@@ -869,7 +910,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     render({title:'My Car',view:'home',lg:true,body:
       '<div class="dcard"><div class="drowh">'+
         '<div class="dtile" style="background:color-mix(in srgb,var(--ia) 14%,transparent);color:var(--ia)">'+ic('car',24)+'</div>'+
-        '<div style="min-width:0"><div style="font-weight:700;font-size:1.02rem">'+esc(V.make)+'</div>'+
+        '<div style="min-width:0"><div class="dh" style="margin:0">'+esc(V.make)+'</div>'+
           '<div class="dvin">VIN '+esc(V.vin)+'</div>'+
           '<div class="dsub"><span class="ddot" style="background:var(--iorg)"></span>Demo: '+esc(CAR.name)+' (simulated) • '+esc(V.volts)+'</div></div>'+
       '</div></div>'+
@@ -978,7 +1019,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
       render({title:s.name,back:'My Car',onBack:results,body:
         '<div class="dcard"><div class="drowh">'+
           '<div class="dtile" style="background:color-mix(in srgb,var(--imut) 15%,transparent);color:var(--imut)">'+ic('info',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">Not found on this '+esc(CAR.noun)+'</div><div class="dssub">'+esc(CAR.name)+' · '+esc(PNAME[CAR.proto])+'</div></div>'+
+          '<div><div class="dh" style="margin:0">Not found on this '+esc(CAR.noun)+'</div><div class="dssub">'+esc(CAR.name)+' · '+esc(PNAME[CAR.proto])+'</div></div>'+
         '</div></div>'+
         '<div class="dcard"><div class="dtxt">Cars from before about 2008 use an older diagnostic network. On a '+esc(CAR.year)+' '+esc(CAR.make)+', an OBD-II adapter can reach the engine computer. This system isn’t read here, so go by the warning lights, or have a shop scan it. The app tells you exactly what your car allows.</div></div>'
       });
@@ -988,7 +1029,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
       render({title:s.name,back:'My Car',onBack:results,body:
         '<div class="dcard"><div class="drowh">'+
           '<div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">No problems</div><div class="dssub">All modules in this system reported no stored faults.</div></div>'+
+          '<div><div class="dh" style="margin:0">No problems</div><div class="dssub">All modules in this system reported no stored faults.</div></div>'+
         '</div></div>'
       });
       return;
@@ -1209,7 +1250,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
         '<div class="dflbl">'+ic('leaf',19)+'Fuel Economy Coach<span class="dchev">›</span></div>'+
         '<div style="display:flex;align-items:center;gap:15px;margin-top:12px">'+
           '<div class="dring2"><svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" fill="none" stroke="color-mix(in srgb,var(--igrn) 18%,transparent)" stroke-width="7"/><circle cx="33" cy="33" r="28" fill="none" stroke="var(--igrn)" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="24.6" transform="rotate(-90 33 33)"/></svg><div class="pc">86<small>eco</small></div></div>'+
-          '<div style="min-width:0"><div style="font-weight:600;font-size:.92rem;color:var(--igrn);display:flex;gap:7px;align-items:center">'+ic('leaf',16)+'Nice and steady — easy on fuel.</div>'+
+          '<div style="min-width:0"><div class="dh2" style="color:var(--igrn);display:flex;gap:7px;align-items:center">'+ic('leaf',16)+'Nice and steady — easy on fuel.</div>'+
           '<div class="cd" style="margin-top:5px">Smooth starts and stops. Tap for 5 ways to win back a few more mpg.</div></div>'+
         '</div>'+
         '<div class="ddiv"></div>'+
@@ -1217,7 +1258,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
       '</button>'+
       '<div class="dcard">'+
         '<div class="dflbl">'+ic('steth',19)+'Running Condition<span class="dfrt" style="color:'+cd.col+'">'+cd.score+'/100</span></div>'+
-        '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:'+cd.col+'">'+ic(cd.icon,26)+'</span><div><div style="font-weight:700;font-size:1.05rem">'+cd.label+'</div><div class="cd">'+esc(cd.sub)+' · matches your codes</div></div></div>'+
+        '<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><span style="color:'+cd.col+'">'+ic(cd.icon,26)+'</span><div><div class="dh" style="margin:0">'+cd.label+'</div><div class="cd">'+esc(cd.sub)+' · matches your codes</div></div></div>'+
         '<div class="ddiv"></div>'+checks+
       '</div>'+
       '<div class="dacthint" style="margin-top:2px">Mileage and range are estimated from the engine’s own sensors. Tap any item above for what it means and what to do.</div>',
@@ -1235,7 +1276,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     var steps=c.s.map(function(x){return '<div class="dln">'+ic('arrow',17)+'<div>'+esc(x)+'</div></div>';}).join('');
     render({title:c.t,back:'Fuel & Health',onBack:fuel,body:
       '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,'+col+' 15%,transparent);color:'+col+'">'+ic(c.icon,24)+'</div>'+
-        '<div style="min-width:0"><div style="font-weight:700;font-size:1.2rem;color:'+col+'">'+esc(c.v)+'</div><div class="dssub">'+esc(c.urg)+'</div></div></div></div>'+
+        '<div style="min-width:0"><div class="dstitle" style="color:'+col+'">'+esc(c.v)+'</div><div class="dssub">'+esc(c.urg)+'</div></div></div></div>'+
       '<div class="dcard"><div class="dslbl">What it means</div><div class="dtxt">'+esc(c.m)+'</div></div>'+
       '<div class="dcard"><div class="dslbl">What to do</div>'+steps+'</div>'+
       (c.mech?'<div class="dcard"><div class="dslbl">Tell your mechanic</div><div class="dtxt">'+esc(c.mech)+'</div></div>':'')+
@@ -1251,7 +1292,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     {i:'circ',t:'Check the tire pressure',d:'Under-inflated tires cost up to 3% in mpg. Use the pressure on the driver’s door sticker, not the tire.'}
   ];
   function coach(){
-    var rows=TIPS.map(function(t){return '<div class="dcard"><div class="dflbl" style="font-size:.95rem">'+ic(t.i,19)+esc(t.t)+'</div><div class="dtxt" style="margin-top:7px;color:var(--imut)">'+esc(t.d)+'</div></div>';}).join('');
+    var rows=TIPS.map(function(t){return '<div class="dcard"><div class="dflbl">'+ic(t.i,19)+esc(t.t)+'</div><div class="dtxt" style="margin-top:7px;color:var(--imut)">'+esc(t.d)+'</div></div>';}).join('');
     render({title:'Fuel Economy Coach',back:'Fuel & Health',onBack:fuel,body:
       '<div class="dcard"><div class="dmeta"><span>Eco score this trip</span><b style="color:var(--igrn)">86 / 100</b></div></div>'+
       '<div class="dseclbl">Tips for this '+esc(CAR.noun)+'</div>'+rows
@@ -1321,7 +1362,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     say(v.t+'.');
     render({title:'Code Reset Check',back:'My Car',onBack:home,body:
       '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,'+LV[v.lv].col+' 15%,transparent);color:'+LV[v.lv].col+'">'+ic(LV[v.lv].icon,24)+'</div>'+
-        '<div><div style="font-weight:700;font-size:1.05rem">'+esc(v.t)+'</div><div class="dssub">'+esc(v.d)+'</div></div></div></div>'+
+        '<div><div class="dh" style="margin:0">'+esc(v.t)+'</div><div class="dssub">'+esc(v.d)+'</div></div></div></div>'+
       '<div class="dcard"><div class="dslbl">What the car remembers</div>'+f.map(function(x){return inspRow(x[0],x[1]);}).join('')+'</div>'+
       (allPerm().length?'<div class="dcard"><div class="dtxt">'+esc(permNote(allPerm()))+'</div></div>':'')+
       (CLEARED?'':'<div class="dcard"><div class="dtxt">When someone clears codes to hide a problem (for example before selling a car), '+(CAR.pid[0x31]?'these counters go back to zero and the self-checks start over. Here they haven’t.':'the self-checks start over, and finishing them again takes days of driving.')+'</div></div>')+
@@ -1345,14 +1386,14 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   function regrade(){keepTyped();INSP=inspect();inspectView();}
   function pill(attr,id,a,label,on,col){return '<button class="dpick'+(on?' on':'')+'" '+attr+'="'+id+'" data-a="'+a+'" aria-pressed="'+!!on+'" style="'+(on?'color:'+col+';background:color-mix(in srgb,'+col+' 18%,transparent)':'')+'">'+label+'</button>';}
   function ownCard(r){
-    var h='<div class="dcard"><div style="font-weight:700">Your own walk-through</div><div class="dssub" style="margin:4px 0 0">A walk-through of what a scan can’t see, in the order you would walk around the car. Mark each check OK or Problem; a problem goes on the report with '+(IST.sell?'the question a buyer is likely to ask':'a question for the seller')+'. Tap again to clear it.</div>';
+    var h='<div class="dcard"><div class="dh">Your own walk-through</div><div class="dssub" style="margin:0">A walk-through of what a scan can’t see, in the order you would walk around the car. Mark each check OK or Problem; a problem goes on the report with '+(IST.sell?'the question a buyer is likely to ask':'a question for the seller')+'. Tap again to clear it.</div>';
     WALK.areas.forEach(function(a){
       var items=walkItems().filter(function(c){return c[1]===a[0];});if(!items.length)return;
       var held=!r.hold?'':a[0]==='drive'?r.hold:a[0]==='start'?ISTARTHELD:'';
       var done=items.filter(function(c){return IST.checks[c[0]];}).length;
       h+='<div class="dwalka"><b>'+esc(a[1])+'</b><span>'+done+' of '+items.length+'</span></div>'+(held&&a[0]==='drive'?'':'<div class="dssub" style="margin:0">'+esc(a[2])+'</div>')+(held?'<div class="dtxt" style="color:'+LV.serious.col+';font-weight:700">'+esc(held)+'</div>':'');
       items.forEach(function(c){var v=IST.checks[c[0]];
-        h+='<div class="dwalk"><div style="font-weight:600">'+esc(c[2])+'</div><div class="dtxt">'+esc(c[3])+'</div>'+
+        h+='<div class="dwalk"><div class="dh2">'+esc(c[2])+'</div><div class="dtxt">'+esc(c[3])+'</div>'+
           '<div class="dpicks" role="group" aria-label="'+esc(c[2])+'">'+pill('data-walk',c[0],'ok','✓ OK',v==='ok',IST.sell?'var(--ia)':'var(--igrn)')+pill('data-walk',c[0],'problem','✕ Problem',v==='problem',IST.sell?'var(--ia)':'var(--ired)')+'</div>'+
           (v==='problem'&&!IST.sell?'<div class="dtxt" style="color:'+LV[c[4]].col+'">'+esc(c[6])+'</div>':'')+'</div>';});
     });
@@ -1360,13 +1401,13 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     return h+(l.length?'<div style="margin-top:10px">'+l.map(function(f){return inspRow(f.lv,f.t,f.d);}).join('')+'</div>':'')+'</div>';
   }
   function histCard(){
-    var h='<div class="dcard"><div style="font-weight:700">Vehicle history report</div><div class="dtxt" style="margin-top:4px">'+
+    var h='<div class="dcard"><div class="dh">Vehicle history report</div><div class="dtxt">'+
       (IST.sell?'Have a Carfax or other history report for your car? Mark what it says. It goes on the report as your own notes, for buyers to see.'
         :'Have a Carfax or other history report for this car? Mark what it says. It is checked against the scan (a rolled-back odometer, a crash the report missed) and counted in the score.')+'</div>'+
       '<div class="dssub" style="margin:4px 0 8px">The app can’t read the report itself, so it uses what you mark here. Nothing you mark is sent anywhere.</div>'+
       seg('dHSrc',WALK.sources.map(function(x){return [x,x==='Another report'?'Other':x];}),IST.src);
     WALK.hist.forEach(function(i){var v=IST.hist[i[0]];
-      h+='<div class="dwalk"><div style="font-weight:600">'+esc(i[1])+'</div><div class="dpicks" role="group" aria-label="'+esc(i[1])+'">'+pill('data-hist',i[0],'1','On the report',v===true,'var(--ia)')+pill('data-hist',i[0],'0','Not on it',v===false,'var(--ia)')+'</div></div>';});
+      h+='<div class="dwalk"><div class="dh2">'+esc(i[1])+'</div><div class="dpicks" role="group" aria-label="'+esc(i[1])+'">'+pill('data-hist',i[0],'1','On the report',v===true,'var(--ia)')+pill('data-hist',i[0],'0','Not on it',v===false,'var(--ia)')+'</div></div>';});
     h+='<label class="dinl" for="dHOwn">Number of owners on the report</label><input class="dinp" id="dHOwn" inputmode="numeric" value="'+esc(IST.owners)+'">'+
       '<label class="dinl" for="dHMi">Last mileage on the report</label><input class="dinp" id="dHMi" inputmode="decimal" value="'+esc(IST.miles)+'">'+
       '<button class="dbtn soft sm" id="dHUpd">Update the report</button>';
@@ -1814,7 +1855,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     render({title:iname(),back:back,onBack:onBack,body:
       seg('dMode',[['buy','I’m buying'],['sell','I’m selling']],IST.sell?'sell':'buy')+
       '<div class="dcard"><div class="drowh" style="margin-bottom:11px"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('shield',24)+'</div>'+
-        '<div style="font-weight:700;font-size:1.02rem">'+(IST.sell?'Show buyers what your car’s computers report':'Check a used car before you buy')+'</div></div>'+
+        '<div class="dh" style="margin:0">'+(IST.sell?'Show buyers what your car’s computers report':'Check a used car before you buy')+'</div></div>'+
         ['Compares the mileage stored in the car’s computers','Spots trouble codes that were cleared recently to hide a problem','Checks the VIN stored in each computer',
          'Finds past airbag, crash and transmission faults, and failing self-tests','Checks fuel trims, misfires by cylinder, and the battery and charging system',
          'Looks for a tuned or replaced engine computer: software versions, engine starts counted, and a missing catalytic converter self-check',
@@ -1963,11 +2004,11 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
       '<div class="dacthint">'+esc(NOCODE)+' <a href="faq.html#check-report">How the code works</a></div>'+
       '<div class="dtoast" id="dInspMsg"></div>';
   }
-  function driveCard(r){return '<div class="dcard"><div class="drowh" style="margin-bottom:6px"><span style="color:var(--ia)">'+ic('car',20)+'</span><div style="font-weight:700">'+esc(r.hold?ITDTHELD:ITDT)+'</div></div>'+
+  function driveCard(r){return '<div class="dcard"><div class="drowh" style="margin-bottom:6px"><span style="color:var(--ia)">'+ic('car',20)+'</span><div class="dh" style="margin:0">'+esc(r.hold?ITDTHELD:ITDT)+'</div></div>'+
     (r.hold?'<div class="dtxt" style="color:'+LV.serious.col+';font-weight:700;margin-bottom:6px">'+esc(r.hold)+'</div>':'')+'<div class="dtxt">'+esc(r.hold?ITDHELD:ITD)+'</div></div>';}
   function cantSee(){
     return '<div class="dcard"><div class="dslbl">What this check can’t see</div><div class="dssub" style="margin:0">'+esc(ILIMITS)+'<br><br>'+esc(IWHAT)+(IST.sell?'<br><br>'+esc(ISELLNOTE):'')+'</div>'+
-        (CAR.hasVin?'<div style="font-weight:700;margin-top:12px">'+IHIST+'</div><div class="dtxt">'+esc(IHISTWHY)+'</div>'+
+        (CAR.hasVin?'<div class="dh2" style="margin-top:12px">'+IHIST+'</div><div class="dtxt">'+esc(IHISTWHY)+'</div>'+
         '<a class="dbtn soft sm" href="'+carfax()+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none;margin-top:8px">Get a Carfax report</a>'+
         '<div class="dacthint" style="margin-top:6px">Opens Carfax’s order page with this VIN filled in, so the VIN goes to Carfax. Carfax charges for its reports. Bell’s OBD isn’t affiliated with Carfax and earns nothing from this. This is a made-up VIN for the demo, so Carfax may not find it, or may find a different car.</div>':'')+
         '<div class="dssub" style="margin:10px 0 0">'+SREAD+': '+esc(readKinds().join('; '))+'</div>'+
@@ -1977,7 +2018,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   function factRow(i){return '<div class="dfnd"><div>'+esc(i.t)+(i.l||[]).map(function(x){return '<small>'+esc(x)+'</small>';}).join('')+'</div></div>';}
   function sellerBody(r){
     return '<div class="dcard"><div class="dssub" style="margin:0 0 2px">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div>'+
-        '<div style="font-weight:700;line-height:1.4">'+esc(sellerFacts(r))+'</div><div class="dtxt" style="margin-top:8px">'+esc(sellerAbout())+'</div>'+
+        '<div class="dh" style="margin:0">'+esc(sellerFacts(r))+'</div><div class="dtxt" style="margin-top:8px">'+esc(sellerAbout())+'</div>'+
         '<div class="dssub" style="margin:6px 0 0">'+esc(sellerCover(r))+'</div></div>'+
       siteLinks()+inspActions()+
       '<div class="dacthint">In the Android and Windows apps, this screen also has your own “Ready to list?” checklist and a lot list. They never go on the report.</div>'+
@@ -1987,7 +2028,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   // One list of page one: its heading with the full count, and every item, each list with its own mark.
   function frontCard(s){
     var MARK={settle:'<span>'+ic('tri',19)+'</span>',wait:'<span style="color:var(--imut)">'+ic('circ',19)+'</span>',no:'<b class="dq" aria-hidden="true">?</b>'};
-    return '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">'+esc(s.t)+'</div>'+(s.note?'<div class="dssub" style="margin:0 0 4px">'+esc(s.note)+'</div>':'')+
+    return '<div class="dcard"><div class="dh">'+esc(s.t)+'</div>'+(s.note?'<div class="dssub" style="margin:0 0 4px">'+esc(s.note)+'</div>':'')+
       s.i.map(function(i,n){return '<div class="dfnd">'+(MARK[s.b]||'<b class="dq dn" aria-hidden="true">'+(n+1)+'</b>')+'<div>'+(s.b==='settle'||s.b==='wait'?'<b>'+esc(i.t)+'</b>':esc(i.t))+
         (i.l||[]).map(function(x){return '<small>'+esc(x)+'</small>';}).join('')+(i.tag?'<span class="dtag'+(i.costly?' dear':'')+'">'+esc(i.tag)+'</span>':'')+'</div></div>';}).join('')+'</div>';
   }
@@ -1995,7 +2036,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   var MATH=false;
   function mathCard(r){
     var m=scoreMath(r),p=function(t){return '<div class="dssub" style="margin:8px 0 0">'+esc(t)+'</div>';};
-    return '<details class="dcard" id="dMath"'+(MATH?' open':'')+'><summary style="font-weight:700;cursor:pointer">'+esc(scoreTitle(r))+'</summary>'+
+    return '<details class="dcard" id="dMath"'+(MATH?' open':'')+'><summary>'+esc(scoreTitle(r))+'</summary>'+
       '<div class="dtxt" style="margin-top:8px">'+esc(r.title+'. '+verdictSummary(r))+'</div>'+
       (r.hasScore?'<div class="dtxt" style="margin-top:8px">'+m.map(function(l,i){return i&&i<m.length-1?esc(l):'<b>'+esc(l)+'</b>';}).join('<br>')+'</div>':'')+
       '<div class="dtxt" style="margin-top:8px">'+esc(verdictReason(r))+'</div>'+
@@ -2011,9 +2052,9 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
         (s[0]==='software'?'<div class="dtxt" style="margin-top:8px">'+esc(ISOFT[0])+'</div><div class="dssub" style="margin:6px 0 0">'+esc(ISOFT[1])+'</div>':s[0]==='recalls'?RECALLBTN:'')+'</div>';
     }).join('');
     return '<div class="dcard" style="border:1.5px solid '+col+'">'+
-        '<div style="font-weight:700">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div><div class="dssub" style="margin:2px 0 6px">'+esc(IANSWER)+'</div>'+
-        '<div style="font-weight:700;font-size:1.12rem;line-height:1.35">'+esc(answer(r))+'</div><div class="dtxt" style="margin-top:8px">'+esc(answerWhy(r))+'</div>'+
-        '<div style="border-top:1px solid var(--iln);margin:10px 0 8px"></div><div style="font-weight:600;font-size:.92rem;line-height:1.4">'+esc(resultLine(r))+'</div>'+
+        '<div class="dh2">'+esc(CAR.name)+' (demo '+esc(CAR.noun)+')</div><div class="dssub" style="margin:2px 0 6px">'+esc(IANSWER)+'</div>'+
+        '<div class="dstitle">'+esc(answer(r))+'</div><div class="dtxt" style="margin-top:8px">'+esc(answerWhy(r))+'</div>'+
+        '<div style="border-top:1px solid var(--iln);margin:10px 0 8px"></div><div class="dh2">'+esc(resultLine(r))+'</div>'+
         '<div class="dssub" style="margin:4px 0 0">Trouble codes: '+esc(r.codes)+'</div></div>'+
       siteLinks()+front(r).map(frontCard).join('')+inspActions()+driveCard(r)+mathCard(r)+
       (qs.length?'<div class="dcard"><div class="dslbl">Questions to ask the seller</div>'+qs.map(function(f){return inspRow(f.lv,f.ask);}).join('')+'</div>':'')+
@@ -2037,7 +2078,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
         on('dInspAgain',runInspection);
         on('dInspTxt',function(){if(saveFile(iname()+' (demo).txt',inspText(),'text/plain'))document.getElementById('dInspMsg').textContent='Saved “'+iname()+' (demo).txt”.';});
         on('dInspPdf',function(){
-          var html='<!doctype html><meta charset="utf-8"><title>'+esc(iname())+' (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(inspText()+'\n'+NOCODE)+'<script>print()<\/script>';
+          var html='<!doctype html><meta charset="utf-8"><title>'+esc(iname())+' (demo)</title><style>body{font:.9375rem/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(inspText()+'\n'+NOCODE)+'<script>print()<\/script>';
           var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
           var w=window.open(u,'_blank');if(!w)location.href=u;
           document.getElementById('dInspMsg').textContent='Choose “Save as PDF” in the print window. In the app, the PDF is made for you.';
@@ -2082,7 +2123,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     'I have read the disclaimer and do this at my own risk.'];
   function clearCodes(){
     render({title:'Clear Codes',back:'My Car',onBack:results,body:
-      '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',32)+'</div><div><div style="font-weight:700;font-size:1.05rem">Clear Codes in Every System?</div><div class="dssub">This erases trouble codes in the engine and every module the app found, including ABS and airbags.</div></div></div></div>'+
+      '<div class="dcard"><div class="drowh"><div style="color:var(--ired)">'+ic('tri',32)+'</div><div><div class="dh" style="margin:0">Clear Codes in Every System?</div><div class="dssub">This erases trouble codes in the engine and every module the app found, including ABS and airbags.</div></div></div></div>'+
       '<div class="dcard"><div class="dslbl">Tick every box to continue:</div>'+SAFE_ALL.map(function(t){return '<label class="dln" style="cursor:pointer"><input type="checkbox" class="dsafe" style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ia)"><div>'+esc(t)+'</div></label>';}).join('')+'</div>'+
       '<button class="dbtn red" id="dClearGo" disabled style="opacity:.45">Clear All Codes</button>'+
       '<div class="dacthint" id="dClearLeft">'+SAFE_ALL.length+' boxes left to tick</div>'+
@@ -2416,9 +2457,9 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     render({title:'Bidirectional Tests',back:'Tools',onBack:function(){stopBidi();tools();},body:
       '<div class="dcard"><div class="dtxt">Switch a part on for a few seconds to see if it works: a fan, a pump, a light. A test only starts with the wheels stopped, ends at its time limit, and always hands control back to the car.</div>'+
         '<div class="dmeta" style="margin-top:9px"><span>Module tests</span><b>'+(can?'Yes (CAN car)':'No: needs a CAN car (most from 2008 on)')+'</b></div></div>'+
-      (run?'<div class="dcard" style="border:2px solid var(--iorg)"><div style="font-weight:700">'+esc(BIDI_TEST.name)+'</div><div id="dBdLeft" style="font-size:1.25rem;font-weight:700;margin:6px 0 10px;font-variant-numeric:tabular-nums">On for '+run.left+' more second'+(run.left===1?'':'s')+'</div>'+
+      (run?'<div class="dcard" style="border:2px solid var(--iorg)"><div class="dh" style="margin:0">'+esc(BIDI_TEST.name)+'</div><div class="dstitle" id="dBdLeft" style="margin:6px 0 10px;font-variant-numeric:tabular-nums">On for '+run.left+' more second'+(run.left===1?'':'s')+'</div>'+
         '<button class="dbtn red" id="dBdStop">Stop Now</button></div>':'')+
-      '<div class="dcard"><div class="dslbl">Standard test (any carmaker can offer it)</div><div style="font-weight:700;margin-top:4px">EVAP leak test</div><div class="dtxt">The engine computer seals the fuel vapor system so it can be checked for leaks. Few cars support it; the app asks first.</div></div>'+
+      '<div class="dcard"><div class="dslbl">Standard test (any carmaker can offer it)</div><div class="dh2">EVAP leak test</div><div class="dtxt">The engine computer seals the fuel vapor system so it can be checked for leaks. Few cars support it; the app asks first.</div></div>'+
       '<div class="dcard"><div class="dslbl">Which modules have tests</div>'+
         (!LINKED?'<div class="dtxt">Scan the car first, from the My Car tab.</div>':
           (can?'<button class="dbtn soft sm" id="dBdCheck">'+(BIDI.checked?'Check again':'Check modules')+'</button>'+mods:'<div class="dtxt">Not checked: this car isn’t on CAN.</div>'))+
@@ -2534,10 +2575,10 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   }
   function blinkResult(m,r){
     var status=!r.known?'Not found':(r.fault?uLabel[r.u]:'Not a fault'),col=!r.known?'var(--imut)':(r.fault?uColor[r.u]:'var(--igrn)');
-    function part(t,l){return l&&l.length?'<div class="dslbl" style="margin:12px 0 5px">'+esc(t)+'</div><div class="dtxt">'+l.map(function(x){return '• '+esc(x);}).join('<br>')+'</div>':'';}
-    return '<div class="dcard"><div class="dmeta"><b>'+esc(m.name+' '+r.code)+'</b><b style="color:'+col+'">'+esc(status)+'</b></div>'+
+    function part(t,l){return l&&l.length?'<div class="dslbl dh2" style="margin:12px 0 3px">'+esc(t)+'</div><div class="dtxt">'+l.map(function(x){return '• '+esc(x);}).join('<br>')+'</div>':'';}
+    return '<div class="dcard"><div class="dmeta dh" style="margin:0"><b>'+esc(m.name+' '+r.code)+'</b><b style="color:'+col+'">'+esc(status)+'</b></div>'+
       (r.meaning?'<div class="dssub">'+esc(r.meaning)+'</div>':'')+
-      '<div class="dtxt" style="font-weight:600;margin-top:9px">'+esc(r.h)+'</div>'+
+      '<div class="dh2" style="margin-top:9px">'+esc(r.h)+'</div>'+
       part('What it affects',r.a)+part(r.fault?'Can I drive?':'What to do',[r.d])+(r.fault?'<div class="dssub" style="margin:4px 0 0">'+esc(DRIVE_NOTE)+'</div>':'')+(r.fault&&r.l?part('Most likely cause',[r.l]):'')+part(r.fault?'Usual fixes':'Next',r.f)+'</div>';
   }
   function blink(back,onBack){
@@ -2705,7 +2746,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
         wireReportCodes({label:'Share',fn:shareReport});
         on('dTxt',function(){if(saveFile('Bells OBD Report (demo).txt',reportText(),'text/plain'))document.getElementById('dShareMsg').textContent='Saved “Bells OBD Report (demo).txt”.';});
         on('dPrint',function(){
-          var html='<!doctype html><meta charset="utf-8"><title>Bell’s OBD Report (demo)</title><style>body{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(reportText()+'\n'+NOCODE)+'<script>print()<\/script>';
+          var html='<!doctype html><meta charset="utf-8"><title>Bell’s OBD Report (demo)</title><style>body{font:.9375rem/1.5 -apple-system,Segoe UI,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;white-space:pre-wrap}</style><body>'+esc(reportText()+'\n'+NOCODE)+'<script>print()<\/script>';
           var u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
           var w=window.open(u,'_blank');if(!w)location.href=u;
         });
@@ -2750,7 +2791,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     if(!f||SYS[0].codes.indexOf(f.code)<0){
       render({title:'Freeze Frame',back:'Tools',onBack:tools,body:
         '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-        '<div><div style="font-weight:700;font-size:1.05rem">No freeze frame saved</div><div class="dssub">The engine computer saves one only when it sets a code.</div></div></div></div>'+
+        '<div><div class="dh" style="margin:0">No freeze frame saved</div><div class="dssub">The engine computer saves one only when it sets a code.</div></div></div></div>'+
         '<div class="dcard"><div class="dtxt">When a code is set, the engine computer records a snapshot of its sensors (speed, temperature, fuel trims and more) so you can see what the car was doing at that moment.</div></div>'});
       return;
     }
@@ -2763,10 +2804,10 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   var BATT=null,CRANK=null;
   function battery(){
     render({title:'Battery Test',back:'Tools',onBack:tools,body:
-      (BATT?'<div class="dcard" style="text-align:center;padding:22px 16px"><div style="font-size:3rem;font-weight:700;color:var(--igrn)">14.1 V</div><div style="font-weight:700;font-size:1.15rem">Charging system OK</div><div class="dssub">Engine running</div><div class="dssub">With the engine running, 13.5–14.8 V means the alternator is charging normally.</div></div>':'')+
-      '<div class="dcard"><div style="font-weight:700;margin-bottom:6px">How to test</div><div class="dtxt">1. Engine OFF (ideally after the car has sat for an hour): tests the battery.<br>2. Start the engine and test again: checks the alternator is charging.</div><div class="dssub" style="margin:6px 0 0">Reading is taken at the OBD port, so it can be about 0.1–0.2 V lower than at the battery.</div></div>'+
+      (BATT?'<div class="dcard" style="text-align:center;padding:22px 16px"><div class="dbig2" style="color:var(--igrn)">14.1 V</div><div class="dh" style="margin:0">Charging system OK</div><div class="dssub">Engine running</div><div class="dssub">With the engine running, 13.5–14.8 V means the alternator is charging normally.</div></div>':'')+
+      '<div class="dcard"><div class="dh">How to test</div><div class="dtxt">1. Engine OFF (ideally after the car has sat for an hour): tests the battery.<br>2. Start the engine and test again: checks the alternator is charging.</div><div class="dssub" style="margin:6px 0 0">Reading is taken at the OBD port, so it can be about 0.1–0.2 V lower than at the battery.</div></div>'+
       '<button class="dbtn" id="dBatGo">Test Now</button>'+
-      '<div class="dcard"><div style="font-weight:700;margin-bottom:6px">Cranking Test</div><div class="dtxt">With the engine OFF, tap Start Cranking Test, then start the engine within 15 seconds. The app watches how far the voltage drops while the starter turns.</div>'+
+      '<div class="dcard"><div class="dh">Cranking Test</div><div class="dtxt">With the engine OFF, tap Start Cranking Test, then start the engine within 15 seconds. The app watches how far the voltage drops while the starter turns.</div>'+
         (CRANK?'<div class="dln" style="margin-top:10px"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div><b style="color:var(--igrn)">Cranking: battery strong</b><div class="dssub" style="margin:2px 0">Before: 12.6 V   Lowest while starting: 10.4 V   Running: 14.1 V</div><div class="dssub" style="margin:0">The voltage only dipped to 10.4 V while starting. A healthy battery stays above 10 V.</div></div></div>':'')+'</div>'+
       '<button class="dbtn soft" id="dCrankGo">'+(CRANK?'Test Again':'Start Cranking Test')+'</button>'+
       '<div class="dacthint">Readings are taken about 10 times a second at the OBD port, so the true lowest point can be a little lower.</div>',
@@ -2799,7 +2840,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   function capab(done){
     var can=CAR.proto==='can'&&!CAR.diesel;
     toolScreen('What Can This Car Do?',
-      '<div class="dcard"><div style="font-weight:700;margin-bottom:4px">What can this car do?</div><div class="dtxt">Asks every system the app found what standard diagnostics it supports, using only read-only requests. It never sends a reset, write or test command, so it can’t change anything.</div></div>'+
+      '<div class="dcard"><div class="dh">What can this car do?</div><div class="dtxt">Asks every system the app found what standard diagnostics it supports, using only read-only requests. It never sends a reset, write or test command, so it can’t change anything.</div></div>'+
       (done?'<div class="dcard"><div class="dslbl">Tests you can run now</div>'+
           (can?'<div class="dfnd"><span style="color:var(--igrn)">'+ic('ok',18)+'</span><div>Run EVAP leak test (seal the vent)<small>Ignition ON, engine OFF, fuel tank between 1/4 and 3/4 full. Turning the ignition off opens the vent again.</small></div></div>'
             :'<div class="dtxt">No runnable standard test on this car beyond what’s above. The fuel-vapor (EVAP) leak test is the only standard test that works the same on every make, and this car doesn’t offer it.</div>')+
@@ -2829,9 +2870,9 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
     var head=f?f+' test'+(f===1?'':'s')+' failed':cl?cl+' test'+(cl===1?' is':'s are')+' close to failing':'All '+all.length+' self-tests passed';
     var LBL={pass:['Passed','var(--igrn)'],close:['Close to the limit','var(--iorg)'],fail:['Failed','var(--ired)']},ord={pass:0,close:1,fail:2};
     toolScreen('Emissions Self-Tests',
-      '<div class="dcard"><div style="font-weight:700">'+esc(head)+'</div><div class="dssub" style="margin:2px 0 0">'+all.length+' tests • '+f+' failed • '+cl+' close to the limit</div></div>'+
+      '<div class="dcard"><div class="dh">'+esc(head)+'</div><div class="dssub" style="margin:0">'+all.length+' tests • '+f+' failed • '+cl+' close to the limit</div></div>'+
       G.map(function(g){var w=g[1].reduce(function(a,t){return ord[t[3]]>ord[a]?t[3]:a;},'pass'),k=g[1].filter(function(t){return t[3]===w;}).length;
-        return '<details class="dcard"><summary style="cursor:pointer"><b>'+esc(g[0])+'</b><span class="dssub" style="display:block;margin:0;color:'+(w==='pass'?'':LBL[w][1])+'">'+(w==='pass'?'All '+g[1].length+' passed':k+' '+LBL[w][0].toLowerCase())+'</span></summary>'+
+        return '<details class="dcard"><summary><b>'+esc(g[0])+'</b><span class="dssub" style="display:block;margin:0;color:'+(w==='pass'?'':LBL[w][1])+'">'+(w==='pass'?'All '+g[1].length+' passed':k+' '+LBL[w][0].toLowerCase())+'</span></summary>'+
           '<div class="dtxt" style="margin:6px 0">'+esc(M06X[g[0]]||'')+'</div>'+
           g[1].map(function(t){return '<div class="dfnd"><span style="color:'+LBL[t[3]][1]+'">'+ic(t[3]==='pass'?'ok':'tri',17)+'</span><div>'+esc(t[0])+' · '+esc(t[4])+(t[2]==='no limit'?'<small>Counted: '+esc(t[1])+' (no pass/fail limit for this)'+(t[3]==='close'?' · Worth watching':'')+'</small>':'<small>Result: '+esc(t[1])+'  •  Allowed: '+esc(t[2])+' · '+LBL[t[3]][0]+'</small>')+'</div></div>';}).join('')+'</details>';}).join('')+
       '<div class="dacthint">Your car keeps testing its own emissions parts while you drive. These results can show a part getting weak before the check engine light comes on. Results come from the last time each test ran.</div>');
@@ -2854,9 +2895,9 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
   }
   function resetLog(){
     toolScreen('Code Reset Log',
-      (RLOG.length?RLOG.map(function(r){return '<div class="dcard"><div style="font-weight:600">'+esc(r.t.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}))+' • '+esc(CAR.name)+' <span class="dpill" style="background:color-mix(in srgb,var(--iorg) 16%,transparent);color:var(--iorg)">DEMO</span></div>'+
+      (RLOG.length?RLOG.map(function(r){return '<div class="dcard"><div class="dh" style="margin:0">'+esc(r.t.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}))+' • '+esc(CAR.name)+' <span class="dpill" style="background:color-mix(in srgb,var(--iorg) 16%,transparent);color:var(--iorg)">DEMO</span></div>'+
           '<div class="dssub" style="margin:4px 0 0">'+esc(r.codes.length?r.codes.join(', '):'No codes')+'</div></div>';}).join('')
-        :'<div class="dcard"><div style="font-weight:700">No resets yet</div><div class="dtxt" style="margin-top:4px">Every time you clear codes, the date, time and codes are saved here. If someone else clears them, the app notices on your next scan and adds it here too.</div></div>')+
+        :'<div class="dcard"><div class="dh">No resets yet</div><div class="dtxt">Every time you clear codes, the date, time and codes are saved here. If someone else clears them, the app notices on your next scan and adds it here too.</div></div>')+
       '<div class="dacthint">Saved only on your device. Never sent anywhere.</div>');
   }
   function perfTimer(step){
@@ -2866,7 +2907,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
           .map(function(t){return '<div class="dln">'+ic('ok',17)+'<div>'+esc(t)+'</div></div>';}).join('')+
         '<div class="dssub" style="margin:6px 0 0">The timer starts and stops by itself. Nobody needs to touch the phone while the car is moving.</div></div>'+
         '<button class="dbtn" id="dPfGo">I Understand, Start</button><button class="dbtn soft" id="dPfNo">Cancel</button>';
-    else if(step==='ready')body='<div class="dcard" style="text-align:center"><div style="font-weight:700;font-size:1.1rem">Ready. The timer starts when the car moves.</div><div class="dssub">The demo '+esc(CAR.noun)+' is parked, so nothing is timed.</div></div><button class="dbtn soft" id="dPfNo">Cancel</button>';
+    else if(step==='ready')body='<div class="dcard" style="text-align:center"><div class="dh" style="margin:0">Ready. The timer starts when the car moves.</div><div class="dssub">The demo '+esc(CAR.noun)+' is parked, so nothing is timed.</div></div><button class="dbtn soft" id="dPfNo">Cancel</button>';
     else body='<div class="dcard">'+kv('0–60 mph','–')+kv('Quarter mile','–')+'</div><div class="dcard"><div class="dtxt">Come to a complete stop. Tap Start Timer when you’re parked.</div></div>'+
         '<button class="dbtn" id="dPfStart">Start Timer</button>';
     toolScreen('Performance Timer',body+'<div class="dacthint">Times come from the car’s own speed reading, so they depend on how fast your adapter answers. Use them to compare runs on your car, not as official times.</div>',
@@ -2884,7 +2925,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
       after:function(){on('dRecGo',function(){busy('Safety Recalls','Tools',tools,['Copying the VIN…'],function(){
         render({title:'Safety Recalls',back:'Tools',onBack:tools,body:
           '<div class="dcard"><div class="drowh"><div class="dtile" style="background:color-mix(in srgb,var(--igrn) 15%,transparent);color:var(--igrn)">'+ic('ok',24)+'</div>'+
-          '<div><div style="font-weight:700;font-size:1.05rem">VIN copied</div><div class="dssub">In the app, this opens NHTSA.gov with the VIN ready to paste. This is a made-up VIN for the demo, so look up your own below.</div></div></div></div>'+
+          '<div><div class="dh" style="margin:0">VIN copied</div><div class="dssub">In the app, this opens NHTSA.gov with the VIN ready to paste. This is a made-up VIN for the demo, so look up your own below.</div></div></div></div>'+
           '<a class="dbtn soft" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Look Up Your Own VIN at NHTSA.gov</a>'});
       });});}
     });
