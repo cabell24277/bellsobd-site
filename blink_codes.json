@@ -15,7 +15,7 @@
     "Nothing, if the battery was recently disconnected or replaced"
    ],
    "urgency": "low",
-   "drive": "Fine to drive. If you never disconnected the battery, check for a loose battery cable or a blown computer fuse.",
+   "drive": "Usually fine to drive. If you never disconnected the battery, check for a loose battery cable or a blown computer fuse.",
    "fixes": [
     "Nothing, if the battery was disconnected recently",
     "Loose or corroded battery terminals",
@@ -55,7 +55,7 @@
     "Emissions"
    ],
    "urgency": "medium",
-   "drive": "Usually safe to drive. Mileage may drop until it is fixed.",
+   "drive": "Usually OK to keep driving. Mileage may drop until it is fixed.",
    "fixes": [
     "Worn-out oxygen sensor (common on older cars)",
     "Damaged or loose sensor wiring",
@@ -68,7 +68,7 @@
     "Gas mileage and emissions right after a cold start"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Oxygen sensor (the heater is built in)",
     "Heater fuse or wiring"
@@ -124,7 +124,7 @@
     "Heater output and gas mileage"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Thermostat stuck open (most common)",
     "Coolant temperature sensor"
@@ -136,7 +136,7 @@
     "Gas mileage and cold starts"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Air temperature sensor",
     "Its connector or wiring"
@@ -188,7 +188,7 @@
     "Fuel mixture, mostly at different altitudes"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Pressure sensor or its hose",
     "Wiring or connector",
@@ -201,7 +201,7 @@
     "Fuel mixture and boost control (turbo engines)"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Barometric read solenoid",
     "Its wiring or connector",
@@ -228,7 +228,7 @@
     "Battery charging: it may charge too much or too little"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Battery temperature sensor (on many of these cars it is built into the engine computer)",
     "Wiring or connector (on cars with a separate sensor)"
@@ -240,7 +240,7 @@
     "Speedometer, cruise control and (some cars) shifting and idle"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive. If the speedometer is dead, watch your speed.",
+   "drive": "Usually OK to keep driving. If the speedometer is dead, watch your speed.",
    "fixes": [
     "Vehicle speed sensor",
     "Its wiring",
@@ -254,7 +254,7 @@
     "Engine knock (pinging) under load, or a rough idle if it sticks open"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive. Use the right fuel and avoid heavy loads if it pings.",
+   "drive": "Usually OK to keep driving. Use the right fuel and avoid heavy loads if it pings.",
    "fixes": [
     "Clogged EGR passages or valve (carbon)",
     "EGR valve",
@@ -268,7 +268,7 @@
     "Idle: too high, too low or stalling at stops"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive. Be ready for stalling when you stop.",
+   "drive": "Usually OK to keep driving. Be ready for stalling when you stop.",
    "fixes": [
     "Dirty throttle body or idle air valve (clean first)",
     "Idle air control valve or motor",
@@ -349,7 +349,7 @@
     "Possibly a fuel smell"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Purge solenoid or its wiring",
     "Cracked vacuum hose",
@@ -362,7 +362,7 @@
     "Emissions"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Air pump or its belt",
     "Air diverter valve or hoses",
@@ -388,7 +388,7 @@
     "The feature that circuit runs (A/C, cruise control and so on)"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "The relay or solenoid for that circuit",
     "Its fuse or wiring"
@@ -439,7 +439,7 @@
     "Cold starting"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Starter signal wire or fuse",
     "Park/neutral switch"
@@ -451,7 +451,7 @@
     "Idle with lights or A/C on"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Electrical load detector (in the under-hood fuse box)",
     "Its wiring"
@@ -473,7 +473,7 @@
     "The maintenance reminder light"
    ],
    "urgency": "low",
-   "drive": "Usually safe to drive.",
+   "drive": "Usually OK to keep driving.",
    "fixes": [
     "Clear the code and see if it comes back",
     "The engine computer, if it keeps coming back"
@@ -512,83 +512,83 @@
      "info": true
     },
     "13": {
-     "meaning": "Oxygen sensor circuit open (no signal)",
+     "meaning": "Oxygen sensor: broken connection (open circuit), no signal",
      "topic": "o2"
     },
     "14": {
-     "meaning": "Coolant temperature sensor circuit: high temperature shown (signal voltage low)",
+     "meaning": "Coolant temperature sensor: low voltage, so its signal says the temperature is high",
      "topic": "coolant"
     },
     "15": {
-     "meaning": "Coolant temperature sensor circuit: low temperature shown (signal voltage high)",
+     "meaning": "Coolant temperature sensor: high voltage, so its signal says the temperature is low",
      "topic": "coolant"
     },
     "21": {
-     "meaning": "Throttle position sensor circuit: signal voltage high",
+     "meaning": "Throttle position sensor: sends too high a voltage",
      "topic": "tps"
     },
     "22": {
-     "meaning": "Throttle position sensor circuit: signal voltage low",
+     "meaning": "Throttle position sensor: sends too low a voltage",
      "topic": "tps"
     },
     "23": {
-     "meaning": "Intake air temperature sensor circuit: low temperature shown",
+     "meaning": "Intake air temperature sensor: its signal says the temperature is low",
      "topic": "airtemp"
     },
     "24": {
-     "meaning": "Vehicle speed sensor: no signal",
+     "meaning": "Vehicle speed sensor: its signal doesn't reach the computer",
      "topic": "speed"
     },
     "25": {
-     "meaning": "Intake air temperature sensor circuit: high temperature shown",
+     "meaning": "Intake air temperature sensor: its signal says the temperature is high",
      "topic": "airtemp"
     },
     "32": {
-     "meaning": "EGR system fault",
+     "meaning": "Exhaust gas recirculation (EGR) system: not working right",
      "topic": "egr"
     },
     "33": {
-     "meaning": "MAP sensor: signal voltage high (low vacuum). On engines with an air flow sensor: air flow signal too high",
+     "meaning": "Intake manifold pressure sensor (MAP): high voltage, which means low vacuum. If the engine has an airflow sensor: its signal is too high",
      "topic": "map"
     },
     "34": {
-     "meaning": "MAP sensor: signal voltage low (high vacuum). On engines with an air flow sensor: air flow signal too low",
+     "meaning": "Intake manifold pressure sensor (MAP): low voltage, which means high vacuum. If the engine has an airflow sensor: its signal is too low",
      "topic": "map"
     },
     "35": {
-     "meaning": "Idle speed control: idle speed error",
+     "meaning": "Idle speed control: the engine isn't idling at the right speed",
      "topic": "idle"
     },
     "42": {
-     "meaning": "Electronic spark timing (EST) circuit fault",
+     "meaning": "Computer-controlled spark timing (EST): electrical problem",
      "topic": "ignition"
     },
     "43": {
-     "meaning": "Electronic spark control: knock sensor circuit",
+     "meaning": "Knock sensor for the electronic spark control: electrical problem",
      "topic": "knock"
     },
     "44": {
-     "meaning": "Oxygen sensor shows lean exhaust",
+     "meaning": "Oxygen sensor: says the exhaust is lean (too little fuel)",
      "topic": "lean"
     },
     "45": {
-     "meaning": "Oxygen sensor shows rich exhaust",
+     "meaning": "Oxygen sensor: says the exhaust is rich (too much fuel)",
      "topic": "rich"
     },
     "51": {
-     "meaning": "PROM or MEM-CAL (memory chip) error: faulty or not seated right",
+     "meaning": "Memory chip (PROM or MEM-CAL): faulty or not plugged in properly",
      "topic": "computer"
     },
     "53": {
-     "meaning": "System voltage too high (on most fuel-injected engines)",
+     "meaning": "Electrical system voltage: higher than it should be (most fuel-injected engines)",
      "topic": "charging"
     },
     "54": {
-     "meaning": "Fuel pump circuit: low voltage",
+     "meaning": "Fuel pump wiring: voltage reads too low",
      "topic": "fuelpump"
     },
     "55": {
-     "meaning": "Engine computer (ECM) fault",
+     "meaning": "Engine computer (ECM): not working right",
      "topic": "computer"
     }
    }
@@ -619,252 +619,252 @@
    "caution": "Never connect the jumper to the six-pin plug's power terminal.",
    "codes": {
     "11": {
-     "meaning": "System pass: no problems found",
+     "meaning": "System check passed: the computer found nothing wrong",
      "topic": "info",
      "headline": "No problems found.",
      "info": true
     },
     "14": {
-     "meaning": "Ignition pickup (PIP) signal erratic",
+     "meaning": "Ignition pickup (PIP): signal jumps around",
      "topic": "rpm"
     },
     "15": {
-     "meaning": "Computer memory test failed. In the saved codes, usually means power to the computer's memory was lost (battery disconnected)",
+     "meaning": "Computer memory: didn't pass its test. As a saved code, this usually means the memory lost its power (battery disconnected)",
      "topic": "memory"
     },
     "18": {
-     "meaning": "Spark output (SPOUT) circuit open, or loss of the ignition (tach) signal",
+     "meaning": "Spark output (SPOUT) wire: broken connection (open circuit), or the ignition (tach) signal was lost",
      "topic": "ignition"
     },
     "21": {
-     "meaning": "Engine coolant temperature sensor out of range",
+     "meaning": "Engine coolant temperature sensor: gives a reading outside normal limits",
      "topic": "coolant"
     },
     "22": {
-     "meaning": "MAP or barometric pressure sensor out of range",
+     "meaning": "Intake manifold (MAP) or outside air (barometric) pressure sensor: gives a reading outside normal limits",
      "topic": "map"
     },
     "23": {
-     "meaning": "Throttle position sensor out of range",
+     "meaning": "Throttle position sensor: gives a reading outside normal limits",
      "topic": "tps"
     },
     "24": {
-     "meaning": "Air charge (intake air) temperature sensor out of range",
+     "meaning": "Intake air (air charge) temperature sensor: gives a reading outside normal limits",
      "topic": "airtemp"
     },
     "26": {
-     "meaning": "Mass air flow sensor out of range",
+     "meaning": "Airflow sensor (MAF): gives a reading outside normal limits",
      "topic": "maf"
     },
     "29": {
-     "meaning": "No signal from the vehicle speed sensor",
+     "meaning": "Vehicle speed sensor: its signal doesn't reach the computer",
      "topic": "speed"
     },
     "31": {
-     "meaning": "EGR position/pressure sensor circuit: voltage below minimum",
+     "meaning": "Exhaust gas recirculation (EGR) position or pressure sensor: voltage is under its minimum",
      "topic": "egr"
     },
     "32": {
-     "meaning": "EGR sensor voltage below the closed-valve value",
+     "meaning": "Exhaust gas recirculation (EGR) sensor: voltage is lower than a closed valve should give",
      "topic": "egr"
     },
     "33": {
-     "meaning": "EGR valve not opening (no EGR flow seen)",
+     "meaning": "Exhaust gas recirculation (EGR) valve: doesn't open (no exhaust seen flowing through it)",
      "topic": "egr"
     },
     "34": {
-     "meaning": "EGR sensor voltage out of range",
+     "meaning": "Exhaust gas recirculation (EGR) sensor: voltage is outside normal limits",
      "topic": "egr"
     },
     "35": {
-     "meaning": "EGR sensor circuit: voltage above maximum",
+     "meaning": "Exhaust gas recirculation (EGR) sensor: voltage is over its maximum",
      "topic": "egr"
     },
     "41": {
-     "meaning": "Oxygen sensor shows lean (no switching)",
+     "meaning": "Oxygen sensor: keeps saying lean (too little fuel) and doesn't switch back and forth",
      "topic": "lean"
     },
     "42": {
-     "meaning": "Oxygen sensor shows rich (no switching)",
+     "meaning": "Oxygen sensor: keeps saying rich (too much fuel) and doesn't switch back and forth",
      "topic": "rich"
     },
     "44": {
-     "meaning": "Secondary air (air pump) system not working",
+     "meaning": "Air pump system (secondary air): doesn't work",
      "topic": "air"
     },
     "51": {
-     "meaning": "Coolant temperature sensor: signal too high (open circuit)",
+     "meaning": "Coolant temperature sensor: broken connection (open), so its signal is too high",
      "topic": "coolant"
     },
     "53": {
-     "meaning": "Throttle position sensor: signal too high",
+     "meaning": "Throttle position sensor: its signal is higher than it should be",
      "topic": "tps"
     },
     "54": {
-     "meaning": "Air charge temperature sensor: signal too high (open circuit)",
+     "meaning": "Intake air (air charge) temperature sensor: broken connection (open), so its signal is too high",
      "topic": "airtemp"
     },
     "56": {
-     "meaning": "Mass air flow sensor: signal too high",
+     "meaning": "Airflow sensor (MAF): its signal is higher than it should be",
      "topic": "maf"
     },
     "61": {
-     "meaning": "Coolant temperature sensor: signal too low (shorted)",
+     "meaning": "Coolant temperature sensor: short circuit, so its signal is too low",
      "topic": "coolant"
     },
     "63": {
-     "meaning": "Throttle position sensor: signal too low",
+     "meaning": "Throttle position sensor: its signal is lower than it should be",
      "topic": "tps"
     },
     "64": {
-     "meaning": "Air charge temperature sensor: signal too low (shorted)",
+     "meaning": "Intake air (air charge) temperature sensor: short circuit, so its signal is too low",
      "topic": "airtemp"
     },
     "66": {
-     "meaning": "Mass air flow sensor: signal too low",
+     "meaning": "Airflow sensor (MAF): its signal is lower than it should be",
      "topic": "maf"
     },
     "67": {
-     "meaning": "Transmission not in Park or Neutral, or A/C on, during the test",
+     "meaning": "Transmission was out of Park or Neutral, or the A/C was on, while the test ran",
      "topic": "switches",
      "info": true
     },
     "85": {
-     "meaning": "Canister purge solenoid circuit fault",
+     "meaning": "Fuel vapor canister purge solenoid: electrical problem",
      "topic": "evap"
     },
     "87": {
-     "meaning": "Fuel pump primary circuit fault",
+     "meaning": "Fuel pump's primary wiring: electrical problem",
      "topic": "fuelpump"
     },
     "95": {
-     "meaning": "Fuel pump secondary circuit fault (ground side)",
+     "meaning": "Fuel pump's secondary wiring: electrical problem on the ground side",
      "topic": "fuelpump"
     },
     "96": {
-     "meaning": "Fuel pump secondary circuit fault (open)",
+     "meaning": "Fuel pump's secondary wiring: broken connection (open circuit)",
      "topic": "fuelpump"
     },
     "111": {
-     "meaning": "System pass: no problems found",
+     "meaning": "System check passed: the computer found nothing wrong",
      "topic": "info",
      "headline": "No problems found.",
      "info": true
     },
     "112": {
-     "meaning": "Intake air temperature sensor: signal low (shorted)",
+     "meaning": "Intake air temperature sensor: short circuit, so its signal is too low",
      "topic": "airtemp"
     },
     "113": {
-     "meaning": "Intake air temperature sensor: signal high (open circuit)",
+     "meaning": "Intake air temperature sensor: broken connection (open), so its signal is too high",
      "topic": "airtemp"
     },
     "114": {
-     "meaning": "Intake air temperature sensor out of range",
+     "meaning": "Intake air temperature sensor: gives a reading outside normal limits",
      "topic": "airtemp"
     },
     "116": {
-     "meaning": "Coolant temperature sensor out of range",
+     "meaning": "Coolant temperature sensor: gives a reading outside normal limits",
      "topic": "coolant"
     },
     "117": {
-     "meaning": "Coolant temperature sensor: signal low (shorted)",
+     "meaning": "Coolant temperature sensor: short circuit, so its signal is too low",
      "topic": "coolant"
     },
     "118": {
-     "meaning": "Coolant temperature sensor: signal high (open circuit)",
+     "meaning": "Coolant temperature sensor: broken connection (open), so its signal is too high",
      "topic": "coolant"
     },
     "121": {
-     "meaning": "Throttle position sensor out of range",
+     "meaning": "Throttle position sensor: gives a reading outside normal limits",
      "topic": "tps"
     },
     "122": {
-     "meaning": "Throttle position sensor: signal low",
+     "meaning": "Throttle position sensor: its signal is lower than it should be",
      "topic": "tps"
     },
     "123": {
-     "meaning": "Throttle position sensor: signal high",
+     "meaning": "Throttle position sensor: its signal is higher than it should be",
      "topic": "tps"
     },
     "157": {
-     "meaning": "Mass air flow sensor: signal below minimum",
+     "meaning": "Airflow sensor (MAF): signal is under its minimum",
      "topic": "maf"
     },
     "158": {
-     "meaning": "Mass air flow sensor: signal above maximum",
+     "meaning": "Airflow sensor (MAF): signal is over its maximum",
      "topic": "maf"
     },
     "159": {
-     "meaning": "Mass air flow sensor out of range",
+     "meaning": "Airflow sensor (MAF): gives a reading outside normal limits",
      "topic": "maf"
     },
     "172": {
-     "meaning": "Oxygen sensor (first or only bank) shows lean",
+     "meaning": "Oxygen sensor, first or only bank: says the mixture is lean (too little fuel)",
      "topic": "lean"
     },
     "173": {
-     "meaning": "Oxygen sensor (first or only bank) shows rich",
+     "meaning": "Oxygen sensor, first or only bank: says the mixture is rich (too much fuel)",
      "topic": "rich"
     },
     "175": {
-     "meaning": "Oxygen sensor (second bank) shows lean",
+     "meaning": "Oxygen sensor, second bank: says the mixture is lean (too little fuel)",
      "topic": "lean"
     },
     "176": {
-     "meaning": "Oxygen sensor (second bank) shows rich",
+     "meaning": "Oxygen sensor, second bank: says the mixture is rich (too much fuel)",
      "topic": "rich"
     },
     "211": {
-     "meaning": "Ignition pickup (PIP) circuit fault",
+     "meaning": "Ignition pickup (PIP): electrical problem",
      "topic": "rpm"
     },
     "212": {
-     "meaning": "Loss of the ignition (tach) signal to the computer",
+     "meaning": "Ignition (tach) signal: no longer reaches the computer",
      "topic": "ignition"
     },
     "213": {
-     "meaning": "Spark output (SPOUT) circuit open",
+     "meaning": "Spark output (SPOUT) wire: broken connection (open circuit)",
      "topic": "ignition"
     },
     "327": {
-     "meaning": "EGR sensor circuit: voltage below minimum",
+     "meaning": "Exhaust gas recirculation (EGR) sensor: voltage is under its minimum",
      "topic": "egr"
     },
     "332": {
-     "meaning": "Not enough EGR flow",
+     "meaning": "Exhaust gas recirculation (EGR): too little exhaust flows through it",
      "topic": "egr"
     },
     "337": {
-     "meaning": "EGR sensor circuit: voltage above maximum",
+     "meaning": "Exhaust gas recirculation (EGR) sensor: voltage is over its maximum",
      "topic": "egr"
     },
     "452": {
-     "meaning": "No signal from the vehicle speed sensor",
+     "meaning": "Vehicle speed sensor: its signal doesn't reach the computer",
      "topic": "speed"
     },
     "511": {
-     "meaning": "Computer memory (ROM) test failed",
+     "meaning": "Computer's permanent memory (ROM): didn't pass its test",
      "topic": "computer"
     },
     "512": {
-     "meaning": "Keep-alive memory lost (battery disconnected, or a power problem to the computer)",
+     "meaning": "Keep-alive memory: its saved data is gone (battery disconnected, or trouble with the computer's power)",
      "topic": "memory"
     },
     "513": {
-     "meaning": "Computer internal voltage fault",
+     "meaning": "Computer: the voltage inside it isn't right",
      "topic": "computer"
     },
     "556": {
-     "meaning": "Fuel pump relay (primary) circuit fault",
+     "meaning": "Fuel pump relay's primary wiring: electrical problem",
      "topic": "fuelpump"
     },
     "558": {
-     "meaning": "EGR vacuum control solenoid circuit fault",
+     "meaning": "Exhaust gas recirculation (EGR) vacuum control solenoid: electrical problem",
      "topic": "egr"
     },
     "565": {
-     "meaning": "Canister purge solenoid circuit fault",
+     "meaning": "Fuel vapor canister purge solenoid: electrical problem",
      "topic": "evap"
     }
    }
@@ -892,142 +892,142 @@
    "caution": "Jeeps from before about 1991 use a different system, and this method doesn't work on them.",
    "codes": {
     "11": {
-     "meaning": "No ignition (crank) reference signal seen since the battery was connected",
+     "meaning": "Ignition reference (crank) signal: none has come in since the battery was hooked up",
      "topic": "rpm"
     },
     "12": {
-     "meaning": "The computer's memory was cleared recently (battery or computer disconnected)",
+     "meaning": "Computer memory: erased not long ago (the battery or the computer was disconnected)",
      "topic": "memory",
      "info": true
     },
     "13": {
-     "meaning": "MAP sensor vacuum: no change in reading (check its vacuum hose)",
+     "meaning": "Intake manifold pressure sensor (MAP): vacuum reading never changes (check its vacuum hose)",
      "topic": "map"
     },
     "14": {
-     "meaning": "MAP sensor voltage too low or too high",
+     "meaning": "Intake manifold pressure sensor (MAP): its voltage is lower or higher than it should be",
      "topic": "map"
     },
     "15": {
-     "meaning": "No vehicle speed (distance) sensor signal",
+     "meaning": "Vehicle speed (distance) sensor: its signal doesn't reach the computer",
      "topic": "speed"
     },
     "17": {
-     "meaning": "Engine stays cold too long",
+     "meaning": "Engine: takes too long to warm up",
      "topic": "cold"
     },
     "21": {
-     "meaning": "Oxygen sensor signal stays at the center (not switching)",
+     "meaning": "Oxygen sensor: signal sits in the middle and doesn't switch back and forth",
      "topic": "o2"
     },
     "22": {
-     "meaning": "Coolant temperature sensor voltage too high or too low",
+     "meaning": "Coolant temperature sensor: its voltage is higher or lower than it should be",
      "topic": "coolant"
     },
     "23": {
-     "meaning": "Intake (charge) air temperature sensor voltage too high or too low",
+     "meaning": "Intake (charge) air temperature sensor: its voltage is higher or lower than it should be",
      "topic": "airtemp"
     },
     "24": {
-     "meaning": "Throttle position sensor voltage too high or too low",
+     "meaning": "Throttle position sensor: its voltage is higher or lower than it should be",
      "topic": "tps"
     },
     "25": {
-     "meaning": "Idle speed control (AIS motor) circuit fault",
+     "meaning": "Idle speed motor (AIS): electrical problem",
      "topic": "idle"
     },
     "26": {
-     "meaning": "Fuel injector circuit: peak current not reached",
+     "meaning": "Fuel injector: current doesn't climb to its peak",
      "topic": "injector"
     },
     "27": {
-     "meaning": "Fuel injector control circuit not responding",
+     "meaning": "Fuel injector: its control circuit doesn't react",
      "topic": "injector"
     },
     "31": {
-     "meaning": "EVAP canister purge solenoid circuit fault",
+     "meaning": "Fuel vapor canister (EVAP) purge solenoid: electrical problem",
      "topic": "evap"
     },
     "32": {
-     "meaning": "EGR solenoid circuit or EGR system fault",
+     "meaning": "Exhaust gas recirculation (EGR): solenoid has an electrical problem, or the system isn't working right",
      "topic": "egr"
     },
     "33": {
-     "meaning": "A/C clutch relay circuit fault",
+     "meaning": "A/C clutch relay: electrical problem",
      "topic": "relay"
     },
     "34": {
-     "meaning": "Speed control (cruise) solenoid circuit fault",
+     "meaning": "Cruise control solenoid: electrical problem",
      "topic": "relay"
     },
     "35": {
-     "meaning": "Radiator fan relay circuit fault",
+     "meaning": "Radiator fan relay: electrical problem",
      "topic": "fan"
     },
     "36": {
-     "meaning": "Turbo wastegate solenoid circuit fault (turbo engines)",
+     "meaning": "Turbo wastegate solenoid: electrical problem (engines with a turbo)",
      "topic": "turbo"
     },
     "37": {
-     "meaning": "Transmission torque converter lockup solenoid circuit (on some: shift indicator light)",
+     "meaning": "Torque converter lockup solenoid in the transmission: electrical problem (on some cars: the shift indicator light)",
      "topic": "trans"
     },
     "41": {
-     "meaning": "Alternator field not switching properly",
+     "meaning": "Alternator field: doesn't turn on and off the way it should",
      "topic": "charging"
     },
     "42": {
-     "meaning": "Auto shutdown (ASD) / fuel pump relay circuit fault",
+     "meaning": "Automatic shutdown (ASD) or fuel pump relay: electrical problem",
      "topic": "fuelpump"
     },
     "43": {
-     "meaning": "Ignition coil control circuit fault",
+     "meaning": "Ignition coil control: electrical problem",
      "topic": "ignition"
     },
     "44": {
-     "meaning": "Battery temperature sensor (in the computer) out of range",
+     "meaning": "Battery temperature sensor inside the computer: gives a reading outside normal limits",
      "topic": "battemp"
     },
     "46": {
-     "meaning": "Charging system voltage too high",
+     "meaning": "Charging system: voltage is higher than it should be",
      "topic": "charging"
     },
     "47": {
-     "meaning": "Charging system voltage too low",
+     "meaning": "Charging system: voltage is lower than it should be",
      "topic": "charging"
     },
     "51": {
-     "meaning": "Oxygen sensor stuck lean (fuel mixture lean)",
+     "meaning": "Oxygen sensor: stuck on lean, showing too little fuel in the mixture",
      "topic": "lean"
     },
     "52": {
-     "meaning": "Oxygen sensor stuck rich (fuel mixture rich)",
+     "meaning": "Oxygen sensor: stuck on rich, showing too much fuel in the mixture",
      "topic": "rich"
     },
     "53": {
-     "meaning": "Internal engine computer fault",
+     "meaning": "Engine computer: something inside it isn't working right",
      "topic": "computer"
     },
     "54": {
-     "meaning": "No camshaft (distributor sync) pickup signal",
+     "meaning": "Camshaft pickup (distributor sync): the computer gets no signal from it",
      "topic": "rpm"
     },
     "55": {
-     "meaning": "End of codes",
+     "meaning": "End marker: there are no more codes",
      "topic": "info",
      "headline": "End of the codes: not a fault.",
      "info": true
     },
     "61": {
-     "meaning": "Barometric read solenoid circuit fault",
+     "meaning": "Solenoid for reading outside air (barometric) pressure: electrical problem",
      "topic": "barosol"
     },
     "62": {
-     "meaning": "Emissions maintenance reminder mileage not saved",
+     "meaning": "Emissions maintenance reminder: the computer couldn't save the mileage",
      "topic": "reminder"
     },
     "63": {
-     "meaning": "The computer couldn't save to its memory (EEPROM write denied)",
+     "meaning": "Computer memory (EEPROM): the computer tried to save to it and was refused",
      "topic": "computer"
     }
    }
@@ -1057,92 +1057,92 @@
    "caution": "Use only terminals TE1 and E1. Connecting the wrong terminals can damage the engine computer.",
    "codes": {
     "12": {
-     "meaning": "No engine speed (NE/G) signal to the computer while cranking",
+     "meaning": "Engine speed signal (NE/G): doesn't reach the computer while the engine cranks",
      "topic": "rpm"
     },
     "13": {
-     "meaning": "Engine speed (NE) signal missing at higher RPM",
+     "meaning": "Engine speed signal (NE): the computer loses it at higher RPM",
      "topic": "rpm"
     },
     "14": {
-     "meaning": "No ignition confirmation (IGF) signal from the igniter",
+     "meaning": "Ignition confirmation signal (IGF): never arrives from the igniter",
      "topic": "ignition"
     },
     "16": {
-     "meaning": "Automatic transmission control signal fault",
+     "meaning": "Control signal for the automatic transmission: isn't right",
      "topic": "trans"
     },
     "21": {
-     "meaning": "Main oxygen sensor signal or heater fault",
+     "meaning": "Main oxygen sensor: its signal or its heater isn't working right",
      "topic": "o2"
     },
     "22": {
-     "meaning": "Coolant temperature sensor circuit open or shorted",
+     "meaning": "Coolant temperature sensor: broken connection (open circuit) or short circuit",
      "topic": "coolant"
     },
     "24": {
-     "meaning": "Intake air temperature sensor circuit open or shorted",
+     "meaning": "Intake air temperature sensor: broken connection (open circuit) or short circuit",
      "topic": "airtemp"
     },
     "25": {
-     "meaning": "Air-fuel mixture lean",
+     "meaning": "Fuel mixture: lean, too little fuel for the air",
      "topic": "lean"
     },
     "26": {
-     "meaning": "Air-fuel mixture rich",
+     "meaning": "Fuel mixture: rich, too much fuel for the air",
      "topic": "rich"
     },
     "27": {
-     "meaning": "Rear (sub) oxygen sensor signal fault",
+     "meaning": "Rear (sub) oxygen sensor: its signal isn't right",
      "topic": "o2"
     },
     "28": {
-     "meaning": "Second-bank oxygen sensor signal fault (V6/V8)",
+     "meaning": "Oxygen sensor, second bank: its signal isn't right (V6 and V8 engines)",
      "topic": "o2"
     },
     "31": {
-     "meaning": "Vacuum (MAP) sensor or air flow meter circuit fault",
+     "meaning": "Intake vacuum sensor (MAP) or airflow meter: electrical problem",
      "topic": "map"
     },
     "32": {
-     "meaning": "Air flow meter circuit fault",
+     "meaning": "Airflow meter: electrical problem",
      "topic": "maf"
     },
     "34": {
-     "meaning": "Turbocharging pressure fault (turbo models)",
+     "meaning": "Turbo boost pressure: isn't right (models with a turbo)",
      "topic": "turbo"
     },
     "41": {
-     "meaning": "Throttle position sensor circuit fault",
+     "meaning": "Throttle position sensor: electrical problem",
      "topic": "tps"
     },
     "42": {
-     "meaning": "Vehicle speed sensor: no signal",
+     "meaning": "Vehicle speed sensor: its signal doesn't reach the computer",
      "topic": "speed"
     },
     "43": {
-     "meaning": "No starter signal (STA) seen",
+     "meaning": "Starter signal (STA): the computer doesn't see it",
      "topic": "start"
     },
     "51": {
-     "meaning": "A/C on, throttle not fully closed, or transmission not in Park/Neutral while reading codes",
+     "meaning": "Codes were read with the A/C on, the throttle not all the way closed, or the transmission out of Park or Neutral",
      "topic": "switches",
      "info": true
     },
     "52": {
-     "meaning": "Knock sensor signal fault",
+     "meaning": "Knock sensor: its signal isn't right",
      "topic": "knock"
     },
     "53": {
-     "meaning": "Knock control fault inside the engine computer",
+     "meaning": "Engine computer: the knock control inside it isn't working right",
      "topic": "knock"
     },
     "55": {
-     "meaning": "Second knock sensor signal fault (V6/V8)",
+     "meaning": "Second knock sensor: its signal isn't right (V6 and V8 engines)",
      "topic": "knock"
     },
     "71": {
-     "meaning": "EGR system fault",
+     "meaning": "Exhaust gas recirculation (EGR) system: not working right",
      "topic": "egr"
     }
    }
@@ -1172,99 +1172,99 @@
    "caution": "If the light stays on solid and won't flash, the engine computer itself may have a problem.",
    "codes": {
     "1": {
-     "meaning": "Front (primary) oxygen sensor fault",
+     "meaning": "Front (primary) oxygen sensor: not working right",
      "topic": "o2"
     },
     "3": {
-     "meaning": "MAP sensor electrical fault",
+     "meaning": "Intake manifold pressure sensor (MAP): electrical problem",
      "topic": "map"
     },
     "4": {
-     "meaning": "Crank angle sensor (CKP) fault",
+     "meaning": "Crankshaft position sensor (CKP): not working right",
      "topic": "rpm"
     },
     "5": {
-     "meaning": "MAP sensor vacuum fault (check its hose)",
+     "meaning": "Intake manifold pressure sensor (MAP): something is wrong with its vacuum (check the hose)",
      "topic": "map"
     },
     "6": {
-     "meaning": "Coolant temperature sensor fault",
+     "meaning": "Coolant temperature sensor: not working right",
      "topic": "coolant"
     },
     "7": {
-     "meaning": "Throttle position sensor fault",
+     "meaning": "Throttle position sensor: not working right",
      "topic": "tps"
     },
     "8": {
-     "meaning": "TDC (top dead center) sensor fault",
+     "meaning": "Top dead center sensor (TDC): not working right",
      "topic": "rpm"
     },
     "9": {
-     "meaning": "Cylinder position (CYP) sensor fault",
+     "meaning": "Cylinder position sensor (CYP): not working right",
      "topic": "rpm"
     },
     "10": {
-     "meaning": "Intake air temperature sensor fault",
+     "meaning": "Intake air temperature sensor: not working right",
      "topic": "airtemp"
     },
     "12": {
-     "meaning": "EGR system fault",
+     "meaning": "Exhaust gas recirculation (EGR) system: not working right",
      "topic": "egr"
     },
     "13": {
-     "meaning": "Barometric pressure sensor fault",
+     "meaning": "Outside air (barometric) pressure sensor: not working right",
      "topic": "baro"
     },
     "14": {
-     "meaning": "Idle air control valve (EACV/IACV) fault",
+     "meaning": "Idle air control valve (EACV or IACV): not working right",
      "topic": "idle"
     },
     "15": {
-     "meaning": "Ignition output signal fault",
+     "meaning": "Ignition output: its signal isn't right",
      "topic": "ignition"
     },
     "16": {
-     "meaning": "Fuel injector circuit fault",
+     "meaning": "Fuel injector: electrical problem",
      "topic": "injector"
     },
     "17": {
-     "meaning": "Vehicle speed sensor fault",
+     "meaning": "Vehicle speed sensor: not working right",
      "topic": "speed"
     },
     "19": {
-     "meaning": "Automatic transmission lockup control solenoid fault",
+     "meaning": "Lockup control solenoid in the automatic transmission: not working right",
      "topic": "trans"
     },
     "20": {
-     "meaning": "Electrical load detector (ELD) fault",
+     "meaning": "Electrical load detector (ELD): not working right",
      "topic": "load"
     },
     "21": {
-     "meaning": "VTEC solenoid valve fault",
+     "meaning": "VTEC solenoid valve: not working right",
      "topic": "vtec"
     },
     "22": {
-     "meaning": "VTEC oil pressure switch fault",
+     "meaning": "VTEC oil pressure switch: not working right",
      "topic": "vtec"
     },
     "23": {
-     "meaning": "Knock sensor fault",
+     "meaning": "Knock sensor: not working right",
      "topic": "knock"
     },
     "41": {
-     "meaning": "Front oxygen sensor heater fault",
+     "meaning": "Heater in the front oxygen sensor: not working right",
      "topic": "o2heater"
     },
     "43": {
-     "meaning": "Fuel supply system fault (mixture too lean or rich)",
+     "meaning": "Fuel supply system: not working right, the mixture is too lean or too rich",
      "topic": "fuelmix"
     },
     "45": {
-     "meaning": "Fuel system too rich or too lean",
+     "meaning": "Fuel system: the mixture is too lean (too little fuel) or too rich (too much fuel)",
      "topic": "fuelmix"
     },
     "70": {
-     "meaning": "Automatic transmission fault (the transmission has its own codes)",
+     "meaning": "Automatic transmission: not working right (it has codes of its own)",
      "topic": "trans"
     }
    }
