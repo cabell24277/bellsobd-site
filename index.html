@@ -73,9 +73,9 @@
 <main id="main">
 <h1>Check a used car before you pay for it</h1>
 
-<p>I make a car scanner app called Bell&#8217;s OBD. Plug a small adapter (sold separately) in under the dashboard and run the app on your phone or laptop. In a minute or two you have a report in plain English: what the car&#8217;s computers say, what the app knows it couldn&#8217;t read, and what to ask the seller.</p>
+<p>Bell&#8217;s OBD is a car scanner app for your phone or laptop. Plug a small adapter (sold separately) in under the dash. In a minute or two you get a plain-English report: what the car&#8217;s computers say, what the app knows it couldn&#8217;t read, and what to ask the seller.</p>
 
-<p class="get"><a class="button" id="heroGet" href="download.html">Get the free app</a> <a id="heroDemo" href="demo.html#check">Try the demo</a></p>
+<p class="get"><a class="button" id="heroGet" href="download.html">Get the free app</a> <a id="heroDemo" href="demo.html#check">Try the demo</a> <span class="under" id="heroFree">Free during the beta, with no card.<span id="heroIph" hidden> It comes <a href="iphone.html">through TestFlight</a>, Apple&#8217;s app for test versions.</span></span></p>
 
 <div class="pics">
 <figure class="screen report" id="shot">
@@ -87,24 +87,12 @@
   <p>I&#8217;m Christopher Bell. I run Bell&#8217;s OBD on my own in Jonesville, Virginia. <a href="about.html">About me</a></p>
 </div>
 </div>
-<p id="heroIph" hidden>On an iPhone, the app comes <a href="iphone.html">through TestFlight</a>, Apple&#8217;s app for test versions.</p>
-
-<p><strong>Already have an OBD-II adapter?</strong> Try it first. The app isn&#8217;t tied to one brand. On iPhone, it must be Bluetooth LE or Wi-Fi.</p>
-<p><strong>Don&#8217;t have one?</strong> Start with the low-cost Vgate iCar Pro: it&#8217;s the one I&#8217;ve tested. On Android, that&#8217;s one car so far. It doesn&#8217;t reach every computer on every car: see <a href="adapter.html">which one to get for yours</a>, and what they cost.</p>
-<p>Vgate sent me two iCar Pros for free, and as an Amazon Associate I earn from qualifying purchases. On the Amazon page, pick the BLE 4.0 version. The Bluetooth 3.0 one doesn&#8217;t work with iPhone.</p>
+<p><strong>Already have an adapter?</strong> Try it first. On iPhone, it must be Bluetooth LE or Wi-Fi.</p>
+<p><strong>Don&#8217;t have one?</strong> Start with the Vgate iCar Pro: $34.99 in Vgate&#8217;s own shop on December 25, 2026 (other stores vary). I&#8217;ve tested it most; on Android, one car so far. It doesn&#8217;t reach every computer on every car: <a href="adapter.html">which one fits yours</a>.</p>
+<p>Vgate sent me two iCar Pros for free, and as an Amazon Associate I earn from qualifying purchases. On Amazon, pick BLE 4.0: the 3.0 one doesn&#8217;t work with iPhone.</p>
 <p><a class="buy" href="https://www.amazon.com/dp/B0C244484X?th=1&amp;tag=bellsobd-20" target="_blank" rel="sponsored noopener">View the iCar Pro on Amazon</a></p>
-<p><strong>What does the app cost?</strong> It&#8217;s free during the beta, with no card. Scan a real car with it during the beta and you keep every feature free forever, everything in Pro included. <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
-
-<section id="ten-cars" aria-labelledby="ten-cars-h">
-<h2 id="ten-cars-h">Ten cars with the iCar Pro, on iPhone</h2>
-<p>The Vgate iCar Pro read the engine codes on all ten, from a 2005 Nissan Pathfinder to a 2022 Chevrolet Silverado. What went wrong:</p>
-<ul>
-  <li><strong>2016 Ford Escape:</strong> it dropped some readings on the highway and got them back within about five seconds. I&#8217;m still finding out why.</li>
-  <li><strong>2012 Dodge Grand Caravan:</strong> the full scan missed some answers. Something else was sharing the port through a splitter.</li>
-  <li><strong>2022 Chevrolet Silverado 1500:</strong> the full scan read no codes beyond the engine&#8217;s.</li>
-</ul>
-<p>On Android it&#8217;s one car so far, with some errors I&#8217;m still looking into. On a Windows laptop, it couldn&#8217;t read a 2010 Honda Civic&#8217;s tire pressures. <a href="adapter.html#tested">Every car, and what happened</a></p>
-</section>
+<p><strong>What does the app cost?</strong> Nothing during the beta. Scan a real car with it during the beta and you keep every feature free forever, everything in Pro included. <a href="pricing.html">What&#8217;s&nbsp;free</a></p>
+<p><strong>Check engine light on?</strong> See <a href="warning-lights.html">what a warning light means</a>, and <a href="features.html">everything the app does</a>.</p>
 
 <section id="how" aria-labelledby="how-h">
 <h2 id="how-h">How to check a car with it</h2>
@@ -118,6 +106,17 @@
   <li id="next">Have a mechanic you choose inspect the car before you pay. Use the written estimate when you talk price. Coming back to buy? Scan it again with the same phone or PC. On cars that report it, the app can tell you if the codes were cleared in between. <a href="guide-check-used-car.html">The full guide</a></li>
 </ol>
 <p id="weekend"><strong>Looking at a car this weekend?</strong> If an adapter won&#8217;t get there in time, take <a href="guide-check-used-car.html#checklist">my checklist</a>, and have a mechanic you choose scan and inspect the car.</p>
+</section>
+
+<section id="ten-cars" aria-labelledby="ten-cars-h">
+<h2 id="ten-cars-h">Ten cars with the iCar Pro, on iPhone</h2>
+<p>The Vgate iCar Pro read the engine codes on all ten, from a 2005 Nissan Pathfinder to a 2022 Chevrolet Silverado. What went wrong:</p>
+<ul>
+  <li><strong>2016 Ford Escape:</strong> it dropped some readings on the highway and got them back within about five seconds. I&#8217;m still finding out why.</li>
+  <li><strong>2012 Dodge Grand Caravan:</strong> the full scan missed some answers. Something else was sharing the port through a splitter.</li>
+  <li><strong>2022 Chevrolet Silverado 1500:</strong> the full scan read no codes beyond the engine&#8217;s.</li>
+</ul>
+<p>On Android it&#8217;s one car so far, with some errors I&#8217;m still looking into. On a Windows laptop, it couldn&#8217;t read a 2010 Honda Civic&#8217;s tire pressures. <a href="adapter.html#tested">Every car, and what happened</a></p>
 </section>
 
 <section id="report" aria-labelledby="report-h">
@@ -189,7 +188,6 @@
 <section id="owners" aria-labelledby="owners-h">
 <h2 id="owners-h">Not shopping for a car?</h2>
 
-<p><strong>Check engine light on?</strong> See <a href="warning-lights.html">what a warning light means</a>, and <a href="features.html">everything the app does</a>.</p>
 <p><strong>Have a code number?</strong> <a href="code-p0128.html">P0128</a>, <a href="code-p0171.html">P0171</a>, <a href="code-p0300.html">P0300</a>, <a href="code-p0420.html">P0420</a> or <a href="code-p0442.html">P0442</a>.</p>
 <p><strong>Selling a car?</strong> <a href="sellers.html">Give buyers a dated report</a> of what its computers say.</p>
 </section>
