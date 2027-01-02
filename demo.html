@@ -1245,6 +1245,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
         '<div class="def"><span>E</span><span>'+pct+'% · '+FUEL.gal.toFixed(1)+' gal left</span><span>F</span></div>'+
         '<div class="dnote">'+esc(note)+'</div>'+
         '<div class="drow2" style="margin-top:12px"><button class="dbtn soft sm" id="dMatch">Match My Dashboard</button><button class="dbtn soft sm" id="dFill">I Just Filled Up</button></div>'+
+        (FUEL.matched?'<button class="dbtn soft sm" id="dFuelUndo" style="margin-top:10px">Go Back to the Estimate</button>':'')+
       '</div>'+
       '<button class="dcard dcardb" id="dCoach">'+
         '<div class="dflbl">'+ic('leaf',19)+'Fuel Economy Coach<span class="dchev">›</span></div>'+
@@ -1265,7 +1266,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
       after:function(){
         var q=screen.querySelectorAll('.dchk'),k;
         for(k=0;k<q.length;k++){q[k].onclick=function(){healthItem(+this.getAttribute('data-h'));};}
-        on('dMatch',matchDash);on('dFill',filledUp);on('dCoach',coach);
+        on('dMatch',matchDash);on('dFill',filledUp);on('dCoach',coach);on('dFuelUndo',unmatch);
         var n=0,mp=document.getElementById('dMpg');
         TICK=setInterval(function(){n++;if(mp)mp.textContent=(FUEL.now+Math.sin(n/2)*.6+(Math.random()-.5)*.3).toFixed(1);},900);
       }
@@ -1298,6 +1299,11 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
       '<div class="dseclbl">Tips for this '+esc(CAR.noun)+'</div>'+rows
     });
   }
+  function unmatch(){
+    FUEL.adj=1;FUEL.matched=false;fuel();
+    var m=document.getElementById('dMatch');if(m)m.focus({preventScroll:true});
+    say('Back to the estimate. Miles to Empty: '+fuelRange()+' miles.');
+  }
   function matchDash(){
     render({title:'Match My Dashboard',back:'Fuel & Health',onBack:fuel,body:
       '<div class="dcard"><div class="dtxt">Type the “miles to empty” your truck’s dashboard shows right now. Bell’s OBD will line its estimate up with your car’s own reading.</div>'+
@@ -1312,7 +1318,7 @@ button.dtool:active,button.dchk:active,button.dkvb:active,button.dcardb:active{o
           if(!(v>=1&&v<=999)){document.getElementById('dDashErr').textContent='Enter a number from 1 to 999.';return;}
           FUEL.adj=v/raw;FUEL.matched=true;fuel();
         });
-        on('dDashUndo',function(){FUEL.adj=1;FUEL.matched=false;fuel();});
+        on('dDashUndo',unmatch);
       }
     });
   }
